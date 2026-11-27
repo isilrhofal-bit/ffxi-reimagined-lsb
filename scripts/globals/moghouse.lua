@@ -87,7 +87,7 @@ xi.moghouse.exits =
     [xi.zone.UPPER_JEUNO]          = { [1] = {     47,     -5,  -79.3,  172, offsetAxis.R, 1.0 } },
     [xi.zone.LOWER_JEUNO]          = { [1] = {     42,     -5,     85,   85, offsetAxis.R, 1.0 } },
     [xi.zone.PORT_JEUNO]           = { [1] = {   -193,     -5,     -0,    0, offsetAxis.Z, 1.0 } },
-    [xi.zone.WESTERN_ADOULIN]      = { [1] = {      0,   0.75,   -142,  223, offsetAxis.R, 4.0 } },
+    [xi.zone.WESTERN_ADOULIN]      = { [1] = {      0,  -0.75,   -142,  223, offsetAxis.R, 4.0 } },
     [xi.zone.EASTERN_ADOULIN]      = { [1] = {    -56,  -0.15,   -127,  191, offsetAxis.X, 4.0 } },
 
     --- Multiple Exit Zones ----------------------------------------------------------------------
