@@ -1,0 +1,126 @@
+# Throwaway test server for a new local image, run against a COPY of the live database.
+# tools/lsb-local/lsb-update.sh starts and removes it; do not use it for play.
+#
+# Separate from the live stack in every resource:
+#   project name  lsb-test (containers lsb-test-<service>-1, network lsb-test_default)
+#   volume        lsb-test_db (removed with `down -v`)
+#   ports         6xxxx on 127.0.0.1 instead of 5xxxx
+# The map port is 64230 inside the container too, because the lobby tells the client the
+# port stored in zone_settings.zoneport. lsb-update.sh rewrites that column in the copy to
+# 64230 after the migrations; with 54230 left there, a test client would be sent to the
+# live map server.
+#
+# Needs in the environment: LSB_IMAGE (the image to test), LSB_DB_PASSWORD, LSB_LIVE_DIR
+# (the live server directory, for settings/map.lua and the navmesh volumes' names).
+
+name: lsb-test
+
+x-dbcreds: &dbcreds
+  MARIADB_DATABASE: xidb
+  MARIADB_USER: xiadmin
+  MARIADB_PASSWORD: ${LSB_DB_PASSWORD:?LSB_DB_PASSWORD is not set}
+  MARIADB_RANDOM_ROOT_PASSWORD: 1
+
+x-common: &common
+  image: ${LSB_IMAGE:?LSB_IMAGE is not set}
+  pull_policy: never
+  user: "1000:1000"
+
+x-net: &net
+  XI_NETWORK_SQL_HOST: database
+  XI_NETWORK_SQL_PORT: 3306
+  XI_NETWORK_ZMQ_IP: world
+  XI_NETWORK_LOGIN_AUTH_PORT: 64231
+  XI_NETWORK_LOGIN_DATA_PORT: 64230
+  XI_NETWORK_LOGIN_VIEW_PORT: 64001
+  XI_NETWORK_SEARCH_PORT: 64002
+  XI_NETWORK_MAP_PORT: 64230
+
+services:
+  database:
+    image: mariadb:12.3
+    command: ['--character-set-server=utf8mb4', '--collation-server=utf8mb4_general_ci']
+    environment:
+      <<: *dbcreds
+    ports:
+      - "127.0.0.1:63306:3306"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  setup_database:
+    <<: *common
+    command: ["python", "/server/tools/dbtool.py", "update"]
+    environment:
+      <<: [*dbcreds, *net]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  connect:
+    <<: *common
+    command: ["/server/xi_connect"]
+    environment:
+      <<: [*dbcreds, *net]
+    ports:
+      - "127.0.0.1:64001:64001"
+      - "127.0.0.1:64230:64230"
+      - "127.0.0.1:64231:64231"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  search:
+    <<: *common
+    command: ["/server/xi_search"]
+    environment:
+      <<: [*dbcreds, *net]
+    ports:
+      - "127.0.0.1:64002:64002"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  world:
+    <<: *common
+    command: ["/server/xi_world"]
+    environment:
+      <<: [*dbcreds, *net]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  map:
+    <<: *common
+    command: ["/server/xi_map"]
+    environment:
+      <<: [*dbcreds, *net]
+      XI_MAP_MAX_TIME_LASTUPDATE: 10
+      XI_MAIN_NEW_CHARACTER_CUTSCENE: 1
+    ports:
+      - "127.0.0.1:64230:64230/udp"
+    volumes:
+      - navmeshes:/server/navmeshes:ro
+      - ximeshes:/server/ximeshes:ro
+      - ${LSB_LIVE_DIR:?LSB_LIVE_DIR is not set}/settings/map.lua:/server/settings/map.lua:ro
+    depends_on:
+      database:
+        condition: service_healthy
+      world:
+        condition: service_started
+      connect:
+        condition: service_started
+      search:
+        condition: service_started
+
+volumes:
+  db:
+  navmeshes:
+    external: true
+  ximeshes:
+    external: true

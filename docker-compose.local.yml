@@ -1,0 +1,48 @@
+# Override for the live docker-compose.yml: run every LSB service from an image built
+# from this fork (tools/lsb-local/lsb-update.sh builds it and prints its tag), instead of
+# ghcr.io/landsandboat/server:latest. The live docker-compose.yml itself stays unchanged.
+#
+#   export LSB_IMAGE=lsb-local:<hash>
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml <command>
+#
+# Pass both files on every compose command for this project, or set
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
+# A command given only docker-compose.yml recreates the services from the upstream image.
+
+x-local: &local
+  image: ${LSB_IMAGE:?set LSB_IMAGE to the lsb-local tag printed by tools/lsb-local/lsb-update.sh}
+  pull_policy: never
+
+services:
+  setup_database:
+    <<: *local
+
+  connect:
+    <<: *local
+    environment:
+      # Since upstream 778b74294a (2026-11-04) the lobby data and view ports use TLS too.
+      # xi_connect writes a self-signed pair on first start; keeping it in a volume keeps
+      # the certificate the same when the container is recreated.
+      XI_NETWORK_TLS_KEY: /server/certs/login.key
+      XI_NETWORK_TLS_CERT: /server/certs/login.cert
+    volumes:
+      - certs:/server/certs
+
+  search:
+    <<: *local
+
+  world:
+    <<: *local
+
+  map:
+    <<: *local
+    # The image already contains this fork's scripts, so the read-only mount of
+    # scripts/globals/moghouse.lua in docker-compose.yml is dropped: it would hide any
+    # later change to that file in the image.
+    volumes: !override
+      - navmeshes:/server/navmeshes
+      - ximeshes:/server/ximeshes
+      - ./settings/map.lua:/server/settings/map.lua:ro
+
+volumes:
+  certs:

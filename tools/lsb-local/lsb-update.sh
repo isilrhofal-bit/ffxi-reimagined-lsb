@@ -1,0 +1,328 @@
+#!/usr/bin/env bash
+# Bring this fork up to upstream LandSandBoat and prepare a local server image, without
+# touching the live services:
+#
+#   1. fetch origin and report what upstream changed since our base
+#   2. rebase our commits (origin/base..HEAD) onto origin/base
+#   3. build docker/ubuntu.Dockerfile as lsb-local:<short hash>
+#   4. mysqldump the live database to a dated file
+#   5. load that dump into a separate test project (tools/lsb-local/docker-compose.test.yml),
+#      run dbtool's update and migrations on the copy, and report what changed
+#   6. start the test server; with KULUU_BIN set, log the test character in through it
+#   7. remove the test project and print the commands that switch the live server
+#
+# Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-rebase] [--image TAG] [--keep-test]
+#        tools/lsb-local/lsb-update.sh --backup-only
+#
+#   --no-fetch     use origin/base as it is
+#   --no-rebase    build the current HEAD as it is
+#   --image TAG    skip the build and test an existing image
+#   --keep-test    leave the test project running (remove it later with the printed command)
+#   --backup-only  only write a dump of the live database (step 4) and print its path
+#
+# Environment (all optional):
+#   LSB_LIVE_DIR      live server directory (default: the main worktree of this repository)
+#   LSB_BACKUP_DIR    where dumps go (default: ~/Code/ThirdParty/Games/FFXI-REA/backups/lsb-db)
+#   LSB_WORK_DIR      build context and logs (default: <repo>/../lsb-update-work)
+#   LSB_BUILD_MEMORY  memory limit of the build container (default: 10g)
+#   LSB_BUILD_CPUS    CPUs of the build container, as a cpuset (default: 0-3; also sets -j)
+#   KULUU_BIN         a kuluu binary; when set, step 6 logs LSB_TEST_USER/LSB_TEST_CHAR in
+#   KULUU_TIMEOUT     seconds to wait for that login (default: 120)
+#
+# Secrets: LSB_DB_PASSWORD (and LSB_TEST_USER/PASS/CHAR for the login) are read from
+# ~/.config/secrets/environment.env one key at a time. They reach programs only through
+# the environment, never through argv, and are never printed.
+
+set -euo pipefail
+
+die() { echo "lsb-update: $*" >&2; exit 1; }
+step() { printf '\n== %s\n' "$*"; }
+
+NO_FETCH=0 NO_REBASE=0 KEEP_TEST=0 BACKUP_ONLY=0 IMAGE=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --no-fetch) NO_FETCH=1 ;;
+        --no-rebase) NO_REBASE=1 ;;
+        --keep-test) KEEP_TEST=1 ;;
+        --backup-only) BACKUP_ONLY=1 ;;
+        --image) shift; IMAGE="${1:?--image needs a tag}" ;;
+        -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) die "unknown argument: $1" ;;
+    esac
+    shift
+done
+
+REPO=$(git rev-parse --show-toplevel)
+HERE="$REPO/tools/lsb-local"
+LIVE_DIR=${LSB_LIVE_DIR:-$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")}
+LIVE_PROJECT=$(basename "$LIVE_DIR")
+BACKUP_DIR=${LSB_BACKUP_DIR:-$HOME/Code/ThirdParty/Games/FFXI-REA/backups/lsb-db}
+WORK=${LSB_WORK_DIR:-$(dirname "$REPO")/lsb-update-work}
+BUILD_MEMORY=${LSB_BUILD_MEMORY:-10g}
+BUILD_CPUS=${LSB_BUILD_CPUS:-0-3}
+SECRETS=$HOME/.config/secrets/environment.env
+BUILDER=lsb-local-builder
+TEST_COMPOSE="$HERE/docker-compose.test.yml"
+TEST_PROJECT=lsb-test # must match `name:` in docker-compose.test.yml
+TEST_MAP_PORT=64230
+MIN_FREE_GB=20
+STAMP=$(date +%Y-%m-%d-%H%M%S)
+
+secret() { grep "^$1=" "$SECRETS" | cut -d= -f2-; }
+
+export LSB_DB_PASSWORD
+LSB_DB_PASSWORD=$(secret LSB_DB_PASSWORD)
+[ -n "$LSB_DB_PASSWORD" ] || die "LSB_DB_PASSWORD is not in $SECRETS"
+export MYSQL_PWD="$LSB_DB_PASSWORD" # read by mariadb clients; passed as `docker exec -e MYSQL_PWD`
+
+[ -f "$LIVE_DIR/docker-compose.yml" ] || die "no docker-compose.yml in $LIVE_DIR (set LSB_LIVE_DIR)"
+mkdir -p "$WORK" "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
+
+live_db() {
+    docker ps -q --filter "label=com.docker.compose.project=$LIVE_PROJECT" \
+        --filter label=com.docker.compose.service=database
+}
+
+backup_live() {
+    local cid out
+    cid=$(live_db)
+    [ -n "$cid" ] || die "the live database container ($LIVE_PROJECT) is not running"
+    out="$BACKUP_DIR/xidb-$STAMP-${1:-backup}.sql.gz"
+    # --single-transaction is consistent for the InnoDB tables only; LSB also has Aria and
+    # MyISAM tables. Stop connect/search/world/map first for a dump that has to be exact
+    # (the switch steps do).
+    docker exec -e MYSQL_PWD "$cid" mariadb-dump -uxiadmin --single-transaction --routines \
+        --triggers --events --hex-blob --databases xidb | gzip -6 > "$out.part"
+    zcat "$out.part" | tail -n 1 | grep -q '^-- Dump completed' || die "dump $out.part is incomplete"
+    chmod 600 "$out.part"
+    mv "$out.part" "$out"
+    BACKUP="$out"
+    echo "backup: $BACKUP ($(du -h "$BACKUP" | cut -f1) gzip, $(zcat "$BACKUP" | wc -c) bytes SQL)"
+}
+
+if [ "$BACKUP_ONLY" = 1 ]; then
+    backup_live manual
+    exit 0
+fi
+
+free_gb() { df --output=avail -BG "$1" | tail -n 1 | tr -dc 0-9; }
+for d in "$HOME" /var/lib/docker; do
+    [ -d "$d" ] || continue
+    [ "$(free_gb "$d")" -ge "$MIN_FREE_GB" ] || die "less than $MIN_FREE_GB GB free on $d"
+done
+
+BRANCH=$(git -C "$REPO" symbolic-ref --short HEAD)
+[ -z "$(git -C "$REPO" status --porcelain --untracked-files=no)" ] || die "$REPO has uncommitted changes"
+
+# ---------------------------------------------------------------------------------------
+step "1. upstream"
+OLD_BASE=$(git -C "$REPO" merge-base HEAD origin/base)
+[ "$NO_FETCH" = 1 ] || git -C "$REPO" fetch origin
+NEW_BASE=$(git -C "$REPO" rev-parse origin/base)
+echo "our base   $(git -C "$REPO" log -1 --format='%h %ci %s' "$OLD_BASE")"
+echo "upstream   $(git -C "$REPO" log -1 --format='%h %ci %s' "$NEW_BASE")"
+echo "ahead by   $(git -C "$REPO" rev-list --count "$OLD_BASE..$NEW_BASE") commits" \
+    "($(git -C "$REPO" rev-list --no-merges --count "$OLD_BASE..$NEW_BASE") without merges)"
+show_value() { # file, pattern: the line in the old and the new base
+    local a b
+    a=$(git -C "$REPO" show "$OLD_BASE:$1" 2>/dev/null | grep -m1 -E "$2" | sed 's/^ *//')
+    b=$(git -C "$REPO" show "$NEW_BASE:$1" 2>/dev/null | grep -m1 -E "$2" | sed 's/^ *//')
+    if [ "$a" = "$b" ]; then echo "  unchanged  $b"; else echo "  CHANGED    $a"; echo "         -> $b"; fi
+}
+echo "xiloader version (src/login/auth_session.h):"
+show_value src/login/auth_session.h 'SupportedXiloaderVersion ='
+echo "client version (settings/default/login.lua):"
+show_value settings/default/login.lua 'CLIENT_VER ='
+echo "new DB migrations (tools/migrations):"
+git -C "$REPO" diff --name-only --diff-filter=A "$OLD_BASE" "$NEW_BASE" -- tools/migrations | sed 's/^/  /'
+echo "changed SQL files: $(git -C "$REPO" diff --name-only "$OLD_BASE" "$NEW_BASE" -- sql | wc -l)"
+echo "changes in login, map networking and crypto (files):"
+git -C "$REPO" diff --stat=100 "$OLD_BASE" "$NEW_BASE" -- src/login src/common/blowfish.cpp \
+    src/common/md52.cpp src/map/map_networking.cpp src/map/map_session.cpp src/map/packet_system.cpp \
+    | sed 's/^/  /'
+echo "commits that name keys, login, TLS or versions:"
+git -C "$REPO" log --no-merges --format='  %h %s' "$OLD_BASE..$NEW_BASE" \
+    | grep -iE 'key|blowfish|login|lobby|tls|xiloader|version|handshake|cipher|0x00a' || true
+
+# ---------------------------------------------------------------------------------------
+step "2. rebase $BRANCH"
+OURS=$(git -C "$REPO" rev-list --count "origin/base..HEAD")
+if [ "$NO_REBASE" = 1 ]; then
+    echo "skipped (--no-rebase)"
+elif [ "$OLD_BASE" = "$NEW_BASE" ]; then
+    echo "already on origin/base"
+else
+    git -C "$REPO" rebase origin/base || {
+        git -C "$REPO" rebase --abort
+        die "rebase onto origin/base conflicts; $BRANCH is unchanged. Resolve by hand."
+    }
+fi
+echo "our commits on top of upstream ($OURS):"
+git -C "$REPO" log --format='  %h %s' origin/base..HEAD
+
+# ---------------------------------------------------------------------------------------
+step "3. image"
+if [ -n "$IMAGE" ]; then
+    docker image inspect "$IMAGE" > /dev/null || die "no image $IMAGE"
+    echo "using $IMAGE (--image)"
+else
+    SHA=$(git -C "$REPO" rev-parse --short=10 HEAD)
+    IMAGE="lsb-local:$SHA"
+    # A clone, not the worktree itself: the Dockerfile bind-mounts .git, and a worktree's
+    # .git is a file pointing outside the build context (git describe then says "unknown").
+    CTX="$WORK/ctx-$SHA" GITCTX="$WORK/gitctx-$SHA"
+    rm -rf -- "$CTX" "$GITCTX"
+    git clone --quiet --depth 1 --branch "$BRANCH" "file://$REPO" "$CTX"
+    # The git layer's context: the same commit, without a working tree or a remote.
+    git clone --quiet --depth 1 --no-checkout "file://$CTX" "$GITCTX"
+    git -C "$GITCTX" remote remove origin
+    if ! docker buildx inspect "$BUILDER" > /dev/null 2>&1; then
+        # The build runs inside this container, so its limits are the build's limits.
+        docker buildx create --name "$BUILDER" --driver docker-container \
+            --driver-opt "memory=$BUILD_MEMORY" --driver-opt "memory-swap=$BUILD_MEMORY" \
+            --driver-opt "cpuset-cpus=$BUILD_CPUS" > /dev/null
+    fi
+    LOG="$WORK/build-$SHA.log"
+    echo "building $IMAGE (log: $LOG)"
+    systemd-run --user --wait --collect --quiet --unit="lsb-image-build-$SHA" \
+        --property=MemoryMax=2G --working-directory="$CTX" -- \
+        bash -c "docker buildx build --builder $BUILDER --progress=plain \
+            -f docker/ubuntu.Dockerfile --target service \
+            --label org.opencontainers.image.revision=$(git -C "$REPO" rev-parse HEAD) \
+            -t $IMAGE-nogit --load . > '$LOG' 2>&1" \
+        || die "build failed; see $LOG"
+    # A plain COPY on top of a local image, so the default builder (which sees local
+    # images) does it, not the limited one.
+    docker buildx build --builder default --quiet -f "$HERE/git-layer.Dockerfile" \
+        --build-arg "BASE_IMAGE=$IMAGE-nogit" -t "$IMAGE" "$GITCTX" > /dev/null \
+        || die "git layer failed"
+    docker rmi "$IMAGE-nogit" > /dev/null
+    rm -rf -- "$CTX" "$GITCTX"
+    docker run --rm --entrypoint git "$IMAGE" -C /server status > /dev/null \
+        || die "git status fails in $IMAGE; dbtool would refuse to run"
+    echo "built $IMAGE"
+fi
+
+# ---------------------------------------------------------------------------------------
+step "4. backup of the live database"
+backup_live "pre-${IMAGE#lsb-local:}"
+
+# ---------------------------------------------------------------------------------------
+step "5. migrations on a copy"
+export LSB_IMAGE="$IMAGE" LSB_LIVE_DIR="$LIVE_DIR"
+tc() { docker compose -f "$TEST_COMPOSE" "$@"; }
+tc_sql() { docker exec -i -e MYSQL_PWD "$(tc ps -q database)" mariadb -uxiadmin xidb "$@"; }
+cleanup_test() {
+    if [ "$KEEP_TEST" = 1 ]; then
+        echo "test project left running; remove it with:"
+        echo "  LSB_IMAGE=$IMAGE LSB_LIVE_DIR=$LIVE_DIR LSB_DB_PASSWORD=... docker compose -f $TEST_COMPOSE down -v"
+    else
+        tc down -v --remove-orphans > /dev/null 2>&1 || true
+    fi
+}
+tc down -v --remove-orphans > /dev/null 2>&1 || true
+trap cleanup_test EXIT
+tc up -d --wait database > /dev/null
+zcat "$BACKUP" | tc_sql
+# dbtool's protected tables hold the player data; they must keep every row.
+PLAYER_TABLES=$(docker run --rm --entrypoint python "$IMAGE" -I -c \
+    'import re;s=open("/server/tools/dbtool.py").read();b=s[s.index("player_data = ["):];b=b[:b.index("]")];print(" ".join(t[:-4] for t in re.findall(r"\"([a-z0-9_]+\.sql)\"",b)))')
+snapshot() { # name: one schema file per table, and the row count of each player table
+    rm -rf -- "$WORK/schema-$1"
+    mkdir -p "$WORK/schema-$1"
+    docker exec -e MYSQL_PWD "$(tc ps -q database)" mariadb-dump -uxiadmin --no-data \
+        --skip-comments --skip-dump-date xidb | sed 's/ AUTO_INCREMENT=[0-9]*//' \
+        | awk -v dir="$WORK/schema-$1" '/^CREATE TABLE `/ { split($0, a, "`"); f = dir "/" a[2] ".sql" }
+            f { print > f } /^\) ENGINE=/ { close(f); f = "" }'
+    for t in $PLAYER_TABLES; do
+        printf '%s ' "$t"
+        tc_sql -N -e "SELECT COUNT(*) FROM \`$t\`" 2> /dev/null || echo missing
+    done | sort > "$WORK/rows-$1.txt"
+}
+snapshot before
+MIGRATE_LOG="$WORK/dbtool-$STAMP.log"
+START=$(date +%s)
+tc run --rm setup_database > "$MIGRATE_LOG" 2>&1 || { cat "$MIGRATE_LOG"; die "dbtool update failed on the copy"; }
+echo "dbtool update took $(( $(date +%s) - START )) s (log: $MIGRATE_LOG)"
+grep -iE 'migration|error|warning' "$MIGRATE_LOG" | sed 's/\x1b\[[0-9;]*m//g; s/^/  /' || true
+snapshot after
+echo "schema changes on the copy (table: column lines removed -, added +):"
+CHANGES=0
+for f in "$WORK"/schema-before/*.sql "$WORK"/schema-after/*.sql; do basename "$f" .sql; done | sort -u \
+    > "$WORK/schema-tables.txt"
+while read -r t; do
+    b="$WORK/schema-before/$t.sql" a="$WORK/schema-after/$t.sql"
+    if [ ! -f "$b" ]; then echo "  $t: new table"; CHANGES=1
+    elif [ ! -f "$a" ]; then echo "  $t: dropped"; CHANGES=1
+    elif ! cmp -s "$b" "$a"; then
+        CHANGES=1
+        { diff "$b" "$a" || true; } | grep -E '^[<>]' | sed "s/^</  $t: -/; s/^>/  $t: +/"
+    fi
+done < "$WORK/schema-tables.txt"
+[ "$CHANGES" = 1 ] || echo "  none"
+echo "player-table rows that changed (table before -> after):"
+join "$WORK/rows-before.txt" "$WORK/rows-after.txt" | awk '$2 != $3 { print "  " $1 " " $2 " -> " $3; n++ } END { if (!n) print "  none" }'
+
+# The copy must send clients to the test map server, not the live one.
+tc_sql -e "UPDATE zone_settings SET zoneport = $TEST_MAP_PORT WHERE zoneport = 54230"
+
+# ---------------------------------------------------------------------------------------
+step "6. test server"
+tc up -d connect search world map > /dev/null
+START=$(date +%s)
+until tc logs map 2>&1 | grep -q 'The map-server is ready'; do
+    [ "$(tc ps -q map)" ] || { tc logs map | tail -n 30; die "the test map server exited"; }
+    [ $(( $(date +%s) - START )) -lt 600 ] || { tc logs map | tail -n 30; die "the test map server did not get ready in 600 s"; }
+    sleep 5
+done
+echo "test map server ready after $(( $(date +%s) - START )) s"
+for s in connect search world map; do
+    n=$(tc logs "$s" 2>&1 | grep -ciE '\[(error|critical)\]' || true)
+    echo "  $s: $n error lines"
+done
+
+if [ -n "${KULUU_BIN:-}" ]; then
+    KLOG="$WORK/kuluu-$STAMP.log"
+    echo "logging the test character in through $KULUU_BIN (stderr: $KLOG)"
+    set +e
+    FFXI_USER=$(secret LSB_TEST_USER) FFXI_PASS=$(secret LSB_TEST_PASS) FFXI_CHAR=$(secret LSB_TEST_CHAR) \
+        timeout "${KULUU_TIMEOUT:-120}" "$KULUU_BIN" --server 127.0.0.1 --auth-port 64231 \
+        --data-port 64230 --view-port 64001 play --headless < /dev/null 2> "$KLOG" \
+        | grep -m1 -E '"(type|event)":"(zone_in|connected|zone_changed)"'
+    RC=${PIPESTATUS[0]}
+    set -e
+    if [ "$RC" = 0 ] || [ "$RC" = 141 ] || [ "$RC" = 124 ]; then echo "  login reached the map server"; else
+        echo "  login FAILED (exit $RC); last lines of $KLOG:"; tail -n 15 "$KLOG" | sed 's/^/    /'; fi
+fi
+
+# ---------------------------------------------------------------------------------------
+step "7. switch steps for the live server (not run)"
+HEAD_SHORT=$(git -C "$REPO" rev-parse --short HEAD)
+if [ "$REPO" = "$LIVE_DIR" ]; then
+    MOVE="  (the live directory is this checkout: nothing to move)"
+else
+    MOVE="  git -C $LIVE_DIR switch base && git -C $LIVE_DIR reset --keep $HEAD_SHORT
+                                                        # live checkout = $BRANCH; untracked settings stay"
+fi
+cat <<EOF
+Image $IMAGE, built from $BRANCH ($HEAD_SHORT).
+Check first that nobody is playing:  ps -eo pid,comm | grep -E 'UnrealEditor|kuluu'
+
+$MOVE
+  cd $LIVE_DIR
+  export LSB_DB_PASSWORD=\$(grep '^LSB_DB_PASSWORD=' ~/.config/secrets/environment.env | cut -d= -f2-)
+  export LSB_IMAGE=$IMAGE
+  export COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
+  docker compose stop map world search connect          # downtime starts; database keeps running
+  tools/lsb-local/lsb-update.sh --backup-only            # exact dump, nothing writes now
+  docker compose run --rm setup_database                 # dbtool update + migrations on the live DB
+  docker compose up -d --no-deps connect search world map
+  docker compose logs -f map                             # wait for "The map-server is ready"
+
+Rollback (the migrations can drop tables the old image reads, so restore the dump):
+  docker compose stop map world search connect
+  export MYSQL_PWD=\$LSB_DB_PASSWORD
+  zcat <the dump from --backup-only> | docker exec -i -e MYSQL_PWD \$(docker compose ps -q database) mariadb -uxiadmin
+  COMPOSE_FILE=docker-compose.yml docker compose up -d --no-deps connect search world map
+EOF
