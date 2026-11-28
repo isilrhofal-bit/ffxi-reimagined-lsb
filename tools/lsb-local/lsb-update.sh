@@ -18,6 +18,7 @@
 #   --no-rebase    build the current HEAD as it is
 #   --image TAG    skip the build and test an existing image
 #   --keep-test    leave the test project running (remove it later with the printed command)
+#   --accept-data-changes  go on to step 7 although the copy lost player rows or tables
 #   --backup-only  only write a dump of the live database (step 4) and print its path
 #
 # Environment (all optional):
@@ -38,12 +39,13 @@ set -euo pipefail
 die() { echo "lsb-update: $*" >&2; exit 1; }
 step() { printf '\n== %s\n' "$*"; }
 
-NO_FETCH=0 NO_REBASE=0 KEEP_TEST=0 BACKUP_ONLY=0 IMAGE=""
+NO_FETCH=0 NO_REBASE=0 KEEP_TEST=0 BACKUP_ONLY=0 ACCEPT_DATA=0 IMAGE=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --no-fetch) NO_FETCH=1 ;;
         --no-rebase) NO_REBASE=1 ;;
         --keep-test) KEEP_TEST=1 ;;
+        --accept-data-changes) ACCEPT_DATA=1 ;;
         --backup-only) BACKUP_ONLY=1 ;;
         --image) shift; IMAGE="${1:?--image needs a tag}" ;;
         -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -152,6 +154,11 @@ if [ "$NO_REBASE" = 1 ]; then
     echo "skipped (--no-rebase)"
 elif [ "$OLD_BASE" = "$NEW_BASE" ]; then
     echo "already on origin/base"
+elif [ "$REPO" = "$LIVE_DIR" ]; then
+    # The live services bind-mount files of this checkout (settings/map.lua and, in
+    # docker-compose.yml, scripts/globals/moghouse.lua); a rebase here changes them under
+    # the running server.
+    die "refusing to rebase the live checkout $LIVE_DIR; run this from a separate worktree"
 else
     git -C "$REPO" rebase origin/base || {
         git -C "$REPO" rebase --abort
@@ -195,6 +202,7 @@ else
     # A plain COPY on top of a local image, so the default builder (which sees local
     # images) does it, not the limited one.
     docker buildx build --builder default --quiet -f "$HERE/git-layer.Dockerfile" \
+        --label "org.opencontainers.image.revision=$(git -C "$REPO" rev-parse HEAD)" \
         --build-arg "BASE_IMAGE=$IMAGE-nogit" -t "$IMAGE" "$GITCTX" > /dev/null \
         || die "git layer failed"
     docker rmi "$IMAGE-nogit" > /dev/null
@@ -203,10 +211,17 @@ else
         || die "git status fails in $IMAGE; dbtool would refuse to run"
     echo "built $IMAGE"
 fi
+# The commit the image was built from, from its label: an --image may be older than HEAD.
+IMAGE_REV=$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$IMAGE")
+git -C "$REPO" cat-file -e "${IMAGE_REV:-none}^{commit}" 2> /dev/null \
+    || die "$IMAGE has no org.opencontainers.image.revision label naming a commit of $REPO"
+IMAGE_REV_SHORT=$(git -C "$REPO" rev-parse --short=10 "$IMAGE_REV")
+echo "image revision $IMAGE_REV_SHORT $(git -C "$REPO" log -1 --format=%s "$IMAGE_REV")"
+IMAGE_SAFE=$(printf '%s' "$IMAGE" | tr -c 'A-Za-z0-9._-' '_')
 
 # ---------------------------------------------------------------------------------------
 step "4. backup of the live database"
-backup_live "pre-${IMAGE#lsb-local:}"
+backup_live "pre-$IMAGE_SAFE"
 
 # ---------------------------------------------------------------------------------------
 step "5. migrations on a copy"
@@ -263,6 +278,21 @@ done < "$WORK/schema-tables.txt"
 [ "$CHANGES" = 1 ] || echo "  none"
 echo "player-table rows that changed (table before -> after):"
 join "$WORK/rows-before.txt" "$WORK/rows-after.txt" | awk '$2 != $3 { print "  " $1 " " $2 " -> " $3; n++ } END { if (!n) print "  none" }'
+# A loss is a protected table with fewer rows or gone, or any table dropped. A new table
+# (a protected one LSB added, at 0 rows) is not.
+LOSSES=$(join "$WORK/rows-before.txt" "$WORK/rows-after.txt" | awk '
+    $2 == "missing" { next }
+    $3 == "missing" { print "  " $1 ": protected table gone (" $2 " rows)"; next }
+    $3 + 0 < $2 + 0 { print "  " $1 ": " $2 " -> " $3 " rows" }')
+DROPPED=$(while read -r t; do
+    [ -f "$WORK/schema-before/$t.sql" ] && [ ! -f "$WORK/schema-after/$t.sql" ] && echo "  $t: table dropped"
+done < "$WORK/schema-tables.txt"; true)
+if [ -n "$LOSSES$DROPPED" ]; then
+    echo "data the migrations remove on the copy:"
+    printf '%s\n' "$LOSSES" "$DROPPED" | grep -v '^$'
+    [ "$ACCEPT_DATA" = 1 ] || die "the migrations remove data (above); check each, then run again with --accept-data-changes"
+    echo "accepted (--accept-data-changes)"
+fi
 
 # The copy must send clients to the test map server, not the live one.
 tc_sql -e "UPDATE zone_settings SET zoneport = $TEST_MAP_PORT WHERE zoneport = 54230"
@@ -286,43 +316,67 @@ if [ -n "${KULUU_BIN:-}" ]; then
     KLOG="$WORK/kuluu-$STAMP.log"
     echo "logging the test character in through $KULUU_BIN (stderr: $KLOG)"
     set +e
+    # kuluu's headless events are JSON lines tagged "type" (kuluu-session state.rs AgentEvent);
+    # `connected` comes once the map server has taken the character in. Only grep seeing it
+    # counts: kuluu's own status is the timeout's or SIGPIPE's after grep has quit.
     FFXI_USER=$(secret LSB_TEST_USER) FFXI_PASS=$(secret LSB_TEST_PASS) FFXI_CHAR=$(secret LSB_TEST_CHAR) \
         timeout "${KULUU_TIMEOUT:-120}" "$KULUU_BIN" --server 127.0.0.1 --auth-port 64231 \
         --data-port 64230 --view-port 64001 play --headless < /dev/null 2> "$KLOG" \
-        | grep -m1 -E '"(type|event)":"(zone_in|connected|zone_changed)"'
-    RC=${PIPESTATUS[0]}
+        | grep -m1 -F '"type":"connected"' > /dev/null
+    STATUSES=("${PIPESTATUS[@]}")
     set -e
-    if [ "$RC" = 0 ] || [ "$RC" = 141 ] || [ "$RC" = 124 ]; then echo "  login reached the map server"; else
-        echo "  login FAILED (exit $RC); last lines of $KLOG:"; tail -n 15 "$KLOG" | sed 's/^/    /'; fi
+    if [ "${STATUSES[1]}" = 0 ]; then
+        echo "  login reached the map server"
+    else
+        echo "  login FAILED (kuluu exit ${STATUSES[0]}, no connected event); last lines of $KLOG:"
+        tail -n 15 "$KLOG" | sed 's/^/    /'
+        die "the test character did not log in"
+    fi
 fi
 
 # ---------------------------------------------------------------------------------------
 step "7. switch steps for the live server (not run)"
-HEAD_SHORT=$(git -C "$REPO" rev-parse --short HEAD)
 if [ "$REPO" = "$LIVE_DIR" ]; then
-    MOVE="  (the live directory is this checkout: nothing to move)"
+    MOVE="  # the live directory is this checkout: nothing to move"
 else
-    MOVE="  git -C $LIVE_DIR switch base && git -C $LIVE_DIR reset --keep $HEAD_SHORT
-                                                        # live checkout = $BRANCH; untracked settings stay"
+    MOVE="  git switch base && git reset --keep $IMAGE_REV_SHORT     # the tree the image was built from"
 fi
 cat <<EOF
-Image $IMAGE, built from $BRANCH ($HEAD_SHORT).
+Image $IMAGE, built from $IMAGE_REV_SHORT.
 Check first that nobody is playing:  ps -eo pid,comm | grep -E 'UnrealEditor|kuluu'
 
-$MOVE
   cd $LIVE_DIR
   export LSB_DB_PASSWORD=\$(grep '^LSB_DB_PASSWORD=' ~/.config/secrets/environment.env | cut -d= -f2-)
+  # Before anything changes: what the rollback goes back to.
+  export SWITCH_STATE=$BACKUP_DIR/switch-\$(date +%Y-%m-%d-%H%M%S).env
+  MAP=\$(docker compose -f docker-compose.yml ps -q map)
+  { echo PREV_HEAD=\$(git rev-parse HEAD)
+    echo PREV_IMAGE=\$(docker inspect --format '{{.Image}}' "\$MAP")
+    echo PREV_TAG=\$(docker inspect --format '{{.Config.Image}}' "\$MAP"); } > "\$SWITCH_STATE"
+  cat "\$SWITCH_STATE"
+$MOVE
   export LSB_IMAGE=$IMAGE
   export COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
   docker compose stop map world search connect          # downtime starts; database keeps running
-  tools/lsb-local/lsb-update.sh --backup-only            # exact dump, nothing writes now
+  tools/lsb-local/lsb-update.sh --backup-only            # exact dump, nothing writes now; note its path
   docker compose run --rm setup_database                 # dbtool update + migrations on the live DB
   docker compose up -d --no-deps connect search world map
   docker compose logs -f map                             # wait for "The map-server is ready"
 
-Rollback (the migrations can drop tables the old image reads, so restore the dump):
+Rollback, in this order (the migrations can drop tables the old image reads, and the old
+docker-compose.yml mounts this tree's scripts/globals/moghouse.lua into the old image):
+  cd $LIVE_DIR && . "\$SWITCH_STATE"
   docker compose stop map world search connect
   export MYSQL_PWD=\$LSB_DB_PASSWORD
   zcat <the dump from --backup-only> | docker exec -i -e MYSQL_PWD \$(docker compose ps -q database) mariadb -uxiadmin
-  COMPOSE_FILE=docker-compose.yml docker compose up -d --no-deps connect search world map
+  git reset --keep "\$PREV_HEAD"                          # the old tree, its moghouse.lua included
+  unset COMPOSE_FILE LSB_IMAGE                            # docker-compose.local.yml is gone with it
+  [ "\$(docker image inspect --format '{{.Id}}' "\$PREV_TAG" 2>/dev/null)" = "\$PREV_IMAGE" ] || docker tag "\$PREV_IMAGE" "\$PREV_TAG"
+  docker compose up -d --no-deps connect search world map
+  Client side: a kuluu built from this LSB era first reports xiloader 3.0. Against the old
+  server it signs in again with the version the refusal names (2.2) and a plain lobby, if it
+  has that retry (kuluu-session auth_client.rs exchange_json). A kuluu without the retry needs
+  FFXI-unreal's XiloaderVersion set to 2.2.0 (Project Settings > FFXI Server) or the old kuluu
+  rebuilt, and xiloader_version 2.2.0 in ~/.config/kuluu/launcher.json. Put the previous kuluu
+  install back if it was replaced.
 EOF
