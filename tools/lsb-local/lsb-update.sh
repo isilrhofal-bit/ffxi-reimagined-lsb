@@ -27,7 +27,9 @@
 #   LSB_WORK_DIR      build context and logs (default: <repo>/../lsb-update-work)
 #   LSB_BUILD_MEMORY  memory limit of the build container (default: 10g)
 #   LSB_BUILD_CPUS    CPUs of the build container, as a cpuset (default: 0-3; also sets -j)
-#   KULUU_BIN         a kuluu binary; when set, step 6 logs LSB_TEST_USER/LSB_TEST_CHAR in
+#   KULUU_BIN         a kuluu binary; when set, step 6 logs the test character in
+#   KULUU_ACCOUNT     prefix of the secrets keys of that character (default LSB_TEST:
+#                     LSB_TEST_USER/_PASS/_CHAR; LSB_TEST2 for the second test character)
 #   KULUU_TIMEOUT     seconds to wait for that login (default: 120)
 #
 # Secrets: LSB_DB_PASSWORD (and LSB_TEST_USER/PASS/CHAR for the login) are read from
@@ -319,7 +321,8 @@ if [ -n "${KULUU_BIN:-}" ]; then
     # kuluu's headless events are JSON lines tagged "type" (kuluu-session state.rs AgentEvent);
     # `connected` comes once the map server has taken the character in. Only grep seeing it
     # counts: kuluu's own status is the timeout's or SIGPIPE's after grep has quit.
-    FFXI_USER=$(secret LSB_TEST_USER) FFXI_PASS=$(secret LSB_TEST_PASS) FFXI_CHAR=$(secret LSB_TEST_CHAR) \
+    ACCOUNT=${KULUU_ACCOUNT:-LSB_TEST}
+    FFXI_USER=$(secret "${ACCOUNT}_USER") FFXI_PASS=$(secret "${ACCOUNT}_PASS") FFXI_CHAR=$(secret "${ACCOUNT}_CHAR") \
         timeout "${KULUU_TIMEOUT:-120}" "$KULUU_BIN" --server 127.0.0.1 --auth-port 64231 \
         --data-port 64230 --view-port 64001 play --headless < /dev/null 2> "$KLOG" \
         | grep -m1 -F '"type":"connected"' > /dev/null
