@@ -13,6 +13,7 @@
 #
 # Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-rebase] [--image TAG] [--keep-test]
 #        tools/lsb-local/lsb-update.sh --backup-only
+#        tools/lsb-local/lsb-update.sh --record-state
 #
 #   --no-fetch     use origin/base as it is
 #   --no-rebase    build the current HEAD as it is
@@ -20,6 +21,9 @@
 #   --keep-test    leave the test project running (remove it later with the printed command)
 #   --accept-data-changes  go on to step 7 although the copy lost player rows or tables
 #   --backup-only  only write a dump of the live database (step 4) and print its path
+#   --record-state only write what the rollback goes back to (live HEAD, the map container's
+#                  image, tag and compose files) to a state file and print its path; fails
+#                  when a value cannot be read
 #
 # Environment (all optional):
 #   LSB_LIVE_DIR      live server directory (default: the main worktree of this repository)
@@ -41,7 +45,7 @@ set -euo pipefail
 die() { echo "lsb-update: $*" >&2; exit 1; }
 step() { printf '\n== %s\n' "$*"; }
 
-NO_FETCH=0 NO_REBASE=0 KEEP_TEST=0 BACKUP_ONLY=0 ACCEPT_DATA=0 IMAGE=""
+NO_FETCH=0 NO_REBASE=0 KEEP_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --no-fetch) NO_FETCH=1 ;;
@@ -49,6 +53,7 @@ while [ $# -gt 0 ]; do
         --keep-test) KEEP_TEST=1 ;;
         --accept-data-changes) ACCEPT_DATA=1 ;;
         --backup-only) BACKUP_ONLY=1 ;;
+        --record-state) RECORD_STATE=1 ;;
         --image) shift; IMAGE="${1:?--image needs a tag}" ;;
         -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) die "unknown argument: $1" ;;
@@ -104,6 +109,33 @@ backup_live() {
     BACKUP="$out"
     echo "backup: $BACKUP ($(du -h "$BACKUP" | cut -f1) gzip, $(zcat "$BACKUP" | wc -c) bytes SQL)"
 }
+
+if [ "$RECORD_STATE" = 1 ]; then
+    # Read from the running map container, not from this shell: the compose files are the
+    # ones it was started with (compose's config_files label), so a live server already on
+    # docker-compose.local.yml rolls back to that, with its own image.
+    MAP=$(docker ps -q --filter "label=com.docker.compose.project=$LIVE_PROJECT" \
+        --filter label=com.docker.compose.service=map)
+    [ -n "$MAP" ] || die "no running map container of $LIVE_PROJECT: nothing to roll back to"
+    PREV_HEAD=$(git -C "$LIVE_DIR" rev-parse HEAD)
+    PREV_IMAGE=$(docker inspect --format '{{.Image}}' "$MAP")
+    PREV_TAG=$(docker inspect --format '{{.Config.Image}}' "$MAP")
+    FILES=$(docker inspect --format '{{ index .Config.Labels "com.docker.compose.project.config_files" }}' "$MAP")
+    for v in PREV_HEAD PREV_IMAGE PREV_TAG FILES; do
+        [ -n "${!v}" ] || die "could not read $v of the live map container"
+    done
+    PREV_COMPOSE_FILE=""
+    for f in $(printf '%s' "$FILES" | tr ',' ' '); do
+        PREV_COMPOSE_FILE="${PREV_COMPOSE_FILE:+$PREV_COMPOSE_FILE:}$(realpath --relative-to="$LIVE_DIR" "$f")"
+    done
+    PREV_LSB_IMAGE=""
+    case ":$PREV_COMPOSE_FILE:" in *:docker-compose.local.yml:*) PREV_LSB_IMAGE=$PREV_TAG ;; esac
+    STATE="$BACKUP_DIR/switch-$STAMP.env"
+    printf '%s\n' "PREV_HEAD=$PREV_HEAD" "PREV_IMAGE=$PREV_IMAGE" "PREV_TAG=$PREV_TAG" \
+        "PREV_COMPOSE_FILE=$PREV_COMPOSE_FILE" "PREV_LSB_IMAGE=$PREV_LSB_IMAGE" > "$STATE"
+    echo "$STATE"
+    exit 0
+fi
 
 if [ "$BACKUP_ONLY" = 1 ]; then
     backup_live manual
@@ -350,18 +382,13 @@ Check first that nobody is playing:  ps -eo pid,comm | grep -E 'UnrealEditor|kul
 
   cd $LIVE_DIR
   export LSB_DB_PASSWORD=\$(grep '^LSB_DB_PASSWORD=' ~/.config/secrets/environment.env | cut -d= -f2-)
-  # Before anything changes: what the rollback goes back to.
-  export SWITCH_STATE=$BACKUP_DIR/switch-\$(date +%Y-%m-%d-%H%M%S).env
-  MAP=\$(docker compose -f docker-compose.yml ps -q map)
-  { echo PREV_HEAD=\$(git rev-parse HEAD)
-    echo PREV_IMAGE=\$(docker inspect --format '{{.Image}}' "\$MAP")
-    echo PREV_TAG=\$(docker inspect --format '{{.Config.Image}}' "\$MAP"); } > "\$SWITCH_STATE"
-  cat "\$SWITCH_STATE"
+  # Before anything changes: what the rollback goes back to. Stop here if this fails.
+  SWITCH_STATE=\$($HERE/lsb-update.sh --record-state) && cat "\$SWITCH_STATE"
 $MOVE
   export LSB_IMAGE=$IMAGE
   export COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
   docker compose stop map world search connect          # downtime starts; database keeps running
-  tools/lsb-local/lsb-update.sh --backup-only            # exact dump, nothing writes now; note its path
+  $HERE/lsb-update.sh --backup-only   # exact dump, nothing writes now; note its path
   docker compose run --rm setup_database                 # dbtool update + migrations on the live DB
   docker compose up -d --no-deps connect search world map
   docker compose logs -f map                             # wait for "The map-server is ready"
@@ -373,12 +400,14 @@ docker-compose.yml mounts this tree's scripts/globals/moghouse.lua into the old 
   export MYSQL_PWD=\$LSB_DB_PASSWORD
   zcat <the dump from --backup-only> | docker exec -i -e MYSQL_PWD \$(docker compose ps -q database) mariadb -uxiadmin
   git reset --keep "\$PREV_HEAD"                          # the old tree, its moghouse.lua included
-  unset COMPOSE_FILE LSB_IMAGE                            # docker-compose.local.yml is gone with it
+  export COMPOSE_FILE="\$PREV_COMPOSE_FILE" LSB_IMAGE="\$PREV_LSB_IMAGE"   # the files and image it ran with
+  [ -n "\$LSB_IMAGE" ] || unset LSB_IMAGE
   [ "\$(docker image inspect --format '{{.Id}}' "\$PREV_TAG" 2>/dev/null)" = "\$PREV_IMAGE" ] || docker tag "\$PREV_IMAGE" "\$PREV_TAG"
   docker compose up -d --no-deps connect search world map
   Client side: a kuluu built from this LSB era first reports xiloader 3.0. Against the old
-  server it signs in again with the version the refusal names (2.2) and a plain lobby, if it
-  has that retry (kuluu-session auth_client.rs exchange_json). A kuluu without the retry needs
+  server it signs in again with the version the refusal names (2.2), and its lobby falls back
+  to plain TCP when the server does not answer TLS (kuluu-session auth_client.rs exchange_json,
+  lobby_client.rs connect). A kuluu without these needs
   FFXI-unreal's XiloaderVersion set to 2.2.0 (Project Settings > FFXI Server) or the old kuluu
   rebuilt, and xiloader_version 2.2.0 in ~/.config/kuluu/launcher.json. Put the previous kuluu
   install back if it was replaced.
