@@ -414,7 +414,8 @@ void NominateManager::onVote(CCharEntity* PChar, const GP_CLI_COMMAND_SWITCH_VOT
     const auto numChoices = static_cast<uint8>(proposal.options.size());
     if (numChoices == 0 || packet.Index < 1 || packet.Index > numChoices) // Packet injection out of bounds
     {
-        PChar->pushPacket<GP_SERV_COMMAND_MESSAGE>(uint32{ numChoices }, MsgStd::OnlyChooseFromGivenChoices);
+        // The client's template reads the count from text slot 2 (string2), not from Para0.
+        PChar->pushPacket<GP_SERV_COMMAND_MESSAGE>(std::to_string(numChoices), MsgStd::OnlyChooseFromGivenChoices);
         return;
     }
 
