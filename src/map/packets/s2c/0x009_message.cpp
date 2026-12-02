@@ -104,13 +104,11 @@ GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(CCharEntity* PChar, const uint3
 
 GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const uint32 param0, const uint32 param1, const uint32 param2, const uint32 param3, const MsgStd messageID)
 {
-    this->setSize(0x10);
     auto& packet = this->data();
     packet.MesNo = static_cast<uint16>(messageID);
 
     snprintf(packet.Data, 100, "Para0 %u Para1 %u Para2 %u Para3 %u", param0, param1, param2, param3);
-
-    this->setSize((this->getSize() + (strlen(packet.Data) >> 1)) & 0xFE);
+    this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(packet.Data))));
 }
 
 // Only used with MsgStd::DiceRoll (/random)

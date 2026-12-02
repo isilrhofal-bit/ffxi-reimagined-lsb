@@ -62,6 +62,19 @@ const auto calculateAssistExpiry = [](CCharEntity* PChar, const uint32 playtimeE
 
 } // namespace
 
+auto assistChannelExpiringTime(const uint32 remainingSeconds) -> AssistChannelExpiringTime
+{
+    constexpr uint32 secondsPerMinute = 60;
+    constexpr uint32 secondsPerHour   = 60 * secondsPerMinute;
+
+    if (remainingSeconds < secondsPerHour)
+    {
+        return { remainingSeconds / secondsPerMinute, AssistChannelExpiringTime::Unit::Minute };
+    }
+
+    return { remainingSeconds / secondsPerHour, AssistChannelExpiringTime::Unit::Hour };
+}
+
 CAMANContainer::CAMANContainer(CCharEntity* PChar)
 : m_player(PChar)
 {
@@ -187,7 +200,8 @@ void CAMANContainer::onZoneIn() const
         if (const auto remaining = expiry - current; remaining < 24 * 3600)
         {
             // TODO: Capture if this shows before or after the Assist Channel message.
-            m_player->pushPacket<GP_SERV_COMMAND_MESSAGE>(remaining / 60 / 60, MsgStd::AssistChannelExpiring);
+            const auto time = assistChannelExpiringTime(remaining);
+            m_player->pushPacket<GP_SERV_COMMAND_MESSAGE>(time.value, std::to_underlying(time.unit), 0, 0, MsgStd::AssistChannelExpiring);
         }
     }
     else

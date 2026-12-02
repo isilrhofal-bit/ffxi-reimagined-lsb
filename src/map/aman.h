@@ -25,6 +25,24 @@
 
 class CCharEntity;
 
+// The time shown by MsgStd::AssistChannelExpiring. The client's template prints Para0 and
+// picks the unit word by Para1: 0 "minute", 1 "hour".
+struct AssistChannelExpiringTime
+{
+    enum class Unit : uint32
+    {
+        Minute = 0,
+        Hour   = 1,
+    };
+
+    uint32 value; // Para0
+    Unit   unit;  // Para1
+};
+
+// Whole hours from one hour up, whole minutes below that (both rounded down).
+// TODO: Capture how retail rounds, e.g. at 2h59m and 59m59s.
+auto assistChannelExpiringTime(uint32 remainingSeconds) -> AssistChannelExpiringTime;
+
 class CAMANContainer
 {
 public:
