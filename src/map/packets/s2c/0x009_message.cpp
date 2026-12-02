@@ -27,6 +27,19 @@
 
 #include <cstring>
 
+namespace
+{
+
+// The client reads each ParaN with atoi into an int32_t (XiPackets world/server/0x0009), so a
+// parameter is written as the signed decimal of its 32 bits. "-100" reaches the client as -100
+// whatever its atoi does on overflow; the unsigned form "4294967196" relies on atoi wrapping.
+auto para(const uint32 value) -> int32
+{
+    return static_cast<int32>(value);
+}
+
+} // namespace
+
 GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const MsgStd messageID)
 {
     this->setSize(0x10);
@@ -45,12 +58,12 @@ GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const uint16 messageID)
 
 GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const uint32 param0, const MsgStd messageID)
 {
-    this->setSize(0x1C);
     auto& packet = this->data();
 
     packet.MesNo = static_cast<uint16>(messageID);
 
-    snprintf(packet.Data, 16, "Para0 %u ", param0);
+    snprintf(packet.Data, sizeof(packet.Data), "Para0 %d ", para(param0));
+    this->setSizeFromData();
 }
 
 GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const std::string& string2, const MsgStd messageID)
@@ -60,16 +73,16 @@ GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const std::string& string2, con
     packet.MesNo = static_cast<uint16>(messageID);
 
     snprintf(packet.Data, 24, "string2 %s", string2.c_str());
-    this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(packet.Data))));
+    this->setSizeFromData();
 }
 
 GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const uint32 param0, const uint32 param1, const uint16 messageID)
 {
-    this->setSize(0x48);
     auto& packet = this->data();
 
     packet.MesNo = messageID;
-    snprintf(packet.Data, 24, "Para0 %u Para1 %u", param0, param1);
+    snprintf(packet.Data, sizeof(packet.Data), "Para0 %d Para1 %d", para(param0), para(param1));
+    this->setSizeFromData();
 }
 
 GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(CCharEntity* PChar, const uint32 param0, const uint32 param1, const MsgStd messageID)
@@ -88,17 +101,18 @@ GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(CCharEntity* PChar, const uint3
             packet.Attr = 0x10;
 
             snprintf(packet.Data, 24, "string2 %s", PChar->getName().c_str());
-            this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(packet.Data))));
+            this->setSizeFromData();
         }
         else if (messageID == MsgStd::MonstrosityCheckIn || messageID == MsgStd::MonstrosityCheckOut)
         {
             snprintf(packet.Data, 24, "string2 %s", PChar->getName().c_str());
-            this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(packet.Data))));
+            this->setSizeFromData();
         }
     }
     else
     {
-        snprintf(packet.Data, 24, "Para0 %u Para1 %u", param0, param1);
+        snprintf(packet.Data, sizeof(packet.Data), "Para0 %d Para1 %d", para(param0), para(param1));
+        this->setSizeFromData();
     }
 }
 
@@ -107,8 +121,8 @@ GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const uint32 param0, const uint
     auto& packet = this->data();
     packet.MesNo = static_cast<uint16>(messageID);
 
-    snprintf(packet.Data, 100, "Para0 %u Para1 %u Para2 %u Para3 %u", param0, param1, param2, param3);
-    this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(packet.Data))));
+    snprintf(packet.Data, sizeof(packet.Data), "Para0 %d Para1 %d Para2 %d Para3 %d", para(param0), para(param1), para(param2), para(param3));
+    this->setSizeFromData();
 }
 
 // Only used with MsgStd::DiceRoll (/random)
@@ -117,6 +131,13 @@ GP_SERV_COMMAND_MESSAGE::GP_SERV_COMMAND_MESSAGE(const CCharEntity* PChar, const
     auto& packet = this->data();
     packet.MesNo = static_cast<uint16>(messageID);
 
-    snprintf(packet.Data, 40, "string2 %s string3 %u", PChar->getName().c_str(), param0);
-    this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(packet.Data))));
+    snprintf(packet.Data, sizeof(packet.Data), "string2 %s string3 %u", PChar->getName().c_str(), param0);
+    this->setSizeFromData();
+}
+
+// The header (4 bytes) and the fixed fields (9) come before Data; 0x10 + its length leaves room
+// for the NUL, so the client finds the end of the text inside the packet.
+void GP_SERV_COMMAND_MESSAGE::setSizeFromData()
+{
+    this->setSize(roundUpToNearestFour(static_cast<uint32>(0x10 + std::strlen(this->data().Data))));
 }

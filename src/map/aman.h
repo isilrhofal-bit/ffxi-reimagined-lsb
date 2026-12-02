@@ -23,7 +23,10 @@
 
 #include "common/cbasetypes.h"
 
+#include <memory>
+
 class CCharEntity;
+class GP_SERV_COMMAND_MESSAGE;
 
 // The time shown by MsgStd::AssistChannelExpiring. The client's template prints Para0 and
 // picks the unit word by Para1: 0 "minute", 1 "hour".
@@ -39,9 +42,17 @@ struct AssistChannelExpiringTime
     Unit   unit;  // Para1
 };
 
-// Whole hours from one hour up, whole minutes below that (both rounded down).
-// TODO: Capture how retail rounds, e.g. at 2h59m and 59m59s.
+// Whole hours from one hour up, whole minutes below that (both rounded down), and 1 minute
+// under one minute. remainingSeconds must be above 0; assistChannelExpiryMessage sends
+// AssistChannelExpired at 0.
+// TODO: Capture how retail rounds, e.g. at 2h59m, 59m59s and 30s.
 auto assistChannelExpiringTime(uint32 remainingSeconds) -> AssistChannelExpiringTime;
+
+// Playtime seconds left until playtimeExpiry, 0 once currentPlaytime has reached it.
+auto assistChannelRemainingPlaytime(uint32 playtimeExpiry, uint32 currentPlaytime) -> uint32;
+
+// AssistChannelExpired when no playtime is left, AssistChannelExpiring with the time left otherwise.
+auto assistChannelExpiryMessage(uint32 remainingSeconds) -> std::unique_ptr<GP_SERV_COMMAND_MESSAGE>;
 
 class CAMANContainer
 {
@@ -49,7 +60,7 @@ public:
     CAMANContainer(CCharEntity* PChar);
 
     auto isAssistChannelEligible() const -> bool; // Can the player participate in the Assist Channel?
-    auto onZoneIn() const -> void;                // Displays the Assist Channel eligibility message when the player zones in.
+    auto onZoneIn() -> void;                      // Displays the Assist Channel eligibility message when the player zones in.
     auto isInteractionEligible() const -> bool;   // Can the player messages be interacted with?
     void recordLastMessage() const;               // Sets a charvar indicating the player message can be interacted with, for 10 minutes.
 
@@ -74,6 +85,10 @@ public:
     void addThumbsUp(uint32 senderId) const;   // Player is receiving a Thumbs Up!
 
 private:
+    auto remainingPlaytime() const -> uint32; // Playtime seconds of Assist Channel access left, 0 when expired.
+    auto hasPlaytimeExpired() const -> bool;  // Has a playtime-limited access run out since it was granted?
+    void expire();                            // Ends a playtime-limited access and queues the expired message.
+
     bool         m_mentorUnlocked{ false };
     bool         m_isMuted{ false };
     bool         m_assistChannelEligible{ false };

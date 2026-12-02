@@ -24,9 +24,13 @@
 #include "entities/char_entity.h"
 #include "ipc_client.h"
 #include "lua/luautils.h"
+#include "packets/s2c/0x009_message.h"
 #include "packets/s2c/0x02a_talknumwork.h"
 #include "roe.h"
 #include "utils/charutils.h"
+
+#include <algorithm>
+#include <utility>
 
 namespace
 {
@@ -39,7 +43,12 @@ const std::string evaluationsCountVar                 = "[ASSIST][Evaluations]Co
 const std::string assistChannelEligibleVar            = "[ASSIST]Eligible";
 const std::string mutedExpiryVar                      = "[ASSIST]Muted";
 
-const auto calculateAssistExpiry = [](CCharEntity* PChar, const uint32 playtimeExpiry) -> std::pair<uint32, uint32>
+auto currentPlaytimeOf(CCharEntity* PChar) -> uint32
+{
+    return static_cast<uint32>(timer::count_seconds(PChar->GetPlayTime()));
+}
+
+const auto calculateAssistExpiry = [](const uint32 remainingPlaytime) -> std::pair<uint32, uint32>
 {
     // Important: The message reported by the client states the time is JST, but it appears to be converted by the client to the local timezone.
     // The origin is Jan 01, 2002 00:00 JST
@@ -51,11 +60,8 @@ const auto calculateAssistExpiry = [](CCharEntity* PChar, const uint32 playtimeE
     const auto now                = earth_time::now() - timepoint;
     uint32     secondsSinceOrigin = std::chrono::duration_cast<std::chrono::seconds>(now).count();
 
-    // Now calculate the difference between the current playtime and the expiry time.
     // Final value represents the future expiry time as the number of seconds since Jan 01, 2002 00:00 JST
-    const auto currentPlaytime   = static_cast<uint32>(timer::count_seconds(PChar->GetPlayTime()));
-    const auto remainingPlaytime = playtimeExpiry - currentPlaytime;       // Time left until expiry
-    const auto tentativeExpiry   = secondsSinceOrigin + remainingPlaytime; // Future expiry time
+    const auto tentativeExpiry = secondsSinceOrigin + remainingPlaytime; // Future expiry time
 
     return std::make_pair(tentativeExpiry, secondsSinceOrigin);
 };
@@ -69,10 +75,26 @@ auto assistChannelExpiringTime(const uint32 remainingSeconds) -> AssistChannelEx
 
     if (remainingSeconds < secondsPerHour)
     {
-        return { remainingSeconds / secondsPerMinute, AssistChannelExpiringTime::Unit::Minute };
+        return { std::max<uint32>(1, remainingSeconds / secondsPerMinute), AssistChannelExpiringTime::Unit::Minute };
     }
 
     return { remainingSeconds / secondsPerHour, AssistChannelExpiringTime::Unit::Hour };
+}
+
+auto assistChannelRemainingPlaytime(const uint32 playtimeExpiry, const uint32 currentPlaytime) -> uint32
+{
+    return playtimeExpiry > currentPlaytime ? playtimeExpiry - currentPlaytime : 0;
+}
+
+auto assistChannelExpiryMessage(const uint32 remainingSeconds) -> std::unique_ptr<GP_SERV_COMMAND_MESSAGE>
+{
+    if (remainingSeconds == 0)
+    {
+        return std::make_unique<GP_SERV_COMMAND_MESSAGE>(MsgStd::AssistChannelExpired);
+    }
+
+    const auto time = assistChannelExpiringTime(remainingSeconds);
+    return std::make_unique<GP_SERV_COMMAND_MESSAGE>(time.value, std::to_underlying(time.unit), 0, 0, MsgStd::AssistChannelExpiring);
 }
 
 CAMANContainer::CAMANContainer(CCharEntity* PChar)
@@ -111,7 +133,7 @@ CAMANContainer::CAMANContainer(CCharEntity* PChar)
             return;
         }
 
-        const auto currentPlaytime = static_cast<uint32>(timer::count_seconds(m_player->GetPlayTime()));
+        const auto currentPlaytime = currentPlaytimeOf(m_player);
         // Case 1. Mentors are always eligible.
         if (m_player->playerConfig.MentorFlg)
         {
@@ -120,15 +142,14 @@ CAMANContainer::CAMANContainer(CCharEntity* PChar)
         // Case 2. You've been previously flagged as eligible.
         else if (m_assistChannelPlaytimeExpiry = m_player->getCharVar(assistChannelEligibleVar); m_assistChannelPlaytimeExpiry > 0)
         {
-            if (m_assistChannelPlaytimeExpiry > static_cast<uint32>(timer::count_seconds(m_player->GetPlayTime())))
+            if (assistChannelRemainingPlaytime(m_assistChannelPlaytimeExpiry, currentPlaytime) > 0)
             {
                 m_assistChannelEligible = true;
             }
             else
             {
                 // You're no longer eligible!
-                m_player->setCharVar(assistChannelEligibleVar, 0);
-                m_notifyExpired = true;
+                expire();
             }
         }
         // Case 3. You haven't logged in since more than 48 days.
@@ -174,11 +195,36 @@ auto CAMANContainer::isAssistChannelEligible() const -> bool
         return false;
     }
 
-    return m_assistChannelEligible;
+    return m_assistChannelEligible && !hasPlaytimeExpired();
 }
 
-void CAMANContainer::onZoneIn() const
+auto CAMANContainer::remainingPlaytime() const -> uint32
 {
+    return assistChannelRemainingPlaytime(m_assistChannelPlaytimeExpiry, currentPlaytimeOf(m_player));
+}
+
+auto CAMANContainer::hasPlaytimeExpired() const -> bool
+{
+    // Mentors have no playtime expiry (0); everyone else's playtime keeps running after eligibility was decided.
+    return m_assistChannelPlaytimeExpiry > 0 && remainingPlaytime() == 0;
+}
+
+void CAMANContainer::expire()
+{
+    m_player->setCharVar(assistChannelEligibleVar, 0);
+    m_assistChannelEligible       = false;
+    m_assistChannelPlaytimeExpiry = 0;
+    m_notifyExpired               = true;
+}
+
+void CAMANContainer::onZoneIn()
+{
+    // The access may have run out during this session, after the constructor decided eligibility.
+    if (m_assistChannelEligible && hasPlaytimeExpired())
+    {
+        expire();
+    }
+
     if (m_notifyExpired)
     {
         m_player->pushPacket<GP_SERV_COMMAND_MESSAGE>(MsgStd::AssistChannelExpired);
@@ -193,15 +239,15 @@ void CAMANContainer::onZoneIn() const
 
     if (auto textId = luautils::GetTextIDVariable(m_player->getZone(), "ASSIST_CHANNEL"))
     {
-        auto [expiry, current] = calculateAssistExpiry(m_player, m_assistChannelPlaytimeExpiry);
+        const auto remaining   = remainingPlaytime();
+        auto [expiry, current] = calculateAssistExpiry(remaining);
         m_player->pushPacket<GP_SERV_COMMAND_TALKNUMWORK>(m_player, textId, expiry, current, 1, 0, false);
 
         // TODO: Capture the exact threshold
-        if (const auto remaining = expiry - current; remaining < 24 * 3600)
+        if (remaining < 24 * 3600)
         {
             // TODO: Capture if this shows before or after the Assist Channel message.
-            const auto time = assistChannelExpiringTime(remaining);
-            m_player->pushPacket<GP_SERV_COMMAND_MESSAGE>(time.value, std::to_underlying(time.unit), 0, 0, MsgStd::AssistChannelExpiring);
+            m_player->pushPacket(assistChannelExpiryMessage(remaining));
         }
     }
     else

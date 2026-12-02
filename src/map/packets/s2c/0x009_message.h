@@ -51,4 +51,7 @@ public:
     GP_SERV_COMMAND_MESSAGE(const CCharEntity* PChar, uint32 param0, MsgStd messageID);
     GP_SERV_COMMAND_MESSAGE(CCharEntity* PChar, uint32 param0, uint32 param1, MsgStd messageID);
     GP_SERV_COMMAND_MESSAGE(uint32 param0, uint32 param1, uint32 param2, uint32 param3, MsgStd messageID);
+
+private:
+    void setSizeFromData();
 };
