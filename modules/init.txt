@@ -39,3 +39,7 @@
 # Live example:
 
 custom/lua/test_npcs_in_gm_home.lua
+
+# Local server modules: timed NM respawn persistence and guild shop persistence
+# (ported from Phoenix). The guild shop part also needs main.GUILD_SHOP_PERSISTENCE.
+local
