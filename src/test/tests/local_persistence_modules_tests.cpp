@@ -19,12 +19,16 @@
 ===========================================================================
 */
 
-// Runs the Lua suites of the modules/local persistence modules in a Lua state
-// of their own, with a small describe/it runner, so they need no map server
-// and no database. The suites are the same files the Lua test engine runs:
-//   scripts/tests/modules/timed_nm_respawn_persistence.lua
-//   scripts/tests/modules/guild_shop_persistence.lua
-// Paths are relative to the repository root, where xi_test runs.
+// Tests of the modules/local persistence modules that need no map server and
+// no database:
+// - the Lua suites, run in a Lua state of their own with a small describe/it
+//   runner. They are the same files the Lua test engine runs:
+//     scripts/tests/modules/timed_nm_respawn_persistence.lua
+//     scripts/tests/modules/guild_shop_persistence.lua
+//   Paths are relative to the repository root, where xi_test runs.
+// - the write queue and retry rule of the guild shop C++ module.
+
+#include "modules/local/cpp/guild_shop_persistence_rows.h"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -75,7 +79,7 @@ local function run(node, path, befores, afters)
     for _, f in ipairs(afters) do after[#after + 1] = f end
 
     for _, child in ipairs(node.children) do
-        local name = path .. ' > ' .. child.name
+        local name = string.format('%s > %s', path, child.name)
         if child.test then
             local ok, err = pcall(function()
                 for _, f in ipairs(before) do f() end
@@ -92,7 +96,7 @@ local function run(node, path, befores, afters)
             if ok then
                 results.passed = results.passed + 1
             else
-                table.insert(results.failed, name .. ': ' .. tostring(err))
+                table.insert(results.failed, string.format('%s: %s', name, tostring(err)))
             end
         else
             run(child, name, before, after)
@@ -188,9 +192,9 @@ TEST_CASE("timed NM respawn persistence module passes its Lua suite", "[modules]
 {
     // The suite builds its own world: it loads module_utils.lua, the module and the
     // real mob and zone scripts into sandboxed environments with mocked engine calls.
-    const auto result = runSuite("package.path = './?.lua;' .. package.path", "scripts/tests/modules/timed_nm_respawn_persistence.lua");
+    const auto result = runSuite("package.path = string.format('./?.lua;%s', package.path)", "scripts/tests/modules/timed_nm_respawn_persistence.lua");
 
-    requireAllPassed(result, 167);
+    requireAllPassed(result, 172);
 }
 
 TEST_CASE("guild shop persistence helper passes its Lua suite", "[modules][local]")
@@ -198,7 +202,7 @@ TEST_CASE("guild shop persistence helper passes its Lua suite", "[modules][local
     // The real shop config and shop logic, with the two engine calls the restore
     // roll makes replaced: the Vana'diel day, and the item base price used for sell prices.
     constexpr auto setup = R"lua(
-        package.path = './?.lua;' .. package.path
+        package.path = string.format('./?.lua;%s', package.path)
 
         xi = { settings = { main = {} } }
 
@@ -223,5 +227,95 @@ TEST_CASE("guild shop persistence helper passes its Lua suite", "[modules][local
 
     const auto result = runSuite(setup, "scripts/tests/modules/guild_shop_persistence.lua");
 
-    requireAllPassed(result, 5);
+    requireAllPassed(result, 6);
+}
+
+TEST_CASE("guild shop pending rows keep one row per shop item, the newest", "[modules][local]")
+{
+    using guildShopPersistence::PendingRows;
+    using guildShopPersistence::ShopRow;
+
+    PendingRows pending;
+    CHECK(pending.empty());
+
+    // A write that keeps failing while one item's stock changes every tick.
+    for (uint16 stock = 10; stock > 0; --stock)
+    {
+        pending.add(ShopRow{ .shop = "Kamilah", .itemId = 640, .stock = stock, .lastRoll = 7 });
+    }
+
+    pending.add(ShopRow{ .shop = "Kamilah", .itemId = 643, .stock = 3, .lastRoll = 7 });
+    pending.add(ShopRow{ .shop = "Amulya", .itemId = 640, .stock = 9, .lastRoll = 7 });
+
+    // A roll after the stock changes: the row of the new day replaces the old one.
+    pending.add(ShopRow{ .shop = "Kamilah", .itemId = 640, .stock = 20, .buyPrice = 150, .lastRoll = 8 });
+
+    REQUIRE(pending.size() == 3);
+
+    const auto rows = pending.rows();
+    REQUIRE(rows.size() == 3);
+    CHECK(rows[0].shop == "Amulya");
+    CHECK(rows[0].stock == 9);
+    CHECK(rows[1].shop == "Kamilah");
+    CHECK(rows[1].itemId == 640);
+    CHECK(rows[1].stock == 20);
+    CHECK(rows[1].buyPrice == 150);
+    CHECK(rows[1].lastRoll == 8);
+    CHECK(rows[2].itemId == 643);
+    CHECK(rows[2].stock == 3);
+
+    pending.clear();
+    CHECK(pending.empty());
+}
+
+TEST_CASE("guild shop writes back off after failures and stop after too many in a row", "[modules][local]")
+{
+    using guildShopPersistence::WriteBackoff;
+
+    // Runs ticks until the next attempt and returns how many ticks were skipped.
+    const auto skippedTicks = [](WriteBackoff& backoff)
+    {
+        uint32 skipped = 0;
+        while (!backoff.shouldAttempt())
+        {
+            ++skipped;
+            REQUIRE(skipped <= WriteBackoff::kMaxWaitTicks);
+        }
+
+        return skipped;
+    };
+
+    SECTION("the waits double up to the cap, and the last failure gives up")
+    {
+        WriteBackoff backoff;
+        CHECK(skippedTicks(backoff) == 0);
+
+        const std::vector<uint32> expected = { 1, 2, 4, 8, 16, 32, 64 };
+        for (const auto wait : expected)
+        {
+            CHECK_FALSE(backoff.onFailure());
+            CHECK(skippedTicks(backoff) == wait);
+        }
+
+        CHECK(backoff.failures() == WriteBackoff::kMaxFailures - 1);
+        CHECK(backoff.onFailure());
+    }
+
+    SECTION("a success resets the count and the wait")
+    {
+        WriteBackoff backoff;
+        for (uint32 i = 0; i < WriteBackoff::kMaxFailures - 1; ++i)
+        {
+            CHECK_FALSE(backoff.onFailure());
+            skippedTicks(backoff);
+        }
+
+        backoff.onSuccess();
+        CHECK(backoff.failures() == 0);
+        CHECK(skippedTicks(backoff) == 0);
+
+        // The count starts over: one failure waits one tick and does not give up.
+        CHECK_FALSE(backoff.onFailure());
+        CHECK(skippedTicks(backoff) == 1);
+    }
 }

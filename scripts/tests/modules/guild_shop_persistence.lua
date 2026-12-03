@@ -72,8 +72,18 @@ describe('Module: guild_shop_persistence', function()
         xi.guildShops.state[shopName] = nil
     end)
 
+    -- Two shops with configs that raise errors: one in the restore of its saved
+    -- rows (a stock entry that is not a table), one in its boot roll (no targetStock).
+    local brokenRestore = 'Test_Broken_Restore'
+    local brokenRoll    = 'Test_Broken_Roll'
+
     after_each(function()
         xi.guildShops.state[shopName] = nil
+
+        for _, name in ipairs({ brokenRestore, brokenRoll }) do
+            xi.data.guildShops[name] = nil
+            xi.guildShops.state[name] = nil
+        end
     end)
 
     it('puts a full snapshot back with its prices and lastRoll intact', function()
@@ -141,6 +151,43 @@ describe('Module: guild_shop_persistence', function()
         assert(result.restored == 1, 'the extra row stopped the shop restoring')
         assert(#result.deletes == 1, 'stale row not reported')
         assert(result.deletes[1].shop == shopName and result.deletes[1].itemId == 60000, 'wrong stale row reported')
+    end)
+
+    it('skips and reports a shop whose config raises an error, and restores the others', function()
+        xi.data.guildShops[brokenRestore] = { hours = { 8, 23 }, stock = { 5 } }
+        xi.data.guildShops[brokenRoll]    = { hours = { 8, 23 }, stock = { { id = probe, initial = 5, maxStock = 10, buyMax = 100, restockRate = 0 } } }
+
+        local rows = savedRows(VanadielUniqueDay())
+        rows[#rows + 1] =
+        {
+            shop      = brokenRestore,
+            itemId    = probe,
+            stock     = 5,
+            buyPrice  = 1,
+            sellPrice = 1,
+            offered   = 1,
+            lastRoll  = VanadielUniqueDay(),
+        }
+
+        local ok, result = pcall(persistence.restore, rows)
+        assert(ok, string.format('one broken shop stopped the restore: %s', tostring(result)))
+        assert(result.restored == 1, 'the healthy shop was not restored')
+        assert(xi.guildShops.state[shopName].lastRoll == VanadielUniqueDay(), 'the healthy shop lost its saved day')
+
+        local failedShops = {}
+        for _, entry in ipairs(result.failed) do
+            failedShops[entry.shop] = entry.error
+        end
+
+        assert(failedShops[brokenRestore], 'the shop that failed to restore was not reported')
+        assert(failedShops[brokenRoll], 'the shop that failed its boot roll was not reported')
+        assert(#result.failed == 2, string.format('expected 2 failed shops, got %d', #result.failed))
+        assert(xi.guildShops.state[brokenRestore] == nil, 'the failed restore left a state behind')
+        assert(xi.guildShops.state[brokenRoll] == nil, 'the failed roll left a partial state behind')
+
+        for _, delta in ipairs(persistence.collect()) do
+            assert(delta.shop ~= brokenRestore and delta.shop ~= brokenRoll, 'a failed shop was saved')
+        end
     end)
 
     it('reports only stock changes until a roll, which returns every row', function()
