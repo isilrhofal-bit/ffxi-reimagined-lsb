@@ -5,16 +5,17 @@
 -- modules/phoenix/sql/guild_shop_state.sql) by Kipling and Frankie-hz.
 -- GPL-3.0, the same as this project.
 --
--- One row per shop item, written by the guild_shop_persistence C++ module so
--- the Lua guild shop system (scripts/globals/guild_shops.lua) keeps its stock
--- and day-locked prices across restarts.
+-- One row per shop item, written by the guild_shop_persistence C++ module
+-- (modules/local) so the Lua guild shop system (scripts/globals/guild_shops.lua)
+-- keeps its stock and day-locked prices across restarts.
 --
 -- `shop` is the canonical shop NPC name.
 -- `last_roll` is the Vana'diel day the shop's prices were locked.
 --
--- Note: This table preserves existing data during database updates.
---       The table structure will only be created if it doesn't exist.
---       A schema change therefore needs a tools/migrations entry.
+-- A protected table: tools/dbtool.py lists it in player_data, so dbtool only
+-- imports this file when the table is missing, and its lite backup includes it.
+-- IF NOT EXISTS keeps the rows even if the file is imported by hand.
+-- A schema change therefore needs a tools/migrations entry.
 --
 
 CREATE TABLE IF NOT EXISTS `guild_shop_state` (

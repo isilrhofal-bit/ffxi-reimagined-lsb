@@ -235,6 +235,7 @@ player_data = [
     "delivery_box.sql",
     "fishing_contest.sql",
     "fishing_contest_entries.sql",
+    "guild_shop_state.sql",
     "help_desk.sql",
     "ip_exceptions.sql",
     "linkshell_concierge.sql",
