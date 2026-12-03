@@ -5,11 +5,17 @@
 -- Frankie-hz. GPL-3.0, the same as this project.
 --
 -- Saves respawn deadlines in server variables so downtime counts toward the window.
--- DESPAWN saves after base and era scripts roll. SPAWN clears the deadline.
+-- DESPAWN saves after the mob's own scripts, and any module listed before this
+-- one in modules/init.txt, have rolled. SPAWN clears the deadline.
 -- Restore during onMobInitialize so pending timers block the boot spawn.
 --
--- The 60 second floor prevents a short restored timer from surviving into the
--- next death and respawning the NM during its three second fade, skipping despawn hooks.
+-- Every restored timer is at least 60 seconds. setRespawnTime also makes the
+-- remainder the mob's window, and the engine registers the next respawn with
+-- that window when the mob dies, three seconds before onMobDespawn rolls a new
+-- one. A window shorter than the fade would respawn the NM during it and skip
+-- its despawn hooks. On spawn the module puts the window the mob had after
+-- initialize back, including a window of 0 for mobs whose scripts schedule
+-- every respawn, so a remainder never outlives the spawn it was restored for.
 --
 -- Alive NMs have no saved deadline. Their initialize rolls still apply after
 -- restart, as in base LSB (up to five days for Ash Dragon). Restoring alive
@@ -26,7 +32,8 @@ local varPrefix = '[TNM]'
 -- Single entity NMs
 -- Open world timed NMs with windows of at least one hour. Excludes quest, mission,
 -- battlefield, lottery, spawn slot, popped, dynamic and instanced content.
--- Load the era module first so the saved window replaces its initialize roll.
+-- This server does not list modules/era/lua in modules/init.txt. If it is added,
+-- list it before `local`, so the saved remainder replaces the era initialize roll.
 -----------------------------------
 local timedNMs =
 {
@@ -122,10 +129,10 @@ for _, entry in ipairs(timedNMs) do
             local mobId = mob:getID()
 
             -- The two Anemones need separate keys to avoid overwriting each other's window.
-            local varName = varPrefix .. (mobName == 'Anemone' and (mobName .. mobId) or mobName)
+            local varName = string.format('%s%s', varPrefix, mobName == 'Anemone' and string.format('%s%d', mobName, mobId) or mobName)
 
-            -- Save the normal window before setRespawnTime replaces it.
-            -- Restore it on spawn so the saved remainder does not become permanent.
+            -- Save the window before setRespawnTime replaces it with the remainder.
+            -- Put it back on spawn, 0 included, so the remainder does not become permanent.
             local baseWindow = GetMobRespawnTime(mobId)
 
             mob:addListener('DESPAWN', 'TNM_DESPAWN', function(mobArg)
@@ -139,9 +146,7 @@ for _, entry in ipairs(timedNMs) do
             mob:addListener('SPAWN', 'TNM_SPAWN', function(mobArg)
                 SetServerVariable(varName, 0)
 
-                if baseWindow > 0 then
-                    mobArg:setRespawnTime(baseWindow)
-                end
+                mobArg:setRespawnTime(baseWindow)
             end)
 
             -- Register before the boot spawn pass, which skips pending respawns.
@@ -175,7 +180,7 @@ for _, entry in ipairs(zoneRescheduledNMs) do
         super(zone)
 
         -- Replace the zone's roll with the saved remainder, floored at 60 seconds.
-        local deadline = GetServerVariable(varPrefix .. mobName)
+        local deadline = GetServerVariable(string.format('%s%s', varPrefix, mobName))
         if deadline > 0 then
             GetMobByID(zones[zoneId].mob[idKey]):setRespawnTime(math.max(deadline - GetSystemTime(), 60))
         end
@@ -203,8 +208,8 @@ for _, pair in ipairs(sharedPairs) do
     local keyB     = pair[4][2]
     local idA      = zones[zoneId].mob[keyA]
     local idB      = zones[zoneId].mob[keyB]
-    local pairVar  = varPrefix .. nameA .. '_' .. nameB
-    local pickVar  = pairVar .. '_Next'
+    local pairVar  = string.format('%s%s_%s', varPrefix, nameA, nameB)
+    local pickVar  = string.format('%s_Next', pairVar)
 
     for _, mobName in ipairs({ nameA, nameB }) do
         m:addOverride(string.format('xi.zones.%s.mobs.%s.onMobDespawn', zoneName, mobName), function(mob)
@@ -281,8 +286,8 @@ for _, king in ipairs(kings) do
     local hqOffset   = king[6]
     local counterVar = king[7]
     local nqId       = zones[zoneId].mob[nqKey]
-    local pairVar    = varPrefix .. nqName
-    local pickVar    = pairVar .. '_Next'
+    local pairVar    = string.format('%s%s', varPrefix, nqName)
+    local pickVar    = string.format('%s_Next', pairVar)
 
     m:addOverride(string.format('xi.zones.%s.mobs.%s.onMobDespawn', zoneName, nqName), function(mob)
         -- Read before super changes the counter so its selection can be identified.
@@ -359,8 +364,9 @@ end
 -----------------------------------
 -- Local var windows
 -- Persist deadlines lost on restart. Restore after super. Zone handlers treat
--- expired deadlines as due, so no 60 second floor is needed. Dosetsu Tree's
--- window comes from the era module, the others from base scripts.
+-- expired deadlines as due, so no 60 second floor is needed. All six windows come
+-- from their base scripts. With modules/era/lua enabled, Dosetsu Tree's comes from
+-- modules/era/lua/globals/old_nm_respawn_timers.lua instead.
 -----------------------------------
 local localVarNMs =
 {
@@ -377,7 +383,7 @@ for _, entry in ipairs(localVarNMs) do
     local zoneName = entry[1]
     local mobName  = entry[2]
     local localVar = entry[3]
-    local varName  = varPrefix .. mobName
+    local varName  = string.format('%s%s', varPrefix, mobName)
 
     m:addOverride(string.format('xi.zones.%s.mobs.%s.onMobInitialize', zoneName, mobName), function(mob)
         super(mob)
@@ -416,9 +422,9 @@ end)
 -- Fog selects the allowed twin without gating timed spawns. He despawns on the next non-fog change.
 -----------------------------------
 local odqanIds         = zones[xi.zone.MISAREAUX_COAST].mob.ODQAN
-local odqanVar         = varPrefix .. 'Odqan'
-local odqanPickVar     = odqanVar .. '_Next'
-local odqanTwinHoldVar = varPrefix .. 'twinHold'
+local odqanVar         = string.format('%sOdqan', varPrefix)
+local odqanPickVar     = string.format('%s_Next', odqanVar)
+local odqanTwinHoldVar = string.format('%stwinHold', varPrefix)
 
 m:addOverride('xi.zones.Misareaux_Coast.mobs.Odqan.onMobDespawn', function(mob)
     super(mob)
@@ -462,9 +468,7 @@ m:addOverride('xi.zones.Misareaux_Coast.mobs.Odqan.onMobInitialize', function(mo
             SetServerVariable(odqanVar, 0)
         end
 
-        if baseWindow > 0 then
-            mobArg:setRespawnTime(baseWindow)
-        end
+        mobArg:setRespawnTime(baseWindow)
     end)
 
     local deadline = GetServerVariable(odqanVar)
@@ -478,16 +482,14 @@ m:addOverride('xi.zones.Misareaux_Coast.mobs.Odqan.onMobInitialize', function(mo
         return
     end
 
-    local remaining = deadline - GetSystemTime()
+    -- Floored like every other restore, expired saves included.
+    local remaining = math.max(deadline - GetSystemTime(), 60)
 
     -- Boot resets respawn flags, so the other twin needs a pending timer to stay down.
     -- Hold it for one week. The next real despawn roll removes that hold.
     if mobId == nextId then
         mob:setLocalVar('canSpawn', 1)
-
-        if remaining > 0 then
-            mob:setRespawnTime(remaining)
-        end
+        mob:setRespawnTime(remaining)
     else
         mob:setLocalVar('canSpawn', 0)
         mob:setLocalVar(odqanTwinHoldVar, 1)
@@ -500,7 +502,7 @@ end)
 -- All ten share a 21 to 24 hour window after a full clear and restore together.
 -- Partial clears have no deadline, so dead flies boot spawn as in base LSB.
 -----------------------------------
-local dobsonflyVar = varPrefix .. 'Carmine_Dobsonfly'
+local dobsonflyVar = string.format('%sCarmine_Dobsonfly', varPrefix)
 
 m:addOverride('xi.zones.Riverne-Site_A01.mobs.Carmine_Dobsonfly.onMobDespawn', function(mob)
     super(mob)
@@ -529,9 +531,7 @@ m:addOverride('xi.zones.Riverne-Site_A01.mobs.Carmine_Dobsonfly.onMobInitialize'
     mob:addListener('SPAWN', 'TNM_SPAWN', function(mobArg)
         SetServerVariable(dobsonflyVar, 0)
 
-        if baseWindow > 0 then
-            mobArg:setRespawnTime(baseWindow)
-        end
+        mobArg:setRespawnTime(baseWindow)
     end)
 
     local deadline = GetServerVariable(dobsonflyVar)
@@ -545,8 +545,8 @@ end)
 -- His despawn sets one window for all ten Knight Crabs. Save the full window
 -- too, so restoring a remainder does not shorten later crab respawns.
 -----------------------------------
-local kingArthroVar       = varPrefix .. 'King_Arthro'
-local kingArthroWindowVar = kingArthroVar .. '_Window'
+local kingArthroVar       = string.format('%sKing_Arthro', varPrefix)
+local kingArthroWindowVar = string.format('%s_Window', kingArthroVar)
 
 m:addOverride('xi.zones.Jugner_Forest.mobs.King_Arthro.onMobDespawn', function(mob)
     super(mob)
@@ -614,8 +614,8 @@ end)
 -- with 21 to 24 hours if killed, or 30 minutes if idle. Save his alive state to
 -- restore him after a restart during his ten minute lifetime.
 -----------------------------------
-local lumberJackUpVar = varPrefix .. 'Lumber_Jack_Up'
-local willowVar       = varPrefix .. 'Weeping_Willow'
+local lumberJackUpVar = string.format('%sLumber_Jack_Up', varPrefix)
+local willowVar       = string.format('%sWeeping_Willow', varPrefix)
 
 m:addOverride('xi.zones.Batallia_Downs.mobs.Lumber_Jack.onMobInitialize', function(mob)
     super(mob)

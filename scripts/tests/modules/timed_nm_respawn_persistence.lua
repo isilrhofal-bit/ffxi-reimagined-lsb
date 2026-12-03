@@ -5,7 +5,7 @@
 -- Loads the real module and mob scripts with isolated engine bindings.
 describe('Module: timed NM persistence', function()
     local function equal(actual, expected, message)
-        assert(actual == expected, (message or 'unexpected value') .. ': expected ' .. tostring(expected) .. ', got ' .. tostring(actual))
+        assert(actual == expected, string.format('%s: expected %s, got %s', message or 'unexpected value', tostring(expected), tostring(actual)))
     end
 
     local function enum()
@@ -91,7 +91,7 @@ describe('Module: timed NM persistence', function()
         end
 
         env.GetMobRespawnTime = function(id)
-            return assert(w.mobs[id], 'unknown mob ' .. tostring(id)).base
+            return assert(w.mobs[id], string.format('unknown mob %s', tostring(id))).base
         end
 
         env.DisallowRespawn = function(id, disallow)
@@ -267,7 +267,7 @@ describe('Module: timed NM persistence', function()
         end
 
         w.loadMob = function(zone, name)
-            xi.zones[zone].mobs[name] = setfenv(assert(loadfile('scripts/zones/' .. zone .. '/mobs/' .. name .. '.lua')), env)()
+            xi.zones[zone].mobs[name] = setfenv(assert(loadfile(string.format('scripts/zones/%s/mobs/%s.lua', zone, name))), env)()
         end
 
         w.setZoneHandler = function(zone, name, callback)
@@ -526,7 +526,7 @@ describe('Module: timed NM persistence', function()
 
         local expectedSet = {}
         for _, name in ipairs(expected) do
-            equal(expectedSet[name], nil, 'duplicate expected target ' .. name)
+            equal(expectedSet[name], nil, string.format('duplicate expected target %s', name))
             expectedSet[name] = true
         end
 
@@ -535,13 +535,13 @@ describe('Module: timed NM persistence', function()
             local name = override.name
             equal(name:find('%.mobs%.Fraelissa%.'), nil, 'Fraelissa uses a spawn slot')
             equal(name:find('%.mobs%.Fradubio%.'), nil, 'Fradubio uses a spawn slot')
-            equal(actual[name], nil, 'duplicate registered target ' .. name)
-            equal(expectedSet[name], true, 'unexpected registered target ' .. name)
+            equal(actual[name], nil, string.format('duplicate registered target %s', name))
+            equal(expectedSet[name], true, string.format('unexpected registered target %s', name))
             actual[name] = true
         end
 
         for _, name in ipairs(expected) do
-            equal(actual[name], true, 'missing registered target ' .. name)
+            equal(actual[name], true, string.format('missing registered target %s', name))
         end
 
         equal(#expected, 103, 'supported target manifest')
@@ -575,7 +575,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for _, remainder in ipairs({ -100, 0, 1, 59, 60, 61, 1800 }) do
-            it('restores a saved timer with ' .. remainder .. ' seconds left', function()
+            it(string.format('restores a saved timer with %d seconds left', remainder), function()
                 local w = simurghWorld({ [key] = 2000000 + remainder })
                 w.boot()
                 equal(w.nm:getRespawnTime(), math.max(remainder, 60))
@@ -647,6 +647,28 @@ describe('Module: timed NM persistence', function()
             equal(#w.writes, 0)
         end)
 
+        it('puts a window of 0 back on spawn so the remainder does not outlive the restored spawn', function()
+            local key = '[TNM]Juggler_Hecatomb'
+            local w   = newWorld({ [key] = 2000002 })
+            local nm  = w.addMob('Gusgen_Mines', 'Juggler_Hecatomb', 17580038, 0, false)
+            w.loadMob('Gusgen_Mines', 'Juggler_Hecatomb')
+            w.applyModule()
+            w.boot()
+            equal(nm:getRespawnTime(), 60, 'restored timer below the floor')
+            assert(not nm:isSpawned())
+
+            w.now = nm.pending
+            w.tick()
+            assert(nm:isSpawned())
+            equal(nm.base, 0, 'the restored remainder stayed as the window')
+            assert(not nm.pending and not nm.allowed)
+            equal(w.vars[key], 0)
+
+            w.despawn(nm)
+            equal(nm.pending, w.now + 3600, 'the base despawn roll did not schedule the NM')
+            equal(w.vars[key], w.now + 3600)
+        end)
+
         it('keeps the two Anemone deadlines separate', function()
             local w = newWorld({ ['[TNM]Anemone17576259'] = 2000300, ['[TNM]Anemone17576260'] = 2000900 })
             local first  = w.addMob('The_Eldieme_Necropolis', 'Anemone', 17576259, 64800)
@@ -674,8 +696,8 @@ describe('Module: timed NM persistence', function()
         }
         for _, row in ipairs(rows) do
             for _, remainder in ipairs({ 0, -10, 300 }) do
-                it(row[3] .. ' handles the zone boot reroll with saved remainder ' .. remainder, function()
-                    local key = '[TNM]' .. row[3]
+                it(string.format('%s handles the zone boot reroll with saved remainder %d', row[3], remainder), function()
+                    local key = string.format('[TNM]%s', row[3])
                     local w = newWorld(remainder ~= 0 and { [key] = 2000000 + remainder } or {})
                     w.setIds(row[2], { [row[4]] = row[5] })
                     local mob = w.addMob(row[1], row[3], row[5], 172800)
@@ -708,8 +730,8 @@ describe('Module: timed NM persistence', function()
         }
         for index, row in ipairs(rows) do
             for _, remainder in ipairs({ -100, 10, 3600 }) do
-                it(row[2] .. ' restores absolute local time with remainder ' .. remainder .. ' without a respawn floor', function()
-                    local key = '[TNM]' .. row[2]
+                it(string.format('%s restores absolute local time with remainder %d without a respawn floor', row[2], remainder), function()
+                    local key = string.format('[TNM]%s', row[2])
                     local w = newWorld({ [key] = 2000000 + remainder })
                     local mob = w.addMob(row[1], row[2], 10000 + index, 0)
                     w.loadMob(row[1], row[2])
@@ -722,8 +744,8 @@ describe('Module: timed NM persistence', function()
                 end)
             end
 
-            it(row[2] .. ' saves its actual ' .. row[4] .. ' window and restores it after restart', function()
-                local key = '[TNM]' .. row[2]
+            it(string.format('%s saves its actual %s window and restores it after restart', row[2], row[4]), function()
+                local key = string.format('[TNM]%s', row[2])
                 local w = newWorld()
                 local mob = w.addMob(row[1], row[2], 10000 + index, 0)
                 w.loadMob(row[1], row[2])
@@ -854,10 +876,10 @@ describe('Module: timed NM persistence', function()
     end
 
     for _, row in ipairs(sharedPairRows) do
-        local pairVar = '[TNM]' .. row[3] .. '_' .. row[6]
-        local pickVar = pairVar .. '_Next'
+        local pairVar = string.format('[TNM]%s_%s', row[3], row[6])
+        local pickVar = string.format('%s_Next', pairVar)
 
-        it(row[3] .. '/' .. row[6] .. ' keeps the zone roll without a save', function()
+        it(string.format('%s/%s keeps the zone roll without a save', row[3], row[6]), function()
             local world, first, second = pairWorld(row)
             world.boot()
             equal(first:getRespawnTime(), 0)
@@ -867,7 +889,7 @@ describe('Module: timed NM persistence', function()
 
         for source = 1, 2 do
             for _, roll in ipairs({ 1, 100 }) do
-                it(row[3] .. '/' .. row[6] .. ' saves source ' .. source .. ' roll ' .. roll .. ' and cancels stale timers', function()
+                it(string.format('%s/%s saves source %d roll %d and cancels stale timers', row[3], row[6], source, roll), function()
                     local world, first, second = pairWorld(row)
                     local mobs = { first, second }
                     world.initialize()
@@ -894,7 +916,7 @@ describe('Module: timed NM persistence', function()
 
         for selected = 1, 2 do
             for _, remaining in ipairs({ 240, -10 }) do
-                it(row[3] .. '/' .. row[6] .. ' restores selection ' .. selected .. ' with remainder ' .. remaining, function()
+                it(string.format('%s/%s restores selection %d with remainder %d', row[3], row[6], selected, remaining), function()
                     local deadline = 2000000 + remaining
                     local saved = { [pairVar] = deadline, [pickVar] = selected == 1 and row[5] or row[8] }
                     local world, first, second = pairWorld(row, saved, 2000000)
@@ -917,7 +939,7 @@ describe('Module: timed NM persistence', function()
             end
         end
 
-        it(row[3] .. '/' .. row[6] .. ' counts downtime over repeated restarts', function()
+        it(string.format('%s/%s counts downtime over repeated restarts', row[3], row[6]), function()
             local saved = { [pairVar] = 2000900, [pickVar] = row[5] }
             for _, clock in ipairs({ 2000000, 2000300, 2000700 }) do
                 local world, first, second = pairWorld(row, saved, clock)
@@ -930,7 +952,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for _, selection in ipairs({ 0, -1 }) do
-            it(row[3] .. '/' .. row[6] .. ' discards invalid selection ' .. selection .. ' and keeps the zone roll', function()
+            it(string.format('%s/%s discards invalid selection %d and keeps the zone roll', row[3], row[6], selection), function()
                 local world, first, second = pairWorld(row, { [pairVar] = 2000900, [pickVar] = selection }, 2000000)
                 world.boot()
                 equal(world.vars[pairVar], 0)
@@ -943,10 +965,10 @@ describe('Module: timed NM persistence', function()
 
     for source = 1, 2 do
         for _, window in ipairs({ 64800, 108000 }) do
-            it('Argus/Leech King saves era source ' .. source .. ' window ' .. window .. ' over the next boot roll', function()
+            it(string.format('Argus/Leech King saves era source %d window %d over the next boot roll', source, window), function()
                 local row = sharedPairRows[1]
                 local pairVar = '[TNM]Argus_Leech_King'
-                local pickVar = pairVar .. '_Next'
+                local pickVar = string.format('%s_Next', pairVar)
                 local world, first, second = pairWorld(row, nil, nil, true)
                 local mobs = { first, second }
                 local selected = window == 64800 and 1 or 2
@@ -1002,12 +1024,12 @@ describe('Module: timed NM persistence', function()
     end
 
     for _, row in ipairs(beastmenKingRows) do
-        local pairVar    = '[TNM]' .. row[3]
-        local pickVar    = pairVar .. '_Next'
-        local counterVar = '[PH]' .. row[8]
-        local popVar     = '[POP]' .. row[8]
+        local pairVar    = string.format('[TNM]%s', row[3])
+        local pickVar    = string.format('%s_Next', pairVar)
+        local counterVar = string.format('[PH]%s', row[8])
+        local popVar     = string.format('[POP]%s', row[8])
 
-        it(row[3] .. ' keeps its actual initialize roll without a save', function()
+        it(string.format('%s keeps its actual initialize roll without a save', row[3]), function()
             local world, nq, hq = kingWorld(row)
             world.initialize()
             equal(nq:getRespawnTime(), row[9])
@@ -1016,7 +1038,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for _, kills in ipairs({ 0, 6 }) do
-            it(row[3] .. ' persists the real NQ roll with prior kill count ' .. kills, function()
+            it(string.format('%s persists the real NQ roll with prior kill count %d', row[3], kills), function()
                 local world, nq, hq = kingWorld(row, { [counterVar] = kills }, 2000000)
                 world.initialize()
                 world.spawn(nq)
@@ -1029,7 +1051,7 @@ describe('Module: timed NM persistence', function()
             end)
         end
 
-        it(row[3] .. ' keeps the NQ when the HQ cooldown blocks a winning roll', function()
+        it(string.format('%s keeps the NQ when the HQ cooldown blocks a winning roll', row[3]), function()
             local world, nq = kingWorld(row, { [counterVar] = 6, [popVar] = 2000900 }, 2000000)
             world.initialize()
             world.spawn(nq)
@@ -1039,7 +1061,7 @@ describe('Module: timed NM persistence', function()
             equal(world.vars[pairVar], world.now + nq:getRespawnTime())
         end)
 
-        it(row[6] .. ' saves the NQ return and preserves the base counter reset and cooldown', function()
+        it(string.format('%s saves the NQ return and preserves the base counter reset and cooldown', row[6]), function()
             local world, nq, hq = kingWorld(row, { [counterVar] = 6 }, 2000000)
             world.initialize()
             nq:setRespawnTime(0)
@@ -1054,7 +1076,7 @@ describe('Module: timed NM persistence', function()
 
         for _, selected in ipairs({ 'nq', 'hq' }) do
             for _, reverse in ipairs({ false, true }) do
-                it(row[3] .. ' restores ' .. selected .. ' with reverse initialize order ' .. tostring(reverse), function()
+                it(string.format('%s restores %s with reverse initialize order %s', row[3], selected, tostring(reverse)), function()
                     local selectedId = row[5] + (selected == 'hq' and row[7] or 0)
                     local saved = { [pairVar] = 2000900, [pickVar] = selectedId, [counterVar] = 4 }
                     local world, nq, hq = kingWorld(row, saved, 2000000)
@@ -1074,7 +1096,7 @@ describe('Module: timed NM persistence', function()
                 end)
             end
 
-            it(row[3] .. ' floors an expired ' .. selected .. ' save and retains it over restart', function()
+            it(string.format('%s floors an expired %s save and retains it over restart', row[3], selected), function()
                 local selectedId = row[5] + (selected == 'hq' and row[7] or 0)
                 local saved = { [pairVar] = 1999990, [pickVar] = selectedId }
                 for _, clock in ipairs({ 2000000, 2000030 }) do
@@ -1089,7 +1111,7 @@ describe('Module: timed NM persistence', function()
         end
 
         for _, selection in ipairs({ 0, -1 }) do
-            it(row[3] .. ' drops invalid selection ' .. selection .. ' before canceling timers', function()
+            it(string.format('%s drops invalid selection %d before canceling timers', row[3], selection), function()
                 local world, nq, hq = kingWorld(row, { [pairVar] = 2000900, [pickVar] = selection }, 2000000)
                 world.initialize()
                 equal(world.vars[pairVar], 0)
@@ -1100,7 +1122,7 @@ describe('Module: timed NM persistence', function()
         end
 
         if row[10] then
-            it(row[3] .. ' quest copy leaves the persistent selection and counter alone', function()
+            it(string.format('%s quest copy leaves the persistent selection and counter alone', row[3]), function()
                 local saved = { [pairVar] = 2000900, [pickVar] = row[5], [counterVar] = 4 }
                 local world, nq, hq, questCopy = kingWorld(row, saved, 2000000, true)
                 world.initialize({ questCopy, hq, nq })
@@ -1122,12 +1144,12 @@ describe('Module: timed NM persistence', function()
         local holdVar     = '[TNM]twinHold'
         local ids         = { 16879737, 16879758 }
 
-        local function odqanWorld(stored, now)
+        local function odqanWorld(stored, now, window)
             local w = newWorld(stored, now or 2000000)
             w.setIds('MISAREAUX_COAST', { ODQAN = ids })
             w.twins = {}
             for _, id in ipairs(ids) do
-                table.insert(w.twins, w.addMob('Misareaux_Coast', 'Odqan', id, 7200, false))
+                table.insert(w.twins, w.addMob('Misareaux_Coast', 'Odqan', id, window or 7200, false))
             end
 
             w.loadMob('Misareaux_Coast', 'Odqan')
@@ -1157,7 +1179,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for selected = 1, 2 do
-            it('restores twin ' .. selected .. ' across repeated restarts and clears only its spawn', function()
+            it(string.format('restores twin %d across repeated restarts and clears only its spawn', selected), function()
                 local w = odqanWorld({ [deadlineVar] = 2003600, [pickVar] = ids[selected] })
                 w.boot()
                 w = odqanWorld(w.vars, w.now + 600)
@@ -1182,17 +1204,42 @@ describe('Module: timed NM persistence', function()
                 equal(w.vars[pickVar], ids[selected])
             end)
 
-            it('boot spawns expired twin ' .. selected .. ' while retaining the other hold', function()
-                local w = odqanWorld({ [deadlineVar] = 1999900, [pickVar] = ids[selected] })
+            for _, remainder in ipairs({ -100, 2 }) do
+                it(string.format('floors twin %d with remainder %d at 60 seconds while the other keeps its hold', selected, remainder), function()
+                    local w = odqanWorld({ [deadlineVar] = 2000000 + remainder, [pickVar] = ids[selected] })
+                    local winner = w.twins[selected]
+                    local loser  = w.twins[3 - selected]
+                    w.boot()
+                    equal(winner:getRespawnTime(), 60, 'restored timer below the floor')
+                    assert(not winner:isSpawned() and not loser:isSpawned())
+                    equal(loser:getRespawnTime(), 604800)
+
+                    w.now = winner.pending
+                    w.tick()
+                    assert(winner:isSpawned())
+                    equal(winner.base, 7200, 'the floored remainder became the window')
+                    equal(w.vars[deadlineVar], 0)
+                    assert(not loser:isSpawned(), 'the losing twin spawned with the winner')
+                    equal(loser:getRespawnTime(), 604800 - 60, 'the losing twin lost its hold')
+                end)
+            end
+
+            it(string.format('puts a window of 0 back when restored twin %d spawns', selected), function()
+                local w = odqanWorld({ [deadlineVar] = 2000300, [pickVar] = ids[selected] }, nil, 0)
+                local winner = w.twins[selected]
                 w.boot()
-                assert(w.twins[selected]:isSpawned())
-                assert(not w.twins[3 - selected]:isSpawned())
-                equal(w.twins[selected].base, 7200)
-                equal(w.twins[3 - selected]:getRespawnTime(), 604800)
-                equal(w.vars[deadlineVar], 0)
+                equal(winner:getRespawnTime(), 300)
+                w.now = winner.pending
+                w.tick()
+                assert(winner:isSpawned())
+                equal(winner.base, 0, 'the restored remainder stayed as the window')
+                assert(not winner.pending and not winner.allowed)
+
+                w.despawn(winner)
+                equal(w.vars[deadlineVar], w.now + 7200, 'the base roll after the restored spawn was not saved')
             end)
 
-            it('replaces or cancels the week hold when the next roll selects twin ' .. selected, function()
+            it(string.format('replaces or cancels the week hold when the next roll selects twin %d', selected), function()
                 local w = odqanWorld({ [deadlineVar] = 2003600, [pickVar] = ids[1] })
                 w.boot()
                 w.now = 2003600
@@ -1393,7 +1440,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for _, remaining in ipairs({ -1, 659, 660, 661 }) do
-            it('checks the alive restore boundary with ' .. remaining .. ' seconds left on Willow', function()
+            it(string.format('checks the alive restore boundary with %d seconds left on Willow', remaining), function()
                 local w = lumberWorld({ [aliveVar] = 1, [willowVar] = 2000000 + remaining })
                 w.boot()
                 w.tick()
@@ -1419,7 +1466,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for _, killed in ipairs({ false, true }) do
-            it('replaces Willow saved time after Lumber Jack ' .. (killed and 'dies' or 'idle despawns'), function()
+            it(string.format('replaces Willow saved time after Lumber Jack %s', killed and 'dies' or 'idle despawns'), function()
                 local w = lumberWorld({ [aliveVar] = 1, [willowVar] = 2003600 })
                 local spawnCount = 0
                 w.lumber:addListener('SPAWN', 'TEST_LUMBER_SPAWNS', function()
@@ -1460,7 +1507,7 @@ describe('Module: timed NM persistence', function()
     describe('King Arthro', function()
         local kingArthroId = 17203216
         local deadlineVar = '[TNM]King_Arthro'
-        local windowVar   = deadlineVar .. '_Window'
+        local windowVar   = string.format('%s_Window', deadlineVar)
 
         local function newKingWorld(stored, clock)
             local w = newWorld(stored, clock)
@@ -1565,7 +1612,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for roll = 0, 6 do
-            it('saves the actual base-script death interval for roll ' .. roll, function()
+            it(string.format('saves the actual base-script death interval for roll %d', roll), function()
                 local state = newKingWorld()
                 state.boot()
                 state.env.SpawnMob(kingArthroId)
@@ -1602,7 +1649,7 @@ describe('Module: timed NM persistence', function()
         end)
 
         for _, remainder in ipairs({ -600, 0, 1, 59, 60, 61 }) do
-            it('applies the 60-second floor with ' .. remainder .. ' seconds left', function()
+            it(string.format('applies the 60-second floor with %d seconds left', remainder), function()
                 local state = newKingWorld({ [deadlineVar] = 2000000 + remainder, [windowVar] = 75900 })
                 state.boot()
                 for _, crab in ipairs(state.crabs) do
@@ -1755,7 +1802,7 @@ describe('Module: timed NM persistence', function()
             { name = 'negative interval', vars = { [deadlineVar] = 2003600, [windowVar] = -1 } },
             { name = 'negative deadline', vars = { [deadlineVar] = -1, [windowVar] = 83100 } },
         }) do
-            it('keeps the boot roll and clears an invalid save on spawn: ' .. saved.name, function()
+            it(string.format('keeps the boot roll and clears an invalid save on spawn: %s', saved.name), function()
                 local state = newKingWorld(saved.vars)
                 state.rollValue = 2
                 state.boot()
