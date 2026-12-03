@@ -36,6 +36,11 @@ services:
 
   map:
     <<: *local
+    environment:
+      # Guild shop stock and prices survive restarts (modules/local, table guild_shop_state).
+      # Merged into the map environment of docker-compose.yml. A number, not `true`:
+      # src/common/settings.cpp reads 1 as a number, which settings::get<bool> takes as true.
+      XI_MAIN_GUILD_SHOP_PERSISTENCE: 1
     # The image already contains this fork's scripts, so the read-only mount of
     # scripts/globals/moghouse.lua in docker-compose.yml is dropped: it would hide any
     # later change to that file in the image.

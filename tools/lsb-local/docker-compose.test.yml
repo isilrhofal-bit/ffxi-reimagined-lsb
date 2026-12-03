@@ -102,6 +102,7 @@ services:
       <<: [*dbcreds, *net]
       XI_MAP_MAX_TIME_LASTUPDATE: 10
       XI_MAIN_NEW_CHARACTER_CUTSCENE: 1
+      XI_MAIN_GUILD_SHOP_PERSISTENCE: 1
     ports:
       - "127.0.0.1:64230:64230/udp"
     volumes:
