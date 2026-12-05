@@ -29,5 +29,17 @@ Each such change is also listed in [MOGSAFE.md](MOGSAFE.md), as Mogsafe's terms
 
 ## Updates from LandSandBoat
 
-`tools/lsb-local/lsb-update.sh` merges LandSandBoat's `base` into `local`. It does not
-rebase, so the commit ids of our changes do not change after they are published.
+`tools/lsb-local/lsb-update.sh` merges LandSandBoat's `base` into `local`, or into a branch
+made from `local`. It does not rebase, so the commit ids of our changes do not change after
+they are published.
+
+## Branches and the live server
+
+- `local`: our changes on top of LandSandBoat. The live server's checkout runs this branch.
+  When the server is switched to a new image, `local` is fast-forwarded to the commit the
+  image was built from (`git merge --ff-only`); it is never reset or rebased.
+- `base`: a copy of LandSandBoat's `base` (`origin/base`). Our changes do not go on it.
+
+Nothing is pushed to LandSandBoat from the live checkout. In that checkout,
+`remote.origin.pushurl` is set to a value that cannot be pushed to, and branch `base` has no
+upstream. The update script never pushes; `local` is pushed to the fork by hand.
