@@ -10,7 +10,10 @@
 #   5. load that dump into a separate test project (tools/lsb-local/docker-compose.test.yml),
 #      run dbtool's update and migrations on the copy, and report what changed
 #   6. start the test server; with KULUU_BIN set, log the test character in through it
-#   7. remove the test project and print the commands that switch the live server
+#   7. list the commits with a Mogsafe-Captures: trailer that are not on fork/local yet, and
+#      warn for each authored more than 25 days ago (Mogsafe's terms: publish within 30 days
+#      of running on a server); the script never pushes
+#   8. remove the test project and print the commands that switch the live server
 #
 # Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-merge] [--image TAG] [--keep-test]
 #        tools/lsb-local/lsb-update.sh --backup-only
@@ -377,7 +380,40 @@ if [ -n "${KULUU_BIN:-}" ]; then
 fi
 
 # ---------------------------------------------------------------------------------------
-step "7. switch steps for the live server (not run)"
+step "7. Mogsafe captures not yet on the fork"
+# Changes made from Mogsafe data carry a "Mogsafe-Captures: <ids>" trailer; Mogsafe's terms
+# require them published within 30 days of running on any server. This step only reads and
+# warns: it fetches fork/local when it can and never pushes.
+MOGSAFE_WARN_DAYS=25
+FORK_REF=refs/remotes/fork/local
+if [ "$NO_FETCH" = 0 ] && git -C "$REPO" remote get-url fork > /dev/null 2>&1; then
+    git -C "$REPO" fetch --quiet fork local \
+        || echo "  could not fetch fork/local; using the state of the last fetch"
+fi
+# The image's commits and the branch's: an --image may be older than HEAD.
+UNPUBLISHED=(--not origin/base)
+if FORK_REV=$(git -C "$REPO" rev-parse -q --verify "$FORK_REF^{commit}"); then
+    echo "fork/local is $(git -C "$REPO" log -1 --format='%h %ci' "$FORK_REV")"
+    UNPUBLISHED+=("$FORK_REV")
+else
+    echo "fork state unknown: $FORK_REF does not exist; listing every commit with captures"
+fi
+NOW=$(date +%s)
+MOGSAFE=$(git -C "$REPO" log --format='%h%x09%at%x09%as%x09%(trailers:key=Mogsafe-Captures,valueonly,separator=%x2C )%x09%s' \
+    "$IMAGE_REV" HEAD "${UNPUBLISHED[@]}" | awk -F '\t' '$4 != ""')
+if [ -z "$MOGSAFE" ]; then
+    echo "  none"
+else
+    printf '%s\n' "$MOGSAFE" | awk -F '\t' -v now="$NOW" -v limit="$MOGSAFE_WARN_DAYS" '{
+        days = int((now - $2) / 86400)
+        print "  " $1 " " $3 " captures " $4 ": " $5
+        if (days > limit)
+            print "  WARNING: " $1 " was authored " days " days ago; publish it on the fork before the 30 days of Mogsafe'"'"'s terms run out"
+    }'
+fi
+
+# ---------------------------------------------------------------------------------------
+step "8. switch steps for the live server (not run)"
 if [ "$REPO" = "$LIVE_DIR" ]; then
     MOVE="  # the live directory is this checkout: nothing to move"
 else
