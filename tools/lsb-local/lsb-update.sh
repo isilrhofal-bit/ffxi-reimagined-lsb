@@ -3,31 +3,39 @@
 # touching the live services:
 #
 #   1. fetch origin and report what upstream changed since our base
-#   2. merge origin/base into the current branch (normally `local`), in this worktree; our
-#      commits keep their ids, so the image label below always names a commit that exists
+#   2. merge origin/base into the current branch, in this worktree: `local`, or a branch made
+#      from it while the live checkout has `local` checked out (git lets only one worktree
+#      hold a branch). Our commits keep their ids, so the image label below always names a
+#      commit that exists. Then list the Mogsafe-Captures: commits not yet on fork/local
+#      (as in step 7)
 #   3. build docker/ubuntu.Dockerfile as lsb-local:<short hash>
 #   4. mysqldump the live database to a dated file
 #   5. load that dump into a separate test project (tools/lsb-local/docker-compose.test.yml),
 #      run dbtool's update and migrations on the copy, and report what changed
 #   6. start the test server; with KULUU_BIN set, log the test character in through it
-#   7. list the commits with a Mogsafe-Captures: trailer that are not on fork/local yet, and
-#      warn for each authored more than 25 days ago (Mogsafe's terms: publish within 30 days
-#      of running on a server); the script never pushes
-#   8. remove the test project and print the commands that switch the live server
+#   7. list the commits with a Mogsafe-Captures: trailer that are not on fork/local yet, in
+#      the image, HEAD, the live checkout and the running map container's image, and warn
+#      for each authored more than 25 days ago (Mogsafe's terms: publish within 30 days of
+#      running on a server); the script never pushes
+#   8. remove the test project and print the commands that switch the live server: the live
+#      checkout runs branch `local` and is fast-forwarded to the image's commit
 #
-# Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-merge] [--image TAG] [--keep-test]
+# Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-merge] [--any-branch] [--image TAG]
+#            [--keep-test] [--accept-data-changes]
 #        tools/lsb-local/lsb-update.sh --backup-only
 #        tools/lsb-local/lsb-update.sh --record-state
 #
-#   --no-fetch     use origin/base as it is
+#   --no-fetch     use origin/base and fork/local as they are (fetch neither)
 #   --no-merge     build the current HEAD as it is (--no-rebase is the old name, still accepted)
+#   --any-branch   build a branch that does not contain `local` (step 2 refuses otherwise)
 #   --image TAG    skip the build and test an existing image
 #   --keep-test    leave the test project running (remove it later with the printed command)
-#   --accept-data-changes  go on to step 7 although the copy lost player rows or tables
+#   --accept-data-changes  go on to step 6 although the copy lost player rows or tables
 #   --backup-only  only write a dump of the live database (step 4) and print its path
-#   --record-state only write what the rollback goes back to (live HEAD, the map container's
-#                  image, tag and compose files) to a state file and print its path; fails
-#                  when a value cannot be read
+#   --record-state only write what the rollback goes back to (the live checkout's branch and
+#                  HEAD, the map container's image, tag and compose files) to a state file
+#                  and print its full path; fails when a value cannot be read. The Mogsafe
+#                  list of step 7 (live HEAD and running image) goes to stderr
 #
 # Environment (all optional):
 #   LSB_LIVE_DIR      live server directory (default: the main worktree of this repository)
@@ -49,11 +57,12 @@ set -euo pipefail
 die() { echo "lsb-update: $*" >&2; exit 1; }
 step() { printf '\n== %s\n' "$*"; }
 
-NO_FETCH=0 NO_MERGE=0 KEEP_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
+NO_FETCH=0 NO_MERGE=0 ANY_BRANCH=0 KEEP_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --no-fetch) NO_FETCH=1 ;;
         --no-merge|--no-rebase) NO_MERGE=1 ;;
+        --any-branch) ANY_BRANCH=1 ;;
         --keep-test) KEEP_TEST=1 ;;
         --accept-data-changes) ACCEPT_DATA=1 ;;
         --backup-only) BACKUP_ONLY=1 ;;
@@ -91,6 +100,8 @@ export MYSQL_PWD="$LSB_DB_PASSWORD" # read by mariadb clients; passed as `docker
 [ -f "$LIVE_DIR/docker-compose.yml" ] || die "no docker-compose.yml in $LIVE_DIR (set LSB_LIVE_DIR)"
 mkdir -p "$WORK" "$BACKUP_DIR"
 chmod 700 "$BACKUP_DIR"
+# Full paths: the dump and state file paths are printed for use from another shell.
+BACKUP_DIR=$(realpath "$BACKUP_DIR")
 
 live_db() {
     docker ps -q --filter "label=com.docker.compose.project=$LIVE_PROJECT" \
@@ -114,14 +125,84 @@ backup_live() {
     echo "backup: $BACKUP ($(du -h "$BACKUP" | cut -f1) gzip, $(zcat "$BACKUP" | wc -c) bytes SQL)"
 }
 
+live_map() {
+    docker ps -q --filter "label=com.docker.compose.project=$LIVE_PROJECT" \
+        --filter label=com.docker.compose.service=map
+}
+
+map_revision() { # container: the commit its image was built from (its label), or nothing
+    [ -n "$1" ] || return 0
+    docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$1" \
+        2> /dev/null || true
+}
+
+# Changes made from Mogsafe data carry a "Mogsafe-Captures: <ids>" trailer; Mogsafe's terms
+# require them published within 30 days of running on any server. These only read and warn:
+# they fetch fork/local when they can and never push.
+MOGSAFE_WARN_DAYS=25
+FORK_STATE="" # checked: fork/local fetched or found as it is; missing: the fork has no local
+fork_fetch() { # once per run
+    [ -z "$FORK_STATE" ] || return 0
+    FORK_STATE=checked
+    if [ "$NO_FETCH" = 1 ]; then
+        echo "fork/local not fetched (--no-fetch)"
+        return 0
+    fi
+    git -C "$REPO" remote get-url fork > /dev/null 2>&1 || { echo "no remote named fork"; return 0; }
+    local rc=0
+    GIT_TERMINAL_PROMPT=0 git -C "$REPO" ls-remote --exit-code fork refs/heads/local > /dev/null || rc=$?
+    case $rc in
+        0) GIT_TERMINAL_PROMPT=0 git -C "$REPO" fetch --quiet fork local \
+               || echo "could not fetch fork/local; using the state of the last fetch" ;;
+        2) FORK_STATE=missing
+           echo "the fork has no branch local yet" ;;
+        *) echo "could not reach the fork (git ls-remote exit $rc); using the state of the last fetch" ;;
+    esac
+}
+mogsafe_check() { # "name:commit"...: the commits that run or will run
+    local tip name rev list fork_rev
+    local tips=() not=(--not origin/base)
+    fork_fetch
+    for tip in "$@"; do
+        name=${tip%:*} rev=${tip##*:}
+        if [ -n "$rev" ] && git -C "$REPO" cat-file -e "$rev^{commit}" 2> /dev/null; then
+            echo "checked: $name $(git -C "$REPO" rev-parse --short=10 "$rev")"
+            tips+=("$rev")
+        else
+            echo "not checked: $name (${rev:-no commit}, not a commit of $REPO)"
+        fi
+    done
+    [ "${#tips[@]}" -gt 0 ] || { echo "  nothing to check"; return 0; }
+    if [ "$FORK_STATE" = missing ]; then
+        echo "nothing is on the fork; listing every commit with captures"
+    elif fork_rev=$(git -C "$REPO" rev-parse -q --verify "refs/remotes/fork/local^{commit}"); then
+        echo "fork/local is $(git -C "$REPO" log -1 --format='%h %ci' "$fork_rev")"
+        not+=("$fork_rev")
+    else
+        echo "fork state unknown: refs/remotes/fork/local does not exist; listing every commit with captures"
+    fi
+    list=$(git -C "$REPO" log --format='%h%x09%at%x09%as%x09%(trailers:key=Mogsafe-Captures,valueonly,separator=%x2C )%x09%s' \
+        "${tips[@]}" "${not[@]}" | awk -F '\t' '$4 != ""') || { echo "  could not list the commits"; return 0; }
+    if [ -z "$list" ]; then
+        echo "  none"
+        return 0
+    fi
+    printf '%s\n' "$list" | awk -F '\t' -v now="$(date +%s)" -v limit="$MOGSAFE_WARN_DAYS" '{
+        days = int((now - $2) / 86400)
+        print "  " $1 " " $3 " captures " $4 ": " $5
+        if (days > limit)
+            print "  WARNING: " $1 " was authored " days " days ago; publish it on the fork before the 30 days of Mogsafe'"'"'s terms run out"
+    }'
+}
+
 if [ "$RECORD_STATE" = 1 ]; then
     # Read from the running map container, not from this shell: the compose files are the
     # ones it was started with (compose's config_files label), so a live server already on
     # docker-compose.local.yml rolls back to that, with its own image.
-    MAP=$(docker ps -q --filter "label=com.docker.compose.project=$LIVE_PROJECT" \
-        --filter label=com.docker.compose.service=map)
+    MAP=$(live_map)
     [ -n "$MAP" ] || die "no running map container of $LIVE_PROJECT: nothing to roll back to"
     PREV_HEAD=$(git -C "$LIVE_DIR" rev-parse HEAD)
+    PREV_BRANCH=$(git -C "$LIVE_DIR" symbolic-ref -q --short HEAD || true) # empty: detached
     PREV_IMAGE=$(docker inspect --format '{{.Image}}' "$MAP")
     PREV_TAG=$(docker inspect --format '{{.Config.Image}}' "$MAP")
     FILES=$(docker inspect --format '{{ index .Config.Labels "com.docker.compose.project.config_files" }}' "$MAP")
@@ -135,8 +216,13 @@ if [ "$RECORD_STATE" = 1 ]; then
     PREV_LSB_IMAGE=""
     case ":$PREV_COMPOSE_FILE:" in *:docker-compose.local.yml:*) PREV_LSB_IMAGE=$PREV_TAG ;; esac
     STATE="$BACKUP_DIR/switch-$STAMP.env"
-    printf '%s\n' "PREV_HEAD=$PREV_HEAD" "PREV_IMAGE=$PREV_IMAGE" "PREV_TAG=$PREV_TAG" \
+    printf '%s\n' "PREV_BRANCH=$PREV_BRANCH" "PREV_HEAD=$PREV_HEAD" "PREV_IMAGE=$PREV_IMAGE" "PREV_TAG=$PREV_TAG" \
         "PREV_COMPOSE_FILE=$PREV_COMPOSE_FILE" "PREV_LSB_IMAGE=$PREV_LSB_IMAGE" > "$STATE"
+    # stdout is only the path (the switch steps capture it); the list goes to stderr.
+    {
+        echo "Mogsafe captures not yet on the fork:"
+        mogsafe_check "live checkout:$PREV_HEAD" "running map image:$(map_revision "$MAP")"
+    } >&2
     echo "$STATE"
     exit 0
 fi
@@ -189,6 +275,18 @@ git -C "$REPO" log --no-merges --format='  %h %s' "$OLD_BASE..$NEW_BASE" \
 step "2. merge origin/base into $BRANCH"
 # A merge, not a rebase: our commits keep their ids, so an image's revision label, the
 # live checkout's HEAD and the commits published on the fork stay valid after an update.
+# The live checkout runs branch local and the switch fast-forwards it to the image's commit,
+# so what is built must contain local: local itself, or (while the live checkout holds
+# local, and git lets only one worktree hold a branch) a branch made from it.
+if [ "$ANY_BRANCH" = 1 ]; then
+    echo "building $BRANCH (--any-branch); the switch refuses unless it contains local"
+elif ! git -C "$REPO" rev-parse -q --verify refs/heads/local > /dev/null; then
+    die "there is no branch local; build local or a branch made from it (or pass --any-branch)"
+elif [ "$BRANCH" != local ]; then
+    git -C "$REPO" merge-base --is-ancestor local HEAD \
+        || die "$BRANCH does not contain branch local; build local or a branch made from it (or pass --any-branch)"
+    echo "building $BRANCH, which contains local; the switch fast-forwards local to the image's commit"
+fi
 if [ "$NO_MERGE" = 1 ]; then
     echo "skipped (--no-merge)"
 elif [ "$OLD_BASE" = "$NEW_BASE" ]; then
@@ -211,6 +309,17 @@ fi
 OURS=$(git -C "$REPO" rev-list --no-merges --count "origin/base..HEAD")
 echo "our commits on top of upstream ($OURS, merges not listed):"
 git -C "$REPO" log --no-merges --format='  %h %s' origin/base..HEAD
+# The switch fast-forwards the live checkout to the image's commit: a commit made there and
+# missing from the build would be dropped, so refuse before building.
+LIVE_HEAD=$(git -C "$LIVE_DIR" rev-parse HEAD)
+live_in() { # commit, what it is
+    git -C "$REPO" merge-base --is-ancestor "$LIVE_HEAD" "$1" \
+        || die "the live checkout's HEAD $(git -C "$REPO" rev-parse --short=10 "$LIVE_HEAD") is not in $2; merge it in first"
+}
+[ -n "$IMAGE" ] || live_in HEAD "$BRANCH"
+echo "Mogsafe captures not yet on the fork:"
+mogsafe_check "HEAD of $BRANCH:$(git -C "$REPO" rev-parse HEAD)" "live checkout:$LIVE_HEAD" \
+    "running map image:$(map_revision "$(live_map)")"
 
 # ---------------------------------------------------------------------------------------
 step "3. image"
@@ -261,6 +370,7 @@ git -C "$REPO" cat-file -e "${IMAGE_REV:-none}^{commit}" 2> /dev/null \
     || die "$IMAGE has no org.opencontainers.image.revision label naming a commit of $REPO"
 IMAGE_REV_SHORT=$(git -C "$REPO" rev-parse --short=10 "$IMAGE_REV")
 echo "image revision $IMAGE_REV_SHORT $(git -C "$REPO" log -1 --format=%s "$IMAGE_REV")"
+live_in "$IMAGE_REV" "$IMAGE"
 IMAGE_SAFE=$(printf '%s' "$IMAGE" | tr -c 'A-Za-z0-9._-' '_')
 
 # ---------------------------------------------------------------------------------------
@@ -381,43 +491,38 @@ fi
 
 # ---------------------------------------------------------------------------------------
 step "7. Mogsafe captures not yet on the fork"
-# Changes made from Mogsafe data carry a "Mogsafe-Captures: <ids>" trailer; Mogsafe's terms
-# require them published within 30 days of running on any server. This step only reads and
-# warns: it fetches fork/local when it can and never pushes.
-MOGSAFE_WARN_DAYS=25
-FORK_REF=refs/remotes/fork/local
-if [ "$NO_FETCH" = 0 ] && git -C "$REPO" remote get-url fork > /dev/null 2>&1; then
-    git -C "$REPO" fetch --quiet fork local \
-        || echo "  could not fetch fork/local; using the state of the last fetch"
-fi
-# The image's commits and the branch's: an --image may be older than HEAD.
-UNPUBLISHED=(--not origin/base)
-if FORK_REV=$(git -C "$REPO" rev-parse -q --verify "$FORK_REF^{commit}"); then
-    echo "fork/local is $(git -C "$REPO" log -1 --format='%h %ci' "$FORK_REV")"
-    UNPUBLISHED+=("$FORK_REV")
-else
-    echo "fork state unknown: $FORK_REF does not exist; listing every commit with captures"
-fi
-NOW=$(date +%s)
-MOGSAFE=$(git -C "$REPO" log --format='%h%x09%at%x09%as%x09%(trailers:key=Mogsafe-Captures,valueonly,separator=%x2C )%x09%s' \
-    "$IMAGE_REV" HEAD "${UNPUBLISHED[@]}" | awk -F '\t' '$4 != ""')
-if [ -z "$MOGSAFE" ]; then
-    echo "  none"
-else
-    printf '%s\n' "$MOGSAFE" | awk -F '\t' -v now="$NOW" -v limit="$MOGSAFE_WARN_DAYS" '{
-        days = int((now - $2) / 86400)
-        print "  " $1 " " $3 " captures " $4 ": " $5
-        if (days > limit)
-            print "  WARNING: " $1 " was authored " days " days ago; publish it on the fork before the 30 days of Mogsafe'"'"'s terms run out"
-    }'
-fi
+# The image's commits as well as HEAD's: an --image may be older or newer than HEAD.
+mogsafe_check "image $IMAGE:$IMAGE_REV" "HEAD of $BRANCH:$(git -C "$REPO" rev-parse HEAD)" \
+    "live checkout:$LIVE_HEAD" "running map image:$(map_revision "$(live_map)")"
 
 # ---------------------------------------------------------------------------------------
 step "8. switch steps for the live server (not run)"
+LIVE_BRANCH=$(git -C "$LIVE_DIR" symbolic-ref -q --short HEAD || true)
 if [ "$REPO" = "$LIVE_DIR" ]; then
     MOVE="  # the live directory is this checkout: nothing to move"
 else
-    MOVE="  git switch base && git reset --keep $IMAGE_REV_SHORT     # the tree the image was built from"
+    # Only forward: git refuses when local holds a commit the image lacks.
+    MOVE="  git merge-base --is-ancestor HEAD local && git switch local && git merge --ff-only $IMAGE_REV_SHORT"
+fi
+if [ "$LIVE_BRANCH" != local ] && [ "$REPO" != "$LIVE_DIR" ]; then
+    cat <<EOF
+One-time migration: the live checkout is on ${LIVE_BRANCH:-a detached HEAD}, not on local. From now on
+it runs branch local (the published one) and base only mirrors origin/base. The switch steps
+below move it: the first command of the git line checks that local contains the live HEAD.
+EOF
+    if [ "$BRANCH" = local ]; then
+        cat <<EOF
+This worktree has local checked out, and git lets only one worktree hold a branch. Before
+the switch, free it (no file changes):
+  git -C $REPO switch --detach
+and build later updates from a branch made from local, for example:  git switch -c local-update local
+EOF
+    fi
+    cat <<EOF
+After the switch, base holds our commits; they are all on local. To make base a mirror again:
+  cd $LIVE_DIR && git merge-base --is-ancestor base local && git branch -f base origin/base
+
+EOF
 fi
 cat <<EOF
 Image $IMAGE, built from $IMAGE_REV_SHORT.
@@ -426,7 +531,8 @@ Check first that nobody is playing:  ps -eo pid,comm | grep -E 'UnrealEditor|kul
   cd $LIVE_DIR
   export LSB_DB_PASSWORD=\$(grep '^LSB_DB_PASSWORD=' ~/.config/secrets/environment.env | cut -d= -f2-)
   # Before anything changes: what the rollback goes back to. Stop here if this fails.
-  SWITCH_STATE=\$($HERE/lsb-update.sh --record-state) && cat "\$SWITCH_STATE"
+  # Note the full path it prints; a new shell has no \$SWITCH_STATE.
+  SWITCH_STATE=\$($HERE/lsb-update.sh --record-state) && echo "state file: \$SWITCH_STATE" && cat "\$SWITCH_STATE"
 $MOVE
   export LSB_IMAGE=$IMAGE
   export COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
@@ -438,11 +544,14 @@ $MOVE
 
 Rollback, in this order (the migrations can drop tables the old image reads, and the old
 docker-compose.yml mounts this tree's scripts/globals/moghouse.lua into the old image):
+  SWITCH_STATE=<the state file's full path, printed by --record-state>
   cd $LIVE_DIR && . "\$SWITCH_STATE"
   docker compose stop map world search connect
   export MYSQL_PWD=\$LSB_DB_PASSWORD
   zcat <the dump from --backup-only> | docker exec -i -e MYSQL_PWD \$(docker compose ps -q database) mariadb -uxiadmin
-  git reset --keep "\$PREV_HEAD"                          # the old tree, its moghouse.lua included
+  # The old branch at its old commit, and so the old tree, its moghouse.lua included. When
+  # PREV_BRANCH is local, this moves local back; the image's commits stay on the update branch.
+  if [ -n "\$PREV_BRANCH" ]; then git switch "\$PREV_BRANCH" && git reset --keep "\$PREV_HEAD"; else git switch --detach "\$PREV_HEAD"; fi
   export COMPOSE_FILE="\$PREV_COMPOSE_FILE" LSB_IMAGE="\$PREV_LSB_IMAGE"   # the files and image it ran with
   [ -n "\$LSB_IMAGE" ] || unset LSB_IMAGE
   [ "\$(docker image inspect --format '{{.Id}}' "\$PREV_TAG" 2>/dev/null)" = "\$PREV_IMAGE" ] || docker tag "\$PREV_IMAGE" "\$PREV_TAG"
