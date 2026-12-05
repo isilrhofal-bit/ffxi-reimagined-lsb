@@ -3,7 +3,8 @@
 # touching the live services:
 #
 #   1. fetch origin and report what upstream changed since our base
-#   2. rebase our commits (origin/base..HEAD) onto origin/base
+#   2. merge origin/base into the current branch (normally `local`), in this worktree; our
+#      commits keep their ids, so the image label below always names a commit that exists
 #   3. build docker/ubuntu.Dockerfile as lsb-local:<short hash>
 #   4. mysqldump the live database to a dated file
 #   5. load that dump into a separate test project (tools/lsb-local/docker-compose.test.yml),
@@ -11,12 +12,12 @@
 #   6. start the test server; with KULUU_BIN set, log the test character in through it
 #   7. remove the test project and print the commands that switch the live server
 #
-# Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-rebase] [--image TAG] [--keep-test]
+# Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-merge] [--image TAG] [--keep-test]
 #        tools/lsb-local/lsb-update.sh --backup-only
 #        tools/lsb-local/lsb-update.sh --record-state
 #
 #   --no-fetch     use origin/base as it is
-#   --no-rebase    build the current HEAD as it is
+#   --no-merge     build the current HEAD as it is (--no-rebase is the old name, still accepted)
 #   --image TAG    skip the build and test an existing image
 #   --keep-test    leave the test project running (remove it later with the printed command)
 #   --accept-data-changes  go on to step 7 although the copy lost player rows or tables
@@ -45,11 +46,11 @@ set -euo pipefail
 die() { echo "lsb-update: $*" >&2; exit 1; }
 step() { printf '\n== %s\n' "$*"; }
 
-NO_FETCH=0 NO_REBASE=0 KEEP_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
+NO_FETCH=0 NO_MERGE=0 KEEP_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --no-fetch) NO_FETCH=1 ;;
-        --no-rebase) NO_REBASE=1 ;;
+        --no-merge|--no-rebase) NO_MERGE=1 ;;
         --keep-test) KEEP_TEST=1 ;;
         --accept-data-changes) ACCEPT_DATA=1 ;;
         --backup-only) BACKUP_ONLY=1 ;;
@@ -182,25 +183,31 @@ git -C "$REPO" log --no-merges --format='  %h %s' "$OLD_BASE..$NEW_BASE" \
     | grep -iE 'key|blowfish|login|lobby|tls|xiloader|version|handshake|cipher|0x00a' || true
 
 # ---------------------------------------------------------------------------------------
-step "2. rebase $BRANCH"
-OURS=$(git -C "$REPO" rev-list --count "origin/base..HEAD")
-if [ "$NO_REBASE" = 1 ]; then
-    echo "skipped (--no-rebase)"
+step "2. merge origin/base into $BRANCH"
+# A merge, not a rebase: our commits keep their ids, so an image's revision label, the
+# live checkout's HEAD and the commits published on the fork stay valid after an update.
+if [ "$NO_MERGE" = 1 ]; then
+    echo "skipped (--no-merge)"
 elif [ "$OLD_BASE" = "$NEW_BASE" ]; then
-    echo "already on origin/base"
+    echo "already contains origin/base; nothing to merge"
 elif [ "$REPO" = "$LIVE_DIR" ]; then
     # The live services bind-mount files of this checkout (settings/map.lua and, in
-    # docker-compose.yml, scripts/globals/moghouse.lua); a rebase here changes them under
+    # docker-compose.yml, scripts/globals/moghouse.lua); a merge here changes them under
     # the running server.
-    die "refusing to rebase the live checkout $LIVE_DIR; run this from a separate worktree"
+    die "refusing to merge in the live checkout $LIVE_DIR; run this from a separate worktree"
 else
-    git -C "$REPO" rebase origin/base || {
-        git -C "$REPO" rebase --abort
-        die "rebase onto origin/base conflicts; $BRANCH is unchanged. Resolve by hand."
+    git -C "$REPO" merge --no-edit -m "Merge upstream origin/base $(git -C "$REPO" rev-parse --short=10 "$NEW_BASE") into $BRANCH" \
+        origin/base || {
+        # No MERGE_HEAD: git refused before merging (its message is above), nothing to undo.
+        if git -C "$REPO" rev-parse -q --verify MERGE_HEAD > /dev/null; then
+            git -C "$REPO" merge --abort
+        fi
+        die "merging origin/base failed (a conflict, or git's message above); $BRANCH is unchanged. Resolve by hand."
     }
 fi
-echo "our commits on top of upstream ($OURS):"
-git -C "$REPO" log --format='  %h %s' origin/base..HEAD
+OURS=$(git -C "$REPO" rev-list --no-merges --count "origin/base..HEAD")
+echo "our commits on top of upstream ($OURS, merges not listed):"
+git -C "$REPO" log --no-merges --format='  %h %s' origin/base..HEAD
 
 # ---------------------------------------------------------------------------------------
 step "3. image"
