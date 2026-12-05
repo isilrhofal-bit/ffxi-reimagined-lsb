@@ -9,6 +9,11 @@
 #   COMPOSE_FILE=docker-compose.yml:docker-compose.local.yml
 # A command given only docker-compose.yml recreates the services from the upstream image.
 
+# The compose project name, pinned: without it compose takes the folder's name, and the checkout's
+# move to repos/ffxi-reimagined-lsb (2026-12) would have given the containers and the database volume
+# (ffxiprivate-landboat-server_lsb_db) other names, that is, an empty database.
+name: ffxiprivate-landboat-server
+
 x-local: &local
   image: ${LSB_IMAGE:?set LSB_IMAGE to the lsb-local tag printed by tools/lsb-local/lsb-update.sh}
   pull_policy: never
