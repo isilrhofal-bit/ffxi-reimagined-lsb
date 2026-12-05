@@ -1,5 +1,7 @@
 # Instructions for AI coding agents
 
+In this fork, the `Co-Authored-By` rule below applies to pull requests offered to LandSandBoat; this fork's own commits carry AI co-author trailers on purpose, see [FORK.md](FORK.md).
+
 Read [`docs/ai_agents/README.md`](docs/ai_agents/README.md) before you change anything. It states
 what this project expects from AI-assisted work.
 
