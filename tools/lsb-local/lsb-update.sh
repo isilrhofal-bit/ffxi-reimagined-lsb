@@ -39,8 +39,10 @@
 #
 # Environment (all optional):
 #   LSB_LIVE_DIR      live server directory (default: the main worktree of this repository)
-#   LSB_BACKUP_DIR    where dumps go (default: ~/Code/ThirdParty/Games/FFXI-REA/backups/lsb-db)
-#   LSB_WORK_DIR      build context and logs (default: <repo>/../lsb-update-work)
+#   LSB_BACKUP_DIR    where dumps go (default: ~/Code/ffxi-reimagined/backups/lsb-db)
+#   LSB_WORK_DIR      build context and logs (default: ~/Code/ffxi-reimagined/scratch/lsb-update)
+#   LSB_LIVE_PROJECT  Docker Compose project of the live server (default: `name:` in the live
+#                     docker-compose.local.yml, else the live directory's name)
 #   LSB_BUILD_MEMORY  memory limit of the build container (default: 10g)
 #   LSB_BUILD_CPUS    CPUs of the build container, as a cpuset (default: 0-3; also sets -j)
 #   KULUU_BIN         a kuluu binary; when set, step 6 logs the test character in
@@ -77,9 +79,12 @@ done
 REPO=$(git rev-parse --show-toplevel)
 HERE="$REPO/tools/lsb-local"
 LIVE_DIR=${LSB_LIVE_DIR:-$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")}
-LIVE_PROJECT=$(basename "$LIVE_DIR")
-BACKUP_DIR=${LSB_BACKUP_DIR:-$HOME/Code/ThirdParty/Games/FFXI-REA/backups/lsb-db}
-WORK=${LSB_WORK_DIR:-$(dirname "$REPO")/lsb-update-work}
+# The compose project name is pinned in docker-compose.local.yml (`name:`), so the containers and the
+# database volume keep their names when the checkout moves; the folder name is only the fallback.
+LIVE_PROJECT=${LSB_LIVE_PROJECT:-$(sed -n 's/^name:[[:space:]]*//p' "$LIVE_DIR/docker-compose.local.yml" 2>/dev/null | head -n 1)}
+LIVE_PROJECT=${LIVE_PROJECT:-$(basename "$LIVE_DIR")}
+BACKUP_DIR=${LSB_BACKUP_DIR:-$HOME/Code/ffxi-reimagined/backups/lsb-db}
+WORK=${LSB_WORK_DIR:-$HOME/Code/ffxi-reimagined/scratch/lsb-update}
 BUILD_MEMORY=${LSB_BUILD_MEMORY:-10g}
 BUILD_CPUS=${LSB_BUILD_CPUS:-0-3}
 SECRETS=$HOME/.config/secrets/environment.env
