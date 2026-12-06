@@ -931,6 +931,8 @@ local function insertNpc(zone, entry)
         releaseIdOnDisappear = true,
     })
 
+    -- Decorations never move: sent at any distance (see starlight_celebration.lua).
+    npc:setNpcAlwaysRelevant(true)
     table.insert(xi.events.eggHunt.entities, npc:getID())
 end
 

@@ -268,6 +268,9 @@ xi.events.starlightCelebration.generateEntities = function()
                 })
 
                 if npc then
+                    -- Decorations never move: sent at any distance, so every tree of the zone is drawn,
+                    -- as the Port Bastok drawbridges and the ships are (setAlwaysRelevant).
+                    npc:setNpcAlwaysRelevant(true)
                     table.insert(xi.events.starlightCelebration.entities, npc:getID())
                 end
             end
