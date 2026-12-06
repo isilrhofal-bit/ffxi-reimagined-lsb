@@ -829,6 +829,11 @@ void CZoneEntities::onEntityDespawned(CBaseEntity* PEntity)
     if (PEntity != nullptr)
     {
         spatialGrid_.remove(PEntity);
+
+        // alwaysRelevantNpcs_ is otherwise only refreshed by the next rebuildSpatialGrid(). An entity
+        // deleted at the end of ZoneServer would stay in it until then, and SpawnNPCs (run from c2s
+        // 0x015/0x01A between ticks) would read the deleted entity.
+        std::erase(alwaysRelevantNpcs_, PEntity);
     }
 }
 
@@ -1477,11 +1482,31 @@ void CZoneEntities::UpdateEntityPacket(CBaseEntity* PEntity, ENTITYUPDATE type, 
         }
     }
 
-    if (PEntity->objtype == TYPE_NPC)
+    if (!alwaysInclude && PEntity->objtype == TYPE_NPC && static_cast<CNpcEntity*>(PEntity)->alwaysRelevant())
     {
-        if (static_cast<CNpcEntity*>(PEntity)->alwaysRelevant())
+        // A ship is spawned by SpawnTransport and is never in a SpawnNPCList, so it goes to everyone.
+        if (PEntity->look.size == MODEL_SHIP)
         {
             alwaysInclude = true;
+        }
+        else
+        {
+            // Any other always-relevant NPC (drawbridge, elevator, event decoration) is spawned by
+            // SpawnNPCs at any distance and kept in SpawnNPCList, so the grid query below can't
+            // reach all its recipients. Send it to the players that have it spawned. A spawn or
+            // despawn also goes to the other players in the zone, except those in a Mog House, where
+            // SpawnNPCs spawns no NPC.
+            FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PCurrentChar, m_charList)
+            {
+                const bool spawned   = charutils::hasEntitySpawned(PCurrentChar, PEntity);
+                const bool spawnSync = (type == ENTITY_SPAWN || type == ENTITY_DESPAWN) && !PCurrentChar->inMogHouse();
+                if (spawned || spawnSync)
+                {
+                    PCurrentChar->updateEntityPacket(PEntity, type, updatemask);
+                }
+            }
+
+            return;
         }
     }
 
@@ -1826,11 +1851,13 @@ auto CZoneEntities::npcTick(CNpcEntity* PNpc, timer::time_point tick) -> Task<vo
     // This is only valid for dynamic entities
     if (PNpc->status == xi::Status::Disappear && PNpc->m_bReleaseTargIDOnDisappear)
     {
+        // CNpcEntity::PostTick sends nothing for a Disappear NPC, so this is the only despawn the
+        // client gets. Without it the client keeps drawing an entity the server has deleted.
         FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PChar, m_charList)
         {
-            if (PChar->SpawnNPCList.contains(PNpc->id))
+            if (PChar->SpawnNPCList.erase(PNpc->id) > 0)
             {
-                PChar->SpawnNPCList.erase(PNpc->id);
+                PChar->updateEntityPacket(PNpc, ENTITY_DESPAWN, UPDATE_NONE);
             }
         }
 

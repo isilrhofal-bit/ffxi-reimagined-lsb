@@ -910,7 +910,7 @@ end
 -- Show/hide Moogles and decorations
 -----------------------------------
 
-local function insertNpc(zone, entry)
+local function insertNpc(zone, entry, alwaysRelevant)
     local rot  = entry[1]
     local x    = entry[2]
     local y    = entry[3]
@@ -931,8 +931,13 @@ local function insertNpc(zone, entry)
         releaseIdOnDisappear = true,
     })
 
+    if not npc then
+        return
+    end
+
     -- Decorations never move: sent at any distance (see starlight_celebration.lua).
-    npc:setNpcAlwaysRelevant(true)
+    -- Helpers are people and stay within the normal range.
+    npc:setNpcAlwaysRelevant(alwaysRelevant)
     table.insert(xi.events.eggHunt.entities, npc:getID())
 end
 
@@ -952,6 +957,10 @@ local function insertMoogle(zone, pos)
         releaseIdOnDisappear = true,
     })
 
+    if not npc then
+        return
+    end
+
     table.insert(xi.events.eggHunt.entities, npc:getID())
 end
 
@@ -962,13 +971,13 @@ xi.events.eggHunt.generateEntities = function()
             insertMoogle(zone, data.moogle)
 
             for _, entry in pairs(data.decorations) do
-                insertNpc(zone, entry)
+                insertNpc(zone, entry, true)
             end
 
             -- Helpers wearing the Rabbit Cap
             if settings.ERA_2015 then
                 for _, entry in pairs(data.helpers) do
-                    insertNpc(zone, entry)
+                    insertNpc(zone, entry, false)
                 end
             end
         end
@@ -986,7 +995,9 @@ xi.events.eggHunt.showEntities = function(enabled)
             if enabled then
                 entity:setStatus(xi.status.NORMAL)
             else
-                entity:setStatus(xi.status.INVISIBLE)
+                -- DISAPPEAR on a releaseIdOnDisappear entity despawns it for every client, deletes it
+                -- and frees its target index. The next start inserts a new set.
+                entity:setStatus(xi.status.DISAPPEAR)
             end
         end
     end

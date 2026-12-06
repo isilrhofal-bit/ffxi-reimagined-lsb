@@ -289,10 +289,9 @@ xi.events.starlightCelebration.showEntities = function(enabled)
             if enabled then
                 entity:setStatus(xi.status.NORMAL)
             else
-                -- TODO: Why doesn't DISAPPEAR work here?
-                -- entity:setStatus(xi.status.DISAPPEAR)
-
-                entity:setStatus(xi.status.INVISIBLE)
+                -- DISAPPEAR on a releaseIdOnDisappear entity despawns it for every client, deletes it
+                -- and frees its target index. The next start inserts a new set.
+                entity:setStatus(xi.status.DISAPPEAR)
             end
         end
     end
