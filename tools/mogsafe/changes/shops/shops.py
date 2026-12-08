@@ -461,9 +461,8 @@ NPC_ENUM = [
 ]
 
 NPC_TEMPLATE = """-----------------------------------
--- Area: Eastern Adoulin
+-- Area: Eastern Adoulin (257)
 --  NPC: {name}
--- Type: Shop NPC
 -- !pos {pos} 257
 -----------------------------------
 ---@type TNpcEntity

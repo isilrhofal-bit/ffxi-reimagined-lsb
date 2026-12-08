@@ -164,12 +164,30 @@ def check_enum():
     sql = (REPO / "sql/item_basic.sql").read_text()
     enum = ev.item_enum()
     before = len(failures)
-    for name, item in shops.ENUM_FIXES:
+    for name, item in shops.ENUM_FIXES + shops.NPC_ENUM:
         long_name = re.search(rf"VALUES \({item},\d+,'([a-z0-9_]+)'", sql).group(1)
         if enum.get(name) != item or long_name.upper() != name:
             fail(f"enum {name} = {enum.get(name)}, item_basic {item} is {long_name}")
     if len(failures) == before:
-        print(f"ok   enum: {len(shops.ENUM_FIXES)} entries match sql/item_basic.sql")
+        print(f"ok   enum: {len(shops.ENUM_FIXES) + len(shops.NPC_ENUM)} entries match sql/item_basic.sql")
+
+
+def check_new_shops():
+    """Each new shop's script lists exactly the items, at exactly the prices, of its openings."""
+    for spec in shops.NEW_SHOPS:
+        ops, prices = shops.new_shop_evidence(spec)
+        path = REPO / spec["script"]
+        if not path.exists():
+            fail(f"{spec['name']}: no script")
+            continue
+        have = [(item, price) for _, item, price, _ in ev.stock_rows(path)]
+        want = [(ev.item_enum()[n], prices[ev.item_enum()[n]]) for n in spec["items"]]
+        if have != want:
+            fail(f"{spec['name']}: stock {have}, retail {want}")
+        elif "xi.shop.general(player, stock)" not in path.read_text():
+            fail(f"{spec['name']}: no shop call")
+        else:
+            print(f"ok   {spec['name']}: {len(have)} items as in {len(ops)} openings")
 
 
 def main():
@@ -180,6 +198,7 @@ def main():
     check_chomo_ranks()
     check_shinogi()
     check_enum()
+    check_new_shops()
     if failures:
         print(f"{len(failures)} failures")
         return 1
