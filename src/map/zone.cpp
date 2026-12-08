@@ -382,7 +382,13 @@ void CZone::LoadZoneLines(const std::optional<xi::data::ZoneSettings>& settings)
  *                                                                        *
  *              0        00000       00000        00000                   *
  *              ^        ^^^^^       ^^^^^        ^^^^^                   *
- *          padding      normal      common       rare                    *
+ *          all None     normal      common       rare                    *
+ *                                                                        *
+ *  A value of 0 keeps the day before's weathers. The top bit marks a     *
+ *  day whose three weathers are all None, which would otherwise be 0.    *
+ *                                                                        *
+ *  zone_weather_fog holds the zone's fog level per Vana'diel hour, one   *
+ *  hex digit each (see WeatherContainer::select).                        *
  *                                                                        *
  *************************************************************************/
 
@@ -403,12 +409,46 @@ void CZone::LoadZoneWeather()
         {
             if (weatherBlob[i])
             {
-                const auto w_normal = static_cast<xi::Weather>(weatherBlob[i] >> 10);
+                const auto w_normal = static_cast<xi::Weather>((weatherBlob[i] >> 10) & 0x1F);
                 const auto w_common = static_cast<xi::Weather>((weatherBlob[i] >> 5) & 0x1F);
                 const auto w_rare   = static_cast<xi::Weather>(weatherBlob[i] & 0x1F);
                 weather_.addEntry(i, ZoneWeather(w_normal, w_common, w_rare));
             }
         }
+    }
+
+    const auto fogRset = db::preparedStmt("SELECT hours "
+                                          "FROM zone_weather_fog "
+                                          "WHERE zone = ? LIMIT 1",
+                                          m_zoneID);
+    FOR_DB_SINGLE_RESULT(fogRset)
+    {
+        const auto hours = fogRset->get<std::string>("hours");
+        if (hours.size() != 24)
+        {
+            ShowWarningFmt("zone_weather_fog: zone {} has {} hours, not 24.", m_zoneID, hours.size());
+            return;
+        }
+
+        std::array<uint8, 24> levels{};
+        for (std::size_t hour = 0; hour < levels.size(); hour++)
+        {
+            const char digit = hours[hour];
+            if (digit >= '0' && digit <= '9')
+            {
+                levels[hour] = static_cast<uint8>(digit - '0');
+            }
+            else if (digit >= 'a' && digit <= 'f')
+            {
+                levels[hour] = static_cast<uint8>(digit - 'a' + 10);
+            }
+            else
+            {
+                ShowWarningFmt("zone_weather_fog: zone {} has '{}' at hour {}.", m_zoneID, digit, hour);
+                return;
+            }
+        }
+        weather_.setFogLevels(levels);
     }
 }
 
@@ -787,55 +827,29 @@ void CZone::UpdateWeather()
 {
     TracyZoneScoped;
 
-    vanadiel_time::time_point CurrentVanaDate   = vanadiel_time::now(); // Current Vanadiel time
-    vanadiel_time::time_point nextVanaMidnight  = vanadiel_time::get_next_midnight(CurrentVanaDate);
-    vanadiel_time::time_point StartFogVanaDate  = nextVanaMidnight - xi::vanadiel_clock::days(1) + xi::vanadiel_clock::hours(2); // Vanadiel timestamp of 2 AM in minutes
-    vanadiel_time::time_point EndFogVanaDate    = StartFogVanaDate + xi::vanadiel_clock::hours(5);                               // Vanadiel timestamp of 7 AM in minutes
-    vanadiel_time::duration   WeatherNextUpdate = 0s;
-    uint32                    WeatherDay        = 0;
-    uint8                     WeatherChance     = 0;
+    const vanadiel_time::time_point CurrentVanaDate = vanadiel_time::now(); // Current Vanadiel time
 
     // Random time between 3 minutes and 30 minutes for the next weather change
-    WeatherNextUpdate = std::chrono::seconds(xirand::GetRandomNumber(180, 1801));
-
-    // Calculate what day we are on since the start of vanadiel time
-    WeatherDay = vanadiel_time::count_days(CurrentVanaDate.time_since_epoch());
+    vanadiel_time::duration WeatherNextUpdate = std::chrono::seconds(xirand::GetRandomNumber(180, 1801));
 
     // The weather starts over again every 2160 days
-    WeatherDay = WeatherDay % WeatherCycle;
+    const auto WeatherDay = static_cast<uint16>(vanadiel_time::count_days(CurrentVanaDate.time_since_epoch()) % WeatherCycle);
+    const auto hour       = static_cast<uint8>(vanadiel_time::get_hour(CurrentVanaDate));
 
-    // Get a random number to determine which weather effect we will use
-    WeatherChance = xirand::GetRandomNumber(100);
+    const auto selectedWeather = weather_.select(WeatherDay, hour, [](const uint32 max)
+                                                 {
+                                                     return xirand::GetRandomNumber(max);
+                                                 });
 
-    const ZoneWeather weatherType = weather_.entryForDay(static_cast<uint16>(WeatherDay));
-
-    auto selectedWeather = xi::Weather::None;
-
-    // 15% chance for rare weather, 35% chance for common weather, 50% chance for normal weather
-    // * Percentages were generated from a 6 hour sample and rounded down to closest multiple of 5*
-    if (WeatherChance < 15) // 15% chance to have the weather_rare
+    // Fog lasts until the zone's next hour without fog at the latest (WeatherContainer::fogHoursLeft).
+    if (selectedWeather == xi::Weather::Fog)
     {
-        selectedWeather = weatherType.rare;
-    }
-    else if (WeatherChance < 50) // 35% chance to have weather_common
-    {
-        selectedWeather = weatherType.common;
-    }
-    else
-    {
-        selectedWeather = weatherType.normal;
-    }
-
-    // This check is incorrect, fog is not simply a time of day, though it may consistently happen in SOME zones
-    // (Al'Taieu likely has it every morning, while Atohwa Chasm can have it at random any time of day)
-    if ((CurrentVanaDate >= StartFogVanaDate) &&
-        (CurrentVanaDate < EndFogVanaDate) &&
-        (selectedWeather < xi::Weather::HotSpell) &&
-        !((GetTypeMask() & xi::ZoneType::City) != xi::ZoneType::Unknown))
-    {
-        selectedWeather = xi::Weather::Fog;
-        // Force the weather to change by 7 am
-        WeatherNextUpdate = EndFogVanaDate - CurrentVanaDate;
+        if (const uint8 hoursLeft = weather_.fogHoursLeft(hour); hoursLeft > 0)
+        {
+            const auto hourStart = std::chrono::floor<xi::vanadiel_clock::hours>(CurrentVanaDate);
+            const auto fogEnd    = hourStart + xi::vanadiel_clock::hours(hoursLeft);
+            WeatherNextUpdate    = std::min<vanadiel_time::duration>(WeatherNextUpdate, fogEnd - CurrentVanaDate);
+        }
     }
 
     SetWeather(selectedWeather);

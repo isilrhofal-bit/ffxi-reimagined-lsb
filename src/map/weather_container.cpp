@@ -62,3 +62,92 @@ auto WeatherContainer::entryForDay(uint16 day) const -> ZoneWeather
     }
     return entry;
 }
+
+void WeatherContainer::setFogLevels(const std::array<uint8, 24>& levels)
+{
+    fogLevels_ = levels;
+}
+
+auto WeatherContainer::fogLevel(const uint8 hour) const -> uint8
+{
+    return fogLevels_[hour % 24];
+}
+
+auto WeatherContainer::fogHoursLeft(const uint8 hour) const -> uint8
+{
+    for (uint8 ahead = 1; ahead <= 24; ahead++)
+    {
+        if (fogLevels_[(hour + ahead) % 24] == 0)
+        {
+            return ahead;
+        }
+    }
+
+    return 0;
+}
+
+auto WeatherContainer::select(const uint16 day, const uint8 hour, const std::function<uint32(uint32)>& random) const -> xi::Weather
+{
+    const ZoneWeather entry = entryForDay(day);
+
+    // 15% chance for rare weather, 35% chance for common weather, 50% chance for normal weather
+    // * Percentages were generated from a 6 hour sample and rounded down to closest multiple of 5*
+    const uint32      slotRoll = random(100);
+    const xi::Weather picked   = [&]
+    {
+        if (slotRoll < 15)
+        {
+            return entry.rare;
+        }
+
+        if (slotRoll < 50)
+        {
+            return entry.common;
+        }
+
+        return entry.normal;
+    }();
+
+    if (picked != xi::Weather::Fog || random(FogLevelMax) < fogLevel(hour))
+    {
+        return picked;
+    }
+
+    const std::array<std::pair<xi::Weather, uint32>, 3> slots{ {
+        { entry.normal, 50 },
+        { entry.common, 35 },
+        { entry.rare, 15 },
+    } };
+
+    uint32 total = 0;
+    for (const auto& [weather, weight] : slots)
+    {
+        if (weather != xi::Weather::Fog)
+        {
+            total += weight;
+        }
+    }
+
+    if (total == 0)
+    {
+        return xi::Weather::None;
+    }
+
+    uint32 reroll = random(total);
+    for (const auto& [weather, weight] : slots)
+    {
+        if (weather == xi::Weather::Fog)
+        {
+            continue;
+        }
+
+        if (reroll < weight)
+        {
+            return weather;
+        }
+
+        reroll -= weight;
+    }
+
+    return xi::Weather::None;
+}

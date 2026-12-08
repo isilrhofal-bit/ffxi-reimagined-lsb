@@ -23,6 +23,8 @@
 
 #include <common/cbasetypes.h>
 
+#include <array>
+#include <functional>
 #include <map>
 
 #include "data/enums/weather.h"
@@ -62,8 +64,32 @@ public:
     // entry (which reads as xi::Weather::None) when no entry covers the day.
     auto entryForDay(uint16 day) const -> ZoneWeather;
 
+    // Fog levels per Vana'diel hour, 0 to FogLevelMax (sql/zone_weather_fog.sql). A roll that
+    // picks fog keeps it with chance level / FogLevelMax. Without a call, every hour is FogLevelMax.
+    static constexpr uint8 FogLevelMax = 15;
+
+    void setFogLevels(const std::array<uint8, 24>& levels);
+    auto fogLevel(uint8 hour) const -> uint8;
+
+    // Vana'diel hours from the start of the given hour until the next hour with fog level 0
+    // begins, which is when fog that was kept must end. 0 when no hour has level 0.
+    auto fogHoursLeft(uint8 hour) const -> uint8;
+
+    // One weather roll for a day of the cycle and a Vana'diel hour. random(n) returns a number
+    // in [0, n). The roll picks the rare weather below 15 of 100, the common one below 50, else
+    // the normal one. A picked fog is kept when random(FogLevelMax) is below the hour's fog
+    // level; otherwise the roll picks again among the day's weathers that are not fog, by
+    // their weights (normal 50, common 35, rare 15), or None when all three are fog.
+    auto select(uint16 day, uint8 hour, const std::function<uint32(uint32)>& random) const -> xi::Weather;
+
 private:
     xi::Weather                   current_{}; // defaults to xi::Weather::None (0)
     uint32                        changeTime_{};
     std::map<uint16, ZoneWeather> probabilities_; // keyed by day-of-cycle
+    std::array<uint8, 24>         fogLevels_ = []
+    {
+        std::array<uint8, 24> levels{};
+        levels.fill(FogLevelMax);
+        return levels;
+    }();
 };
