@@ -736,6 +736,8 @@ templates:
         hitbox:        17
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [gravity, bind, silence, paralyze, light_sleep, dark_sleep]
 
   Cyhiraeth:
     id:            882
@@ -2397,6 +2399,8 @@ templates:
         type: [scripted]
       stats:
         hp: 11500
+      resists:
+        immune_status: [gravity, bind, light_sleep, dark_sleep, petrify]
 
   Papako:
     id:            3096

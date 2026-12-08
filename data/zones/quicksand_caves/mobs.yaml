@@ -1118,6 +1118,8 @@ templates:
         respawn: 300
       stats:
         hp: 26500
+      resists:
+        immune_status: [silence, dark_sleep]
     loot:
       drops:
         - chance: always

@@ -130,6 +130,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Carriage_Lizard:
     id:            648
@@ -1378,6 +1380,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Mikiluru:
     id:            2657
@@ -1402,6 +1406,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Mikirulu:
     id:            2658
@@ -1426,6 +1432,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Mikiruru:
     id:            2659
@@ -1450,6 +1458,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Nikilulu:
     id:            2881
@@ -1474,6 +1484,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Nipper_M:
     id:            6363
@@ -1560,6 +1572,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Predatory_Colibri:
     id:            6756

@@ -2809,7 +2809,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [stun, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, stun, light_sleep, dark_sleep, petrify]
         dmg_physical:
           blunt: -1250
         rank_element:

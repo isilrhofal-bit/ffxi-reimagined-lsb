@@ -3406,6 +3406,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Shadowhind_Machinator:
     id:            3568

@@ -419,6 +419,8 @@ templates:
       stats:
         hp: 20000
         mp:  5000
+      resists:
+        immune_status: [elegy]
 
   Playful_Leafkin:
     id:            4962

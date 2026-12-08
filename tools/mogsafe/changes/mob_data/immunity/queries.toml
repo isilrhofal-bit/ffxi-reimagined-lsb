@@ -1,0 +1,28 @@
+# Mob immunities from retail: the gaps table's immunity check against upstream LSB
+# 8f07f3219e, and LSB's spawn rows for the spawns behind those gaps.
+
+# Every immunity gap row, with the counts of each outcome over its casts and the
+# captures behind it (Mogsafe keeps the newest 200 evidence entries per row).
+[queries.immunity_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, item, lsb_says, retail_says,
+       fights, casts, fights_against, casts_against, lsb_commit, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'immunity'
+ORDER BY gap_id
+"""
+page_size = 5000
+
+# LSB's side for each spawn behind a gap row: its subject and where a missing
+# immunity would go (fix_file is a Lua script when the script already calls addImmunity).
+[queries.immunity_spawns]
+sql = """
+SELECT spawn_id, zone_id, zone, subject, label, nm, pool_id, file, line, fix_file, fix_line
+FROM lsb_spawns
+WHERE lsb_commit IN (SELECT lsb_commit FROM lsb_load)
+  AND spawn_id IN (SELECT arrayJoin(mob_ids) FROM gaps WHERE check = 'immunity' AND kind != 'moved')
+ORDER BY spawn_id
+"""
+page_size = 8000
+cite = false

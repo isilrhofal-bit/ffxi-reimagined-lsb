@@ -1317,6 +1317,8 @@ templates:
         type: [scripted]
       mods:
         double_attack: 9
+      resists:
+        immune_status: [poison]
 
   Triangle_Crab:
     id:            3998

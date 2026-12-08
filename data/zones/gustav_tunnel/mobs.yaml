@@ -156,6 +156,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [light_sleep, dark_sleep]
 
   Boulder_Eater:
     id:            4580
@@ -870,6 +872,8 @@ templates:
         type: [scripted]
       mods:
         double_attack: 9
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror]
 
   Greater_Gaylas:
     id:            1804
@@ -1186,6 +1190,8 @@ templates:
         type: [scripted]
       mods:
         zanshin: 26
+      resists:
+        immune_status: [light_sleep, dark_sleep]
 
   Robber_Crab:
     id:            3375

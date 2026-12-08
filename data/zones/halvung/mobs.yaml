@@ -11,7 +11,7 @@ templates:
       combat:
         skill: scythe
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1715,6 +1715,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [poison, dark_sleep, petrify]
 
   Woodtroll_Elite_Guard:
     id:            4365

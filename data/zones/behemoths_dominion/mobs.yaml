@@ -546,6 +546,8 @@ templates:
         type: [scripted]
       mods:
         triple_attack: 6
+      resists:
+        immune_status: [silence, petrify]
 
   Thunder_Elemental:
     id:            3912

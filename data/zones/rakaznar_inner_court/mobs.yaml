@@ -523,6 +523,8 @@ templates:
         hitbox:        12
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [elegy]
 
   Indomitable_Spurned_1:
     id:            5456

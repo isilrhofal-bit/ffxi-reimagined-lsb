@@ -3327,6 +3327,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Vahi:
     id:            4118

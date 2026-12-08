@@ -974,7 +974,7 @@ templates:
         delay: 230
       jobs: [pld, pld]
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -1198,7 +1198,7 @@ templates:
         delay: 180
       jobs: [rdm, blm]
       resists:
-        immune_status: [slow, elegy]
+        immune_status: [silence, slow, elegy, dark_sleep, petrify]
       render:
         look:
           type:  standard
@@ -1450,6 +1450,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep, petrify]
 
   Troll_Hammersmith:
     id:            4019

@@ -1065,6 +1065,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [light_sleep]
 
   Lamia_Fatedealer:
     id:            2332
@@ -1224,6 +1226,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [silence]
 
   Lamia_Toxophilite_CM:
     id:            6674
@@ -1551,6 +1555,8 @@ templates:
         type: [scripted]
       stats:
         hp: 8333
+      resists:
+        immune_status: [dark_sleep]
 
   Mosshorn:
     id:            2753

@@ -172,6 +172,8 @@ templates:
         type: [scripted]
       stats:
         hp: 13000
+      resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, petrify]
 
   Duessa:
     id:            1129

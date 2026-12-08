@@ -1508,6 +1508,8 @@ templates:
         links: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [stun]
 
 spawns:
   17395713:

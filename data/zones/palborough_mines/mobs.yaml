@@ -421,6 +421,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [stun]
 
   Mind-warped_Scorpion:
     id:            6078

@@ -1817,7 +1817,7 @@ templates:
         dmg_mult: 125
       jobs: [rng, rng]
       resists:
-        immune_status: [gravity, poison, light_sleep, dark_sleep]
+        immune_status: [gravity, poison, light_sleep, dark_sleep, petrify]
         rank_element:
           fire:    -1
           ice:     -2
@@ -2572,6 +2572,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [gravity, bind, stun, poison, dark_sleep]
 
   Phasma:
     id:            3130

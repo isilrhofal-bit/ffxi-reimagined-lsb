@@ -203,6 +203,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Aragoneu_Knight:
     id:            208
@@ -710,6 +712,8 @@ templates:
         hitbox:        20
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Confederate_Mantelet:
     id:            776
@@ -1765,6 +1769,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [stun]
 
   Jajaro:
     id:            2137
@@ -2611,6 +2617,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Papako:
     id:            3096
@@ -2677,6 +2685,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [stun, silence, light_sleep, dark_sleep]
 
   Popochu:
     id:            3176

@@ -786,6 +786,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [light_sleep]
 
   Goblin_Shovelman:
     id:            1712
