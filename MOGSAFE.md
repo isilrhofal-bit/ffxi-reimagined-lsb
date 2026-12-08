@@ -47,4 +47,11 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
-None yet. No change in this repository has used Mogsafe data.
+- d75cd2e3a7 | 2026-12-08 | 4592 captures, listed in tools/mogsafe/changes/mob_data/tp_moves/citations.list at d75cd2e3a7 | Mob TP move lists from retail
+- 24053f784a | 2026-12-08 | 4526 captures, listed in tools/mogsafe/changes/mob_data/spells/citations.list at 24053f784a | Mob spell lists from retail
+- 65ab71104d | 2026-12-08 | 1013 captures, listed in tools/mogsafe/changes/mob_data/immunity/citations.list at 65ab71104d | Mob immunities from retail
+- a8f0746d93 | 2026-12-08 | 859 captures, listed in tools/mogsafe/changes/mob_data/respawn/citations.list at a8f0746d93 | Mob respawn times from retail
+- c09326a8f3 | 2026-12-08 | 592 captures, listed in tools/mogsafe/changes/mob_data/job/citations.list at c09326a8f3 | Mob job traits from retail
+- 62dc371e75 | 2026-12-08 | 543 captures, listed in tools/mogsafe/changes/mob_data/delay/citations.list at 62dc371e75 | Mob attack delay from retail
+- 1e599af1ba | 2026-12-08 | 1234 captures, listed in tools/mogsafe/changes/mob_data/hp/citations.list at 1e599af1ba | Mob max HP from retail
+- cd02f862aa | 2026-12-08 | 3484 captures, listed in tools/mogsafe/changes/mob_data/level/citations.list at cd02f862aa | Mob level ranges from retail
