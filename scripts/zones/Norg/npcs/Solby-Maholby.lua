@@ -8,9 +8,9 @@ local entity = {}
 entity.onTrigger = function(player, npc)
     local stock =
     {
-        { xi.item.LUGWORM,                      9 },
-        { xi.item.EARTH_SPIRIT_PACT,          450 },
-        { xi.item.NORG_WAYSTONE,             9000 },
+        { xi.item.LUGWORM,                     12 },
+        { xi.item.EARTH_SPIRIT_PACT,          525 },
+        { xi.item.NORG_WAYSTONE,            10500 },
         { xi.item.SCROLL_OF_AISHA_ICHI,     92610 },
         { xi.item.SCROLL_OF_MYOSHU_ICHI,    98894 },
         { xi.item.SCROLL_OF_YURIN_ICHI,     95754 },

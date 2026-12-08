@@ -14,7 +14,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.SILVER_ARROW,               17, 1 },
         { xi.item.SCROLL_OF_DARK_THRENODY,   217, 3 },
         { xi.item.SCROLL_OF_ICE_THRENODY,   1088, 3 },
-        { xi.item.LIGHT_CROSSBOW,            179, 3 },
+        { xi.item.LIGHT_CROSSBOW,            180, 3 },
         { xi.item.CROSSBOW,                 2355, 3 },
         { xi.item.ZAMBURAK,                15243, 1 },
         { xi.item.CROSSBOW_BOLT,               6, 3 },

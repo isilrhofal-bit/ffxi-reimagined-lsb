@@ -66,7 +66,7 @@ entity.onEventFinish = function(player, csid, option, npc)
     elseif csid == 510 and option == 0 then
         local stockA =
         {
-            { xi.item.SCROLL_OF_CURE,        67, 3, },
+            { xi.item.SCROLL_OF_CURE,        68, 3, },
             { xi.item.SCROLL_OF_CURE_II,    650, 2, },
             { xi.item.SCROLL_OF_CURAGA,    1515, 3, },
             { xi.item.SCROLL_OF_POISONA,    200, 3, },
@@ -89,7 +89,7 @@ entity.onEventFinish = function(player, csid, option, npc)
     elseif csid == 510 and option == 1 then
         local stockB =
         {
-            { xi.item.SCROLL_OF_STONE,      67, 3, },
+            { xi.item.SCROLL_OF_STONE,      68, 3, },
             { xi.item.SCROLL_OF_WATER,     156, 3, },
             { xi.item.SCROLL_OF_AERO,      360, 3, },
             { xi.item.SCROLL_OF_FIRE,      930, 3, },

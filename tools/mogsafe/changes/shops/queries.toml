@@ -38,3 +38,25 @@ WHERE list = 'shop' OR (item = 0 AND state != 'none')
 ORDER BY npc_id, item, file, line, note
 """
 cite = false
+
+# Every list that showed Shinogi, by guild NPC, list, price and stock: which guilds buy or
+# sell it, at what price and stock.
+[queries.guild_shinogi]
+sql = """
+SELECT npc_id, kind, price, stock, max, count() AS lists, min(ts_ms) AS first_ms, max(ts_ms) AS last_ms,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM shop_items
+WHERE item_id = 16913
+GROUP BY npc_id, kind, price, stock, max
+ORDER BY npc_id, kind, price, stock, max
+"""
+
+# Chomo Jinjahl's (the cooking guild's 24/8 shop) items with the guild rank retail sends
+# for each (GuildInfo).
+[queries.chomo_guild_info]
+sql = """
+SELECT capture_id, list_idx, ts_ms, item_id, price, skill, guild_info
+FROM shop_items
+WHERE kind = 'shop' AND npc_id = 17752140
+ORDER BY capture_id, list_idx, item_id
+"""

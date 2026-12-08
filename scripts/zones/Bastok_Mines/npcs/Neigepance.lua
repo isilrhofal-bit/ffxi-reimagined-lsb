@@ -11,7 +11,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.BUNCH_OF_GYSAHL_GREENS,       68, 3 },
         { xi.item.CHOCOBO_FEATHER,               8, 3 },
         { xi.item.DART,                         10, 1 },
-        { xi.item.BLACK_CHOCOBO_FEATHER,      1239, 1 },
+        { xi.item.BLACK_CHOCOBO_FEATHER,      1250, 1 },
         { xi.item.PET_FOOD_ALPHA_BISCUIT,       12, 3 },
         { xi.item.PET_FOOD_BETA_BISCUIT,        90, 3 },
         { xi.item.JUG_OF_CARROT_BROTH,          60, 3 },

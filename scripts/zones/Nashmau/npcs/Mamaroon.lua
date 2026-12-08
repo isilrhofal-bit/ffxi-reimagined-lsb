@@ -16,8 +16,8 @@ entity.onTrigger = function(player, npc)
         { xi.item.SCROLL_OF_ENTHUNDER,      1515 },
         { xi.item.SCROLL_OF_ENWATER,        7074 },
         { xi.item.SCROLL_OF_SHOCK_SPIKES,   9000 },
-        { xi.item.WHITE_PUPPET_TURBAN,     29950 },
-        { xi.item.BLACK_PUPPET_TURBAN,     29950 },
+        { xi.item.WHITE_PUPPET_TURBAN,     29920 },
+        { xi.item.BLACK_PUPPET_TURBAN,     29920 },
         { xi.item.SCROLL_OF_ENLIGHT,      100800 },
         { xi.item.SCROLL_OF_ENDARK,       100800 },
     }

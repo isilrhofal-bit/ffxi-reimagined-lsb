@@ -101,7 +101,7 @@ STOCK = [
     dict(name="Amalasanda", file="scripts/zones/Lower_Jeuno/npcs/Amalasanda.lua", zones={245}, ids={17780858}, method="fame"),
     dict(name="Ghebi Damomohe", file="scripts/zones/Lower_Jeuno/npcs/Ghebi_Damomohe.lua", zones={245}, ids={17780742}, method="fame"),
     # LSB's Valeriano bases are each 1.04 times retail's: its rank-7 prices.
-    dict(name="Valeriano", file="scripts/globals/shop.lua", start=r"^xi\.shop\.handleValerianoShop", end=r"^    }",
+    dict(name="Valeriano", file="scripts/globals/shop.lua", start=r"^xi\.shop\.handleValerianoShop", end=r"^end",
          zones={230, 236, 241}, ids={17719424, 17743966, 17764525}, method="joint"),
     dict(name="Generoit", file="scripts/zones/Rabao/npcs/Generoit.lua", zones={247}, ids={17788984}, method="fame"),
     # Nation and other fame shops with an LSB base outside what retail shows.
@@ -120,7 +120,6 @@ STOCK = [
         ("Gelzerio", "scripts/zones/Bastok_Mines/npcs/Gelzerio.lua", 234, 17735725),
         ("Boytz", "scripts/zones/Bastok_Mines/npcs/Boytz.lua", 234, 17735724),
         ("Tomasa", "scripts/zones/Metalworks/npcs/Tomasa.lua", 237, 17748005),
-        ("Baehu-Faehu", "scripts/zones/Windurst_Waters/npcs/Baehu-Faehu.lua", 238, 17752104),
         ("Ness Rugetomal", "scripts/zones/Windurst_Waters/npcs/Ness_Rugetomal.lua", 238, 17752101),
         ("Upih Khachla", "scripts/zones/Windurst_Waters/npcs/Upih_Khachla.lua", 238, 17752098),
         ("Aroro", "scripts/zones/Port_Windurst/npcs/Aroro.lua", 240, 17760312),
@@ -147,7 +146,7 @@ STOCK = [
         ("Susu", "scripts/zones/Lower_Jeuno/npcs/Susu.lua", 245, 17780867),
         ("Gekko", "scripts/zones/Port_Jeuno/npcs/Gekko.lua", 246, 17784834),
     ]],
-    dict(name="Outpost vendors", file="scripts/globals/shop.lua", start=r"^xi\.shop\.outpost = function", end=r"^    }",
+    dict(name="Outpost vendors", file="scripts/globals/shop.lua", start=r"^xi\.shop\.outpost = function", end=r"^end",
          zones={118, 126}, ids={17261160, 17293732}, method="latest"),
     # Odoba sells the alchemy guild's 24/8 stock.
     dict(name="Odoba", file="scripts/globals/shop.lua", start=r"^    \[xi\.skill\.ALCHEMY\] =", end=r"^    },",
@@ -158,7 +157,7 @@ STOCK = [
     dict(name="Chomo Jinjahl", file="scripts/globals/shop.lua", start=r"^    \[xi\.skill\.COOKING\] =", end=r"^    },",
          zones={238}, ids={17752140}, method="latest",
          add=[  # item, insert after, the rank comes from guild_info
-             ("SPRIG_OF_HOLY_BASIL", "BUNCH_OF_RYE_FLOUR"),
+             ("SPRIG_OF_HOLY_BASIL", "BAG_OF_RYE_FLOUR"),
              ("ONZ_OF_CORIANDER", "AZUKI_BEAN"),
              ("PAIR_OF_NOPALES", "ONZ_OF_CORIANDER"),
              ("JAR_OF_FISH_STOCK", "HANDFUL_OF_DRIED_BONITO"),
@@ -174,21 +173,19 @@ STOCK = [
              ("CLUMP_OF_MOKO_GRASS", "FLASK_OF_DISTILLED_WATER"),
              ("CLUMP_OF_FLORID_LEAF_MOLD", "CLUMP_OF_MOKO_GRASS"),
              ("VIAL_OF_ROCKOIL", "CLUMP_OF_FLORID_LEAF_MOLD"),
-             ("CHUNK_OF_PAGODITE", "VIAL_OF_ROCKOIL"),
          ]),
 ]
 
-# Enum entries this part needs: name, id. SCROLL_OF_MIGAWARI_ICHI named 4968, which is
+# Enum entries this part needs: name, id; the rename comes first so that new entries sort. SCROLL_OF_MIGAWARI_ICHI named 4968, which is
 # Kakka: Ichi (sql/item_basic.sql); Solby-Maholby, its only user, sells Migawari: Ichi (4969).
 ENUM_FIXES = [
-    ("SCROLL_OF_KAKKA_ICHI", 4968),
     ("SCROLL_OF_MIGAWARI_ICHI", 4969),
+    ("SCROLL_OF_KAKKA_ICHI", 4968),
     ("DISH_OF_SPAGHETTI_CARBONARA", 5190),
     ("KONJAK_TUBER", 6501),
     ("DAIKON", 6503),
     ("CLUMP_OF_FLORID_LEAF_MOLD", 9000),
     ("VIAL_OF_ROCKOIL", 9001),
-    ("CHUNK_OF_PAGODITE", 9259),
 ]
 
 # The Curio Vendor Moogle lists Carbonara (5190) to every character whose foodstuffs show
@@ -198,12 +195,8 @@ CURIO_REPLACE = ("DISH_OF_HOMEMADE_CARBONARA", "DISH_OF_SPAGHETTI_CARBONARA")
 # Quesse lists Darts to every character at every conquest rank (LSB: place 2, rank 1 or 2 only).
 QUESSE_DART = ("scripts/zones/Windurst_Woods/npcs/Quesse.lua", "DART", 2, 3)
 
-# Guilds that buy Shinogi in retail and never sell it: (guild, after row, maxStock).
-SHINOGI = [
-    ("Jirokichi", None, 60),
-    ("Silver_Owl", "KAZARIDACHI", 30),
-    ("Tsutsuroon", "KAZARIDACHI", 60),
-]
+# Guilds that buy Shinogi in retail and never sell it. Each has the row commented out.
+SHINOGI = ["Jirokichi", "Silver_Owl", "Tsutsuroon"]
 SHINOGI_NPCS = {"Jirokichi": 17809446, "Silver_Owl": 17743883, "Tsutsuroon": 16994370}
 
 
@@ -247,7 +240,7 @@ def stock_targets(spec):
         if item not in obs:
             continue
         if spec["method"] == "latest":
-            price, run, _ = ev.latest_regime([(t, p) for t, p, _ in obs[item]])
+            price, run = ev.latest_regime([(t, p) for t, p, _ in obs[item]])
             target = price
             note = f"{len(run)} newest of {len(obs[item])} openings at {price}"
         else:
@@ -342,14 +335,14 @@ def fix_enum(dry):
         print(f"   enum {name} = {item} (new)")
     if not dry:
         path.write_text("\n".join(lines))
-    ev._cache.pop("enum", None)
+    # A dry run reads the enum as it would be.
+    ev._cache["enum"] = {m.group(1): int(m.group(2)) for ln in lines
+                         if (m := re.match(r"^\s+([A-Z0-9_]+)\s*=\s*(\d+),", ln))}
 
 
 def part_stock(dry):
-    if not dry:
-        fix_enum(dry)
-    CHOMO_RANKS.update({ev.item_enum()[n]: r for n, r in
-                        ((n, chomo_ranks()[ev.item_enum()[n]]) for n, _ in STOCK_ADD_NAMES("Chomo Jinjahl"))})
+    fix_enum(dry)
+    CHOMO_RANKS.update(chomo_ranks())
     for spec in STOCK:
         path = REPO / spec["file"]
         rows, targets, ops, ranks = stock_targets(spec)
@@ -379,10 +372,6 @@ def part_stock(dry):
     shinogi(dry)
 
 
-def STOCK_ADD_NAMES(name):
-    return next(s for s in STOCK if s["name"] == name).get("add", [])
-
-
 def curio_and_quesse(dry):
     # Carbonara: evidence is the foodstuff openings; the check is in check.py.
     path = REPO / "scripts/globals/shop.lua"
@@ -408,33 +397,41 @@ def curio_and_quesse(dry):
             (REPO / qpath).write_text(pat.sub(rf"\g<1>{new_place}\g<2>", q))
 
 
+def keep_width(text, key, value):
+    """Set `key = <number>` to value, padding with spaces so the columns after it stay put."""
+    m = re.search(rf"{key} = (\d+)(,?)(\s*)", text)
+    old = m.group(1) + m.group(2) + m.group(3)
+    new = f"{value}{m.group(2)}"
+    new = new + " " * max(1, len(old) - len(new))
+    return text[:m.start(1)] + new + text[m.end(3):]
+
+
 def shinogi(dry):
-    rows = ev.records("guild_shinogi")
+    """
+    Each guild's commented-out Shinogi row becomes a row that never stocks it (targetStock 0):
+    retail lists it only in what the guild buys, at 5400 with none in stock. LSB's sell price
+    at stock 0 is 1.5 times the item's base, 3600 (sql/item_basic.sql), which is 5400.
+    """
     by_npc = collections.defaultdict(set)
-    for r in rows:
+    for r in ev.records("guild_shinogi"):
         by_npc[r["npc_id"]].add((r["kind"], r["price"], r["stock"], r["max"]))
     path = REPO / "scripts/data/guild_shops.lua"
-    text = path.read_text()
-    lines = text.split("\n")
-    for guild, after, max_stock in SHINOGI:
+    lines = path.read_text().split("\n")
+    for guild in SHINOGI:
+        start = next(i for i, ln in enumerate(lines) if ln.startswith(f"    ['{guild}'] ="))
+        end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("    },"))
+        if any(re.match(r"^\s+\{ id = xi\.item\.SHINOGI,", lines[i]) for i in range(start, end)):
+            continue
+        idx = next(i for i in range(start, end) if re.match(r"^\s+-- \{ id = xi\.item\.SHINOGI,", lines[i]))
+        row = re.sub(r"^(\s+)-- ", r"\1", lines[idx])
+        max_stock = int(re.search(r"maxStock = (\d+)", row).group(1))
         seen = by_npc[SHINOGI_NPCS[guild]]
         raise_if(seen != {("guild_buys", 5400, 0, max_stock)}, f"{guild}: Shinogi rows {sorted(seen)}")
         print(f"   {guild}: buys Shinogi at 5400 with none in stock, max {max_stock}; never sells it")
-        row = (f"{{ id = xi.item.SHINOGI, initial = 0, maxStock = {max_stock}, targetStock = 0, "
-               f"buyMax = 5400, restockRate = 0 }}, -- bought, never sold in retail captures")
-        start = next(i for i, ln in enumerate(lines) if ln.startswith(f"    ['{guild}'] ="))
-        end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("    },"))
-        block = lines[start:end]
-        if any(re.match(r"^\s+\{ id = xi\.item\.SHINOGI,", ln) for ln in block):
-            continue
-        commented = next((i for i in range(start, end) if re.match(r"^\s+-- \{ id = xi\.item\.SHINOGI,", lines[i])), None)
-        if commented is not None:
-            indent = re.match(r"^(\s+)", lines[commented]).group(1)
-            lines[commented] = indent + row
-        else:
-            anchor = next(i for i in range(start, end) if re.match(rf"^\s+\{{ id = xi\.item\.{after},", lines[i]))
-            indent = re.match(r"^(\s+)", lines[anchor]).group(1)
-            lines.insert(anchor + 1, indent + row)
+        row = keep_width(row, "targetStock", 0)
+        row = keep_width(row, "buyMax", 5400)
+        row = re.sub(r"\},\s*--.*$", "}, -- retail buys it and never sells it", row)
+        lines[idx] = row
     if not dry:
         path.write_text("\n".join(lines))
 
@@ -508,8 +505,7 @@ def part_npcs(dry):
     global ENUM_FIXES
     saved = ENUM_FIXES
     ENUM_FIXES = NPC_ENUM
-    if not dry:
-        fix_enum(dry)
+    fix_enum(dry)
     ENUM_FIXES = saved
     for spec in NEW_SHOPS:
         ops, prices = new_shop_evidence(spec)

@@ -203,8 +203,7 @@ def latest_regime(observations):
         if p != price:
             break
         run.append((ts, p))
-    later_conflicts = 0
-    return price, run, later_conflicts
+    return price, run
 
 
 def fame_base(observations):
@@ -275,7 +274,7 @@ def item_enum():
     return _cache["enum"]
 
 
-ROW = re.compile(r"^(?P<pre>\s*\{\s*)(?P<item>xi\.item\.[A-Z0-9_]+|\d+)(?P<sep>,\s*)(?P<price>\d+)(?P<rest>.*)$")
+ROW = re.compile(r"^(?P<pre>\s*(?:table\.insert\(stock,\s*)?\{\s*)(?P<item>xi\.item\.[A-Z0-9_]+|\d+)(?P<sep>,\s*)(?P<price>\d+)(?P<rest>.*)$")
 
 
 def stock_rows(path, start=None, end=None):

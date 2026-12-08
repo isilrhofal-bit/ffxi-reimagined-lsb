@@ -10,10 +10,10 @@ local entity = {}
 entity.onTrigger = function(player, npc)
     local stock =
     {
-        { xi.item.LUGWORM,                 9, },
-        { xi.item.LITTLE_WORM,             3, },
-        { xi.item.PET_FOOD_ALPHA_BISCUIT, 11, },
-        { xi.item.PET_FOOD_BETA_BISCUIT,  82, },
+        { xi.item.LUGWORM,                12, },
+        { xi.item.LITTLE_WORM,             4, },
+        { xi.item.PET_FOOD_ALPHA_BISCUIT, 12, },
+        { xi.item.PET_FOOD_BETA_BISCUIT,  90, },
         { xi.item.JUG_OF_BUG_BROTH,       98, },
     }
 

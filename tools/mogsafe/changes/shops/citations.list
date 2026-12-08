@@ -1,10 +1,14 @@
-# Mogsafe captures behind the change shops: 776.
+# Mogsafe captures behind the change shops: 790.
 # Each is https://mogsafe.sruon.dev/c/<id>. Written by tools/mogsafe/cite.py; do not edit.
 # openings: 3403 rows, 776 captures, queried 2026-12-08T10:31:33Z, archive 9174 captures to release 30261102_1
+# guild_shinogi: 3 rows, 25 captures, queried 2026-12-08T10:43:19Z, archive 9174 captures to release 30261102_1
+# chomo_guild_info: 4498 rows, 14 captures, queried 2026-12-08T10:43:06Z, archive 9174 captures to release 30261102_1
 -10DW1hFeU4h
 -B80m0NnXHfc
 -BRj6_S7mQNQ
+-Dw0_Auv7sL9
 -Gz9Nh-eEudU
+-_DqK_QuxTnf
 -eFlvCI3P0k5
 -p6X4KVELNjj
 -qa_tI_n72hf
@@ -29,6 +33,7 @@
 1c23RxUkI85v
 1euk5XTVwcHz
 1kIU72WMBMtY
+1mzxEgOJgaA4
 1oeisNrk2g5o
 1xKVv2OKMkJf
 27BLrBoOxo3P
@@ -54,6 +59,7 @@
 3_0c4DnO9Ly0
 3acG6MtJybXS
 3jBjv_Xa9HoE
+3kGqv6jKgrLQ
 3t-9pF9x27OO
 3uJKzuNpVZug
 3x4otYmUBcBF
@@ -88,8 +94,10 @@
 5y9LRkk88RU0
 62o1z5HD9XOv
 63WG793GNESW
+66d-0i5DjrSR
 67QQzltecTEt
 69-_eNxeTX-l
+6CfmhJPu-zAU
 6CnuEGpK9y7N
 6IG4hT8AUtet
 6Qnvm6A6e4oS
@@ -107,6 +115,7 @@
 7iEcELxcBlih
 7shWsjoIPKiy
 7vI1gmmXg2Kh
+83SB5cqlZ0_z
 8DH1v77didcw
 8GecJ442FEzN
 8MX1KtfULFEz
@@ -170,6 +179,7 @@ CL3C6uV8euhu
 CUDChTXYABtf
 CZa9pgi2jbVI
 CiplvAzmIrP2
+Cj16cZ3BVKK8
 Cj8OJB99QfQn
 Cl1hs5GoxPn-
 CmzSpEriX8hF
@@ -201,12 +211,14 @@ F7DYiaN1GF8K
 F9myfHkhviuI
 FEihUvzxti4X
 FFbdTef1nQDi
+FHK6cSQ2UmC7
 FY5jrOk2a9rw
 FZD7RgPe5gIl
 FbuVUHlDC401
 FhjghXg75qEJ
 FjX-jKL1DZy-
 G7-qNMJcoaXf
+GAomwlqUtay1
 GC4TtEY5mp2b
 GQcvVENBkt60
 GVJlS_t1WqS3
@@ -274,6 +286,7 @@ LKyZqZY4KpeS
 LYXFVLRvM725
 LakmDuBaFd-6
 Lb1J_g-xICLC
+LbIYhIjm08KO
 LdyH35O--L0p
 Lkykq2EPIAMv
 Lo5MrjLD4hu6
@@ -395,6 +408,7 @@ VKnl8M83l1a-
 VNPE1bQcbvi8
 VNoxJvIhvSz5
 Vm0MYZicwRQd
+W8stospZGgjk
 WEDBwIiWZvx1
 WKb7DxgTY9me
 WVgnAZ8sbWpa
@@ -437,6 +451,7 @@ ZOqPLvuQd5y5
 ZPsInvFocWEn
 ZVz5IyLhkzLU
 ZXBZqBz0RwzU
+ZXKrChp6AK26
 ZYyYeKxNd0UJ
 ZfZbT-kH9uRW
 ZgWqTnjrU7J9
@@ -488,6 +503,7 @@ cV0iH7aiknJY
 c_oSJeLHL0OC
 cg2fVY3Dizt1
 chGXW4iNrTKR
+clHcxwuR3W47
 crU2_SnEAV9H
 d62iSFiV4_oi
 dA8lYP7NurfS

@@ -14,7 +14,7 @@ entity.onTrigger = function(player, npc)
 
     local stock =
     {
-        { xi.item.BAMBOO_STICK,               143 },
+        { xi.item.BAMBOO_STICK,               144 },
         { xi.item.SQUARE_OF_SILK_CLOTH,     21000 },
         { xi.item.PINCH_OF_BLACK_PEPPER,      255 },
         { xi.item.KOMA,                       220 },
@@ -26,12 +26,12 @@ entity.onTrigger = function(player, npc)
         { xi.item.MAKIBISHI,                   40 },
         { xi.item.HIRAISHIN,                   40 },
         { xi.item.MIZU_DEPPO,                  40 },
-        { xi.item.SHIHEI,                     124 },
-        { xi.item.JUSATSU,                    124 },
-        { xi.item.KAGINAWA,                   124 },
-        { xi.item.SAIRUI_RAN,                 124 },
-        { xi.item.KODOKU,                     124 },
-        { xi.item.SHINOBI_TABI,               124 },
+        { xi.item.SHIHEI,                     125 },
+        { xi.item.JUSATSU,                    125 },
+        { xi.item.KAGINAWA,                   125 },
+        { xi.item.SAIRUI_RAN,                 125 },
+        { xi.item.KODOKU,                     125 },
+        { xi.item.SHINOBI_TABI,               125 },
         { xi.item.BOX_OF_STICKY_RICE,         316 },
         { xi.item.ONZ_OF_TURMERIC,            645 },
         { xi.item.ONZ_OF_CORIANDER,          1585 },

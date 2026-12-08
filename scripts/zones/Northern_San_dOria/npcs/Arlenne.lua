@@ -14,7 +14,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.MAPLE_WAND,         52, 3, },
         { xi.item.WILLOW_WAND,       370, 3, },
         { xi.item.YEW_WAND,         1566, 1, },
-        { xi.item.ASH_STAFF,          63, 3, },
+        { xi.item.ASH_STAFF,          64, 3, },
         { xi.item.HOLLY_STAFF,       635, 3, },
         { xi.item.ELM_STAFF,        3606, 1, },
         { xi.item.ASH_POLE,          420, 3, },

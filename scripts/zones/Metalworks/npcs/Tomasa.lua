@@ -21,7 +21,7 @@ entity.onTrigger = function(player, npc)
     local stock =
     {
         { xi.item.LOAF_OF_IRON_BREAD,         100, 3 },
-        { xi.item.BRETZEL,                     25, 2 },
+        { xi.item.BRETZEL,                     24, 2 },
         { xi.item.SAUSAGE_ROLL,               278, 1 },
         { xi.item.BAKED_POPOTO,               320, 3 },
         { xi.item.SAUSAGE,                    156, 2 },
