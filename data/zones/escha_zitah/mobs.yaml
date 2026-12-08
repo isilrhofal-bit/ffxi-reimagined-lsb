@@ -419,6 +419,8 @@ templates:
         links:      true
       spawn:
         respawn: 300
+      stats:
+        hp: 13504
 
   Eschan_Obdella:
     id:            6406

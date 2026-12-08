@@ -192,7 +192,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4500
+        hp: 4000
 
   Cryptonberry_Assassin_4834:
     id:            4834
@@ -218,7 +218,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4500
+        hp: 3896
 
   Cryptonberry_Assassin_847:
     id:            847
@@ -244,7 +244,7 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4500
+        hp: 4238
 
   Cryptonberry_Executor:
     id:            851

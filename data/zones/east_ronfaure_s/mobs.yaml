@@ -3072,6 +3072,8 @@ templates:
         hitbox:        12
       spawn:
         type: [scripted]
+      stats:
+        hp: 3190
 
   Royal_Provisioner:
     id:            3408

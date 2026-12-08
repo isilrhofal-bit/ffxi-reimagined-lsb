@@ -285,6 +285,8 @@ templates:
         links: true
       spawn:
         respawn: 960
+      stats:
+        hp: 12505
 
   Hailstone:
     id:            4806

@@ -1296,6 +1296,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      stats:
+        hp: 6080
 
   Flame_Giant:
     id:            1358
@@ -3165,6 +3167,8 @@ templates:
         hitbox:        28
       spawn:
         type: [scripted]
+      stats:
+        hp: 30176
 
   Siege_Turret:
     id:            3621

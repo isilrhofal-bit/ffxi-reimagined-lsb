@@ -1579,6 +1579,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      stats:
+        hp: 24490
 
   GiGhis_Peiste:
     id:            1613

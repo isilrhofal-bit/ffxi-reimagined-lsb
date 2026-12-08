@@ -728,6 +728,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      stats:
+        hp: 4080
 
   Mamool_Ja_Conservator:
     id:            2512
