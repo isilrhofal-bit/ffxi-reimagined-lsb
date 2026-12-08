@@ -30,6 +30,20 @@ short form [MOGSAFE.md](MOGSAFE.md) describes.
 Each such change is also listed in [MOGSAFE.md](MOGSAFE.md), as Mogsafe's terms
 (https://mogsafe.sruon.dev/terms) require.
 
+## Reserved ids
+
+Rows this fork adds to tables that LandSandBoat numbers itself use id blocks that
+LandSandBoat does not use, so its next ids never collide with ours:
+
+| Table | Fork block | LandSandBoat uses | Written by |
+|---|---|---|---|
+| `mob_spell_lists` (`spell_list_id`) | 4000 to 4999 | up to 568; the server reads ids below 5000 (`MAX_MOBSPELLLIST_ID`) | `tools/mogsafe/changes/mob_data/spells/gen.py` |
+| `mob_skill_lists` (`skill_list_id`) | 60000 to 60999 | up to 2114, and the Ambuscade block from 30000 | `tools/mogsafe/changes/mob_data/tp_moves/gen.py` |
+
+Each generator writes its lists between a header and an end comment at the end of the
+table, and rewrites only that region. It takes the next ids of its block that the file
+does not already use outside that region.
+
 ## Updates from LandSandBoat
 
 `tools/lsb-local/lsb-update.sh` merges LandSandBoat's `base` into `local`, or into a branch
