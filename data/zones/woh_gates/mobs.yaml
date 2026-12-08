@@ -339,7 +339,7 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 300
+        respawn: 240
 
   Pestiferous_Acuex:
     id:            6381

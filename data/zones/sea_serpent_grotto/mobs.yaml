@@ -542,7 +542,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: very_common
@@ -707,7 +707,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 960
+        respawn: 310
     loot:
       drops:
         - chance: common
@@ -1010,7 +1010,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: common
@@ -1457,7 +1457,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: uncommon
@@ -1494,7 +1494,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 900
+        respawn: 300
     loot:
       drops:
         - chance: common
@@ -1769,7 +1769,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: uncommon

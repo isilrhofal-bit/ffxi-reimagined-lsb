@@ -41,7 +41,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 960
+        respawn: 180
 
   Awoken_Nihhus:
     id:            6107
@@ -284,7 +284,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 960
+        respawn: 180
       stats:
         hp: 12505
 
@@ -477,7 +477,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 960
+        respawn: 180
 
   Sharptusk_Raaz:
     id:            4791

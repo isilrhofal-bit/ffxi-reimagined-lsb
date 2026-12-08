@@ -18,7 +18,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Albumen:
     id:            5605
@@ -782,7 +782,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Erinys:
     id:            5611
@@ -938,7 +938,7 @@ templates:
         model_size:     1
         hitbox:        12
       spawn:
-        respawn: 180
+        respawn: 60
 
   Ironside:
     id:            5592
@@ -1026,7 +1026,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Lentic_Toad_fished:
     id:            6943
@@ -1186,7 +1186,7 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 180
+        respawn: 60
       stats:
         mp: 9999
 
@@ -1353,7 +1353,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 180
+        respawn: 70
       stats:
         mp: 9999
 
@@ -1680,7 +1680,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Strophadia:
     id:            5590
@@ -1797,7 +1797,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Thunder_Elemental_R:
     id:            5381

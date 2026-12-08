@@ -283,7 +283,7 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Coeurl:
     id:            5349
@@ -323,7 +323,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         mp: 9999
 
@@ -344,7 +344,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Dhalmel:
     id:            5350
@@ -362,7 +362,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Goobbue:
     id:            5540
@@ -381,7 +381,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Jewelweed:
     id:            5429
@@ -422,7 +422,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         hp: 13504
 
@@ -443,7 +443,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Opo-Opo:
     id:            4849
@@ -460,7 +460,7 @@ templates:
         model_size:     1
         hitbox:        18
       spawn:
-        respawn: 180
+        respawn: 60
 
   Eschan_Puk:
     id:            4848
@@ -479,7 +479,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Eschan_Shadow_Dragon:
     id:            5541
@@ -497,7 +497,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Snapweed:
     id:            4652
@@ -517,7 +517,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
       mods:
         double_attack: 17
 
@@ -561,7 +561,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Vulture:
     id:            6446
@@ -599,7 +599,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Wasp:
     id:            5539
@@ -618,7 +618,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Weapon:
     id:            6591
@@ -637,7 +637,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         mp: 9999
 
@@ -661,7 +661,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         mp: 9999
 
@@ -685,7 +685,7 @@ templates:
         links:          true
         true_detection: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Ferrodon:
     id:            5706

@@ -20,7 +20,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Apex_Crab:
     id:            5390
@@ -38,7 +38,7 @@ templates:
         model_size:     1
         hitbox:        13
       spawn:
-        respawn: 300
+        respawn: 60
 
   Apex_Craklaw:
     id:            6374

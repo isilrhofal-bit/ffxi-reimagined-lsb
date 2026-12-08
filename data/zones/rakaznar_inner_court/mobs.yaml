@@ -840,7 +840,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 240
       stats:
         mp: 9000
       mods:

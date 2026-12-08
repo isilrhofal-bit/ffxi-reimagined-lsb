@@ -1,0 +1,69 @@
+# Respawn rows of Mogsafe's gaps table (against upstream LSB 8f07f3219e).
+[queries.respawn_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, lsb_says, retail_says,
+       fights, casts, fights_against, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'respawn'
+ORDER BY gap_id
+"""
+
+# The return times behind each respawn-kind row, as gap_respawn's view takes them: each
+# kept defeat's time to its next appearance in view (bestiary respawn_ms), matched to
+# lsb_spawns by entity id and name, with LSB's respawn and its state per spawn.
+[queries.respawn_returns]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+sp AS (SELECT * FROM lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+st AS (SELECT * FROM lsb_respawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+m AS (
+  SELECT s.zone_id AS lsb_zone, s.subject AS subject, b.mob_id AS mob_id, b.capture_id AS capture_id,
+         b.respawn_ms AS back, t.value AS lsb, t.state AS state, t.note AS note
+  FROM bestiary AS b
+  LEFT JOIN sp AS s ON s.spawn_id = b.mob_id
+  LEFT JOIN st AS t ON t.spawn_id = b.mob_id
+  WHERE b.kept AND b.respawn_ms IS NOT NULL AND s.spawn_id IS NOT NULL
+    AND lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')) != ''
+    AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))
+      OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', ''))))
+    AND (s.zone_id, s.subject) IN (SELECT zone_id, subject FROM gaps WHERE check = 'respawn' AND kind = 'respawn')),
+g AS (
+  SELECT lsb_zone, subject, count() AS kills, uniqExact(capture_id) AS captures,
+         quantileExact(0.05)(back) AS q05, quantileExact(0.10)(back) AS q10,
+         quantileExact(0.25)(back) AS q25, quantileExact(0.5)(back) AS q50, min(back) AS least,
+         arraySlice(arraySort(groupArray(back)), 1, 20) AS soonest,
+         arraySort(groupUniqArray(coalesce(lsb, -1))) AS lsbs,
+         arraySort(groupUniqArray(coalesce(state, ''))) AS states,
+         arraySort(groupUniqArray(coalesce(note, ''))) AS notes,
+         arraySort(groupUniqArray(mob_id)) AS mob_ids,
+         arraySort(groupUniqArray(capture_id)) AS capture_ids
+  FROM m GROUP BY lsb_zone, subject),
+w AS (
+  SELECT m.lsb_zone AS lsb_zone, m.subject AS subject,
+         uniqExactIf(m.capture_id, m.back <= g.q05) AS captures_q05,
+         uniqExactIf(m.mob_id, m.back <= g.q05) AS mobs_q05
+  FROM m INNER JOIN g ON g.lsb_zone = m.lsb_zone AND g.subject = m.subject
+  GROUP BY m.lsb_zone, m.subject)
+SELECT g.lsb_zone AS zone_id, g.subject AS subject, kills, captures, q05, q10, q25, q50, least, soonest,
+       w.captures_q05 AS captures_q05, w.mobs_q05 AS mobs_q05, lsbs, states, notes, mob_ids, capture_ids
+FROM g INNER JOIN w ON w.lsb_zone = g.lsb_zone AND w.subject = g.subject
+ORDER BY zone_id, subject
+"""
+
+# Every spawn of the subjects of the respawn-kind rows, captured or not, with LSB's respawn
+# and its state: a template's respawn is changed only when all of them are on a timer.
+[queries.respawn_spawns]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+g AS (SELECT DISTINCT zone_id, subject FROM gaps WHERE check = 'respawn' AND kind = 'respawn')
+SELECT s.spawn_id AS spawn_id, s.zone_id AS zone_id, s.subject AS subject,
+       t.value AS lsb, t.state AS state, t.note AS note, t.file AS file
+FROM lsb_spawns AS s
+LEFT JOIN lsb_respawns AS t ON t.spawn_id = s.spawn_id AND t.lsb_commit = s.lsb_commit
+WHERE s.lsb_commit IN (SELECT lsb_commit FROM ld)
+  AND (s.zone_id, s.subject) IN (SELECT zone_id, subject FROM g)
+ORDER BY spawn_id
+"""
+page_size = 9000
+cite = false

@@ -178,7 +178,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 180
 
   Pewter_Diremite:
     id:            5045
@@ -198,7 +198,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 120
 
   Plantpassage_Slug:
     id:            5053
@@ -257,7 +257,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 170
 
   Spoutdrenched_Toad:
     id:      5037

@@ -62,7 +62,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 180
     loot:
       drops:
         - chance: common
@@ -98,7 +98,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 170
 
   Blanched_Mandragora:
     id:            5001
@@ -117,7 +117,7 @@ templates:
         animation_sub:   8
         hitbox:          6
       spawn:
-        respawn: 300
+        respawn: 180
     loot:
       drops:
         - chance: uncommon
@@ -380,7 +380,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 170
 
   Frenzied_Mantis:
     id:            5008
@@ -892,7 +892,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 180
     loot:
       drops:
         - chance: common

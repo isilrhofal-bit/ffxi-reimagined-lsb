@@ -853,7 +853,7 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 180
+        respawn: 70
 
   Genbu_ER:
     id:            5695
