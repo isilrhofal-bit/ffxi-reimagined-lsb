@@ -517,7 +517,10 @@ class Citations(unittest.TestCase):
                 citations.changes_line(change, head, "a | b", repo)
 
     def test_add_changes_line_to_real_mogsafe_md(self):
-        text = (REPO_ROOT / "MOGSAFE.md").read_text()
+        # The real file's head, with its Changes list as it was before any change: the test
+        # must not depend on how many changes the repository has cited since.
+        head = (REPO_ROOT / "MOGSAFE.md").read_text().partition("\n## Changes\n")[0]
+        text = f"{head}\n## Changes\n\n{citations.NONE_YET}\n"
         first = citations.add_changes_line(
             text, "- aaaaaaaaaa | 2026-12-08 | X | first"
         )
