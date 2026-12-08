@@ -71,7 +71,7 @@ templates:
     id:            215
     species:       fomor
     type:          [notorious]
-    spell_list_id: 6
+    spell_list_id: 4038
     skill_list_id: 115
     attributes:
       combat:

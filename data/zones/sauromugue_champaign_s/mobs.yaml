@@ -1268,7 +1268,7 @@ templates:
   Goblin_Grenadier:
     id:            1669
     species:       goblin_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 133
     attributes:
       combat:

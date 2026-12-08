@@ -1606,7 +1606,7 @@ templates:
     id:            6972
     display_name:  Yagudo_Theologist
     species:       yagudo
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 270
     attributes:
       combat:

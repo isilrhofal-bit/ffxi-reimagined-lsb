@@ -141,7 +141,7 @@ templates:
     id:            476
     display_name:  Blubber_Eyes_PX
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4050
     skill_list_id: 139
     attributes:
       combat:
@@ -368,7 +368,7 @@ templates:
   Fomor_Dark_Knight:
     id:            1383
     species:       fomor
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 115
     attributes:
       combat:
@@ -460,7 +460,7 @@ templates:
   Fomor_Ninja:
     id:            1386
     species:       fomor
-    spell_list_id: 7
+    spell_list_id: 4044
     skill_list_id: 115
     attributes:
       combat:
@@ -1128,7 +1128,7 @@ templates:
     id:            2964
     species:       ghost
     type:          [notorious]
-    spell_list_id: 2
+    spell_list_id: 4024
     skill_list_id: 121
     attributes:
       combat:

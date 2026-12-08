@@ -66,7 +66,7 @@ templates:
   Orcish_Cursemaker:
     id:            3004
     species:       orc
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:

@@ -200,7 +200,7 @@ templates:
   Infernal_Weapon:
     id:            2077
     species:       evil_weapon
-    spell_list_id: 42
+    spell_list_id: 4108
     skill_list_id: 110
     attributes:
       combat:
@@ -621,7 +621,7 @@ templates:
   Ominous_Weapon:
     id:            2974
     species:       evil_weapon
-    spell_list_id: 42
+    spell_list_id: 4108
     skill_list_id: 110
     attributes:
       combat:
@@ -679,7 +679,7 @@ templates:
     id:            3603
     species:       evil_weapon
     type:          [notorious]
-    spell_list_id: 42
+    spell_list_id: 4108
     skill_list_id: 110
     attributes:
       combat:

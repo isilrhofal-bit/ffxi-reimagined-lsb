@@ -397,7 +397,7 @@ templates:
   Earth_Elemental:
     id:            1160
     species:       earth_elemental
-    spell_list_id: 13
+    spell_list_id: 4055
     skill_list_id: 101
     attributes:
       combat:
@@ -715,7 +715,7 @@ templates:
   Hilltroll_Dark_Knight:
     id:            1946
     species:       heavy_troll
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 247
     attributes:
       combat:
@@ -777,7 +777,7 @@ templates:
   Hilltroll_Paladin:
     id:            1950
     species:       heavy_troll
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 247
     attributes:
       combat:
@@ -873,7 +873,7 @@ templates:
   Hilltroll_Red_Mage:
     id:            1953
     species:       light_troll
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 246
     attributes:
       combat:
@@ -966,7 +966,7 @@ templates:
     id:            2223
     species:       plated_troll
     type:          [notorious]
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 308
     attributes:
       combat:
@@ -1407,7 +1407,7 @@ templates:
     id:            6685
     display_name:  Troll_Cuirasser
     species:       heavy_troll
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 246
     attributes:
       combat:

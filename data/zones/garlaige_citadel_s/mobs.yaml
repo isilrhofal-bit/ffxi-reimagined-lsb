@@ -3000,7 +3000,7 @@ templates:
   Yagudos_Elemental:
     id:            4454
     species:       air_elemental
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 99
     attributes:
       combat:

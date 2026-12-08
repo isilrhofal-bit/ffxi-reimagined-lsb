@@ -320,7 +320,7 @@ templates:
   Coastal_Sahagin:
     id:            752
     species:       yellow_sahagin
-    spell_list_id: 6
+    spell_list_id: 4043
     skill_list_id: 213
     attributes:
       combat:
@@ -595,7 +595,7 @@ templates:
   Ghast_blm:
     id:            1511
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -807,7 +807,7 @@ templates:
   Lagoon_Sahagin:
     id:            2317
     species:       yellow_sahagin
-    spell_list_id: 20
+    spell_list_id: 4069
     skill_list_id: 213
     attributes:
       combat:
@@ -993,7 +993,7 @@ templates:
   Mindgazer_SSG:
     id:            6390
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4051
     skill_list_id: 139
     attributes:
       combat:
@@ -1440,7 +1440,7 @@ templates:
   Rivulet_Sahagin:
     id:            3374
     species:       yellow_sahagin
-    spell_list_id: 20
+    spell_list_id: 4070
     skill_list_id: 213
     attributes:
       combat:

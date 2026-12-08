@@ -546,7 +546,7 @@ templates:
   Million_Eyes_DR:
     id:            2662
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4050
     skill_list_id: 139
     attributes:
       combat:
@@ -1258,7 +1258,7 @@ templates:
     id:            3971
     species:       fire_elemental
     type:          [called]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 102
     attributes:
       combat:

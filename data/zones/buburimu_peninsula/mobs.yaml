@@ -724,7 +724,7 @@ templates:
   Goblin_Tinkerer:
     id:            1738
     species:       armored_goblin
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 133
     attributes:
       combat:

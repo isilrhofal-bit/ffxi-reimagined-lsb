@@ -1078,7 +1078,7 @@ templates:
     id:            5886
     species:       aern
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 442
     attributes:
       combat:
@@ -1180,7 +1180,7 @@ templates:
     id:            5883
     species:       aern
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 441
     attributes:
       combat:

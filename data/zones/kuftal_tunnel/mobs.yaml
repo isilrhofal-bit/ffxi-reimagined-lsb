@@ -646,7 +646,7 @@ templates:
   Haunt:
     id:            1900
     species:       ghost
-    spell_list_id: 28
+    spell_list_id: 4099
     skill_list_id: 121
     attributes:
       combat:

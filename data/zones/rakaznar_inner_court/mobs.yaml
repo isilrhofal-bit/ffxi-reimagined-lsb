@@ -671,7 +671,7 @@ templates:
     display_name:  Indomitable_Spurned
     species:       fomor
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -694,7 +694,7 @@ templates:
     id:            5460
     species:       fomor
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -1014,7 +1014,7 @@ templates:
   Spurned_Saboteur:
     id:            5435
     species:       fomor
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -1038,7 +1038,7 @@ templates:
   Spurned_Valiant:
     id:            5441
     species:       fomor
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:

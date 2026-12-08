@@ -1375,6 +1375,7 @@ templates:
   Siren:
     id:            6170
     species:       garuda
+    spell_list_id: 4009
     skill_list_id: 1010
     attributes:
       combat:

@@ -48,7 +48,7 @@ templates:
     id:            4684
     species:       ferromantoise
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 2
     attributes:
       combat:
@@ -1156,6 +1156,7 @@ templates:
   Fiendish_Leechkeeper:
     id:            1333
     species:       imp
+    spell_list_id: 4004
     skill_list_id: 165
     attributes:
       combat:
@@ -1356,7 +1357,7 @@ templates:
   Goblin_Field_Doctor:
     id:            1657
     species:       goblin_s
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 133
     attributes:
       combat:
@@ -3559,7 +3560,7 @@ templates:
   Yagudo_Eradicator_past:
     id:            4417
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4044
     skill_list_id: 270
     attributes:
       combat:

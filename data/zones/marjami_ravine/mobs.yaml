@@ -251,6 +251,7 @@ templates:
     id:            6934
     species:       tulfaire
     type:          [notorious]
+    spell_list_id: 4014
     skill_list_id: 454
     attributes:
       combat:
@@ -741,7 +742,7 @@ templates:
   Velkk_Inquisitor:
     id:            4992
     species:       blue_velkk
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 342
     attributes:
       combat:

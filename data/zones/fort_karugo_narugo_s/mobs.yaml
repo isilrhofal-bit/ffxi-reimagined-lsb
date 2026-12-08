@@ -851,7 +851,7 @@ templates:
   Divine_Sentinel:
     id:            1063
     species:       yagudo_s
-    spell_list_id: 20
+    spell_list_id: 4065
     skill_list_id: 270
     attributes:
       combat:
@@ -2607,7 +2607,7 @@ templates:
     id:            3846
     species:       ahriman
     type:          [notorious]
-    spell_list_id: 11
+    spell_list_id: 4052
     skill_list_id: 4
     attributes:
       combat:
@@ -2939,7 +2939,7 @@ templates:
   Yagudo_Drummer_past:
     id:            5490
     species:       yagudo_s
-    spell_list_id: 6
+    spell_list_id: 4041
     skill_list_id: 270
     attributes:
       combat:
@@ -3125,7 +3125,7 @@ templates:
   Yagudo_Theologist:
     id:            4456
     species:       yagudo_s
-    spell_list_id: 21
+    spell_list_id: 4082
     skill_list_id: 270
     attributes:
       combat:
@@ -3239,7 +3239,7 @@ templates:
     id:            4486
     species:       yagudo_s
     type:          [notorious]
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 360
     attributes:
       combat:

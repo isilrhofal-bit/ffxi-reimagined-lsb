@@ -239,7 +239,7 @@ templates:
     id:            1046
     species:       orc
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:
@@ -572,7 +572,7 @@ templates:
   Orcish_Beastrider:
     id:            2996
     species:       orc
-    spell_list_id: 5
+    spell_list_id: 4036
     skill_list_id: 189
     attributes:
       combat:
@@ -733,7 +733,7 @@ templates:
   Orcish_Cursemaker:
     id:            3004
     species:       orc
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:
@@ -1289,7 +1289,7 @@ templates:
   Orcish_Zerker:
     id:            3046
     species:       orc
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 189
     attributes:
       combat:
@@ -1387,7 +1387,7 @@ templates:
     id:            3233
     species:       orc
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:

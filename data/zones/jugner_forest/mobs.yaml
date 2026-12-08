@@ -1988,7 +1988,7 @@ templates:
   Skeleton_Esquire:
     id:            3645
     species:       skeleton
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 227
     attributes:
       combat:

@@ -302,7 +302,7 @@ templates:
   Doom_Mage:
     id:            1083
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4102
     skill_list_id: 227
     attributes:
       combat:
@@ -366,7 +366,7 @@ templates:
   Doom_Warlock:
     id:            1087
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4103
     skill_list_id: 227
     attributes:
       combat:

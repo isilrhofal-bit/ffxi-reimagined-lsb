@@ -695,7 +695,7 @@ templates:
   Yagudo_Piper:
     id:            4441
     species:       yagudo
-    spell_list_id: 6
+    spell_list_id: 4042
     skill_list_id: 270
     attributes:
       combat:

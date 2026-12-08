@@ -2057,7 +2057,7 @@ templates:
   Greater_Quadav_past:
     id:            6237
     species:       quadav_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 202
     attributes:
       combat:
@@ -2091,7 +2091,7 @@ templates:
   Heliodor_Quadav:
     id:            1917
     species:       quadav_s
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 202
     attributes:
       combat:

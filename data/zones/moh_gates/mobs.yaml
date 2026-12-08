@@ -703,7 +703,7 @@ templates:
     id:            4817
     species:       gefyrst
     type:          [notorious]
-    spell_list_id: 14
+    spell_list_id: 4056
     skill_list_id: 103
     attributes:
       combat:

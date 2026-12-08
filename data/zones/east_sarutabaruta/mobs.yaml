@@ -873,6 +873,7 @@ templates:
     id:            4709
     species:       grimoire
     type:          [notorious]
+    spell_list_id: 4007
     skill_list_id: 149
     attributes:
       combat:

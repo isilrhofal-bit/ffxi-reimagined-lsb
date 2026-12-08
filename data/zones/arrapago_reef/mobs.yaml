@@ -165,7 +165,7 @@ templates:
   Bhoot:
     id:            404
     species:       bhoot
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 52
     attributes:
       combat:
@@ -591,7 +591,7 @@ templates:
     id:            5202
     display_name:  Ephramadian_Shade
     species:       fomor
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -676,7 +676,7 @@ templates:
   Fallen_Imperial_Trooper:
     id:            1285
     species:       fallen
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 115
     attributes:
       combat:
@@ -697,7 +697,7 @@ templates:
   Fallen_Imperial_Wizard:
     id:            1286
     species:       fallen
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 115
     attributes:
       combat:
@@ -1147,7 +1147,7 @@ templates:
     id:            6748
     display_name:  Lamia_Idolater
     species:       qutrub
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 203
     attributes:
       combat:
@@ -1183,7 +1183,7 @@ templates:
     id:            2335
     display_name:  Lamia_Idolater
     species:       qutrub
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 203
     attributes:
       combat:
@@ -1898,7 +1898,7 @@ templates:
   Merrow_Chantress:
     id:            2619
     species:       merrow
-    spell_list_id: 6
+    spell_list_id: 4039
     skill_list_id: 182
     attributes:
       combat:
@@ -2388,7 +2388,7 @@ templates:
   Nix_Songstress:
     id:            2894
     species:       merrow
-    spell_list_id: 6
+    spell_list_id: 4038
     skill_list_id: 182
     attributes:
       combat:
@@ -2772,7 +2772,7 @@ templates:
     id:            6747
     display_name:  Qutrub
     species:       qutrub
-    spell_list_id: 21
+    spell_list_id: 4078
     skill_list_id: 203
     attributes:
       combat:
@@ -2808,7 +2808,7 @@ templates:
     id:            3294
     display_name:  Qutrub
     species:       qutrub
-    spell_list_id: 5
+    spell_list_id: 4035
     skill_list_id: 203
     attributes:
       combat:
@@ -2842,7 +2842,7 @@ templates:
     id:            3355
     display_name:  Reserve_Draugar
     species:       draugar
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 89
     attributes:
       combat:
@@ -2972,7 +2972,7 @@ templates:
     id:            6749
     display_name:  Seneschal_Imp
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 165
     attributes:
       combat:
@@ -3004,7 +3004,7 @@ templates:
   Soulflayer:
     id:            3704
     species:       soulflayer
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 233
     attributes:
       combat:

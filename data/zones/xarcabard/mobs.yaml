@@ -514,7 +514,7 @@ templates:
   Demon_Wizard:
     id:            997
     species:       kindred
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 169
     attributes:
       combat:
@@ -1439,7 +1439,7 @@ templates:
   Lost_Soul_blm:
     id:            2442
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:

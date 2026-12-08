@@ -6,6 +6,7 @@ templates:
     id:            34
     species:       wamoura
     type:          [notorious]
+    spell_list_id: 4003
     skill_list_id: 253
     attributes:
       combat:
@@ -528,7 +529,7 @@ templates:
   Friars_Lantern:
     id:            1426
     species:       bomb
-    spell_list_id: 17
+    spell_list_id: 4057
     skill_list_id: 56
     attributes:
       combat:
@@ -667,7 +668,7 @@ templates:
     id:            1947
     species:       heavy_troll
     type:          [notorious]
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 247
     attributes:
       combat:
@@ -691,7 +692,7 @@ templates:
   Hilltroll_Mirror_Guard:
     id:            1948
     species:       light_troll
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 246
     attributes:
       combat:
@@ -1099,7 +1100,7 @@ templates:
   Troll_Cameist:
     id:            4010
     species:       light_troll
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 246
     attributes:
       combat:
@@ -1236,7 +1237,7 @@ templates:
   Troll_Gemologist:
     id:            4017
     species:       heavy_troll
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 247
     attributes:
       combat:
@@ -1525,7 +1526,7 @@ templates:
   Troll_Targeteer:
     id:            4036
     species:       heavy_troll
-    spell_list_id: 4
+    spell_list_id: 4030
     skill_list_id: 247
     attributes:
       combat:

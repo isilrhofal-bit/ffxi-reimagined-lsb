@@ -743,7 +743,7 @@ templates:
   Treefrost_Gefyrst:
     id:            4972
     species:       gefyrst
-    spell_list_id: 14
+    spell_list_id: 4056
     skill_list_id: 103
     attributes:
       combat:

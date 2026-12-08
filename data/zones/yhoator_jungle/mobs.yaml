@@ -1571,7 +1571,7 @@ templates:
     id:            3971
     species:       fire_elemental
     type:          [called]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 102
     attributes:
       combat:

@@ -568,7 +568,7 @@ templates:
   Goblin_Gambler:
     id:            1666
     species:       goblin
-    spell_list_id: 21
+    spell_list_id: 4083
     skill_list_id: 133
     attributes:
       combat:
@@ -633,7 +633,7 @@ templates:
   Goblin_Gaoler:
     id:            1667
     species:       armored_goblin
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 133
     attributes:
       combat:
@@ -661,7 +661,7 @@ templates:
   Goblin_Leecher:
     id:            1683
     species:       goblin
-    spell_list_id: 20
+    spell_list_id: 4066
     skill_list_id: 133
     attributes:
       combat:

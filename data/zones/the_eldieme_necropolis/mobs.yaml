@@ -285,7 +285,7 @@ templates:
   Earth_Elemental:
     id:            1160
     species:       earth_elemental
-    spell_list_id: 13
+    spell_list_id: 4055
     skill_list_id: 101
     attributes:
       combat:
@@ -376,7 +376,7 @@ templates:
   Gazer:
     id:            1481
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4050
     skill_list_id: 139
     attributes:
       combat:
@@ -408,7 +408,7 @@ templates:
   Haunt_EN:
     id:            6508
     species:       ghost
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 121
     attributes:
       combat:
@@ -470,7 +470,7 @@ templates:
   Hellbound_Warlock:
     id:            6536
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -1569,7 +1569,7 @@ templates:
   Tomb_Mage:
     id:            3943
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:

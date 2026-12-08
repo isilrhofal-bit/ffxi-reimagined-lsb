@@ -78,7 +78,7 @@ templates:
   Arch_Demon:
     id:            226
     species:       kindred
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 169
     attributes:
       combat:
@@ -296,7 +296,7 @@ templates:
   Demon_General:
     id:            986
     species:       kindred
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 169
     attributes:
       combat:
@@ -335,7 +335,7 @@ templates:
   Demon_Knight:
     id:            988
     species:       kindred
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 169
     attributes:
       combat:
@@ -550,7 +550,7 @@ templates:
   Demons_Elemental:
     id:            994
     species:       dark_elemental
-    spell_list_id: 5
+    spell_list_id: 4037
     skill_list_id: 100
     attributes:
       combat:
@@ -609,7 +609,7 @@ templates:
   Dread_Demon_CZB:
     id:            6612
     species:       kindred
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 169
     attributes:
       combat:
@@ -1106,7 +1106,7 @@ templates:
   Judicator_Demon_CZB:
     id:            6614
     species:       kindred
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 169
     attributes:
       combat:
@@ -1203,7 +1203,7 @@ templates:
     id:            2569
     species:       kindred
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 169
     attributes:
       combat:
@@ -1557,7 +1557,7 @@ templates:
   Spinel_Quadav:
     id:            3731
     species:       quadav
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 202
     attributes:
       combat:

@@ -3,9 +3,10 @@
 templates:
 
   Cloud_of_Darkness:
-    id:      4819
-    species: cloud_of_darkness
-    type:    [notorious]
+    id:            4819
+    species:       cloud_of_darkness
+    type:          [notorious]
+    spell_list_id: 4022
     attributes:
       combat:
         skill: sword

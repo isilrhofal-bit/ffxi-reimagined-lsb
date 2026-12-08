@@ -399,7 +399,7 @@ templates:
   Antican_Quaestor:
     id:            184
     species:       antica
-    spell_list_id: 21
+    spell_list_id: 4090
     skill_list_id: 25
     attributes:
       combat:
@@ -620,7 +620,7 @@ templates:
     id:            6902
     species:       antica
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 25
     attributes:
       combat:
@@ -957,7 +957,7 @@ templates:
     id:            3193
     species:       antica
     type:          [notorious]
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 25
     attributes:
       combat:

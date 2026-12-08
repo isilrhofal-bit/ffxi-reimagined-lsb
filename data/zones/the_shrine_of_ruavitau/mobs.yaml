@@ -89,7 +89,7 @@ templates:
   Aura_Pot:
     id:            288
     species:       magic_pot
-    spell_list_id: 36
+    spell_list_id: 4107
     skill_list_id: 175
     attributes:
       combat:
@@ -201,7 +201,7 @@ templates:
   Aura_Weapon:
     id:            290
     species:       evil_weapon
-    spell_list_id: 42
+    spell_list_id: 4108
     skill_list_id: 110
     attributes:
       combat:
@@ -550,7 +550,7 @@ templates:
   Ice_Elemental:
     id:            2043
     species:       ice_elemental
-    spell_list_id: 14
+    spell_list_id: 4056
     skill_list_id: 103
     attributes:
       combat:

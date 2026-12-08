@@ -1030,7 +1030,7 @@ templates:
   Demon_Corrupter:
     id:            5221
     species:       kindred
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 169
     attributes:
       combat:
@@ -1524,7 +1524,7 @@ templates:
   Errand_Imp:
     id:            5234
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 165
     attributes:
       combat:
@@ -1679,6 +1679,7 @@ templates:
   Fiendish_Leechkeeper:
     id:            1333
     species:       imp
+    spell_list_id: 4011
     skill_list_id: 165
     attributes:
       combat:
@@ -2006,7 +2007,7 @@ templates:
   Iron_Quadav_CZBS:
     id:            6246
     species:       quadav_s
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 202
     attributes:
       combat:
@@ -3381,6 +3382,7 @@ templates:
   Shadowhand_Cuirassier:
     id:            3566
     species:       fomor
+    spell_list_id: 4012
     skill_list_id: 115
     attributes:
       combat:
@@ -3776,7 +3778,7 @@ templates:
   Yagudo_Eradicator_past:
     id:            4417
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4046
     skill_list_id: 270
     attributes:
       combat:

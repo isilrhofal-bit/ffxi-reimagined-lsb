@@ -57,7 +57,7 @@ templates:
     id:            4692
     species:       kindred
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 358
     attributes:
       combat:

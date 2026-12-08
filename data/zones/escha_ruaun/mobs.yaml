@@ -554,7 +554,7 @@ templates:
   Eschan_Clionid:
     id:            5623
     species:       clionid
-    spell_list_id: 21
+    spell_list_id: 4091
     skill_list_id: 65
     attributes:
       combat:
@@ -860,7 +860,7 @@ templates:
     display_name:  Genbu
     species:       legendary_adamantoise
     type:          [notorious]
-    spell_list_id: 24
+    spell_list_id: 4093
     skill_list_id: 277
     attributes:
       combat:
@@ -1589,7 +1589,7 @@ templates:
     id:            5634
     species:       blue_wyrm
     type:          [notorious]
-    spell_list_id: 1
+    spell_list_id: 4023
     title:         naga_raja_nullifier
     attributes:
       combat:
@@ -1617,7 +1617,7 @@ templates:
   Naga_Rajas_Lamia_1:
     id:            5635
     species:       lamiae
-    spell_list_id: 28
+    spell_list_id: 4105
     attributes:
       combat:
         skill: axe
@@ -1932,7 +1932,7 @@ templates:
     display_name:  Seiryu
     species:       legendary_wyvern
     type:          [notorious]
-    spell_list_id: 25
+    spell_list_id: 4094
     skill_list_id: 278
     attributes:
       combat:
@@ -1961,7 +1961,7 @@ templates:
     display_name:  Suzaku
     species:       legendary_roc
     type:          [notorious]
-    spell_list_id: 27
+    spell_list_id: 4095
     skill_list_id: 280
     attributes:
       combat:

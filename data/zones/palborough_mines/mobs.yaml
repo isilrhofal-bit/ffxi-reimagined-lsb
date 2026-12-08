@@ -86,7 +86,7 @@ templates:
     id:            6101
     species:       red_poroggo
     type:          [notorious]
-    spell_list_id: 1
+    spell_list_id: 4023
     skill_list_id: 2053
     attributes:
       combat:

@@ -1079,7 +1079,7 @@ templates:
   Macabre_Skeleton:
     id:            5377
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4106
     skill_list_id: 227
     attributes:
       combat:
@@ -1125,7 +1125,7 @@ templates:
     id:            5581
     species:       tonberry
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 243
     attributes:
       combat:
@@ -1168,7 +1168,7 @@ templates:
   Obstreperous_Panopt:
     id:            5367
     species:       panopt
-    spell_list_id: 9
+    spell_list_id: 4049
     skill_list_id: 376
     attributes:
       combat:
@@ -1193,7 +1193,7 @@ templates:
   Officious_Unseelie:
     id:            5376
     species:       pixie
-    spell_list_id: 20
+    spell_list_id: 4071
     skill_list_id: 195
     attributes:
       combat:
@@ -1382,7 +1382,7 @@ templates:
     id:            5613
     species:       black_wyrm
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4092
     skill_list_id: 263
     attributes:
       combat:
@@ -1512,9 +1512,10 @@ templates:
         type: [scripted]
 
   Schah:
-    id:      6795
-    species: king
-    type:    [notorious]
+    id:            6795
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4016
     attributes:
       combat:
         skill: staff
@@ -1534,9 +1535,10 @@ templates:
         type: [scripted]
 
   Schahs_Ashva:
-    id:      6799
-    species: king
-    type:    [notorious]
+    id:            6799
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4017
     attributes:
       combat:
         skill: staff
@@ -1555,9 +1557,10 @@ templates:
         type: [scripted]
 
   Schahs_Bhata:
-    id:      6800
-    species: king
-    type:    [notorious]
+    id:            6800
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4018
     attributes:
       combat:
         skill: staff
@@ -1576,9 +1579,10 @@ templates:
         type: [scripted]
 
   Schahs_Gaja:
-    id:      6798
-    species: king
-    type:    [notorious]
+    id:            6798
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4019
     attributes:
       combat:
         skill: staff
@@ -1598,9 +1602,10 @@ templates:
         type: [scripted]
 
   Schahs_Mantri:
-    id:      6796
-    species: king
-    type:    [notorious]
+    id:            6796
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4020
     attributes:
       combat:
         skill: staff
@@ -1620,9 +1625,10 @@ templates:
         type: [scripted]
 
   Schahs_Ratha:
-    id:      6797
-    species: king
-    type:    [notorious]
+    id:            6797
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4021
     attributes:
       combat:
         skill: staff
@@ -1914,7 +1920,7 @@ templates:
   Wanton_Danaid:
     id:            5388
     species:       danaid
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 195
     attributes:
       combat:

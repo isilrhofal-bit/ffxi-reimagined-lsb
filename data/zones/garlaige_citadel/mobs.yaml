@@ -369,7 +369,7 @@ templates:
   Fallen_Evacuee_blm:
     id:            1283
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -437,7 +437,7 @@ templates:
   Fallen_Mage:
     id:            1288
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -932,7 +932,7 @@ templates:
   Magic_Jug:
     id:            2478
     species:       magic_pot
-    spell_list_id: 36
+    spell_list_id: 4107
     skill_list_id: 175
     attributes:
       combat:
@@ -1367,7 +1367,7 @@ templates:
   Vault_Weapon:
     id:            4207
     species:       evil_weapon
-    spell_list_id: 42
+    spell_list_id: 4108
     skill_list_id: 110
     attributes:
       combat:
@@ -1458,7 +1458,7 @@ templates:
   Wraith:
     id:            4379
     species:       ghost
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 121
     attributes:
       combat:

@@ -209,7 +209,7 @@ templates:
   Aragoneu_Knight:
     id:            208
     species:       elvaan
-    spell_list_id: 4
+    spell_list_id: 4031
     skill_list_id: 145
     attributes:
       combat:
@@ -734,7 +734,7 @@ templates:
   Conqueror_Bakgodek:
     id:            777
     species:       warchief
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 189
     attributes:
       combat:
@@ -1689,7 +1689,7 @@ templates:
   Gutrender_Trooper:
     id:            1852
     species:       orc_s
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 189
     attributes:
       combat:
@@ -2319,7 +2319,7 @@ templates:
   Norvallen_Knight:
     id:            2909
     species:       elvaan
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 145
     attributes:
       combat:
@@ -2464,7 +2464,7 @@ templates:
   Orcish_Mesmerizer_past:
     id:            6266
     species:       orc_s
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:
@@ -2495,7 +2495,7 @@ templates:
   Orcish_Neckchopper_past:
     id:            6267
     species:       orc_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 189
     attributes:
       combat:
@@ -3003,7 +3003,7 @@ templates:
   Royal_Guard:
     id:            3403
     species:       elvaan
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 145
     attributes:
       combat:
@@ -3059,7 +3059,7 @@ templates:
   Royal_Palliator:
     id:            3407
     species:       elvaan
-    spell_list_id: 20
+    spell_list_id: 4063
     skill_list_id: 145
     attributes:
       combat:
@@ -3485,7 +3485,7 @@ templates:
   Spinebeak_Neckchopper:
     id:            3730
     species:       orc_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 189
     attributes:
       combat:
@@ -3506,7 +3506,7 @@ templates:
   Steelhide_Protector:
     id:            3767
     species:       orc_s
-    spell_list_id: 4
+    spell_list_id: 4032
     skill_list_id: 189
     attributes:
       combat:

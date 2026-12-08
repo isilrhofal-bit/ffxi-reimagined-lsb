@@ -641,7 +641,7 @@ templates:
   Cointeach:
     id:            763
     species:       corpselight
-    spell_list_id: 21
+    spell_list_id: 4073
     attributes:
       combat:
         skill: club
@@ -1278,6 +1278,7 @@ templates:
   Fiendish_Leechkeeper:
     id:            1333
     species:       imp
+    spell_list_id: 4011
     skill_list_id: 165
     attributes:
       combat:
@@ -2707,7 +2708,7 @@ templates:
   Ruly_Imp:
     id:            3414
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4084
     skill_list_id: 165
     attributes:
       combat:

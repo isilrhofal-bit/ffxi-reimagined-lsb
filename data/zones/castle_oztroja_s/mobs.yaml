@@ -2379,7 +2379,7 @@ templates:
   Seneschal_Imp:
     id:            3541
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 165
     attributes:
       combat:
@@ -3134,7 +3134,7 @@ templates:
   Yagudo_Abbot_indoor_S:
     id:            5479
     species:       yagudo_s
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 360
     attributes:
       combat:
@@ -3203,7 +3203,7 @@ templates:
   Yagudo_Conductor_past:
     id:            5488
     species:       yagudo_s
-    spell_list_id: 6
+    spell_list_id: 4038
     skill_list_id: 270
     attributes:
       combat:
@@ -3238,7 +3238,7 @@ templates:
   Yagudo_Eradicator_past:
     id:            4417
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4046
     skill_list_id: 270
     attributes:
       combat:
@@ -3443,7 +3443,7 @@ templates:
   Yagudo_Nokizaru:
     id:            4436
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4046
     skill_list_id: 270
     attributes:
       combat:

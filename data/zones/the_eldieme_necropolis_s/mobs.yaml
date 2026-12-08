@@ -776,7 +776,7 @@ templates:
   Eastern_Spriggan:
     id:            1166
     species:       shadow
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 223
     attributes:
       combat:
@@ -2060,7 +2060,7 @@ templates:
   Orcish_Cursemaker:
     id:            3004
     species:       orc_s
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:
@@ -2150,7 +2150,7 @@ templates:
   Orcish_Trooper_past:
     id:            6284
     species:       orc_s
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 189
     attributes:
       combat:

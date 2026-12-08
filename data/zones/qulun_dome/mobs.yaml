@@ -312,7 +312,7 @@ templates:
     id:            3410
     species:       quadav
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 202
     attributes:
       combat:

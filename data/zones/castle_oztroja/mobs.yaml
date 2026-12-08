@@ -571,7 +571,7 @@ templates:
   Yagudo_Abbot:
     id:            4404
     species:       yagudo
-    spell_list_id: 20
+    spell_list_id: 4068
     skill_list_id: 360
     attributes:
       combat:
@@ -723,7 +723,7 @@ templates:
   Yagudo_Conductor:
     id:            4412
     species:       yagudo
-    spell_list_id: 6
+    spell_list_id: 4043
     skill_list_id: 270
     attributes:
       combat:
@@ -919,7 +919,7 @@ templates:
     id:            4425
     species:       yagudo
     type:          [notorious]
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 270
     attributes:
       combat:
@@ -1162,7 +1162,7 @@ templates:
   Yagudo_Prelate:
     id:            5494
     species:       yagudo
-    spell_list_id: 21
+    spell_list_id: 4082
     skill_list_id: 270
     attributes:
       combat:
