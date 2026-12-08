@@ -148,6 +148,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 19
 
   Beist:
     id:            4857
@@ -516,6 +518,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 17
 
   Eschan_Sorcerer:
     id:            6569

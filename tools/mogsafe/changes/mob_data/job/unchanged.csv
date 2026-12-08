@@ -1,0 +1,154 @@
+gap_id,category,reason
+job/10/Diabolos_DN/double,battlefield,battlefield zone: Lua sets the battles up
+job/10/Diabolos_WD/double,battlefield,battlefield zone: Lua sets the battles up
+job/103/Heike_Crab/two_hands,no_mod,"Fists or two weapons: 159 of 159 rounds, in 11 fights: LSB has no mod for a second hand or fists"
+job/104/Cernunnos/double,weak,"5 of 41, in 3 fights from 3 captures, 95% 0.053 to 0.255"
+job/11/Goblin_Preceptor/triple,weak,"24 of 287, in 1 fights from 1 captures, 95% 0.057 to 0.121"
+job/125/Cactuar/double,weak,"5 of 34, in 3 fights from 1 captures, 95% 0.064 to 0.301"
+job/13/Fantoccini_Monster/double,battlefield,battlefield zone: Lua sets the battles up
+job/130/Aellos_Handmaiden/double,weak,"12 of 80, in 12 fights from 1 captures, 95% 0.088 to 0.244"
+job/130/Kirin_Strange_Happenings/double,weak,"9 of 54, in 2 fights from 2 captures, 95% 0.090 to 0.287"
+job/132/Ruminator/triple,era,era content: retail values come from era bonuses and level scaling
+job/135/Animated_Dagger/triple,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/135/Kindreds_Avatar/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/135/Vanguard_Eye/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/139/Coffer_OPlenty/double,battlefield,battlefield zone: Lua sets the battles up
+job/146/Chest_OPlenty/double,battlefield,battlefield zone: Lua sets the battles up
+job/15/Highland_Rafflesia/double,era,era content: retail values come from era bonuses and level scaling
+job/151/Yagudos_Elemental/double,weak,"6 of 55, in 2 fights from 2 captures, 95% 0.051 to 0.218"
+job/155/Varkolak/double,weak,"9 of 43, in 3 fights from 1 captures, 95% 0.114 to 0.352"
+job/159/Clawberrys_Elemental/double,weak,"22 of 171, in 11 fights from 1 captures, 95% 0.087 to 0.187"
+job/160/Million_Eyes_DR/double,weak,"39 of 242, in 10 fights from 1 captures, 95% 0.120 to 0.213"
+job/163/Tonberrys_Elemental_SC/double,battlefield,battlefield zone: Lua sets the battles up
+job/165/Orcish_Warchief/double,battlefield,battlefield zone: Lua sets the battles up
+job/165/Topaz_Quadav/double,battlefield,battlefield zone: Lua sets the battles up
+job/167/Garbage_Gel/double,weak,"21 of 77, in 11 fights from 2 captures, 95% 0.186 to 0.381"
+job/170/Carbuncle_Prime/double,battlefield,battlefield zone: Lua sets the battles up
+job/170/Garuda_Prime_WTB/double,battlefield,battlefield zone: Lua sets the battles up
+job/170/Ifrit_Prime_WTB/double,battlefield,battlefield zone: Lua sets the battles up
+job/170/Leviathan_Prime_WTB/double,battlefield,battlefield zone: Lua sets the battles up
+job/171/1st_Legion_Reiter/double,weak,"14 of 149, in 7 fights from 1 captures, 95% 0.057 to 0.152"
+job/171/Apex_Mycelar/double,weak,"13 of 54, in 7 fights from 1 captures, 95% 0.146 to 0.369"
+job/174/Sabotender_Sediendo/double,weak,"5 of 36, in 4 fights from 2 captures, 95% 0.061 to 0.287"
+job/175/Conqueror_Bakgodek/double,weak,"4 of 36, in 2 fights from 1 captures, 95% 0.044 to 0.253"
+job/175/Ethniu/triple,weak,"7 of 120, in 2 fights from 1 captures, 95% 0.029 to 0.116"
+job/175/Ethniu/two_hands,no_mod,"Fists or two weapons: 120 of 120 rounds, in 3 fights: LSB has no mod for a second hand or fists"
+job/176/Bakunawa/double,weak,"14 of 32, in 5 fights from 1 captures, 95% 0.282 to 0.607"
+job/176/Bakunawa/triple,weak,"30 of 52, in 4 fights from 1 captures, 95% 0.442 to 0.701"
+job/176/Kanavid/double,weak,"17 of 80, in 5 fights from 1 captures, 95% 0.137 to 0.314"
+job/176/Mindgazer_SSG/double,weak,"6 of 47, in 4 fights from 2 captures, 95% 0.060 to 0.252"
+job/178/Aura_Weapon/double,weak,"16 of 77, in 3 fights from 3 captures, 95% 0.132 to 0.311"
+job/182/Anhanguera/double,era,era content: retail values come from era bonuses and level scaling
+job/182/Begrimed_Bale/double,era,era content: retail values come from era bonuses and level scaling
+job/182/Harpimaira/double,era,era content: retail values come from era bonuses and level scaling
+job/182/Jebutoise/double,era,era content: retail values come from era bonuses and level scaling
+job/182/Myin/triple,era,era content: retail values come from era bonuses and level scaling
+job/182/Pardus/double,era,era content: retail values come from era bonuses and level scaling
+job/185/Vanguards_Avatar/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/185/Vanguards_Hecteyes/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/186/Vanguards_Avatar/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/186/Vanguards_Scorpion/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/187/Vanguards_Avatar/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/188/Vanguards_Avatar/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/188/Vanguards_Slime/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/188/Wilywox_Tenderpalm/triple,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/192/Slendlix_Spindlethumb/double,weak,"4 of 33, in 1 fights from 1 captures, 95% 0.048 to 0.273"
+job/204/Hellish_Weapon/double,weak,"9 of 92, in 4 fights from 2 captures, 95% 0.052 to 0.176"
+job/206/Annihilated_Anthony/double,battlefield,battlefield zone: Lua sets the battles up
+job/208/Spelunking_Sabotender_TVR/double,weak,"28 of 196, in 2 fights from 1 captures, 95% 0.101 to 0.199"
+job/215/Treacle_Slug/double,era,era content: retail values come from era bonuses and level scaling
+job/216/Heqet/triple,era,era content: retail values come from era bonuses and level scaling
+job/24/Gloam_Servitor_mage/double,weak,"10 of 38, in 4 fights from 2 captures, 95% 0.150 to 0.420"
+job/24/Kurrea/double,weak,"21 of 196, in 2 fights from 1 captures, 95% 0.071 to 0.158"
+job/25/Bloody_Coffin/double,weak,"16 of 46, in 4 fights from 2 captures, 95% 0.227 to 0.492"
+job/253/Apademak/triple,era,era content: retail values come from era bonuses and level scaling
+job/253/Dhorme_Khimaira/double,era,era content: retail values come from era bonuses and level scaling
+job/253/Koghatu/double,era,era content: retail values come from era bonuses and level scaling
+job/259/Mistdagger/double,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/259/The_Briars_gal/zanshin,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/263/Corpse_Flower/double,weak,"10 of 65, in 4 fights from 3 captures, 95% 0.086 to 0.261"
+job/267/Snowpelt_Rabbit/double,weak,"36 of 183, in 3 fights from 1 captures, 95% 0.146 to 0.260"
+job/269/Apex_Raptor/double,weak,"58 of 343, in 6 fights from 1 captures, 95% 0.133 to 0.212"
+job/269/Ruby_Raptor/double,weak,"10 of 41, in 3 fights from 1 captures, 95% 0.138 to 0.393"
+job/278/Dazbog_Gwora_Corridor/two_hands,no_mod,"Fists or two weapons: 22 of 22 rounds, in 1 fight: LSB has no mod for a second hand or fists"
+job/28/Balor/zanshin,weak,"23 of 62, in 2 fights from 2 captures, 95% 0.262 to 0.495"
+job/288/Alpluachra/double,weak,"24 of 152, in 2 fights from 2 captures, 95% 0.108 to 0.224"
+job/288/Angrboda/double,weak,"16 of 80, in 7 fights from 4 captures, 95% 0.127 to 0.300"
+job/288/Eschan_Jewelweed/double,weak,"12 of 75, in 1 fights from 1 captures, 95% 0.094 to 0.259"
+job/288/Muuts_Sacrifice/double,weak,"12 of 60, in 4 fights from 2 captures, 95% 0.118 to 0.318"
+job/288/Revetaur/kicks,no_mod,"38 of 177, in 5 fights from 3 captures, 95% 0.161 to 0.281; weapon skill staff: LSB kicks only with hand-to-hand"
+job/288/Revetaur/two_hands,no_mod,"Fists or two weapons: 177 of 177 rounds, in 5 fights: LSB has no mod for a second hand or fists"
+job/289/Byakko_ER/double,weak,"5 of 64, in 2 fights from 2 captures, 95% 0.034 to 0.170"
+job/289/Genbu_ER/double,weak,"15 of 69, in 3 fights from 2 captures, 95% 0.136 to 0.328"
+job/289/Kammavaca/double,weak,"4 of 32, in 1 fights from 1 captures, 95% 0.050 to 0.281"
+job/289/Khun/double,weak,"5 of 69, in 2 fights from 2 captures, 95% 0.031 to 0.159"
+job/289/Kirin_ER/double,weak,"9 of 44, in 2 fights from 2 captures, 95% 0.112 to 0.345"
+job/289/Kirin_ER/triple,weak,"8 of 59, in 2 fights from 2 captures, 95% 0.070 to 0.245"
+job/289/Kouryu/double,weak,"4 of 58, in 2 fights from 1 captures, 95% 0.027 to 0.164"
+job/289/Kouryu/triple,weak,"23 of 73, in 4 fights from 1 captures, 95% 0.220 to 0.429"
+job/289/Ma/double,weak,"3 of 39, in 1 fights from 1 captures, 95% 0.027 to 0.203"
+job/289/Ma/triple,weak,"20 of 50, in 2 fights from 2 captures, 95% 0.276 to 0.538"
+job/289/Met/double,weak,"13 of 74, in 2 fights from 2 captures, 95% 0.106 to 0.278"
+job/289/Seiryu_ER/double,weak,"19 of 115, in 3 fights from 2 captures, 95% 0.108 to 0.244"
+job/291/Boobrie/double,weak,"60 of 266, in 11 fights from 1 captures, 95% 0.179 to 0.279"
+job/291/Erinys/double,weak,"6 of 35, in 1 fights from 1 captures, 95% 0.081 to 0.327"
+job/291/Sabotender_Royal/kicks,weak,"4 of 37, in 1 fights from 1 captures, 95% 0.043 to 0.247"
+job/291/Sabotender_Royal/two_hands,no_mod,"Fists or two weapons: 37 of 37 rounds, in 2 fights: LSB has no mod for a second hand or fists"
+job/30/Arcane_Phantasm/double,weak,"8 of 69, in 2 fights from 2 captures, 95% 0.060 to 0.212"
+job/31/Ouryu/double,battlefield,battlefield zone: Lua sets the battles up
+job/31/Ouryu_2/double,battlefield,battlefield zone: Lua sets the battles up
+job/35/Ixaern_drk/double,weak,"17 of 139, in 1 fights from 1 captures, 95% 0.078 to 0.187"
+job/36/Metus/zanshin,battlefield,battlefield zone: Lua sets the battles up
+job/36/Promathia_3205/zanshin,battlefield,battlefield zone: Lua sets the battles up
+job/39/Vanguards_Scorpion/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/4/Locus_Ghost_Crab/double,weak,"9 of 64, in 8 fights from 3 captures, 95% 0.076 to 0.246"
+job/40/Nightmare_Bunny/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/42/Diabolos_Club/double,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+job/5/Mindgazer/double,weak,"3 of 33, in 2 fights from 1 captures, 95% 0.031 to 0.236"
+job/51/Gotoh_Zha_the_Redolent/two_hands,no_mod,"Fists or two weapons: 324 of 367 rounds, in 2 fights: LSB has no mod for a second hand or fists"
+job/54/Dimgruzub/double,weak,"8 of 36, in 5 fights from 4 captures, 95% 0.117 to 0.381"
+job/54/Lamia_Idolater_blm/triple,weak,"9 of 159, in 3 fights from 2 captures, 95% 0.030 to 0.104"
+job/57/Gessho/double,battlefield,battlefield zone: Lua sets the battles up
+job/60/Ashu_Talif_Captain/two_hands,no_mod,"Fists or two weapons: 141 of 141 rounds, in 9 fights: LSB has no mod for a second hand or fists"
+job/62/Ebony_Pudding/double,weak,"5 of 31, in 3 fights from 2 captures, 95% 0.071 to 0.326"
+job/62/Reacton/double,weak,"6 of 33, in 1 fights from 1 captures, 95% 0.086 to 0.344"
+job/68/Nosferatu/triple,weak,"13 of 186, in 1 fights from 1 captures, 95% 0.041 to 0.116"
+job/68/Ravishing_Rafflesia/double,weak,"8 of 64, in 5 fights from 1 captures, 95% 0.065 to 0.228"
+job/72/Wulgaru/double,weak,"9 of 50, in 1 fights from 1 captures, 95% 0.098 to 0.308"
+job/74/Qutrub_drk/double,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/74/Qutrub_drk/triple,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/75/Empathic_Flan/double,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/77/Cactuar_Cantautor/double,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/77/Draugar/triple,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/77/Nutmeg_Custard/double,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+job/78/Brunhilde/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Craven_Einherjar/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Gerhilde/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Infected_Wamoura/zanshin,battlefield,battlefield zone: Lua sets the battles up
+job/78/Liquified_Einherjar/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Margygr/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Ortlinde/zanshin,battlefield,battlefield zone: Lua sets the battles up
+job/78/Rossweisse/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Rossweisse_Large/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Rotting_Huskarl_drk/triple,battlefield,battlefield zone: Lua sets the battles up
+job/78/Schwertleite/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Siegrune/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Sjokrakjen/double,battlefield,battlefield zone: Lua sets the battles up
+job/78/Waldgeist/double,battlefield,battlefield zone: Lua sets the battles up
+job/79/Dazbog/kicks,weak,"13 of 93, in 2 fights from 1 captures, 95% 0.084 to 0.225"
+job/79/Dazbog/two_hands,no_mod,"Fists or two weapons: 93 of 93 rounds, in 2 fights: LSB has no mod for a second hand or fists"
+job/79/Descended_Winebibber/double,weak,"13 of 80, in 4 fights from 1 captures, 95% 0.097 to 0.258"
+job/79/Lamia_Idolater_blm/triple,weak,"13 of 151, in 2 fights from 2 captures, 95% 0.051 to 0.142"
+job/79/Lamia_Idolater_drk/double,weak,"16 of 129, in 3 fights from 1 captures, 95% 0.078 to 0.192"
+job/79/Lamia_Idolater_drk/triple,weak,"2 of 294, in 1 fights from 1 captures, 95% 0.002 to 0.024"
+job/79/Moshdahn/double,weak,"10 of 70, in 4 fights from 3 captures, 95% 0.079 to 0.243"
+job/81/Conqueror_Bakgodek/double,weak,"12 of 113, in 3 fights from 3 captures, 95% 0.062 to 0.176"
+job/81/Jagidbod_of_Clan_Reaper/double,battlefield,"template type [notorious, battlefield]: setup comes from Lua"
+job/88/DoBho_Venomtail/triple,weak,"3 of 66, in 1 fights from 1 captures, 95% 0.016 to 0.125"
+job/9/Million_Eyes_PX/double,weak,"6 of 50, in 3 fights from 1 captures, 95% 0.056 to 0.238"
+job/95/Ace_of_Cups/double,battlefield,"template type [notorious, battlefield]: setup comes from Lua"
+job/97/Akupara/double,weak,"11 of 83, in 4 fights from 1 captures, 95% 0.076 to 0.222"
+job/97/Gnat/double,weak,"4 of 49, in 3 fights from 3 captures, 95% 0.032 to 0.192"
+job/97/Jumbo_Rafflesia/double,weak,"6 of 55, in 4 fights from 3 captures, 95% 0.051 to 0.218"
+job/98/Yagudos_Elemental/double,weak,"7 of 30, in 2 fights from 2 captures, 95% 0.118 to 0.409"
+job/99/Blooming_Rafflesia/double,weak,"8 of 57, in 4 fights from 3 captures, 95% 0.073 to 0.253"

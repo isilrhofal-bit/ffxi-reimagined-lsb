@@ -544,6 +544,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        triple_attack: 6
 
   Thunder_Elemental:
     id:            3912

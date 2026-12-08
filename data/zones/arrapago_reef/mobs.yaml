@@ -2788,6 +2788,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 960
+      mods:
+        triple_attack: 4
     loot:
       drops:
         - chance: uncommon

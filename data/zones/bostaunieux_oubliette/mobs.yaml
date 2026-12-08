@@ -848,6 +848,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 15
     loot:
       drops:
         - chance: common

@@ -1095,6 +1095,8 @@ templates:
         type: [scripted]
       stats:
         hp: 1000
+      mods:
+        double_attack: 9
 
   Mummy:
     id:            2770
@@ -1149,6 +1151,8 @@ templates:
       stats:
         hp: 5000
         mp: 5000
+      mods:
+        double_attack: 15
 
   Stegotaur_S:
     id:            6638

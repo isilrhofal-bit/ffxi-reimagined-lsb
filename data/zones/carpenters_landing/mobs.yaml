@@ -1315,6 +1315,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 9
 
   Triangle_Crab:
     id:            3998

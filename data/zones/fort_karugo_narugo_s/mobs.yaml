@@ -1443,6 +1443,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 13
     loot:
       drops:
         - chance: uncommon
@@ -2242,6 +2244,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 13
     loot:
       drops:
         - chance: rare

@@ -272,6 +272,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 17
 
   Hurkan:
     id:            4678

@@ -137,6 +137,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 25
 
   Eldhrimnir:
     id:            1194
@@ -219,6 +221,8 @@ templates:
         respawn: 300
       stats:
         hp: 9600
+      mods:
+        double_attack: 13
 
   Jackpot:
     id:            2117
@@ -260,6 +264,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 11
 
   Killing_Weapon:
     id:            2231
@@ -634,6 +640,8 @@ templates:
         links:      true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 15
 
   Rogue_Receptacle:
     id:            3420

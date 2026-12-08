@@ -843,6 +843,8 @@ templates:
         respawn: 300
       stats:
         mp: 9000
+      mods:
+        double_attack: 16
 
   Slimeskin_Obdella:
     id:            5449

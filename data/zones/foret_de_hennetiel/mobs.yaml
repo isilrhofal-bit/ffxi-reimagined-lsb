@@ -390,6 +390,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 24
 
   Krabakarpo:
     id:            6919

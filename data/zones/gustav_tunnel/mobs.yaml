@@ -868,6 +868,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 9
 
   Greater_Gaylas:
     id:            1804
@@ -1182,6 +1184,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      mods:
+        zanshin: 26
 
   Robber_Crab:
     id:            3375

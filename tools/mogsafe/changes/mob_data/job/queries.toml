@@ -1,0 +1,44 @@
+# Job trait rows of Mogsafe's gaps table (against upstream LSB 8f07f3219e).
+[queries.job_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, item, lsb_says, retail_says,
+       fights, casts, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'job'
+ORDER BY gap_id
+"""
+
+# Every sign's counts for the subjects above, as gap_job's view counts them: for double,
+# n rounds with two main-hand swings of `of` rounds whose first swing hit; for triple,
+# rounds with three or more of all rounds; for zanshin, n/of after a first-swing miss and
+# h/hof after a hit; for kicks, rounds with a kick of all rounds.
+[queries.job_signs]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+sp AS (SELECT * FROM lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld) AND main_job != ''),
+f AS (
+  SELECT mob_id, mob_name, capture_id, s.1 AS sign, s.2 AS n, s.3 AS of, s.4 AS h, s.5 AS hof
+  FROM bestiary
+  ARRAY JOIN [
+    ('double', arrayCount(x -> NOT x.first_missed AND x.main_hand = 2, first_swings), arrayCount(x -> NOT x.first_missed, first_swings), 0, 0),
+    ('triple', arrayCount(r -> r.main_hand >= 3, rounds), length(rounds), 0, 0),
+    ('zanshin', arrayCount(x -> x.first_missed AND x.main_hand = 2, first_swings), arrayCount(x -> x.first_missed, first_swings),
+                arrayCount(x -> NOT x.first_missed AND x.main_hand = 2, first_swings), arrayCount(x -> NOT x.first_missed, first_swings)),
+    ('two_hands', arrayCount(r -> r.off_hand > 0, rounds), length(rounds), 0, 0),
+    ('kicks', arrayCount(r -> r.kicks > 0, rounds), length(rounds), 0, 0)] AS s
+  WHERE kept AND s.3 > 0),
+m AS (
+  SELECT f.*, s.zone_id AS lsb_zone, s.subject AS subject
+  FROM f INNER JOIN sp AS s ON s.spawn_id = f.mob_id
+  WHERE lower(replaceRegexpAll(coalesce(f.mob_name, ''), '[^A-Za-z0-9]', '')) != ''
+    AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(f.mob_name, ''), '[^A-Za-z0-9]', '')))
+      OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(f.mob_name, ''), '[^A-Za-z0-9]', '')))))
+SELECT lsb_zone AS zone_id, subject, sign, sum(n) AS n, sum(of) AS of, sum(h) AS h, sum(hof) AS hof,
+       countIf(n > 0) AS showed, uniqExact(capture_id) AS captures, uniqExactIf(capture_id, n > 0) AS captures_showed,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM m
+WHERE (lsb_zone, subject) IN (SELECT zone_id, subject FROM gaps WHERE check = 'job')
+GROUP BY lsb_zone, subject, sign
+ORDER BY zone_id, subject, sign
+"""
