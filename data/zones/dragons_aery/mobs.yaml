@@ -119,7 +119,7 @@ templates:
     id:            1280
     species:       black_wyrm
     type:          [notorious]
-    skill_list_id: 260
+    skill_list_id: 60258
     title:         fafnir_slayer
     attributes:
       combat:

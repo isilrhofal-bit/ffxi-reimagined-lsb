@@ -137,7 +137,7 @@ templates:
   Awghrah:
     id:            300
     species:       bird_ghrah
-    skill_list_id: 122
+    skill_list_id: 60083
     attributes:
       combat:
         skill: scythe

@@ -109,7 +109,7 @@ templates:
     id:            6876
     species:       crab
     type:          [notorious]
-    skill_list_id: 77
+    skill_list_id: 60052
     attributes:
       combat:
         skill: great_sword
@@ -160,7 +160,7 @@ templates:
   Bark_Tarantula:
     id:            344
     species:       spider
-    skill_list_id: 236
+    skill_list_id: 60229
     attributes:
       combat:
         skill: scythe
@@ -382,7 +382,7 @@ templates:
   Demonic_Rose:
     id:            978
     species:       morbol
-    skill_list_id: 186
+    skill_list_id: 60147
     attributes:
       combat:
         skill: scythe
@@ -452,7 +452,7 @@ templates:
     id:            1201
     species:       funguar
     type:          [notorious]
-    skill_list_id: 116
+    skill_list_id: 60074
     attributes:
       combat:
         skill: club
@@ -486,7 +486,7 @@ templates:
     display_name:  Fafnir
     species:       black_wyrm
     type:          [notorious]
-    skill_list_id: 260
+    skill_list_id: 60259
     attributes:
       combat:
         skill: scythe
@@ -989,7 +989,7 @@ templates:
   Skimmer:
     id:            3649
     species:       fly
-    skill_list_id: 113
+    skill_list_id: 60071
     attributes:
       combat:
         skill: polearm
@@ -1270,7 +1270,7 @@ templates:
     id:            4253
     species:       morbol
     type:          [notorious]
-    skill_list_id: 411
+    skill_list_id: 60285
     title:         the_vivisector
     attributes:
       combat:

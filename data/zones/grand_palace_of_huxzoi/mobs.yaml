@@ -132,7 +132,7 @@ templates:
   Eoghrah:
     id:            1241
     species:       bird_ghrah
-    skill_list_id: 122
+    skill_list_id: 60085
     attributes:
       combat:
         skill: scythe

@@ -824,7 +824,7 @@ templates:
     id:            5445
     species:       gargouille
     spell_list_id: 5
-    skill_list_id: 118
+    skill_list_id: 60076
     attributes:
       combat:
         skill: scythe

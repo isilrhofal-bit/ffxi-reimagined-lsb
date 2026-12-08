@@ -1484,7 +1484,7 @@ templates:
     id:            5150
     species:       taurus
     type:          [notorious]
-    skill_list_id: 240
+    skill_list_id: 60233
     attributes:
       combat:
         skill: staff

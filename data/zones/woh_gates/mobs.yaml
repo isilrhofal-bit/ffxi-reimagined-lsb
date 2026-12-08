@@ -136,7 +136,7 @@ templates:
     id:            5475
     species:       hippogryph
     type:          [notorious]
-    skill_list_id: 140
+    skill_list_id: 60102
     attributes:
       combat:
         skill: dagger
@@ -324,7 +324,7 @@ templates:
   Nesting_Hippogryph:
     id:            6479
     species:       hippogryph
-    skill_list_id: 140
+    skill_list_id: 60101
     attributes:
       combat:
         skill: dagger

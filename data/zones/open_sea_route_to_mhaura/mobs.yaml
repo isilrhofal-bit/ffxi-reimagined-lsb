@@ -244,7 +244,7 @@ templates:
     id:            3708
     species:       orobon
     type:          [fished]
-    skill_list_id: 191
+    skill_list_id: 60163
     attributes:
       combat:
         skill: scythe

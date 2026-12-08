@@ -1073,7 +1073,7 @@ templates:
   Locus_Ghost_Crab:
     id:            7061
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword
@@ -1177,7 +1177,7 @@ templates:
     id:            3111
     species:       korrigan
     type:          [notorious]
-    skill_list_id: 178
+    skill_list_id: 60142
     attributes:
       combat:
         skill: hand_to_hand
@@ -1205,7 +1205,7 @@ templates:
     id:            4733
     species:       pugil
     type:          [notorious]
-    skill_list_id: 197
+    skill_list_id: 60173
     attributes:
       combat:
         skill: scythe
@@ -1434,7 +1434,7 @@ templates:
   Tartarus_Eft:
     id:            3848
     species:       eft
-    skill_list_id: 98
+    skill_list_id: 60064
     attributes:
       combat:
         skill: polearm
@@ -1572,7 +1572,7 @@ templates:
   Viscous_Clot:
     id:            4240
     species:       clot
-    skill_list_id: 66
+    skill_list_id: 60039
     attributes:
       combat:
         skill: club

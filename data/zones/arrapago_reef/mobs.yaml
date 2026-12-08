@@ -166,7 +166,7 @@ templates:
     id:            404
     species:       bhoot
     spell_list_id: 4097
-    skill_list_id: 52
+    skill_list_id: 60027
     attributes:
       combat:
         skill: club
@@ -308,7 +308,7 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list_id: 60182
     attributes:
       combat:
         skill: axe
@@ -2556,7 +2556,7 @@ templates:
   Ornery_Orobon:
     id:            3057
     species:       orobon
-    skill_list_id: 191
+    skill_list_id: 60165
     attributes:
       combat:
         skill: scythe

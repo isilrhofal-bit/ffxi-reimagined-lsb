@@ -852,7 +852,7 @@ templates:
     id:            1063
     species:       yagudo_s
     spell_list_id: 4065
-    skill_list_id: 270
+    skill_list_id: 60271
     attributes:
       combat:
         skill: sword
@@ -2228,7 +2228,7 @@ templates:
   Rafflesia:
     id:            3304
     species:       rafflesia
-    skill_list_id: 207
+    skill_list_id: 60189
     attributes:
       combat:
         skill: scythe
@@ -3240,7 +3240,7 @@ templates:
     species:       yagudo_s
     type:          [notorious]
     spell_list_id: 4059
-    skill_list_id: 360
+    skill_list_id: 60282
     attributes:
       combat:
         skill: sword

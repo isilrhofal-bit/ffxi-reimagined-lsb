@@ -47,7 +47,7 @@ templates:
     id:            6887
     species:       sea_monk
     type:          [notorious]
-    skill_list_id: 218
+    skill_list_id: 60202
     attributes:
       combat:
         skill: scythe
@@ -133,7 +133,7 @@ templates:
     display_name:  Bigclaw
     species:       crab
     type:          [fished]
-    skill_list_id: 77
+    skill_list_id: 60049
     attributes:
       combat:
         skill: great_sword
@@ -242,7 +242,7 @@ templates:
   Brook_Sahagin:
     id:            541
     species:       blue_sahagin
-    skill_list_id: 712
+    skill_list_id: 60293
     attributes:
       combat:
         skill: polearm
@@ -1441,7 +1441,7 @@ templates:
     id:            3374
     species:       yellow_sahagin
     spell_list_id: 4070
-    skill_list_id: 213
+    skill_list_id: 60196
     attributes:
       combat:
         skill: sword

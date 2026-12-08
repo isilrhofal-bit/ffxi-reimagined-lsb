@@ -5,7 +5,7 @@ templates:
   Accursed_Soldier:
     id:            6532
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60208
     attributes:
       combat:
         skill: polearm
@@ -256,7 +256,7 @@ templates:
     id:            485
     species:       ghost
     spell_list_id: 28
-    skill_list_id: 121
+    skill_list_id: 60077
     attributes:
       combat:
         skill: staff
@@ -519,7 +519,7 @@ templates:
   Gallinipper_GM:
     id:            4943
     species:       fly
-    skill_list_id: 113
+    skill_list_id: 60070
     attributes:
       combat:
         skill: polearm
@@ -549,7 +549,7 @@ templates:
     id:            6550
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list_id: 60216
     attributes:
       combat:
         skill: axe
@@ -613,7 +613,7 @@ templates:
   Ghoul_war_GM_MoS:
     id:            6551
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60210
     attributes:
       combat:
         skill: axe
@@ -1136,7 +1136,7 @@ templates:
   Skeleton_Warrior_GM:
     id:            6565
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60213
     attributes:
       combat:
         skill: axe
@@ -1286,7 +1286,7 @@ templates:
   Wendigo_war:
     id:            4319
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60209
     attributes:
       combat:
         skill: axe
@@ -1356,7 +1356,7 @@ templates:
   Wight_war_GM:
     id:            6572
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60209
     attributes:
       combat:
         skill: axe

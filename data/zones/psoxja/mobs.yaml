@@ -368,7 +368,7 @@ templates:
   Diremite:
     id:            1040
     species:       diremite
-    skill_list_id: 81
+    skill_list_id: 60057
     attributes:
       combat:
         skill: axe
@@ -1689,7 +1689,7 @@ templates:
     species:       golem
     type:          [notorious]
     spell_list_id: 105
-    skill_list_id: 135
+    skill_list_id: 60096
     attributes:
       combat:
         skill: club
@@ -1809,7 +1809,7 @@ templates:
   Snowball:
     id:            3685
     species:       snoll
-    skill_list_id: 232
+    skill_list_id: 60227
     attributes:
       combat:
         skill: scythe

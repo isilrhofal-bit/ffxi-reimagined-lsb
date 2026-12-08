@@ -36,7 +36,7 @@ templates:
     id:            639
     species:       crab
     type:          [notorious]
-    skill_list_id: 77
+    skill_list_id: 60048
     attributes:
       combat:
         skill: great_sword
@@ -569,7 +569,7 @@ templates:
     id:            2283
     species:       leech
     type:          [notorious]
-    skill_list_id: 172
+    skill_list_id: 60118
     attributes:
       combat:
         skill: scythe

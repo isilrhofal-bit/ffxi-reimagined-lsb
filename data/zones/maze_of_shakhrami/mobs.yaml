@@ -1317,7 +1317,7 @@ templates:
   Warren_Bat:
     id:            6451
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60015
     attributes:
       combat:
         skill: club

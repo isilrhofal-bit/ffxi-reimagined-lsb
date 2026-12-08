@@ -196,7 +196,7 @@ templates:
   Bull_Dhalmel:
     id:            578
     species:       dhalmel
-    skill_list_id: 80
+    skill_list_id: 60056
     attributes:
       combat:
         skill: staff
@@ -397,7 +397,7 @@ templates:
   Goblin_Butcher:
     id:            1643
     species:       armored_goblin
-    skill_list_id: 133
+    skill_list_id: 60093
     attributes:
       combat:
         skill: great_sword
@@ -725,7 +725,7 @@ templates:
     id:            1738
     species:       armored_goblin
     spell_list_id: 4033
-    skill_list_id: 133
+    skill_list_id: 60090
     attributes:
       combat:
         skill: sword
@@ -1468,7 +1468,7 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 151
-    skill_list_id: 775
+    skill_list_id: 60295
     attributes:
       combat:
         skill: great_sword
@@ -1627,7 +1627,7 @@ templates:
   Zu:
     id:            4523
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger

@@ -61,7 +61,7 @@ templates:
   Blind_Bat:
     id:            6475
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -91,7 +91,7 @@ templates:
     id:            6393
     display_name:  Bloodsucker
     species:       leech
-    skill_list_id: 172
+    skill_list_id: 60116
     attributes:
       combat:
         skill: scythe
@@ -209,7 +209,7 @@ templates:
   Dabilla:
     id:            6527
     species:       hound
-    skill_list_id: 143
+    skill_list_id: 60106
     attributes:
       combat:
         skill: sword
@@ -311,7 +311,7 @@ templates:
   Funnel_Bats_BO:
     id:            1440
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60017
     attributes:
       combat:
         skill: club
@@ -345,7 +345,7 @@ templates:
   Garbage_Gel:
     id:            6723
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60220
     attributes:
       combat:
         skill: scythe
@@ -638,7 +638,7 @@ templates:
   Panna_Cotta:
     id:            6411
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60219
     attributes:
       combat:
         skill: scythe
@@ -712,7 +712,7 @@ templates:
     id:            3557
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60222
     attributes:
       combat:
         skill: scythe
@@ -798,7 +798,7 @@ templates:
   Werebat:
     id:            4321
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60015
     attributes:
       combat:
         skill: club
@@ -831,7 +831,7 @@ templates:
     id:            6582
     species:       vampyr
     spell_list_id: 293
-    skill_list_id: 309
+    skill_list_id: 60279
     attributes:
       combat:
         skill: scythe

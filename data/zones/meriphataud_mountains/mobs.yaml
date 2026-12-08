@@ -1583,7 +1583,7 @@ templates:
     id:            6839
     species:       cockatrice
     type:          [notorious]
-    skill_list_id: 70
+    skill_list_id: 60042
     attributes:
       combat:
         skill: club

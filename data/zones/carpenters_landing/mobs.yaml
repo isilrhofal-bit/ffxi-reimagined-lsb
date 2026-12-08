@@ -889,7 +889,7 @@ templates:
   Overgrown_Ivy:
     id:            3072
     species:       morbol
-    skill_list_id: 186
+    skill_list_id: 60148
     attributes:
       combat:
         skill: scythe

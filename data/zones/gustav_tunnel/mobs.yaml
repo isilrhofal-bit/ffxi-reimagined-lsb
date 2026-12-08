@@ -273,7 +273,7 @@ templates:
     id:            1082
     species:       skeleton
     spell_list_id: 5
-    skill_list_id: 227
+    skill_list_id: 60211
     attributes:
       combat:
         skill: polearm
@@ -367,7 +367,7 @@ templates:
     id:            1087
     species:       skeleton
     spell_list_id: 4103
-    skill_list_id: 227
+    skill_list_id: 60216
     attributes:
       combat:
         skill: great_katana
@@ -499,7 +499,7 @@ templates:
     id:            1550
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60219
     attributes:
       combat:
         skill: scythe
@@ -1033,7 +1033,7 @@ templates:
     id:            2469
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60218
     attributes:
       combat:
         skill: scythe
@@ -1084,7 +1084,7 @@ templates:
     id:            2648
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60217
     attributes:
       combat:
         skill: scythe
@@ -1108,7 +1108,7 @@ templates:
     id:            2806
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60221
     attributes:
       combat:
         skill: scythe

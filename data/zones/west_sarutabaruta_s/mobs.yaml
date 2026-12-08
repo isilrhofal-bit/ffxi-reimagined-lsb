@@ -938,7 +938,7 @@ templates:
     id:            1059
     species:       yagudo_s
     spell_list_id: 4040
-    skill_list_id: 270
+    skill_list_id: 60270
     attributes:
       combat:
         skill: axe
@@ -2410,7 +2410,7 @@ templates:
   Pancimanci:
     id:            4711
     species:       adenium
-    skill_list_id: 178
+    skill_list_id: 60143
     attributes:
       combat:
         skill: hand_to_hand
@@ -3803,7 +3803,7 @@ templates:
   Yagudo_Parivir:
     id:            6734
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60274
     attributes:
       combat:
         skill: great_katana

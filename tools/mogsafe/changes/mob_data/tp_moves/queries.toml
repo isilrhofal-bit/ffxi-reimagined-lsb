@@ -1,0 +1,86 @@
+# TP moves retail mobs used that LSB's skill lists lack (sql/mob_skill_lists.sql).
+# gen.py reads these snapshots; see its docstring for the thresholds.
+
+# Every tp_move row of the gaps table (against upstream LSB 8f07f3219e).
+[queries.tp_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, family, item,
+       lsb_says, retail_says, fights, casts, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'tp_move'
+ORDER BY gap_id
+"""
+page_size = 5000
+
+# Each LSB subject's kept fights, matched to lsb_spawns as gap_tp_move matches them:
+# all fights, and the fights in which it used a TP move. A user of a skill list that
+# fought often with TP moves and never used a move is evidence against that move.
+[queries.subject_fights]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM scholar.lsb_load),
+sp AS (SELECT spawn_id, zone_id, subject, display_name, label, nm, skill_list
+       FROM scholar.lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+f AS (
+  SELECT s.zone_id AS lsb_zone, s.subject AS subject, b.fight_key AS fight_key,
+         b.capture_id AS capture_id, s.skill_list AS skill_list, s.nm AS nm,
+         arrayDistinct(arrayFilter(x -> x IS NOT NULL, arrayMap(t -> t.id, b.tp))) AS moves
+  FROM scholar.bestiary AS b
+  INNER JOIN sp AS s ON s.spawn_id = b.mob_id
+  WHERE b.kept
+    AND lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')) != ''
+    AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')),
+                    lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))
+      OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')),
+                    lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', ''))))
+)
+SELECT lsb_zone, subject, any(skill_list) AS skill_list, max(nm) AS nm,
+       uniqExact(fight_key) AS fights,
+       uniqExactIf(fight_key, length(moves) > 0) AS tp_fights,
+       uniqExact(capture_id) AS captures,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM f
+GROUP BY lsb_zone, subject
+ORDER BY lsb_zone, subject
+"""
+page_size = 5000
+
+# Each LSB subject's use of each TP move: the fights and captures it was used in.
+[queries.subject_moves]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM scholar.lsb_load),
+sp AS (SELECT spawn_id, zone_id, subject, display_name, label
+       FROM scholar.lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+f AS (
+  SELECT s.zone_id AS lsb_zone, s.subject AS subject, b.fight_key AS fight_key,
+         b.capture_id AS capture_id,
+         arrayDistinct(arrayFilter(x -> x IS NOT NULL, arrayMap(t -> t.id, b.tp))) AS moves
+  FROM scholar.bestiary AS b
+  INNER JOIN sp AS s ON s.spawn_id = b.mob_id
+  WHERE b.kept
+    AND lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')) != ''
+    AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')),
+                    lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))
+      OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')),
+                    lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', ''))))
+)
+SELECT lsb_zone, subject, move, uniqExact(fight_key) AS fights,
+       uniqExact(capture_id) AS captures,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM f
+ARRAY JOIN moves AS move
+GROUP BY lsb_zone, subject, move
+ORDER BY lsb_zone, subject, move
+"""
+page_size = 5000
+
+# Retail names of the moves, to check LSB's mob_skills.sql id means the same move.
+[queries.move_names]
+sql = """
+SELECT id, argMax(name, release) AS name
+FROM scholar.mob_skill_names
+WHERE name IS NOT NULL AND name != ''
+GROUP BY id
+ORDER BY id
+"""
+cite = false

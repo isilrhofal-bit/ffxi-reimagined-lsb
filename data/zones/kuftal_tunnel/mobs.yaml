@@ -647,7 +647,7 @@ templates:
     id:            1900
     species:       ghost
     spell_list_id: 4099
-    skill_list_id: 121
+    skill_list_id: 60078
     attributes:
       combat:
         skill: staff
@@ -1091,7 +1091,7 @@ templates:
   Robber_Crab:
     id:            3375
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword
@@ -1227,7 +1227,7 @@ templates:
   Sand_Lizard:
     id:            3456
     species:       hill_lizard
-    skill_list_id: 174
+    skill_list_id: 60119
     attributes:
       combat:
         skill: scythe

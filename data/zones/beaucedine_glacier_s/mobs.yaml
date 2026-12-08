@@ -722,7 +722,7 @@ templates:
   Count_Halphas:
     id:            815
     species:       kindred
-    skill_list_id: 358
+    skill_list_id: 60280
     attributes:
       combat:
         delay: 0
@@ -2381,7 +2381,7 @@ templates:
     id:            6859
     species:       orc_s
     type:          [notorious]
-    skill_list_id: 189
+    skill_list_id: 60159
     attributes:
       combat:
         skill: axe
@@ -3080,7 +3080,7 @@ templates:
   Shadowwing_Infuriator:
     id:            3574
     species:       gargouille
-    skill_list_id: 118
+    skill_list_id: 60075
     attributes:
       combat:
         skill: sword

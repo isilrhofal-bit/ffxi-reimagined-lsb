@@ -844,7 +844,7 @@ templates:
   Divine_Disseminator:
     id:            1057
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60268
     attributes:
       combat:
         skill: great_katana
@@ -865,7 +865,7 @@ templates:
   Divine_Inciter:
     id:            1058
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60267
     attributes:
       combat:
         skill: great_katana
@@ -1667,7 +1667,7 @@ templates:
   Jumbo_Rafflesia:
     id:            2167
     species:       rafflesia
-    skill_list_id: 207
+    skill_list_id: 60189
     attributes:
       combat:
         skill: scythe
@@ -3286,7 +3286,7 @@ templates:
   Vaa_Oozu_the_Redolent:
     id:            4115
     species:       yagudo_s
-    skill_list_id: 360
+    skill_list_id: 60281
     attributes:
       combat:
         skill: katana
@@ -3309,7 +3309,7 @@ templates:
   Vaa_Oozus_Scolopendrid:
     id:            4114
     species:       scorpion
-    skill_list_id: 217
+    skill_list_id: 60199
     attributes:
       combat:
         skill: scythe

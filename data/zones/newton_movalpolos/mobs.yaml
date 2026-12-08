@@ -32,7 +32,7 @@ templates:
   Bugbear_Deathsman:
     id:            561
     species:       bugbear
-    skill_list_id: 59
+    skill_list_id: 60036
     attributes:
       combat:
         skill: hand_to_hand
@@ -284,7 +284,7 @@ templates:
   Goblin_Fireman:
     id:            1658
     species:       armored_goblin
-    skill_list_id: 133
+    skill_list_id: 60092
     attributes:
       combat:
         skill: great_sword
@@ -1144,7 +1144,7 @@ templates:
   Moblin_Yardman:
     id:            2710
     species:       moblin
-    skill_list_id: 184
+    skill_list_id: 60145
     attributes:
       combat:
         skill: dagger

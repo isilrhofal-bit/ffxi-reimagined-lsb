@@ -6,7 +6,7 @@ templates:
     id:            44
     species:       adamantoise
     type:          [notorious]
-    skill_list_id: 2
+    skill_list_id: 60002
     title:         tortoise_torturer
     attributes:
       combat:

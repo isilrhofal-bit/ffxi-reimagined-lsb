@@ -298,7 +298,7 @@ templates:
   Copper_Quadav:
     id:            791
     species:       quadav
-    skill_list_id: 202
+    skill_list_id: 60181
     attributes:
       combat:
         skill: dagger
@@ -602,7 +602,7 @@ templates:
   Old_Quadav:
     id:            2965
     species:       quadav
-    skill_list_id: 202
+    skill_list_id: 60180
     attributes:
       combat:
         skill: dagger

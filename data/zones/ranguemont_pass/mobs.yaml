@@ -38,7 +38,7 @@ templates:
   Bilesucker:
     id:            6459
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -209,7 +209,7 @@ templates:
   Goblin_Artificer:
     id:            6662
     species:       armored_goblin
-    skill_list_id: 133
+    skill_list_id: 60090
     attributes:
       combat:
         skill: great_sword

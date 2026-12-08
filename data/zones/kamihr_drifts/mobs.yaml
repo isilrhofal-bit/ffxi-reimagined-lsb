@@ -27,7 +27,7 @@ templates:
   Ashen_Tiger:
     id:            4809
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60236
     attributes:
       combat:
         skill: scythe
@@ -463,7 +463,7 @@ templates:
     id:            7283
     display_name:  Shaggy_Ovim
     species:       ovim
-    skill_list_id: 208
+    skill_list_id: 60191
     attributes:
       combat:
         skill: scythe
@@ -559,7 +559,7 @@ templates:
   Snowpelt_Rabbit:
     id:            4800
     species:       rabbit
-    skill_list_id: 206
+    skill_list_id: 60185
     attributes:
       combat:
         skill: scythe

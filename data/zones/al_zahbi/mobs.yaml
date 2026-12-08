@@ -234,7 +234,7 @@ templates:
     id:            7139
     display_name:  Attack_Ziz
     species:       cockatrice
-    skill_list_id: 70
+    skill_list_id: 60041
     attributes:
       combat:
         skill: club
@@ -296,7 +296,7 @@ templates:
     id:            7140
     display_name:  Battering_Bugard
     species:       bugard
-    skill_list_id: 58
+    skill_list_id: 60033
     attributes:
       combat:
         skill: great_axe
@@ -424,7 +424,7 @@ templates:
   Bull_Bugard:
     id:            577
     species:       bugard
-    skill_list_id: 58
+    skill_list_id: 60034
     attributes:
       combat:
         skill: sword
@@ -536,7 +536,7 @@ templates:
     id:            944
     species:       sage
     spell_list_id: 4073
-    skill_list_id: 176
+    skill_list_id: 60139
     attributes:
       combat:
         skill: axe
@@ -622,7 +622,7 @@ templates:
     id:            1182
     species:       warrior
     spell_list_id: 4045
-    skill_list_id: 176
+    skill_list_id: 60127
     attributes:
       combat:
         skill: great_katana
@@ -1169,7 +1169,7 @@ templates:
     species:       warrior
     type:          [notorious]
     spell_list_id: 4046
-    skill_list_id: 285
+    skill_list_id: 60278
     attributes:
       combat:
         skill:    sword
@@ -1314,7 +1314,7 @@ templates:
     id:            2059
     species:       hydra
     type:          [called]
-    skill_list_id: 164
+    skill_list_id: 60109
     attributes:
       combat:
         skill: scythe
@@ -1812,7 +1812,7 @@ templates:
   Mamool_Ja_Cataphract:
     id:            2510
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60132
     attributes:
       combat:
         skill: polearm
@@ -1835,7 +1835,7 @@ templates:
     id:            7136
     display_name:  Mamool_Ja_Cataphract
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60129
     attributes:
       combat:
         skill: polearm
@@ -1857,7 +1857,7 @@ templates:
     id:            2514
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list_id: 60130
     attributes:
       combat:
         skill: dagger
@@ -1880,7 +1880,7 @@ templates:
     id:            2517
     species:       sage
     spell_list_id: 4075
-    skill_list_id: 176
+    skill_list_id: 60136
     attributes:
       combat:
         skill: axe
@@ -1902,7 +1902,7 @@ templates:
   Mamool_Ja_Handler:
     id:            2519
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60125
     attributes:
       combat:
         skill: dagger
@@ -1925,7 +1925,7 @@ templates:
     id:            2520
     species:       sage
     spell_list_id: 4059
-    skill_list_id: 176
+    skill_list_id: 60138
     attributes:
       combat:
         skill: great_axe
@@ -1949,7 +1949,7 @@ templates:
     display_name:  Mamool_Ja_Hospitaler
     species:       sage
     spell_list_id: 4061
-    skill_list_id: 176
+    skill_list_id: 60137
     attributes:
       combat:
         skill: great_axe
@@ -1992,7 +1992,7 @@ templates:
     display_name:  Mamool_Ja_Hussar
     species:       knight_ja
     spell_list_id: 4029
-    skill_list_id: 177
+    skill_list_id: 60140
     attributes:
       combat:
         skill: great_katana
@@ -2010,7 +2010,7 @@ templates:
   Mamool_Ja_Ravager:
     id:            2530
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60131
     attributes:
       combat:
         skill: katana
@@ -2033,7 +2033,7 @@ templates:
     id:            2532
     species:       warrior
     spell_list_id: 4001
-    skill_list_id: 176
+    skill_list_id: 60133
     attributes:
       combat:
         skill: great_katana
@@ -2057,7 +2057,7 @@ templates:
     display_name:  Mamool_Ja_Sapper
     species:       warrior
     spell_list_id: 4002
-    skill_list_id: 176
+    skill_list_id: 60134
     attributes:
       combat:
         skill: great_katana
@@ -2101,7 +2101,7 @@ templates:
     id:            7135
     display_name:  Mamool_Ja_Spotter
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60128
     attributes:
       combat:
         skill: katana
@@ -2491,7 +2491,7 @@ templates:
   Phantasmal_Puk:
     id:            3126
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60177
     attributes:
       combat:
         skill: scythe
@@ -2537,7 +2537,7 @@ templates:
     id:            3179
     species:       green_poroggo
     spell_list_id: 4076
-    skill_list_id: 196
+    skill_list_id: 60169
     attributes:
       combat:
         skill: axe
@@ -2710,7 +2710,7 @@ templates:
   Raid_Raptor:
     id:            3309
     species:       raptor
-    skill_list_id: 210
+    skill_list_id: 60193
     attributes:
       combat:
         skill: scythe
@@ -2733,7 +2733,7 @@ templates:
     id:            7138
     display_name:  Raid_Raptor
     species:       raptor
-    skill_list_id: 210
+    skill_list_id: 60192
     attributes:
       combat:
         skill: scythe
@@ -2827,7 +2827,7 @@ templates:
   Scalding_Fafool_Ja:
     id:            3493
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60124
     attributes:
       combat:
         skill: katana
@@ -2873,7 +2873,7 @@ templates:
     id:            7137
     display_name:  Scout_Puk
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60175
     attributes:
       combat:
         skill: scythe
@@ -2893,7 +2893,7 @@ templates:
     id:            3516
     species:       knight_ja
     spell_list_id: 4029
-    skill_list_id: 177
+    skill_list_id: 60141
     attributes:
       combat:
         skill: great_katana
@@ -2978,7 +2978,7 @@ templates:
   Strifelord_Bakool_Ja:
     id:            3789
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60126
     attributes:
       combat:
         skill: polearm
@@ -3047,7 +3047,7 @@ templates:
   Thunderclap_Sareel_Ja:
     id:            3910
     species:       warrior
-    skill_list_id: 176
+    skill_list_id: 60126
     attributes:
       combat:
         skill: dagger
@@ -3218,7 +3218,7 @@ templates:
   Troll_Paviser:
     id:            4025
     species:       heavy_troll
-    skill_list_id: 247
+    skill_list_id: 60247
     attributes:
       combat:
         skill: great_axe
@@ -3551,7 +3551,7 @@ templates:
   War_Wyvern:
     id:            4302
     species:       wyvern
-    skill_list_id: 266
+    skill_list_id: 60261
     attributes:
       combat:
         skill: scythe
@@ -3573,7 +3573,7 @@ templates:
     id:            7141
     display_name:  War_Wyvern
     species:       wyvern
-    skill_list_id: 266
+    skill_list_id: 60263
     attributes:
       combat:
         skill: scythe

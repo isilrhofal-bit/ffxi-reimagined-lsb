@@ -47,7 +47,7 @@ templates:
   Belaboring_Wasp:
     id:            5009
     species:       blue_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: dagger
@@ -103,7 +103,7 @@ templates:
   Blanched_Mandragora:
     id:            5001
     species:       mandragora
-    skill_list_id: 178
+    skill_list_id: 60142
     attributes:
       combat:
         skill: hand_to_hand
@@ -366,7 +366,7 @@ templates:
   Fluffy_Sheep:
     id:            5000
     species:       sheep
-    skill_list_id: 226
+    skill_list_id: 60206
     attributes:
       combat:
         skill: club
@@ -837,7 +837,7 @@ templates:
   Twigtrip_Lapinion:
     id:            5003
     species:       lapinion
-    skill_list_id: 206
+    skill_list_id: 60186
     attributes:
       combat:
         skill: scythe
@@ -877,7 +877,7 @@ templates:
   Undergrowth_Hornet:
     id:            5010
     species:       pephredo
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: axe

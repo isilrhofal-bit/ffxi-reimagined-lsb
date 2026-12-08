@@ -216,7 +216,7 @@ templates:
     id:            630
     species:       scarce_morbol
     type:          [notorious]
-    skill_list_id: 411
+    skill_list_id: 60286
     title:         cassienova
     attributes:
       combat:
@@ -263,7 +263,7 @@ templates:
     id:            6896
     species:       morbol
     type:          [notorious]
-    skill_list_id: 411
+    skill_list_id: 60284
     attributes:
       combat:
         skill: scythe

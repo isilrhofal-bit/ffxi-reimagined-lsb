@@ -7,7 +7,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 175
+    skill_list_id: 60122
     attributes:
       combat:
         skill: scythe
@@ -33,7 +33,7 @@ templates:
   Antican_Aedilis:
     id:            165
     species:       antica
-    skill_list_id: 25
+    skill_list_id: 60008
     attributes:
       combat:
         skill: dagger
@@ -400,7 +400,7 @@ templates:
     id:            184
     species:       antica
     spell_list_id: 4090
-    skill_list_id: 25
+    skill_list_id: 60009
     attributes:
       combat:
         skill: staff
@@ -479,7 +479,7 @@ templates:
   Antican_Triarius:
     id:            190
     species:       antica
-    skill_list_id: 25
+    skill_list_id: 60007
     attributes:
       combat:
         skill: axe
@@ -621,7 +621,7 @@ templates:
     species:       antica
     type:          [notorious]
     spell_list_id: 4073
-    skill_list_id: 25
+    skill_list_id: 60006
     attributes:
       combat:
         skill: staff
@@ -958,7 +958,7 @@ templates:
     species:       antica
     type:          [notorious]
     spell_list_id: 4029
-    skill_list_id: 25
+    skill_list_id: 60010
     attributes:
       combat:
         skill: sword
@@ -1340,7 +1340,7 @@ templates:
   Sand_Tarantula:
     id:            3461
     species:       spider
-    skill_list_id: 236
+    skill_list_id: 60229
     attributes:
       combat:
         skill: scythe

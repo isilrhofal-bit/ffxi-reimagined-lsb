@@ -694,7 +694,7 @@ templates:
   Grand_Grenade:
     id:            6752
     species:       bomb
-    skill_list_id: 56
+    skill_list_id: 60030
     attributes:
       combat:
         skill: staff
@@ -1089,7 +1089,7 @@ templates:
   Orichalcumshell:
     id:            5331
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword
@@ -1408,7 +1408,7 @@ templates:
     display_name:  Troll_Cuirasser
     species:       heavy_troll
     spell_list_id: 4027
-    skill_list_id: 246
+    skill_list_id: 60246
     attributes:
       combat:
         skill: great_sword
@@ -1456,7 +1456,7 @@ templates:
   Troll_Hammersmith:
     id:            4019
     species:       destroyer
-    skill_list_id: 247
+    skill_list_id: 60248
     attributes:
       combat:
         skill: scythe
@@ -1682,7 +1682,7 @@ templates:
   Wamoura_Prince:
     id:            4282
     species:       wamouracampa
-    skill_list_id: 254
+    skill_list_id: 60251
     attributes:
       combat:
         skill: scythe
@@ -1788,7 +1788,7 @@ templates:
   Zhayolm_Apkallu:
     id:            4501
     species:       apkallu
-    skill_list_id: 27
+    skill_list_id: 60012
     attributes:
       combat:
         skill: hand_to_hand

@@ -338,7 +338,7 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list_id: 60215
     attributes:
       combat:
         skill: great_axe

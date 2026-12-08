@@ -1148,7 +1148,7 @@ templates:
     species:       roc
     type:          [notorious]
     spell_list_id: 45
-    skill_list_id: 1004
+    skill_list_id: 60298
     title:         roc_star
     attributes:
       combat:

@@ -613,7 +613,7 @@ templates:
   Eschan_Ghrah:
     id:            5627
     species:       bird_ghrah
-    skill_list_id: 122
+    skill_list_id: 60084
     attributes:
       combat:
         skill: scythe
@@ -861,7 +861,7 @@ templates:
     species:       legendary_adamantoise
     type:          [notorious]
     spell_list_id: 4093
-    skill_list_id: 277
+    skill_list_id: 60275
     attributes:
       combat:
         skill:    scythe
@@ -1637,6 +1637,7 @@ templates:
         type: [scripted]
       stats:
         hp: 18000
+    skill_list_id: 60001
 
   Naga_Rajas_Lamia_2:
     id:      5636
@@ -1660,6 +1661,7 @@ templates:
         type: [scripted]
       stats:
         hp: 18000
+    skill_list_id: 60000
 
   Naphula:
     id:            5682
@@ -1933,7 +1935,7 @@ templates:
     species:       legendary_wyvern
     type:          [notorious]
     spell_list_id: 4094
-    skill_list_id: 278
+    skill_list_id: 60276
     attributes:
       combat:
         skill:    scythe
@@ -2417,7 +2419,7 @@ templates:
     species:       phuabo
     type:          [notorious]
     roam:          [stealth]
-    skill_list_id: 194
+    skill_list_id: 60167
     attributes:
       combat:
         skill: scythe

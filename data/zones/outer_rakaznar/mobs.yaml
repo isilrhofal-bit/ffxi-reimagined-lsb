@@ -339,7 +339,7 @@ templates:
     id:            5245
     display_name:  Legionless_Draugar
     species:       draugar
-    skill_list_id: 89
+    skill_list_id: 60063
     attributes:
       combat:
         skill: polearm

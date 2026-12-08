@@ -184,7 +184,7 @@ templates:
   Dancing_Jewel:
     id:            6325
     species:       fly
-    skill_list_id: 113
+    skill_list_id: 60070
     attributes:
       combat:
         skill: polearm
@@ -208,7 +208,7 @@ templates:
   Death_Jacket_CN_RFS:
     id:            6305
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: dagger
@@ -244,7 +244,7 @@ templates:
     species:       yellow_bee
     type:          [notorious]
     spell_list_id: 98
-    skill_list_id: 700
+    skill_list_id: 60291
     attributes:
       combat:
         skill: club
@@ -280,7 +280,7 @@ templates:
   Doom_Scorpion:
     id:            1084
     species:       scorpion
-    skill_list_id: 217
+    skill_list_id: 60200
     attributes:
       combat:
         skill: scythe
@@ -786,7 +786,7 @@ templates:
   Maze_Lizard:
     id:            2598
     species:       hill_lizard
-    skill_list_id: 174
+    skill_list_id: 60119
     attributes:
       combat:
         skill: scythe
@@ -918,7 +918,7 @@ templates:
   Nest_Beetle:
     id:            2835
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60024
     attributes:
       combat:
         skill: polearm
@@ -1074,7 +1074,7 @@ templates:
   Soldier_Crawler:
     id:            3697
     species:       crawler
-    skill_list_id: 79
+    skill_list_id: 60053
     attributes:
       combat:
         skill: club
@@ -1242,7 +1242,7 @@ templates:
   Wespe_CN:
     id:            4322
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60019
     attributes:
       combat:
         skill: dagger
@@ -1306,7 +1306,7 @@ templates:
   Worker_Crawler_CN:
     id:            6316
     species:       crawler
-    skill_list_id: 79
+    skill_list_id: 60053
     attributes:
       combat:
         skill: club

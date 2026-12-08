@@ -655,7 +655,7 @@ templates:
     type:          [notorious]
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60257
     attributes:
       combat:
         skill: scythe

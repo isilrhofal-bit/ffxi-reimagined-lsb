@@ -37,7 +37,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60255
     attributes:
       combat:
         skill: scythe
@@ -71,7 +71,7 @@ templates:
   Colliery_Bat:
     id:            6469
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -255,7 +255,7 @@ templates:
   Soot_Crab:
     id:            6365
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword

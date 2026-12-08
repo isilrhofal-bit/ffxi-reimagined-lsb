@@ -425,7 +425,7 @@ templates:
   Cutlass_Scorpion_AC:
     id:            871
     species:       scorpion
-    skill_list_id: 217
+    skill_list_id: 60201
     attributes:
       combat:
         skill: scythe
@@ -522,7 +522,7 @@ templates:
     species:       antlion
     type:          [notorious]
     roam:          [ambush]
-    skill_list_id: 26
+    skill_list_id: 60011
     attributes:
       combat:
         skill: sword
@@ -1764,7 +1764,7 @@ templates:
   Xolotls_Sacrifice:
     id:            4398
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60214
     attributes:
       combat:
         skill: axe

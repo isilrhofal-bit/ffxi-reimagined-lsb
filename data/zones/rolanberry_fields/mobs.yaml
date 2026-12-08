@@ -532,7 +532,7 @@ templates:
     id:            1472
     species:       quadav
     spell_list_id: 4067
-    skill_list_id: 202
+    skill_list_id: 60178
     attributes:
       combat:
         skill: sword

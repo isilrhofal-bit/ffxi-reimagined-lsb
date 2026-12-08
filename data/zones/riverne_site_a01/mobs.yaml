@@ -249,7 +249,7 @@ templates:
   Firedrake:
     id:            1340
     species:       wyvern
-    skill_list_id: 266
+    skill_list_id: 60262
     attributes:
       combat:
         skill: scythe

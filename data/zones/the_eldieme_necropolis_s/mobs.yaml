@@ -164,7 +164,7 @@ templates:
   Anderss_Guard:
     id:            132
     species:       gnole
-    skill_list_id: 132
+    skill_list_id: 60089
     attributes:
       combat:
         skill: hand_to_hand
@@ -3132,7 +3132,7 @@ templates:
   Western_Spriggan:
     id:            4325
     species:       shadow
-    skill_list_id: 223
+    skill_list_id: 60203
     attributes:
       combat:
         skill: great_sword

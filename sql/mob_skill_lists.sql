@@ -1150,6 +1150,7 @@ INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,1041); -- Outside allian
 INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,957);
 INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',263,1046);
 INSERT INTO `mob_skill_lists` VALUES ('Shankha',264,1574); -- painful_whip
+INSERT INTO `mob_skill_lists` VALUES ('Shankha',264,507);  -- painful_whip, retail (Mogsafe)
 INSERT INTO `mob_skill_lists` VALUES ('SimorgWyvern',265,813); -- Dispelling Wind
 INSERT INTO `mob_skill_lists` VALUES ('SimorgWyvern',265,814); -- Deadly Drive
 INSERT INTO `mob_skill_lists` VALUES ('SimorgWyvern',265,815); -- Wind Wall
@@ -1347,6 +1348,11 @@ INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1743);
 INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1744);
 INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1745);
 INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1746);
+INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1894);  -- potent_lunge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1895);  -- overthrow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1897);  -- diamondhide, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1898);  -- enervation, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Khromasoul',308,1899);  -- quake_stomp, retail (Mogsafe)
 INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2106);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2107);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',309,2108);
@@ -2016,6 +2022,7 @@ INSERT INTO `mob_skill_lists` VALUES ('Tulfaire',454,3063);
 INSERT INTO `mob_skill_lists` VALUES ('Tulfaire',454,3064);
 INSERT INTO `mob_skill_lists` VALUES ('Tulfaire',454,3065);
 INSERT INTO `mob_skill_lists` VALUES ('Tulfaire',454,3066);
+INSERT INTO `mob_skill_lists` VALUES ('Tulfaire',454,624);  -- vulture_1, retail (Mogsafe)
 INSERT INTO `mob_skill_lists` VALUES ('Leafkin',455,2978);
 INSERT INTO `mob_skill_lists` VALUES ('Leafkin',455,2979);
 INSERT INTO `mob_skill_lists` VALUES ('Leafkin',455,2980);
@@ -4453,3 +4460,2289 @@ INSERT INTO `mob_skill_lists` VALUES ('Bozzetto_Breadwinner',30000,3975); -- dri
 
 -- End of Ambuscade section
 -- ------------------------------------------------------------
+
+-- Lists made from Mogsafe retail captures: fork ids 60000 to 60999, see FORK.md
+
+-- 60000: copy of list 0 + 1752,1758,1761 for 289/Naga_Rajas_Lamia_2
+INSERT INTO `mob_skill_lists` VALUES ('Naga_Rajas_Lamia_2',60000,1752);  -- gusting_gouge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Naga_Rajas_Lamia_2',60000,1758);  -- tail_slap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Naga_Rajas_Lamia_2',60000,1761);  -- arrow_deluge, retail (Mogsafe)
+
+-- 60001: copy of list 0 + 1758,1759,1929 for 289/Naga_Rajas_Lamia_1
+INSERT INTO `mob_skill_lists` VALUES ('Naga_Rajas_Lamia_1',60001,1758);  -- tail_slap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Naga_Rajas_Lamia_1',60001,1759);  -- hypnotic_sway, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Naga_Rajas_Lamia_1',60001,1929);  -- pole_swing, retail (Mogsafe)
+
+-- 60002: copy of list 2 + 804,806,807 for 128/Adamantoise
+INSERT INTO `mob_skill_lists` VALUES ('Adamantoise',60002,804);  -- tortoise_song, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Adamantoise',60002,805);  -- head_butt_turtle
+INSERT INTO `mob_skill_lists` VALUES ('Adamantoise',60002,806);  -- tortoise_stomp, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Adamantoise',60002,807);  -- harden_shell, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Adamantoise',60002,808);  -- earth_breath
+INSERT INTO `mob_skill_lists` VALUES ('Adamantoise',60002,809);  -- aqua_breath
+
+-- 60003: copy of list 6 + 449,451,453,454,641 for 272/Apex_Jagil
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,449);  -- intimidate, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,451);  -- splash_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,453);  -- water_wall, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,454);  -- water_shield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,641);  -- recoil_dive, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,2427);  -- tail_lash
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,2428);  -- bloody_beak
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,2429);  -- feral_peck
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,2431);  -- reaving_wind
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,2432);  -- storm_wing
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60003,2433);  -- calamitous_wind
+
+-- 60004: copy of list 6 + 2428,2432 for 137/Greater_Amphiptere
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60004,2427);  -- tail_lash
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60004,2428);  -- bloody_beak, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60004,2429);  -- feral_peck
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60004,2431);  -- reaving_wind
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60004,2432);  -- storm_wing, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60004,2433);  -- calamitous_wind
+
+-- 60005: copy of list 6 + 2430 for 291/Boobrie
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2427);  -- tail_lash
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2428);  -- bloody_beak
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2429);  -- feral_peck
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2430);  -- warped_wail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2431);  -- reaving_wind
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2432);  -- storm_wing
+INSERT INTO `mob_skill_lists` VALUES ('Amphiptere',60005,2433);  -- calamitous_wind
+
+-- 60006: copy of list 25 + 789,790,791,794,795,796 for 208/Centurio_XX-I
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,789);  -- spikeball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,790);  -- shoulder_slam, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,791);  -- magnetite_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,792);  -- sandstorm
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,793);  -- sand_veil
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,794);  -- sand_shield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,795);  -- sand_trap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60006,796);  -- jamming_wave, retail (Mogsafe)
+
+-- 60007: copy of list 25 + 789,790,791,796 for 208/Antican_Triarius
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,789);  -- spikeball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,790);  -- shoulder_slam, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,791);  -- magnetite_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,792);  -- sandstorm
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,793);  -- sand_veil
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,794);  -- sand_shield
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,795);  -- sand_trap
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60007,796);  -- jamming_wave, retail (Mogsafe)
+
+-- 60008: copy of list 25 + 790,791,796 for 208/Antican_Aedilis
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,789);  -- spikeball
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,790);  -- shoulder_slam, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,791);  -- magnetite_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,792);  -- sandstorm
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,793);  -- sand_veil
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,794);  -- sand_shield
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,795);  -- sand_trap
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60008,796);  -- jamming_wave, retail (Mogsafe)
+
+-- 60009: copy of list 25 + 790,794,795 for 208/Antican_Quaestor
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,789);  -- spikeball
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,790);  -- shoulder_slam, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,791);  -- magnetite_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,792);  -- sandstorm
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,793);  -- sand_veil
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,794);  -- sand_shield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,795);  -- sand_trap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60009,796);  -- jamming_wave
+
+-- 60010: copy of list 25 + 792 for 208/Princeps_IV-XLV
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,789);  -- spikeball
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,790);  -- shoulder_slam
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,791);  -- magnetite_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,792);  -- sandstorm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,793);  -- sand_veil
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,794);  -- sand_shield
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,795);  -- sand_trap
+INSERT INTO `mob_skill_lists` VALUES ('Antica',60010,796);  -- jamming_wave
+
+-- 60011: copy of list 26 + 277,279 for 7/Executioner_Antlion
+INSERT INTO `mob_skill_lists` VALUES ('Antlion',60011,275);  -- sand_blast
+INSERT INTO `mob_skill_lists` VALUES ('Antlion',60011,276);  -- sand_pit
+INSERT INTO `mob_skill_lists` VALUES ('Antlion',60011,277);  -- venom_spray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Antlion',60011,279);  -- mandibular_bite, retail (Mogsafe)
+
+-- 60012: copy of list 27 + 1713 for 61/Zhayolm_Apkallu
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60012,1713);  -- yawn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60012,1714);  -- wing_slap
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60012,1715);  -- beak_lunge
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60012,1716);  -- frigid_shuffle
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60012,1717);  -- wing_whirl
+
+-- 60013: copy of list 27 + 1715 for 5/Little_Wingman
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60013,1713);  -- yawn
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60013,1714);  -- wing_slap
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60013,1715);  -- beak_lunge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60013,1716);  -- frigid_shuffle
+INSERT INTO `mob_skill_lists` VALUES ('Apkallu',60013,1717);  -- wing_whirl
+
+-- 60014: copy of list 46 + 392,394 for 126/Glow_Bat 166/Bilesucker 167/Blind_Bat 172/Colliery_Bat 190/Locus_Dire_Bat 200/Donjon_Bat 200/Siege_Bat
+INSERT INTO `mob_skill_lists` VALUES ('Bat',60014,392);  -- ultrasonics, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bat',60014,394);  -- blood_drain, retail (Mogsafe)
+
+-- 60015: copy of list 46 + 394 for 142/Stealth_Bat 167/Werebat 169/Hell_Bat_TC 198/Warren_Bat 258/Duskbringer_Bat
+INSERT INTO `mob_skill_lists` VALUES ('Bat',60015,392);  -- ultrasonics
+INSERT INTO `mob_skill_lists` VALUES ('Bat',60015,394);  -- blood_drain, retail (Mogsafe)
+
+-- 60016: copy of list 47 + 393 for 184/Seeker_Bats_LDT
+INSERT INTO `mob_skill_lists` VALUES ('Bats',60016,393);  -- sonic_boom, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bats',60016,395);  -- jet_stream
+
+-- 60017: copy of list 47 + 393,395 for 103/Sand_Bats 167/Funnel_Bats_BO 169/Canal_Bats_TC 200/Citadel_Bats 200/Fortalice_Bats 200/Wingrats_GC 258/New_Moon_Bats 272/Apex_Bats
+INSERT INTO `mob_skill_lists` VALUES ('Bats',60017,393);  -- sonic_boom, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bats',60017,395);  -- jet_stream, retail (Mogsafe)
+
+-- 60018: copy of list 47 + 395 for 68/Nosferatu_Bats 126/Dark_Bats 205/Nightmare_Bats_Ifrits_Cauldron
+INSERT INTO `mob_skill_lists` VALUES ('Bats',60018,393);  -- sonic_boom
+INSERT INTO `mob_skill_lists` VALUES ('Bats',60018,395);  -- jet_stream, retail (Mogsafe)
+
+-- 60019: copy of list 48 + 334 for 159/Temple_Bee 197/Wespe_CN
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60019,334);  -- sharp_sting, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60019,335);  -- pollen
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60019,336);  -- final_sting
+
+-- 60020: copy of list 48 + 334,335 for 123/Nasus
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60020,334);  -- sharp_sting, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60020,335);  -- pollen, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60020,336);  -- final_sting
+
+-- 60021: copy of list 48 + 334,335,336 for 123/Death_Jacket_jungle 197/Death_Jacket_CN_RFS 205/Volcano_Wasp 261/Belaboring_Wasp 261/Undergrowth_Hornet 288/Eschan_Wasp
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60021,334);  -- sharp_sting, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60021,335);  -- pollen, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60021,336);  -- final_sting, retail (Mogsafe)
+
+-- 60022: copy of list 48 + 335 for 51/Worker_Pephredo
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60022,334);  -- sharp_sting
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60022,335);  -- pollen, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bee',60022,336);  -- final_sting
+
+-- 60023: copy of list 49 + 339,340,341 for 200/Warden_Beetle
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60023,338);  -- power_attack_beetle
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60023,339);  -- hi-freq_field, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60023,340);  -- rhino_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60023,341);  -- rhino_guard, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60023,343);  -- spoil
+
+-- 60024: copy of list 49 + 339,340,341,343 for 190/Locus_Armet_Beetle 197/Nest_Beetle 200/Borer_Beetle 291/Rampaging_Beetle
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60024,338);  -- power_attack_beetle
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60024,339);  -- hi-freq_field, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60024,340);  -- rhino_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60024,341);  -- rhino_guard, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Beetle',60024,343);  -- spoil, retail (Mogsafe)
+
+-- 60025: copy of list 51 + 628,630,632,633 for 127/Sovereign_Behemoth
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60025,628);  -- wild_horn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60025,629);  -- thunderbolt_behemoth
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60025,630);  -- kick_out, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60025,631);  -- shock_wave_behemoth
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60025,632);  -- flame_armor, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60025,633);  -- howl, retail (Mogsafe)
+
+-- 60026: copy of list 51 + 628,632,633 for 127/Behemoth 288/Urmahlullu
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60026,628);  -- wild_horn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60026,629);  -- thunderbolt_behemoth
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60026,630);  -- kick_out
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60026,631);  -- shock_wave_behemoth
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60026,632);  -- flame_armor, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Behemoth',60026,633);  -- howl, retail (Mogsafe)
+
+-- 60027: copy of list 52 + 1794 for 54/Bhoot
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,472);  -- grave_reel
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,473);  -- ectosmash
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,474);  -- fear_touch
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,475);  -- terror_touch
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,476);  -- curse
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,477);  -- dark_sphere
+INSERT INTO `mob_skill_lists` VALUES ('Bhoot',60027,1794);  -- perdition, retail (Mogsafe)
+
+-- 60028: copy of list 55 + 622,623 for 79/Slough_Skua 118/Zu 130/Flamingo 288/Eschan_Vulture
+INSERT INTO `mob_skill_lists` VALUES ('Bird',60028,622);  -- helldive, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bird',60028,623);  -- wing_cutter, retail (Mogsafe)
+
+-- 60029: copy of list 56 + 510 for 62/Friars_Lantern 200/Explosure 205/Volcanic_Gas
+INSERT INTO `mob_skill_lists` VALUES ('Bomb',60029,509);  -- self-destruct_bomb
+INSERT INTO `mob_skill_lists` VALUES ('Bomb',60029,510);  -- berserk, retail (Mogsafe)
+
+-- 60030: copy of list 56 + 595,596 for 61/Grand_Grenade
+INSERT INTO `mob_skill_lists` VALUES ('Bomb',60030,509);  -- self-destruct_bomb
+INSERT INTO `mob_skill_lists` VALUES ('Bomb',60030,510);  -- berserk
+INSERT INTO `mob_skill_lists` VALUES ('Bomb',60030,595);  -- heat_wave, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bomb',60030,596);  -- hellstorm, retail (Mogsafe)
+
+-- 60031: copy of list 57 + 493,494,495,496,497 for 5/Buffalo
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60031,493);  -- rampant_gnaw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60031,494);  -- big_horn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60031,495);  -- snort, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60031,496);  -- rabid_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60031,497);  -- lowing, retail (Mogsafe)
+
+-- 60032: copy of list 57 + 494,496 for 5/King_Buffalo
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60032,493);  -- rampant_gnaw
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60032,494);  -- big_horn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60032,495);  -- snort
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60032,496);  -- rabid_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Buffalo',60032,497);  -- lowing
+
+-- 60033: copy of list 58 + 382,383,384 for 48/Battering_Bugard_Small
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60033,382);  -- tail_roll, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60033,383);  -- tusk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60033,384);  -- scutum, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60033,385);  -- bone_crunch
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60033,386);  -- awful_eye
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60033,387);  -- heavy_bellow
+
+-- 60034: copy of list 58 + 382,383,384,385,386,387 for 48/Bull_Bugard
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60034,382);  -- tail_roll, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60034,383);  -- tusk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60034,384);  -- scutum, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60034,385);  -- bone_crunch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60034,386);  -- awful_eye, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60034,387);  -- heavy_bellow, retail (Mogsafe)
+
+-- 60035: copy of list 58 + 382,383,385,386,387 for 288/Eschan_Bugard
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60035,382);  -- tail_roll, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60035,383);  -- tusk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60035,384);  -- scutum
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60035,385);  -- bone_crunch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60035,386);  -- awful_eye, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugard',60035,387);  -- heavy_bellow, retail (Mogsafe)
+
+-- 60036: copy of list 59 + 358 for 12/Bugbear_Deathsman
+INSERT INTO `mob_skill_lists` VALUES ('Bugbear',60036,357);  -- heavy_blow
+INSERT INTO `mob_skill_lists` VALUES ('Bugbear',60036,358);  -- heavy_whisk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bugbear',60036,360);  -- flying_hip_press
+INSERT INTO `mob_skill_lists` VALUES ('Bugbear',60036,361);  -- earth_shock
+
+-- 60037: copy of list 61 + 683 for 194/Nine_of_Batons
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60037,330);  -- shuffle
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60037,333);  -- double_down
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60037,683);  -- bludgeon, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60037,684);  -- deal_out
+
+-- 60038: copy of list 61 + 684 for 194/Nine_of_Cups
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60038,330);  -- shuffle
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60038,333);  -- double_down
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60038,683);  -- bludgeon
+INSERT INTO `mob_skill_lists` VALUES ('Cardian',60038,684);  -- deal_out, retail (Mogsafe)
+
+-- 60039: copy of list 66 + 431,433 for 4/Viscous_Clot
+INSERT INTO `mob_skill_lists` VALUES ('Clot',60039,431);  -- fluid_spread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Clot',60039,432);  -- fluid_toss
+INSERT INTO `mob_skill_lists` VALUES ('Clot',60039,433);  -- digest, retail (Mogsafe)
+
+-- 60040: copy of list 66 + 432 for 258/Flavescent_Slime
+INSERT INTO `mob_skill_lists` VALUES ('Clot',60040,431);  -- fluid_spread
+INSERT INTO `mob_skill_lists` VALUES ('Clot',60040,432);  -- fluid_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Clot',60040,433);  -- digest
+
+-- 60041: copy of list 70 + 406,407 for 48/Attack_Ziz_Small
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60041,406);  -- hammer_beak, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60041,407);  -- poison_pick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60041,408);  -- sound_vacuum_cockatrice
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60041,410);  -- sound_blast
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60041,411);  -- baleful_gaze_cockatrice
+
+-- 60042: copy of list 70 + 406,407,410 for 119/Warblade_Beak
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60042,406);  -- hammer_beak, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60042,407);  -- poison_pick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60042,408);  -- sound_vacuum_cockatrice
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60042,410);  -- sound_blast, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cockatrice',60042,411);  -- baleful_gaze_cockatrice
+
+-- 60043: copy of list 71 + 652,653 for 213/Torama 288/Eschan_Coeurl
+INSERT INTO `mob_skill_lists` VALUES ('Coeurl',60043,652);  -- blaster, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Coeurl',60043,653);  -- chaotic_eye, retail (Mogsafe)
+
+-- 60044: copy of list 72 + 1699,1700,1701 for 51/Lesser_Colibri 52/Locus_Colibri
+INSERT INTO `mob_skill_lists` VALUES ('Colibri',60044,1699);  -- pecking_flurry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Colibri',60044,1700);  -- snatch_morsel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Colibri',60044,1701);  -- feather_tickle, retail (Mogsafe)
+
+-- 60045: copy of list 72 + 1700,1701 for 52/Colibri
+INSERT INTO `mob_skill_lists` VALUES ('Colibri',60045,1699);  -- pecking_flurry
+INSERT INTO `mob_skill_lists` VALUES ('Colibri',60045,1700);  -- snatch_morsel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Colibri',60045,1701);  -- feather_tickle, retail (Mogsafe)
+
+-- 60046: copy of list 74 + 530,531,532,533 for 288/Eschan_Corse
+INSERT INTO `mob_skill_lists` VALUES ('Corse',60046,530);  -- memento_mori, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Corse',60046,531);  -- silence_seal, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Corse',60046,532);  -- envoutement, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Corse',60046,533);  -- danse_macabre, retail (Mogsafe)
+
+-- 60047: copy of list 77 + 442,443,444,445,448 for 4/Locus_Ghost_Crab 61/Orichalcumshell 103/Snipper 126/Clipper 172/Soot_Crab 174/Robber_Crab
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60047,442);  -- bubble_shower, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60047,443);  -- bubble_curtain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60047,444);  -- big_scissors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60047,445);  -- scissor_guard, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60047,448);  -- metallic_body, retail (Mogsafe)
+
+-- 60048: copy of list 77 + 443 for 173/Cargo_Crab_Colin
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60048,442);  -- bubble_shower
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60048,443);  -- bubble_curtain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60048,444);  -- big_scissors
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60048,445);  -- scissor_guard
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60048,448);  -- metallic_body
+
+-- 60049: copy of list 77 + 443,444 for 176/Bigclaw_fished
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60049,442);  -- bubble_shower
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60049,443);  -- bubble_curtain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60049,444);  -- big_scissors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60049,445);  -- scissor_guard
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60049,448);  -- metallic_body
+
+-- 60050: copy of list 77 + 443,444,445 for 272/Apex_Crab
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60050,442);  -- bubble_shower
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60050,443);  -- bubble_curtain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60050,444);  -- big_scissors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60050,445);  -- scissor_guard, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60050,448);  -- metallic_body
+
+-- 60051: copy of list 77 + 443,448 for 169/Bigclaw_aggro
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60051,442);  -- bubble_shower
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60051,443);  -- bubble_curtain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60051,444);  -- big_scissors
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60051,445);  -- scissor_guard
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60051,448);  -- metallic_body, retail (Mogsafe)
+
+-- 60052: copy of list 77 + 444 for 153/Ayapec
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60052,442);  -- bubble_shower
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60052,443);  -- bubble_curtain
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60052,444);  -- big_scissors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60052,445);  -- scissor_guard
+INSERT INTO `mob_skill_lists` VALUES ('Crab',60052,448);  -- metallic_body
+
+-- 60053: copy of list 79 + 344,346 for 197/Soldier_Crawler 197/Worker_Crawler_CN 288/Eschan_Crawler
+INSERT INTO `mob_skill_lists` VALUES ('Crawler',60053,344);  -- sticky_thread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Crawler',60053,345);  -- poison_breath_crawler
+INSERT INTO `mob_skill_lists` VALUES ('Crawler',60053,346);  -- cocoon, retail (Mogsafe)
+
+-- 60054: copy of list 79 + 346 for 116/Prickly_Pitriv
+INSERT INTO `mob_skill_lists` VALUES ('Crawler',60054,344);  -- sticky_thread
+INSERT INTO `mob_skill_lists` VALUES ('Crawler',60054,345);  -- poison_breath_crawler
+INSERT INTO `mob_skill_lists` VALUES ('Crawler',60054,346);  -- cocoon, retail (Mogsafe)
+
+-- 60055: copy of list 80 + 280,281,284,285,286,287 for 288/Eschan_Dhalmel
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60055,280);  -- sonic_wave, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60055,281);  -- stomping, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60055,284);  -- cold_stare, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60055,285);  -- whistle, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60055,286);  -- berserk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60055,287);  -- healing_breeze, retail (Mogsafe)
+
+-- 60056: copy of list 80 + 284 for 118/Bull_Dhalmel
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60056,280);  -- sonic_wave
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60056,281);  -- stomping
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60056,284);  -- cold_stare, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60056,285);  -- whistle
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60056,286);  -- berserk
+INSERT INTO `mob_skill_lists` VALUES ('Dhalmel',60056,287);  -- healing_breeze
+
+-- 60057: copy of list 81 + 362 for 9/Diremite
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60057,362);  -- double_claw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60057,363);  -- grapple
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60057,364);  -- filamented_hold
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60057,365);  -- spinning_top
+
+-- 60058: copy of list 81 + 363,364,365 for 258/Pewter_Diremite
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60058,362);  -- double_claw
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60058,363);  -- grapple, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60058,364);  -- filamented_hold, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Diremite',60058,365);  -- spinning_top, retail (Mogsafe)
+
+-- 60059: copy of list 85 + 535 for 122/Cursed_Puppet
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,534);  -- kartstrahl
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,535);  -- blitzstrahl, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,536);  -- panzerfaust
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,537);  -- berserk_doll
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,538);  -- panzerschreck
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,539);  -- typhoon
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,541);  -- gravity_field
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60059,543);  -- meltdown
+
+-- 60060: copy of list 85 + 536 for 130/Groundskeeper_1827
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,534);  -- kartstrahl
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,535);  -- blitzstrahl
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,536);  -- panzerfaust, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,537);  -- berserk_doll
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,538);  -- panzerschreck
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,539);  -- typhoon
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,541);  -- gravity_field
+INSERT INTO `mob_skill_lists` VALUES ('Doll',60060,543);  -- meltdown
+
+-- 60061: copy of list 86 + 486,490,491 for 121/Doomed_Pilgrims
+INSERT INTO `mob_skill_lists` VALUES ('Doomed',60061,486);  -- whip_tongue, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Doomed',60061,488);  -- acid_breath
+INSERT INTO `mob_skill_lists` VALUES ('Doomed',60061,489);  -- stinking_gas
+INSERT INTO `mob_skill_lists` VALUES ('Doomed',60061,490);  -- undead_mold, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Doomed',60061,491);  -- call_of_the_grave, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Doomed',60061,492);  -- abyss_blast
+
+-- 60062: copy of list 87 + 642,645,648,650 for 288/Azi_Dahakas_Dragon
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,642);  -- flame_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,643);  -- poison_breath_dragon_1
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,644);  -- wind_breath
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,645);  -- body_slam, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,646);  -- heavy_stomp
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,647);  -- chaos_blade
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,648);  -- petro_eyes, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,649);  -- voidsong
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,650);  -- thornsong, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Dragon',60062,651);  -- lodesong
+
+-- 60063: copy of list 89 + 478,479,484,485 for 274/Legionless_Draugar_drg
+INSERT INTO `mob_skill_lists` VALUES ('Bloody_Bones',60063,478);  -- hell_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bloody_Bones',60063,479);  -- horror_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bloody_Bones',60063,484);  -- black_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bloody_Bones',60063,485);  -- blood_saber, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Bloody_Bones',60063,1795);  -- malediction
+
+-- 60064: copy of list 98 + 515,516,517,518,519 for 4/Tartarus_Eft 269/Apex_Eft 288/Eschan_Tarichuk
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60064,515);  -- toxic_spit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60064,516);  -- geist_wall, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60064,517);  -- numbing_noise, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60064,518);  -- nimble_snap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60064,519);  -- cyclotail, retail (Mogsafe)
+
+-- 60065: copy of list 98 + 517 for 272/Unyielding_Tarichuk
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60065,515);  -- toxic_spit
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60065,516);  -- geist_wall
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60065,517);  -- numbing_noise, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60065,518);  -- nimble_snap
+INSERT INTO `mob_skill_lists` VALUES ('Eft',60065,519);  -- cyclotail
+
+-- 60066: copy of list 107 + 344,346,1791 for 269/Apex_Eruca
+INSERT INTO `mob_skill_lists` VALUES ('Eruca',60066,344);  -- sticky_thread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eruca',60066,346);  -- cocoon, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Eruca',60066,1791);  -- incinerate, retail (Mogsafe)
+
+-- 60067: copy of list 110 + 513 for 122/Katashiro_Weapon 127/Legendary_Weapon 200/Over_Weapon
+INSERT INTO `mob_skill_lists` VALUES ('EvilWeapon',60067,513);  -- smite_of_rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('EvilWeapon',60067,514);  -- whirl_of_rage
+
+-- 60068: copy of list 110 + 513,514 for 122/Apocalyptic_Weapon 122/Douma_Weapon 122/Killing_Weapon 122/Shikigami_Weapon 177/Mystic_Weapon 178/Aura_Weapon 288/Eschan_Weapon
+INSERT INTO `mob_skill_lists` VALUES ('EvilWeapon',60068,513);  -- smite_of_rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('EvilWeapon',60068,514);  -- whirl_of_rage, retail (Mogsafe)
+
+-- 60069: copy of list 110 + 514 for 122/Ominous_Weapon 127/Ancient_Weapon
+INSERT INTO `mob_skill_lists` VALUES ('EvilWeapon',60069,513);  -- smite_of_rage
+INSERT INTO `mob_skill_lists` VALUES ('EvilWeapon',60069,514);  -- whirl_of_rage, retail (Mogsafe)
+
+-- 60070: copy of list 113 + 659,660 for 103/Damselfly 171/Apex_Hornfly 196/Gallinipper_GM 197/Dancing_Jewel
+INSERT INTO `mob_skill_lists` VALUES ('Fly',60070,659);  -- cursed_sphere, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Fly',60070,660);  -- venom, retail (Mogsafe)
+
+-- 60071: copy of list 113 + 660 for 153/Skimmer
+INSERT INTO `mob_skill_lists` VALUES ('Fly',60071,659);  -- cursed_sphere
+INSERT INTO `mob_skill_lists` VALUES ('Fly',60071,660);  -- venom, retail (Mogsafe)
+
+-- 60072: copy of list 114 + 434,435,436 for 79/Puktrap
+INSERT INTO `mob_skill_lists` VALUES ('Flytrap',60072,434);  -- soporific, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Flytrap',60072,435);  -- palsy_pollen, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Flytrap',60072,436);  -- gloeosuccus, retail (Mogsafe)
+
+-- 60073: copy of list 114 + 436 for 24/Baumesel
+INSERT INTO `mob_skill_lists` VALUES ('Flytrap',60073,434);  -- soporific
+INSERT INTO `mob_skill_lists` VALUES ('Flytrap',60073,435);  -- palsy_pollen
+INSERT INTO `mob_skill_lists` VALUES ('Flytrap',60073,436);  -- gloeosuccus, retail (Mogsafe)
+
+-- 60074: copy of list 116 + 314 for 153/Ellyllon
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,308);  -- frogkick
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,309);  -- spore
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,310);  -- queasyshroom
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,311);  -- numbshroom
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,312);  -- shakeshroom
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,314);  -- silence_gas, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Funguar',60074,315);  -- dark_spore
+
+-- 60075: copy of list 118 + 2421,2422 for 136/Shadowwing_Infuriator
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60075,2421);  -- dark_orb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60075,2422);  -- dark_mist, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60075,2423);  -- triumphant_roar
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60075,2424);  -- terror_eye
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60075,2425);  -- bloody_claw
+
+-- 60076: copy of list 118 + 2421,2422,2423,2424,2425 for 276/Scowling_Vodoriga
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60076,2421);  -- dark_orb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60076,2422);  -- dark_mist, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60076,2423);  -- triumphant_roar, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60076,2424);  -- terror_eye, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gargoyle',60076,2425);  -- bloody_claw, retail (Mogsafe)
+
+-- 60077: copy of list 121 + 472 for 196/Bogy
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60077,472);  -- grave_reel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60077,473);  -- ectosmash
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60077,474);  -- fear_touch
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60077,475);  -- terror_touch
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60077,476);  -- curse
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60077,477);  -- dark_sphere
+
+-- 60078: copy of list 121 + 472,473,474,475,476 for 174/Haunt
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60078,472);  -- grave_reel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60078,473);  -- ectosmash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60078,474);  -- fear_touch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60078,475);  -- terror_touch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60078,476);  -- curse, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60078,477);  -- dark_sphere
+
+-- 60079: copy of list 121 + 472,473,475,476,477 for 28/Mariselles_Pupil
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60079,472);  -- grave_reel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60079,473);  -- ectosmash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60079,474);  -- fear_touch
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60079,475);  -- terror_touch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60079,476);  -- curse, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60079,477);  -- dark_sphere, retail (Mogsafe)
+
+-- 60080: copy of list 121 + 474,475,477 for 126/Banshee
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60080,472);  -- grave_reel
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60080,473);  -- ectosmash
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60080,474);  -- fear_touch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60080,475);  -- terror_touch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60080,476);  -- curse
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60080,477);  -- dark_sphere, retail (Mogsafe)
+
+-- 60081: copy of list 121 + 475,477 for 158/Ixtab
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60081,472);  -- grave_reel
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60081,473);  -- ectosmash
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60081,474);  -- fear_touch
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60081,475);  -- terror_touch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60081,476);  -- curse
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60081,477);  -- dark_sphere, retail (Mogsafe)
+
+-- 60082: copy of list 121 + 476 for 28/Old_Professor_Mariselle
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60082,472);  -- grave_reel
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60082,473);  -- ectosmash
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60082,474);  -- fear_touch
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60082,475);  -- terror_touch
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60082,476);  -- curse, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghost',60082,477);  -- dark_sphere
+
+-- 60083: copy of list 122 + 1441 for 35/Awghrah
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60083,1441);  -- actinic_burst, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60083,1442);  -- core_meltdown
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60083,1443);  -- hexidiscs
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60083,1444);  -- vorpal_blade_ghrah
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60083,1445);  -- damnation_dive
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60083,1446);  -- sickle_slash_ghrah
+
+-- 60084: copy of list 122 + 1441,1445 for 289/Eschan_Ghrah
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60084,1441);  -- actinic_burst, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60084,1442);  -- core_meltdown
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60084,1443);  -- hexidiscs
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60084,1444);  -- vorpal_blade_ghrah
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60084,1445);  -- damnation_dive, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60084,1446);  -- sickle_slash_ghrah
+
+-- 60085: copy of list 122 + 1442,1445 for 34/Eoghrah
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60085,1441);  -- actinic_burst
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60085,1442);  -- core_meltdown, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60085,1443);  -- hexidiscs
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60085,1444);  -- vorpal_blade_ghrah
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60085,1445);  -- damnation_dive, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ghrah',60085,1446);  -- sickle_slash_ghrah
+
+-- 60086: copy of list 125 + 922,923,924,926 for 113/Vedrfolnir
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,399);  -- blind_vortex
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,400);  -- giga_scream
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,401);  -- dread_dive
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,402);  -- feather_barrier
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,403);  -- stormwind
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,922);  -- blind_vortex, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,923);  -- giga_scream, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,924);  -- dread_dive, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('GiantBird',60086,926);  -- stormwind, retail (Mogsafe)
+
+-- 60087: copy of list 126 + 664 for 158/Gigas_Bonecutter 158/Gigas_Spirekeeper
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Armed_Lightning',60087,662);  -- lightning_roar
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Armed_Lightning',60087,664);  -- impact_roar, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Armed_Lightning',60087,665);  -- grand_slam
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Armed_Lightning',60087,667);  -- power_attack_armed
+
+-- 60088: copy of list 127 + 664 for 158/Gigas_Torturer
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Unarmed_Lightning',60088,662);  -- lightning_roar
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Unarmed_Lightning',60088,664);  -- impact_roar, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Unarmed_Lightning',60088,665);  -- grand_slam
+INSERT INTO `mob_skill_lists` VALUES ('Gigas_Unarmed_Lightning',60088,666);  -- power_attack_unarmed
+
+-- 60089: copy of list 132 + 2170 for 81/Anderss_Guard 81/Moonfang_Warrior 175/Anderss_Guard
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2170);  -- fevered_pitch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2171);  -- call_of_the_moon_up
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2172);  -- call_of_the_moon_down
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2173);  -- plenilune_embrace_up
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2174);  -- plenilune_embrace_down
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2175);  -- nox_blast
+INSERT INTO `mob_skill_lists` VALUES ('Gnole',60089,2176);  -- asuran_claws
+
+-- 60090: copy of list 133 + 590 for 103/Goblin_Gambler_2 118/Goblin_Tinkerer 123/Goblin_Furrier 166/Goblin_Artificer
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60090,590);  -- goblin_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60090,591);  -- bomb_toss
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60090,592);  -- bomb_toss_suicide
+
+-- 60091: copy of list 133 + 590,591 for 103/Goblin_Bounty_Hunter 103/Goblin_Gambler 103/Goblin_Gaoler 103/Goblin_Leecher 103/Goblin_Leecher_2 103/Goblin_Mugger 103/Goblin_Swordmaker 114/Goblin_Poacher 126/Goblin_Bounty_Hunter
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60091,590);  -- goblin_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60091,591);  -- bomb_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60091,592);  -- bomb_toss_suicide
+
+-- 60092: copy of list 133 + 590,1081 for 12/Goblin_Fireman
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60092,590);  -- goblin_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60092,591);  -- bomb_toss
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60092,592);  -- bomb_toss_suicide
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60092,1081);  -- frypan, retail (Mogsafe)
+
+-- 60093: copy of list 133 + 591 for 118/Goblin_Butcher
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60093,590);  -- goblin_rush
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60093,591);  -- bomb_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goblin',60093,592);  -- bomb_toss_suicide
+
+-- 60094: copy of list 135 + 674,675,676,677,678 for 159/Trompe_LOeil
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,674);  -- crystal_shield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,675);  -- heavy_strike, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,676);  -- ice_break, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,677);  -- thunder_break, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,678);  -- crystal_rain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,679);  -- crystal_weapon_fire
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,680);  -- crystal_weapon_stone
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,681);  -- crystal_weapon_water
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60094,682);  -- crystal_weapon_wind
+
+-- 60095: copy of list 135 + 674,675,678 for 288/Angrboda
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,674);  -- crystal_shield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,675);  -- heavy_strike, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,676);  -- ice_break
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,677);  -- thunder_break
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,678);  -- crystal_rain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,679);  -- crystal_weapon_fire
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,680);  -- crystal_weapon_stone
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,681);  -- crystal_weapon_water
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60095,682);  -- crystal_weapon_wind
+
+-- 60096: copy of list 135 + 674,678 for 9/Nunyunuwi
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,674);  -- crystal_shield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,675);  -- heavy_strike
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,676);  -- ice_break
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,677);  -- thunder_break
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,678);  -- crystal_rain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,679);  -- crystal_weapon_fire
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,680);  -- crystal_weapon_stone
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,681);  -- crystal_weapon_water
+INSERT INTO `mob_skill_lists` VALUES ('Golem',60096,682);  -- crystal_weapon_wind
+
+-- 60097: copy of list 136 + 581,583,584,586,587 for 288/Eschan_Goobbue
+INSERT INTO `mob_skill_lists` VALUES ('Goobbue',60097,581);  -- blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goobbue',60097,583);  -- beatdown, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goobbue',60097,584);  -- uppercut, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goobbue',60097,586);  -- blank_gaze, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Goobbue',60097,587);  -- antiphase, retail (Mogsafe)
+
+-- 60098: copy of list 139 + 437,438 for 160/Million_Eyes_DR
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60098,437);  -- death_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60098,438);  -- hex_eye, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60098,440);  -- catharsis
+
+-- 60099: copy of list 139 + 437,439 for 288/Gestalt
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60099,437);  -- death_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60099,438);  -- hex_eye
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60099,439);  -- petro_gaze, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes',60099,440);  -- catharsis
+
+-- 60100: copy of list 140 + 576 for 291/Quarrelsome_Hippogryph
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60100,576);  -- back_heel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60100,577);  -- jettatura
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60100,578);  -- nihility_song
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60100,579);  -- choke_breath
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60100,580);  -- fantod
+
+-- 60101: copy of list 140 + 576,577,578,579,580 for 29/Nimbus_Hippogryph 273/Nesting_Hippogryph
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60101,576);  -- back_heel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60101,577);  -- jettatura, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60101,578);  -- nihility_song, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60101,579);  -- choke_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60101,580);  -- fantod, retail (Mogsafe)
+
+-- 60102: copy of list 140 + 577,578,580 for 273/Cowll_Hippogryph
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60102,576);  -- back_heel
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60102,577);  -- jettatura, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60102,578);  -- nihility_song, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60102,579);  -- choke_breath
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph',60102,580);  -- fantod, retail (Mogsafe)
+
+-- 60103: copy of list 141 + 576,577 for 29/Imdugud
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60103,576);  -- back_heel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60103,577);  -- jettatura, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60103,578);  -- nihility_song
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60103,579);  -- choke_breath
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60103,580);  -- fantod
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60103,1330);  -- hoof_volley
+
+-- 60104: copy of list 141 + 576,577,578,579,580 for 89/Grauberg_Hippogryph
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60104,576);  -- back_heel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60104,577);  -- jettatura, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60104,578);  -- nihility_song, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60104,579);  -- choke_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60104,580);  -- fantod, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hippogryph_NM',60104,1330);  -- hoof_volley
+
+-- 60105: copy of list 143 + 465,467,469 for 195/Tomb_Wolf
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60105,465);  -- howling, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60105,466);  -- poison_breath_hound
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60105,467);  -- rot_gas, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60105,468);  -- dirty_claw
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60105,469);  -- shadow_claw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60105,470);  -- methane_breath
+
+-- 60106: copy of list 143 + 467 for 167/Dabilla
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60106,465);  -- howling
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60106,466);  -- poison_breath_hound
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60106,467);  -- rot_gas, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60106,468);  -- dirty_claw
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60106,469);  -- shadow_claw
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60106,470);  -- methane_breath
+
+-- 60107: copy of list 143 + 468 for 68/Nosferatu_Wolf
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60107,465);  -- howling
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60107,466);  -- poison_breath_hound
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60107,467);  -- rot_gas
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60107,468);  -- dirty_claw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60107,469);  -- shadow_claw
+INSERT INTO `mob_skill_lists` VALUES ('Hound',60107,470);  -- methane_breath
+
+-- 60108: copy of list 144 + 1365,1366,1367,1368,1369 for 33/Ulhpemde
+INSERT INTO `mob_skill_lists` VALUES ('Hpemde',60108,1365);  -- tail_thrust, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hpemde',60108,1366);  -- temporal_shift, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hpemde',60108,1367);  -- sinuate_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hpemde',60108,1368);  -- rapid_molt, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hpemde',60108,1369);  -- ichor_stream, retail (Mogsafe)
+
+-- 60109: copy of list 164 + 1832,1834,1835 for 48/Illuyankas
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1828);  -- pyric_blast
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1829);  -- pyric_bulwark
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1830);  -- polar_blast
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1831);  -- polar_bulwark
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1832);  -- barofield, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1834);  -- trembling, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1835);  -- serpentine_tail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hydra',60109,1836);  -- nerve_gas
+
+-- 60110: copy of list 165 + 1709,1710,1711 for 79/Locus_Imp
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60110,1709);  -- abrasive_tantara, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60110,1710);  -- deafening_tantara, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60110,1711);  -- frenetic_rip, retail (Mogsafe)
+
+-- 60111: copy of list 165 + 1710 for 79/Heraldic_Imp_CM
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60111,1709);  -- abrasive_tantara
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60111,1710);  -- deafening_tantara, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60111,1711);  -- frenetic_rip
+
+-- 60112: copy of list 165 + 1711 for 137/Ruly_Imp
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60112,1709);  -- abrasive_tantara
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60112,1710);  -- deafening_tantara
+INSERT INTO `mob_skill_lists` VALUES ('Imp',60112,1711);  -- frenetic_rip, retail (Mogsafe)
+
+-- 60113: copy of list 167 + 260,262 for 79/Wild_Karakul
+INSERT INTO `mob_skill_lists` VALUES ('Karakul',60113,260);  -- lamb_chop, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Karakul',60113,261);  -- rage
+INSERT INTO `mob_skill_lists` VALUES ('Karakul',60113,262);  -- sheep_charge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Karakul',60113,264);  -- sheep_song
+INSERT INTO `mob_skill_lists` VALUES ('Karakul',60113,1837);  -- feeble_bleat
+
+-- 60114: copy of list 171 + 1752,1753,1758,1759 for 79/Lamia_Deathdancer
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1752);  -- gusting_gouge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1753);  -- hysteric_barrage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1754);  -- dukkeripen_heal
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1755);  -- dukkeripen_shadow
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1756);  -- dukkeripen_para
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1757);  -- dukkeripen_heal
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1758);  -- tail_slap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1759);  -- hypnotic_sway, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1761);  -- arrow_deluge
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60114,1929);  -- pole_swing
+
+-- 60115: copy of list 171 + 1758,1759,1762 for 79/Lamia_No27
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1752);  -- gusting_gouge
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1753);  -- hysteric_barrage
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1754);  -- dukkeripen_heal
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1755);  -- dukkeripen_shadow
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1756);  -- dukkeripen_para
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1757);  -- dukkeripen_heal
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1758);  -- tail_slap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1759);  -- hypnotic_sway, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1761);  -- arrow_deluge
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1762);  -- belly_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lamiae',60115,1929);  -- pole_swing
+
+-- 60116: copy of list 172 + 414,415,416,417,418,420,421,423 for 126/Acrophies 167/Bloodsucker_BO 288/Eschan_Obdella
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,414);  -- suction, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,415);  -- acid_mist, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,416);  -- sand_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,417);  -- drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,418);  -- regeneration, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,420);  -- tp_drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,421);  -- mp_drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60116,423);  -- brain_drain, retail (Mogsafe)
+
+-- 60117: copy of list 172 + 414,415,417,418,421,423 for 103/Thread_Leech
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,414);  -- suction, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,415);  -- acid_mist, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,416);  -- sand_breath
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,417);  -- drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,418);  -- regeneration, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,420);  -- tp_drainkiss
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,421);  -- mp_drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60117,423);  -- brain_drain, retail (Mogsafe)
+
+-- 60118: copy of list 172 + 417,418,421 for 173/Korroloka_Leech
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,414);  -- suction
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,415);  -- acid_mist
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,416);  -- sand_breath
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,417);  -- drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,418);  -- regeneration, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,420);  -- tp_drainkiss
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,421);  -- mp_drainkiss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Leech',60118,423);  -- brain_drain
+
+-- 60119: copy of list 174 + 366,367,368,369,371,372,373 for 103/Hill_Lizard 174/Sand_Lizard 197/Maze_Lizard
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,366);  -- tail_blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,367);  -- fireball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,368);  -- blockhead, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,369);  -- brain_crush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,370);  -- baleful_gaze_lizard
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,371);  -- plague_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,372);  -- infrasonics, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60119,373);  -- secretion, retail (Mogsafe)
+
+-- 60120: copy of list 174 + 366,367,368,371,372,373 for 123/Ivory_Lizard
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,366);  -- tail_blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,367);  -- fireball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,368);  -- blockhead, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,369);  -- brain_crush
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,370);  -- baleful_gaze_lizard
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,371);  -- plague_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,372);  -- infrasonics, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60120,373);  -- secretion, retail (Mogsafe)
+
+-- 60121: copy of list 174 + 368,369 for 205/Salamander
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,366);  -- tail_blow
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,367);  -- fireball
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,368);  -- blockhead, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,369);  -- brain_crush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,370);  -- baleful_gaze_lizard
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,371);  -- plague_breath
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,372);  -- infrasonics
+INSERT INTO `mob_skill_lists` VALUES ('Lizard',60121,373);  -- secretion
+
+-- 60122: copy of list 175 + 520 for 208/Ancient_Vessel
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60122,520);  -- double_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60122,521);  -- spinning_attack_pot
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60122,522);  -- spectral_barrier
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60122,523);  -- mysterious_light
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60122,524);  -- mind_drain
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60122,525);  -- battery_charge
+
+-- 60123: copy of list 175 + 520,522,523,524,525 for 130/Sprinkler 178/Aura_Pot
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60123,520);  -- double_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60123,521);  -- spinning_attack_pot
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60123,522);  -- spectral_barrier, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60123,523);  -- mysterious_light, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60123,524);  -- mind_drain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MagicPot',60123,525);  -- battery_charge, retail (Mogsafe)
+
+-- 60124: copy of list 176 + 624,1733,1839 for 48/Scalding_Fafool_Ja
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,624);  -- vulture_1, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1839);  -- rushing_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60124,1840);  -- rushing_stab
+
+-- 60125: copy of list 176 + 710,1733,1734 for 48/Mamool_Ja_Handler
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,710);  -- charm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60125,1840);  -- rushing_stab
+
+-- 60126: copy of list 176 + 1731 for 48/Strifelord_Bakool_Ja 48/Thunderclap_Sareel_Ja
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1731);  -- forceful_blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60126,1840);  -- rushing_stab
+
+-- 60127: copy of list 176 + 1731,1732,1733,1734 for 48/Eidolic_Qufeel_Ja
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1731);  -- forceful_blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1732);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60127,1840);  -- rushing_stab
+
+-- 60128: copy of list 176 + 1732,1733 for 48/Mamool_Ja_Spotter_Small
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1732);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60128,1840);  -- rushing_stab
+
+-- 60129: copy of list 176 + 1732,1733,1735 for 48/Mamool_Ja_Cataphract_Small
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1732);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1735);  -- javelin_throw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60129,1840);  -- rushing_stab
+
+-- 60130: copy of list 176 + 1732,1734 for 48/Mamool_Ja_Entrancer
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1732);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60130,1840);  -- rushing_stab
+
+-- 60131: copy of list 176 + 1732,1734,1839 for 48/Mamool_Ja_Ravager
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1732);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1839);  -- rushing_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60131,1840);  -- rushing_stab
+
+-- 60132: copy of list 176 + 1733 for 48/Mamool_Ja_Cataphract
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60132,1840);  -- rushing_stab
+
+-- 60133: copy of list 176 + 1733,1734 for 48/Mamool_Ja_Sapper
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1733);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60133,1840);  -- rushing_stab
+
+-- 60134: copy of list 176 + 1734 for 48/Mamool_Ja_Sapper_Small
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60134,1840);  -- rushing_stab
+
+-- 60135: copy of list 176 + 1734,1737 for 51/Mamool_Ja_Mimicker
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1734);  -- warm-up, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1737);  -- vorpal_blade, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60135,1840);  -- rushing_stab
+
+-- 60136: copy of list 176 + 1920,1922,1924 for 48/Mamool_Ja_Fetial
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1840);  -- rushing_stab
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1920);  -- rushing_drub, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1922);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60136,1924);  -- warm-up, retail (Mogsafe)
+
+-- 60137: copy of list 176 + 1922 for 48/Mamool_Ja_Hospitaler_Small
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1840);  -- rushing_stab
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60137,1922);  -- somersault_kick, retail (Mogsafe)
+
+-- 60138: copy of list 176 + 1922,1923,1924 for 48/Mamool_Ja_Hospitaler
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1840);  -- rushing_stab
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1922);  -- somersault_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1923);  -- firespit, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60138,1924);  -- warm-up, retail (Mogsafe)
+
+-- 60139: copy of list 176 + 1923 for 48/Decimator_Mabel_Ja
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1731);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1732);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1733);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1734);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1735);  -- javelin_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1736);  -- axe_throw
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1737);  -- vorpal_blade
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1839);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1840);  -- rushing_stab
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJa',60139,1923);  -- firespit, retail (Mogsafe)
+
+-- 60140: copy of list 177 + 272,2095 for 48/Mamool_Ja_Hussar_Small
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,272);  -- ranged_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,1920);  -- rushing_drub
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,1921);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,1922);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,1923);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,1924);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,1925);  -- stave_toss
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60140,2095);  -- batterhorn, retail (Mogsafe)
+
+-- 60141: copy of list 177 + 272,2095,2097 for 48/Searing_Vogaal_Ja
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,272);  -- ranged_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,1920);  -- rushing_drub
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,1921);  -- forceful_blow
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,1922);  -- somersault_kick
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,1923);  -- firespit
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,1924);  -- warm-up
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,1925);  -- stave_toss
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,2095);  -- batterhorn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('MamoolJaMage',60141,2097);  -- granite_skin, retail (Mogsafe)
+
+-- 60142: copy of list 178 + 300,301,302,305,306 for 4/Peerifool 261/Blanched_Mandragora
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60142,300);  -- head_butt, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60142,301);  -- dream_flower, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60142,302);  -- wild_oats, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60142,304);  -- photosynthesis_mandragora
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60142,305);  -- leaf_dagger, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60142,306);  -- scream, retail (Mogsafe)
+
+-- 60143: copy of list 178 + 1584 for 95/Pancimanci
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,300);  -- head_butt
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,301);  -- dream_flower
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,302);  -- wild_oats
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,304);  -- photosynthesis_mandragora
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,305);  -- leaf_dagger
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,306);  -- scream
+INSERT INTO `mob_skill_lists` VALUES ('Mandragora',60143,1584);  -- head_butt, retail (Mogsafe)
+
+-- 60144: copy of list 180 + 1703,1704,1705,1706,1707 for 52/Marid
+INSERT INTO `mob_skill_lists` VALUES ('Marid',60144,1703);  -- barrier_tusk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Marid',60144,1704);  -- onrush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Marid',60144,1705);  -- stampede, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Marid',60144,1706);  -- flailing_trunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Marid',60144,1707);  -- voracious_trunk, retail (Mogsafe)
+
+-- 60145: copy of list 184 + 590 for 12/Moblin_Yardman
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,590);  -- goblin_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1081);  -- frypan
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1082);  -- smokebomb
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1083);  -- smokebomb
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1084);  -- crispy_candle
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1085);  -- crispy_candle_self
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1086);  -- paralysis_shower
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1087);  -- paralysis_shower
+INSERT INTO `mob_skill_lists` VALUES ('Moblin',60145,1088);  -- goblin_rush
+
+-- 60146: copy of list 186 + 317 for 123/Voluptuous_Vilma
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60146,316);  -- impale_bind
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60146,317);  -- vampiric_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60146,319);  -- bad_breath
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60146,320);  -- sweet_breath
+
+-- 60147: copy of list 186 + 317,319,320 for 123/Overgrown_Rose 153/Demonic_Rose
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60147,316);  -- impale_bind
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60147,317);  -- vampiric_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60147,319);  -- bad_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60147,320);  -- sweet_breath, retail (Mogsafe)
+
+-- 60148: copy of list 186 + 317,320 for 2/Overgrown_Ivy
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60148,316);  -- impale_bind
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60148,317);  -- vampiric_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60148,319);  -- bad_breath
+INSERT INTO `mob_skill_lists` VALUES ('Morbol',60148,320);  -- sweet_breath, retail (Mogsafe)
+
+-- 60149: copy of list 188 + 288,289,290,291,294,295 for 123/Young_Opo-opo 191/Natty_Gibbon
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,288);  -- vicious_claw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,289);  -- stone_throw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,290);  -- spinning_claw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,291);  -- claw_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,292);  -- blank_gaze_dispel
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,294);  -- eye_scratch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Opo-opo',60149,295);  -- magic_fruit, retail (Mogsafe)
+
+-- 60150: copy of list 189 + 605 for 82/Orcish_Champion_past_Small 142/Orcish_Fighter
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60150,605);  -- aerial_wheel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60150,606);  -- shoulder_attack
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60150,607);  -- slam_dunk
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60150,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60150,609);  -- battle_dance
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60150,766);  -- howl
+
+-- 60151: copy of list 189 + 605,606,607,608,609 for 81/Steelhide_Protector
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60151,605);  -- aerial_wheel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60151,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60151,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60151,608);  -- arm_block, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60151,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60151,766);  -- howl
+
+-- 60152: copy of list 189 + 605,606,607,608,609,766 for 100/Orcish_Chasseur_G
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60152,605);  -- aerial_wheel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60152,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60152,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60152,608);  -- arm_block, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60152,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60152,766);  -- howl, retail (Mogsafe)
+
+-- 60153: copy of list 189 + 605,606,607,609 for 82/Fingerfilcher_Dradzad
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60153,605);  -- aerial_wheel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60153,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60153,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60153,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60153,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60153,766);  -- howl
+
+-- 60154: copy of list 189 + 605,606,607,766 for 81/Gutrender_Trooper
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60154,605);  -- aerial_wheel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60154,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60154,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60154,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60154,609);  -- battle_dance
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60154,766);  -- howl, retail (Mogsafe)
+
+-- 60155: copy of list 189 + 605,609 for 81/Poisonhand_Gnadgad_S
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60155,605);  -- aerial_wheel, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60155,606);  -- shoulder_attack
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60155,607);  -- slam_dunk
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60155,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60155,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60155,766);  -- howl
+
+-- 60156: copy of list 189 + 606,607,608,609,766 for 81/Dismemberment_Grappler 100/Orcish_Fighter_G
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60156,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60156,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60156,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60156,608);  -- arm_block, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60156,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60156,766);  -- howl, retail (Mogsafe)
+
+-- 60157: copy of list 189 + 606,607,609,766 for 81/Conqueror_Bakgodek
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60157,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60157,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60157,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60157,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60157,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60157,766);  -- howl, retail (Mogsafe)
+
+-- 60158: copy of list 189 + 606,607,766 for 100/Orcish_Serjeant
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60158,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60158,606);  -- shoulder_attack, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60158,607);  -- slam_dunk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60158,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60158,609);  -- battle_dance
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60158,766);  -- howl, retail (Mogsafe)
+
+-- 60159: copy of list 189 + 608,609,766 for 136/Orcish_Bloodletter
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60159,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60159,606);  -- shoulder_attack
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60159,607);  -- slam_dunk
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60159,608);  -- arm_block, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60159,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60159,766);  -- howl, retail (Mogsafe)
+
+-- 60160: copy of list 189 + 609,766 for 81/Clan_Reaper_Grunt
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60160,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60160,606);  -- shoulder_attack
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60160,607);  -- slam_dunk
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60160,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60160,609);  -- battle_dance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60160,766);  -- howl, retail (Mogsafe)
+
+-- 60161: copy of list 189 + 766 for 100/Orcish_Grappler
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60161,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60161,606);  -- shoulder_attack
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60161,607);  -- slam_dunk
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60161,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60161,609);  -- battle_dance
+INSERT INTO `mob_skill_lists` VALUES ('Orc',60161,766);  -- howl, retail (Mogsafe)
+
+-- 60162: copy of list 190 + 635,636,637,638,639 for 81/Jagidbods_Warmachine
+INSERT INTO `mob_skill_lists` VALUES ('OrcishWarmachine',60162,635);  -- burst, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('OrcishWarmachine',60162,636);  -- flame_arrow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('OrcishWarmachine',60162,637);  -- firebomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('OrcishWarmachine',60162,638);  -- blastbomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('OrcishWarmachine',60162,639);  -- fountain, retail (Mogsafe)
+
+-- 60163: copy of list 191 + 1693,1697 for 47/Southern_Piranu
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60163,1693);  -- gnash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60163,1694);  -- vile_belch
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60163,1695);  -- hypnic_lamp
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60163,1696);  -- seismic_tail
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60163,1697);  -- seaspray, retail (Mogsafe)
+
+-- 60164: copy of list 191 + 1694,1695,1696,1697 for 288/Kamohoalii
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60164,1693);  -- gnash
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60164,1694);  -- vile_belch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60164,1695);  -- hypnic_lamp, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60164,1696);  -- seismic_tail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60164,1697);  -- seaspray, retail (Mogsafe)
+
+-- 60165: copy of list 191 + 1694,1697,1698 for 54/Ornery_Orobon
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60165,1693);  -- gnash
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60165,1694);  -- vile_belch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60165,1695);  -- hypnic_lamp
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60165,1696);  -- seismic_tail
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60165,1697);  -- seaspray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orobon',60165,1698);  -- leeching_current, retail (Mogsafe)
+
+-- 60166: copy of list 192 + 2153,2154,2155 for 90/GiGhis_Peiste 90/Virulent_Peiste 291/Quetzalcoatls_Sibilus
+INSERT INTO `mob_skill_lists` VALUES ('Peiste',60166,2152);  -- aqua_fortis
+INSERT INTO `mob_skill_lists` VALUES ('Peiste',60166,2153);  -- regurgitation, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Peiste',60166,2154);  -- delta_thrust, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Peiste',60166,2155);  -- torpefying_charge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Peiste',60166,2156);  -- grim_glower
+
+-- 60167: copy of list 194 + 1353 for 289/Warders_Phuabo
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60167,1353);  -- aerial_collision, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60167,1354);  -- vapor_spray
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60167,1355);  -- spine_lash
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60167,1356);  -- voiceless_storm
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60167,1357);  -- tidal_dive
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60167,1358);  -- plasma_charge
+
+-- 60168: copy of list 194 + 1355 for 33/Ulphuabo
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60168,1353);  -- aerial_collision
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60168,1354);  -- vapor_spray
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60168,1355);  -- spine_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60168,1356);  -- voiceless_storm
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60168,1357);  -- tidal_dive
+INSERT INTO `mob_skill_lists` VALUES ('Phuabo',60168,1358);  -- plasma_charge
+
+-- 60169: copy of list 196 + 1957,1959 for 48/Poroggo_Charmer
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60169,1957);  -- frog_song, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60169,1958);  -- magic_hammer
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60169,1959);  -- water_bomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60169,1960);  -- frog_cheer
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60169,1961);  -- providence
+
+-- 60170: copy of list 196 + 1958,1959 for 291/Wretched_Poroggo
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60170,1957);  -- frog_song
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60170,1958);  -- magic_hammer, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60170,1959);  -- water_bomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60170,1960);  -- frog_cheer
+INSERT INTO `mob_skill_lists` VALUES ('Poroggo',60170,1961);  -- providence
+
+-- 60171: copy of list 197 + 449,450,451,452,453,454 for 126/Greater_Pugil_QI 169/Makara
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60171,449);  -- intimidate, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60171,450);  -- aqua_ball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60171,451);  -- splash_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60171,452);  -- screwdriver, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60171,453);  -- water_wall, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60171,454);  -- water_shield, retail (Mogsafe)
+
+-- 60172: copy of list 197 + 454 for 160/Demonic_Pugil
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60172,449);  -- intimidate
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60172,450);  -- aqua_ball
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60172,451);  -- splash_breath
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60172,452);  -- screwdriver
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60172,453);  -- water_wall
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60172,454);  -- water_shield, retail (Mogsafe)
+
+-- 60173: copy of list 197 + 641 for 4/Primordial_Pugil
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,449);  -- intimidate
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,450);  -- aqua_ball
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,451);  -- splash_breath
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,452);  -- screwdriver
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,453);  -- water_wall
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,454);  -- water_shield
+INSERT INTO `mob_skill_lists` VALUES ('Pugil',60173,641);  -- recoil_dive, retail (Mogsafe)
+
+-- 60174: copy of list 198 + 1718,1720,1721,1722 for 52/Sea_Puk_BT 65/Carpophagous_Puk 288/Eschan_Puk
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60174,1718);  -- crosswind, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60174,1720);  -- wind_shear, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60174,1721);  -- obfuscate, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60174,1722);  -- zephyr_mantle, retail (Mogsafe)
+
+-- 60175: copy of list 198 + 1718,1720,1722,1723 for 48/Scout_Puk_Small
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60175,1718);  -- crosswind, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60175,1720);  -- wind_shear, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60175,1721);  -- obfuscate
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60175,1722);  -- zephyr_mantle, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60175,1723);  -- ill_wind, retail (Mogsafe)
+
+-- 60176: copy of list 198 + 1721 for 51/Puk_WW
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60176,1718);  -- crosswind
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60176,1720);  -- wind_shear
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60176,1721);  -- obfuscate, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60176,1722);  -- zephyr_mantle
+
+-- 60177: copy of list 198 + 1724 for 48/Phantasmal_Puk
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60177,1718);  -- crosswind
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60177,1720);  -- wind_shear
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60177,1721);  -- obfuscate
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60177,1722);  -- zephyr_mantle
+INSERT INTO `mob_skill_lists` VALUES ('Puk',60177,1724);  -- white_wind, retail (Mogsafe)
+
+-- 60178: copy of list 202 + 611,613,614,762 for 110/Garnet_Quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60178,611);  -- ore_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60178,612);  -- head_butt_quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60178,613);  -- shell_bash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60178,614);  -- shell_guard, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60178,762);  -- howl, retail (Mogsafe)
+
+-- 60179: copy of list 202 + 611,762 for 89/GoBhus_Elite_Raider
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60179,611);  -- ore_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60179,612);  -- head_butt_quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60179,613);  -- shell_bash
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60179,614);  -- shell_guard
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60179,762);  -- howl, retail (Mogsafe)
+
+-- 60180: copy of list 202 + 613 for 143/Old_Quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60180,611);  -- ore_toss
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60180,612);  -- head_butt_quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60180,613);  -- shell_bash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60180,614);  -- shell_guard
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60180,762);  -- howl
+
+-- 60181: copy of list 202 + 762 for 143/Copper_Quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60181,611);  -- ore_toss
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60181,612);  -- head_butt_quadav
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60181,613);  -- shell_bash
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60181,614);  -- shell_guard
+INSERT INTO `mob_skill_lists` VALUES ('Quadav',60181,762);  -- howl, retail (Mogsafe)
+
+-- 60182: copy of list 203 + 1779,1782,1783,1784 for 54/Dimgruzub
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1778);  -- spinal_cleave
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1779);  -- mangle, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1780);  -- leaping_cleave
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1781);  -- hex_palm
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1782);  -- animating_wail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1783);  -- fortifying_wail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60182,1784);  -- unblest_jambiya, retail (Mogsafe)
+
+-- 60183: copy of list 203 + 1779,1783 for 79/Lamia_Idolater_drk
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60183,1778);  -- spinal_cleave
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60183,1779);  -- mangle, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60183,1780);  -- leaping_cleave
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60183,1781);  -- hex_palm
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60183,1782);  -- animating_wail
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60183,1783);  -- fortifying_wail, retail (Mogsafe)
+
+-- 60184: copy of list 203 + 1781,1782,1783 for 79/Moshdahn
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60184,1778);  -- spinal_cleave
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60184,1779);  -- mangle
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60184,1780);  -- leaping_cleave
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60184,1781);  -- hex_palm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60184,1782);  -- animating_wail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Qutrub',60184,1783);  -- fortifying_wail, retail (Mogsafe)
+
+-- 60185: copy of list 206 + 257 for 267/Snowpelt_Rabbit
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60185,257);  -- foot_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60185,258);  -- dust_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60185,259);  -- whirl_claws
+
+-- 60186: copy of list 206 + 257,258,259 for 103/Sand_Hare 113/Beach_Bunny 261/Twigtrip_Lapinion
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60186,257);  -- foot_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60186,258);  -- dust_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60186,259);  -- whirl_claws, retail (Mogsafe)
+
+-- 60187: copy of list 206 + 257,258,259,323 for 288/Wrathare
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60187,257);  -- foot_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60187,258);  -- dust_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60187,259);  -- whirl_claws, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rabbit',60187,323);  -- wild_carrot, retail (Mogsafe)
+
+-- 60188: copy of list 207 + 2163,2165,2167 for 99/Blooming_Rafflesia
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60188,2163);  -- seedspray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60188,2164);  -- viscid_emission
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60188,2165);  -- rotten_stench, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60188,2166);  -- floral_bouquet
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60188,2167);  -- bloody_caress, retail (Mogsafe)
+
+-- 60189: copy of list 207 + 2166 for 96/Rafflesia 97/Jumbo_Rafflesia
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60189,2163);  -- seedspray
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60189,2164);  -- viscid_emission
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60189,2165);  -- rotten_stench
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60189,2166);  -- floral_bouquet, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60189,2167);  -- bloody_caress
+
+-- 60190: copy of list 207 + 2167 for 68/Ravishing_Rafflesia
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60190,2163);  -- seedspray
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60190,2164);  -- viscid_emission
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60190,2165);  -- rotten_stench
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60190,2166);  -- floral_bouquet
+INSERT INTO `mob_skill_lists` VALUES ('Rafflesia',60190,2167);  -- bloody_caress, retail (Mogsafe)
+
+-- 60191: copy of list 208 + 266,267,268,269 for 267/Shaggy_Ovim_Small
+INSERT INTO `mob_skill_lists` VALUES ('Ram',60191,265);  -- rage
+INSERT INTO `mob_skill_lists` VALUES ('Ram',60191,266);  -- ram_charge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ram',60191,267);  -- rumble, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ram',60191,268);  -- great_bleat, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Ram',60191,269);  -- petribreath, retail (Mogsafe)
+
+-- 60192: copy of list 210 + 374,376,379,380 for 48/Raid_Raptor_Small 269/Apex_Raptor
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60192,374);  -- ripper_fang, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60192,376);  -- foul_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60192,379);  -- chomp_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60192,380);  -- scythe_tail, retail (Mogsafe)
+
+-- 60193: copy of list 210 + 376 for 48/Raid_Raptor
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60193,374);  -- ripper_fang
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60193,376);  -- foul_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60193,379);  -- chomp_rush
+INSERT INTO `mob_skill_lists` VALUES ('Raptor',60193,380);  -- scythe_tail
+
+-- 60194: copy of list 212 + 321,322 for 125/Sabotender_Enamorado
+INSERT INTO `mob_skill_lists` VALUES ('Sabotender',60194,321);  -- needleshot, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sabotender',60194,322);  -- 1000_needles, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sabotender',60194,324);  -- photosynthesis_sabotender
+
+-- 60195: copy of list 213 + 771,780 for 123/Meww_the_Turtlerider
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60195,771);  -- hydro_ball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60195,774);  -- bubble_armor
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60195,777);  -- hydro_shot
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60195,780);  -- spinning_fin, retail (Mogsafe)
+
+-- 60196: copy of list 213 + 777,780 for 176/Rivulet_Sahagin
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60196,771);  -- hydro_ball
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60196,774);  -- bubble_armor
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60196,777);  -- hydro_shot, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin',60196,780);  -- spinning_fin, retail (Mogsafe)
+
+-- 60197: copy of list 216 + 685,687 for 104/Duessa
+INSERT INTO `mob_skill_lists` VALUES ('Sapling',60197,685);  -- sprout_spin, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sapling',60197,686);  -- slumber_powder
+INSERT INTO `mob_skill_lists` VALUES ('Sapling',60197,687);  -- sprout_smack, retail (Mogsafe)
+
+-- 60198: copy of list 216 + 686 for 24/Leshachikha
+INSERT INTO `mob_skill_lists` VALUES ('Sapling',60198,685);  -- sprout_spin
+INSERT INTO `mob_skill_lists` VALUES ('Sapling',60198,686);  -- slumber_powder, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sapling',60198,687);  -- sprout_smack
+
+-- 60199: copy of list 217 + 348,350,351,353,354,356 for 97/Vaa_Oozus_Scolopendrid
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,348);  -- numbing_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,349);  -- cold_breath
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,350);  -- mandible_bite, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,351);  -- poison_sting, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,353);  -- death_scissors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,354);  -- wild_rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,355);  -- earth_pounder
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60199,356);  -- sharp_strike, retail (Mogsafe)
+
+-- 60200: copy of list 217 + 354 for 197/Doom_Scorpion
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,348);  -- numbing_breath
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,349);  -- cold_breath
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,350);  -- mandible_bite
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,351);  -- poison_sting
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,353);  -- death_scissors
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,354);  -- wild_rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,355);  -- earth_pounder
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60200,356);  -- sharp_strike
+
+-- 60201: copy of list 217 + 355 for 7/Cutlass_Scorpion_AC
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,348);  -- numbing_breath
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,349);  -- cold_breath
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,350);  -- mandible_bite
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,351);  -- poison_sting
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,353);  -- death_scissors
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,354);  -- wild_rage
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,355);  -- earth_pounder, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorpion',60201,356);  -- sharp_strike
+
+-- 60202: copy of list 218 + 462 for 176/Bakunawa
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,456);  -- tentacle
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,458);  -- ink_jet
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,459);  -- hard_membrane
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,460);  -- cross_attack
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,461);  -- regeneration
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,462);  -- maelstrom, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('SeaMonk',60202,463);  -- whirlwind
+
+-- 60203: copy of list 223 + 272 for 175/Western_Spriggan
+INSERT INTO `mob_skill_lists` VALUES ('Shadow',60203,255);  -- dimensional_death
+INSERT INTO `mob_skill_lists` VALUES ('Shadow',60203,272);  -- ranged_attack, retail (Mogsafe)
+
+-- 60204: copy of list 226 + 260,261 for 24/Padfoot
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60204,260);  -- lamb_chop, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60204,261);  -- rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60204,262);  -- sheep_charge
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60204,264);  -- sheep_song
+
+-- 60205: copy of list 226 + 260,261,262 for 100/Wild_Sheep
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60205,260);  -- lamb_chop, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60205,261);  -- rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60205,262);  -- sheep_charge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60205,264);  -- sheep_song
+
+-- 60206: copy of list 226 + 260,261,262,264 for 261/Fluffy_Sheep
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60206,260);  -- lamb_chop, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60206,261);  -- rage, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60206,262);  -- sheep_charge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60206,264);  -- sheep_song, retail (Mogsafe)
+
+-- 60207: copy of list 226 + 262,264 for 103/Brutal_Sheep
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60207,260);  -- lamb_chop
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60207,261);  -- rage
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60207,262);  -- sheep_charge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sheep',60207,264);  -- sheep_song, retail (Mogsafe)
+
+-- 60208: copy of list 227 + 478 for 126/Wight_blm 195/Lost_Soul_war_EN 196/Accursed_Soldier
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60208,478);  -- hell_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60208,479);  -- horror_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60208,484);  -- black_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60208,485);  -- blood_saber
+
+-- 60209: copy of list 227 + 478,479 for 196/Wendigo_war 196/Wight_war_GM
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60209,478);  -- hell_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60209,479);  -- horror_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60209,484);  -- black_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60209,485);  -- blood_saber
+
+-- 60210: copy of list 227 + 478,479,484,485 for 126/Wight_war 196/Ghoul_war_GM_MoS 288/Eschan_Warrior
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60210,478);  -- hell_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60210,479);  -- horror_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60210,484);  -- black_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60210,485);  -- blood_saber, retail (Mogsafe)
+
+-- 60211: copy of list 227 + 478,479,485 for 212/Doom_Guard
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60211,478);  -- hell_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60211,479);  -- horror_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60211,484);  -- black_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60211,485);  -- blood_saber, retail (Mogsafe)
+
+-- 60212: copy of list 227 + 479 for 213/Babaulas
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60212,478);  -- hell_slash
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60212,479);  -- horror_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60212,484);  -- black_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60212,485);  -- blood_saber
+
+-- 60213: copy of list 227 + 479,485 for 196/Skeleton_Warrior_GM
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60213,478);  -- hell_slash
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60213,479);  -- horror_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60213,484);  -- black_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60213,485);  -- blood_saber, retail (Mogsafe)
+
+-- 60214: copy of list 227 + 484 for 7/Xolotls_Sacrifice
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60214,478);  -- hell_slash
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60214,479);  -- horror_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60214,484);  -- black_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60214,485);  -- blood_saber
+
+-- 60215: copy of list 227 + 484,485 for 228/Silverhook
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60215,478);  -- hell_slash
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60215,479);  -- horror_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60215,484);  -- black_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60215,485);  -- blood_saber, retail (Mogsafe)
+
+-- 60216: copy of list 227 + 485 for 196/Ghast_blm_GM 212/Doom_Warlock 227/Blackbeard
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60216,478);  -- hell_slash
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60216,479);  -- horror_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60216,484);  -- black_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Skeleton',60216,485);  -- blood_saber, retail (Mogsafe)
+
+-- 60217: copy of list 229 + 431 for 90/Mousse_DoR_PMS 194/Fuligo 212/Microplasm 258/Chalybeous_Slime
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60217,431);  -- fluid_spread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60217,432);  -- fluid_toss
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60217,433);  -- digest
+
+-- 60218: copy of list 229 + 431,432 for 212/Macroplasm
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60218,431);  -- fluid_spread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60218,432);  -- fluid_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60218,433);  -- digest
+
+-- 60219: copy of list 229 + 431,432,433 for 167/Panna_Cotta 212/Gigaplasm
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60219,431);  -- fluid_spread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60219,432);  -- fluid_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60219,433);  -- digest, retail (Mogsafe)
+
+-- 60220: copy of list 229 + 431,432,433,626 for 167/Garbage_Gel
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60220,431);  -- fluid_spread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60220,432);  -- fluid_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60220,433);  -- digest, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60220,626);  -- vulture_3, retail (Mogsafe)
+
+-- 60221: copy of list 229 + 431,433 for 212/Nanoplasm
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60221,431);  -- fluid_spread, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60221,432);  -- fluid_toss
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60221,433);  -- digest, retail (Mogsafe)
+
+-- 60222: copy of list 229 + 432 for 65/Brei 167/Sewer_Syrup
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60222,431);  -- fluid_spread
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60222,432);  -- fluid_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60222,433);  -- digest
+
+-- 60223: copy of list 229 + 432,433 for 160/Mousse_DoR_PMS
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60223,431);  -- fluid_spread
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60223,432);  -- fluid_toss, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60223,433);  -- digest, retail (Mogsafe)
+
+-- 60224: copy of list 229 + 433 for 169/Hinge_Oil
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60224,431);  -- fluid_spread
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60224,432);  -- fluid_toss
+INSERT INTO `mob_skill_lists` VALUES ('Slime',60224,433);  -- digest, retail (Mogsafe)
+
+-- 60225: copy of list 232 + 526,527,528,529 for 5/Agloolik
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60225,526);  -- berserk, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60225,527);  -- freeze_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60225,528);  -- cold_wave, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60225,529);  -- hypothermal_combustion, retail (Mogsafe)
+
+-- 60226: copy of list 232 + 527,528 for 5/Snow_Maiden
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60226,526);  -- berserk
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60226,527);  -- freeze_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60226,528);  -- cold_wave, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60226,529);  -- hypothermal_combustion
+
+-- 60227: copy of list 232 + 528 for 9/Snowball
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60227,526);  -- berserk
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60227,527);  -- freeze_rush
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60227,528);  -- cold_wave, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Snoll',60227,529);  -- hypothermal_combustion
+
+-- 60228: copy of list 234 + 1963 for 79/Mahjlaef_the_Paintorn
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1963);  -- mind_blast, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1964);  -- immortal_mind
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1965);  -- immortal_shield
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1966);  -- mind_purge
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1967);  -- tribulation
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1968);  -- immortal_anathema
+INSERT INTO `mob_skill_lists` VALUES ('Soulflayer_NM',60228,1969);  -- reprobation
+
+-- 60229: copy of list 236 + 810,811,812 for 153/Bark_Tarantula 208/Sand_Tarantula 258/Skittering_Spider
+INSERT INTO `mob_skill_lists` VALUES ('Spider',60229,810);  -- sickle_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Spider',60229,811);  -- acid_spray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Spider',60229,812);  -- spider_web, retail (Mogsafe)
+
+-- 60230: copy of list 240 + 498,499 for 27/Mahisha
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60230,498);  -- triclip, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60230,499);  -- back_swish, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60230,500);  -- mow
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60230,501);  -- frightful_roar
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60230,502);  -- mortal_ray
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60230,503);  -- unblessed_armor
+
+-- 60231: copy of list 240 + 502 for 137/Tikbalang
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60231,498);  -- triclip
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60231,499);  -- back_swish
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60231,500);  -- mow
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60231,501);  -- frightful_roar
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60231,502);  -- mortal_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60231,503);  -- unblessed_armor
+
+-- 60232: copy of list 240 + 1359,1360 for 288/Revetaur
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,498);  -- triclip
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,499);  -- back_swish
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,500);  -- mow
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,501);  -- frightful_roar
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,502);  -- mortal_ray
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,503);  -- unblessed_armor
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,1359);  -- chthonian_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60232,1360);  -- apocalyptic_ray, retail (Mogsafe)
+
+-- 60233: copy of list 240 + 1360 for 98/Gugalanna
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,498);  -- triclip
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,499);  -- back_swish
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,500);  -- mow
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,501);  -- frightful_roar
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,502);  -- mortal_ray
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,503);  -- unblessed_armor
+INSERT INTO `mob_skill_lists` VALUES ('Tauri',60233,1360);  -- apocalyptic_ray, retail (Mogsafe)
+
+-- 60234: copy of list 241 + 1248,1251,1252 for 22/Ponderer
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1242);  -- empty_cutter_thinker
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1243);  -- negative_whirl
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1244);  -- stygian_vapor
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1245);  -- winds_of_promyvion
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1246);  -- spirit_absorption_thinker
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1247);  -- binary_absorption
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1248);  -- trinary_absorption, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1249);  -- spirit_tap
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1250);  -- binary_tap
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1251);  -- trinary_tap, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Thinker',60234,1252);  -- shadow_spread, retail (Mogsafe)
+
+-- 60235: copy of list 242 + 270,271 for 105/Sabertooth_Tiger_CL_BD
+INSERT INTO `mob_skill_lists` VALUES ('Tiger',60235,270);  -- roar, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tiger',60235,271);  -- razor_fang, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tiger',60235,273);  -- claw_cyclone
+
+-- 60236: copy of list 242 + 270,271,273 for 52/Wajaom_Tiger 81/War_Smilodon_Small 267/Ashen_Tiger 291/Snaggletoothed_Tiger
+INSERT INTO `mob_skill_lists` VALUES ('Tiger',60236,270);  -- roar, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tiger',60236,271);  -- razor_fang, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tiger',60236,273);  -- claw_cyclone, retail (Mogsafe)
+
+-- 60237: copy of list 243 + 783,784,785,786,787,788,920 for 159/Tonberry_Dismayer 159/Tonberry_Maledictor 159/Tonberry_Pursuer
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,783);  -- words_of_bane, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,784);  -- sigh, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,785);  -- light_of_penance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,786);  -- lateral_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,787);  -- vertical_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,788);  -- throat_stab, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,920);  -- everyones_grudge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60237,921);  -- everyones_rancor
+
+-- 60238: copy of list 243 + 783,784,785,788,920 for 159/Tonberry_Stabber
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,783);  -- words_of_bane, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,784);  -- sigh, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,785);  -- light_of_penance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,786);  -- lateral_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,787);  -- vertical_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,788);  -- throat_stab, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,920);  -- everyones_grudge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60238,921);  -- everyones_rancor
+
+-- 60239: copy of list 243 + 783,920 for 159/Azure-toothed_Clawberry
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,783);  -- words_of_bane, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,784);  -- sigh
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,785);  -- light_of_penance
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,786);  -- lateral_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,787);  -- vertical_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,788);  -- throat_stab
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,920);  -- everyones_grudge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60239,921);  -- everyones_rancor
+
+-- 60240: copy of list 243 + 784,785,787,920 for 159/Tonberry_Cutter
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,783);  -- words_of_bane
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,784);  -- sigh, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,785);  -- light_of_penance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,786);  -- lateral_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,787);  -- vertical_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,788);  -- throat_stab
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,920);  -- everyones_grudge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60240,921);  -- everyones_rancor
+
+-- 60241: copy of list 243 + 784,786,920 for 159/Tonberry_Stalker
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,783);  -- words_of_bane
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,784);  -- sigh, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,785);  -- light_of_penance
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,786);  -- lateral_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,787);  -- vertical_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,788);  -- throat_stab
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,920);  -- everyones_grudge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60241,921);  -- everyones_rancor
+
+-- 60242: copy of list 243 + 785,786 for 159/Tonberry_Harrier
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,783);  -- words_of_bane
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,784);  -- sigh
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,785);  -- light_of_penance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,786);  -- lateral_slash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,787);  -- vertical_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,788);  -- throat_stab
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,920);  -- everyones_grudge
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60242,921);  -- everyones_rancor
+
+-- 60243: copy of list 243 + 788 for 291/Mauve-Wristed_Gomberry
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,783);  -- words_of_bane
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,784);  -- sigh
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,785);  -- light_of_penance
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,786);  -- lateral_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,787);  -- vertical_slash
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,788);  -- throat_stab, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,920);  -- everyones_grudge
+INSERT INTO `mob_skill_lists` VALUES ('Tonberry',60243,921);  -- everyones_rancor
+
+-- 60244: copy of list 245 + 329,331,332 for 24/Leshy
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60244,328);  -- drill_branch
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60244,329);  -- pinecone_bomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60244,331);  -- leafstorm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60244,332);  -- entangle, retail (Mogsafe)
+
+-- 60245: copy of list 245 + 331 for 24/Colorful_Leshy
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60245,328);  -- drill_branch
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60245,329);  -- pinecone_bomb
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60245,331);  -- leafstorm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Treant',60245,332);  -- entangle
+
+-- 60246: copy of list 246 + 1897,1898,1899 for 61/Troll_Cuirasser_MZ
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1741);  -- potent_lunge
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1742);  -- overthrow
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1743);  -- rock_smash
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1744);  -- diamondhide
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1745);  -- enervation
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1746);  -- quake_stomp
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1748);  -- zarbzan
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1897);  -- diamondhide, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1898);  -- enervation, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Troll',60246,1899);  -- quake_stomp, retail (Mogsafe)
+
+-- 60247: copy of list 247 + 1897 for 48/Troll_Paviser 62/Troll_Gemologist
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60247,1894);  -- potent_lunge
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60247,1895);  -- overthrow
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60247,1896);  -- rock_smash
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60247,1897);  -- diamondhide, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60247,1898);  -- enervation
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60247,1899);  -- quake_stomp
+
+-- 60248: copy of list 247 + 2081,2083 for 61/Troll_Hammersmith
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,1894);  -- potent_lunge
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,1895);  -- overthrow
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,1896);  -- rock_smash
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,1897);  -- diamondhide
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,1898);  -- enervation
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,1899);  -- quake_stomp
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,2081);  -- hammer-go-round, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('ArmoredTroll',60248,2083);  -- drop_hammer, retail (Mogsafe)
+
+-- 60249: copy of list 253 + 1951,1954,1955 for 62/Achamoth_Nympha
+INSERT INTO `mob_skill_lists` VALUES ('Wamoura',60249,1951);  -- magma_fan, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamoura',60249,1952);  -- erratic_flutter
+INSERT INTO `mob_skill_lists` VALUES ('Wamoura',60249,1953);  -- proboscis
+INSERT INTO `mob_skill_lists` VALUES ('Wamoura',60249,1954);  -- erosion_dust, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamoura',60249,1955);  -- exuviation, retail (Mogsafe)
+
+-- 60250: copy of list 254 + 1815,1816,1817 for 62/Wheel_Wamoura
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60250,1815);  -- amber_scutum, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60250,1816);  -- vitriolic_spray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60250,1817);  -- thermal_pulse, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60250,1819);  -- heat_barrier
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60250,1820);  -- vitriolic_shower
+
+-- 60251: copy of list 254 + 1818,1819 for 61/Wamoura_Prince
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60251,1815);  -- amber_scutum
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60251,1816);  -- vitriolic_spray
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60251,1817);  -- thermal_pulse
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60251,1818);  -- cannonball, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60251,1819);  -- heat_barrier, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wamouracampa_strech',60251,1820);  -- vitriolic_shower
+
+-- 60252: copy of list 257 + 2102 for 288/Ferrodon
+INSERT INTO `mob_skill_lists` VALUES ('Wivre',60252,2099);  -- batterhorn
+INSERT INTO `mob_skill_lists` VALUES ('Wivre',60252,2100);  -- clobber
+INSERT INTO `mob_skill_lists` VALUES ('Wivre',60252,2101);  -- demoralizing_roar
+INSERT INTO `mob_skill_lists` VALUES ('Wivre',60252,2102);  -- boiling_blood, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wivre',60252,2103);  -- granite_skin
+
+-- 60253: copy of list 258 + 424,425,426,427,428 for 126/Land_Worm_Qufim 288/Eschan_Worm
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60253,424);  -- full-force_blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60253,425);  -- gastric_bomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60253,426);  -- sandspin, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60253,427);  -- tremors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60253,428);  -- mp_absorption, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60253,429);  -- sound_vacuum_worm
+
+-- 60254: copy of list 258 + 424,425,426,428 for 190/Locus_Tomb_Worm
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60254,424);  -- full-force_blow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60254,425);  -- gastric_bomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60254,426);  -- sandspin, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60254,427);  -- tremors
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60254,428);  -- mp_absorption, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60254,429);  -- sound_vacuum_worm
+
+-- 60255: copy of list 258 + 425,426,428 for 172/Burrower_Worm
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60255,424);  -- full-force_blow
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60255,425);  -- gastric_bomb, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60255,426);  -- sandspin, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60255,427);  -- tremors
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60255,428);  -- mp_absorption, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60255,429);  -- sound_vacuum_worm
+
+-- 60256: copy of list 258 + 427,428 for 272/Void_Worm
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60256,424);  -- full-force_blow
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60256,425);  -- gastric_bomb
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60256,426);  -- sandspin
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60256,427);  -- tremors, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60256,428);  -- mp_absorption, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60256,429);  -- sound_vacuum_worm
+
+-- 60257: copy of list 258 + 428 for 101/Hugemaw_Harold
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60257,424);  -- full-force_blow
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60257,425);  -- gastric_bomb
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60257,426);  -- sandspin
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60257,427);  -- tremors
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60257,428);  -- mp_absorption, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Worm',60257,429);  -- sound_vacuum_worm
+
+-- 60258: copy of list 260 + 951,952,953,957 for 154/Fafnir
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60258,951);  -- hurricane_wing, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60258,952);  -- spike_flail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60258,953);  -- dragon_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60258,957);  -- absolute_terror, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60258,958);  -- horrid_roar_1
+
+-- 60259: copy of list 260 + 951,953,957 for 153/Fafnir_Strange_Happenings
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60259,951);  -- hurricane_wing, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60259,952);  -- spike_flail
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60259,953);  -- dragon_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60259,957);  -- absolute_terror, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('FafnirWyrm',60259,958);  -- horrid_roar_1
+
+-- 60260: copy of list 263 + 1309,1310,1315 for 291/Quetzalcoatl
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,957);  -- absolute_terror
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1039);  -- hurricane_wing
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1040);  -- spike_flail
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1041);  -- dragon_breath
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1046);  -- horrid_roar_2
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1309);  -- cyclone_wing, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1310);  -- spike_flail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('NidhoggWyrm',60260,1315);  -- absolute_terror, retail (Mogsafe)
+
+-- 60261: copy of list 266 + 813,821 for 48/War_Wyvern
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,813);  -- dispelling_wind, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,814);  -- deadly_drive
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,815);  -- wind_wall
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,816);  -- fang_rush
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,817);  -- dread_shriek
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,818);  -- tail_crush
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60261,821);  -- radiant_breath, retail (Mogsafe)
+
+-- 60262: copy of list 266 + 814,817,818,821 for 30/Firedrake
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,813);  -- dispelling_wind
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,814);  -- deadly_drive, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,815);  -- wind_wall
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,816);  -- fang_rush
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,817);  -- dread_shriek, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,818);  -- tail_crush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60262,821);  -- radiant_breath, retail (Mogsafe)
+
+-- 60263: copy of list 266 + 816 for 48/War_Wyvern_Small
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,813);  -- dispelling_wind
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,814);  -- deadly_drive
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,815);  -- wind_wall
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,816);  -- fang_rush, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,817);  -- dread_shriek
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,818);  -- tail_crush
+INSERT INTO `mob_skill_lists` VALUES ('Wyvern',60263,821);  -- radiant_breath
+
+-- 60264: copy of list 269 + 1347,1348,1349,1350,1351,1352 for 33/Omxzomit_7094
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60264,1347);  -- dual_strike, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60264,1348);  -- siphon_discharge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60264,1349);  -- mantle_pierce, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60264,1350);  -- ink_cloud, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60264,1351);  -- molluscous_mutation, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60264,1352);  -- saline_coat, retail (Mogsafe)
+
+-- 60265: copy of list 269 + 1347,1348,1349,1351,1352 for 33/Omxzomit_2978
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60265,1347);  -- dual_strike, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60265,1348);  -- siphon_discharge, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60265,1349);  -- mantle_pierce, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60265,1350);  -- ink_cloud
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60265,1351);  -- molluscous_mutation, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Xzomit',60265,1352);  -- saline_coat, retail (Mogsafe)
+
+-- 60266: copy of list 270 + 617 for 151/Yagudo_Conductor
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60266,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60266,618);  -- double_kick
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60266,619);  -- parry
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60266,620);  -- sweep
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60266,764);  -- howl
+
+-- 60267: copy of list 270 + 617,618,619,620,764 for 97/Divine_Inciter
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60267,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60267,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60267,619);  -- parry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60267,620);  -- sweep, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60267,764);  -- howl, retail (Mogsafe)
+
+-- 60268: copy of list 270 + 617,618,619,764 for 97/Divine_Disseminator 115/Yagudo_Votary_G
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60268,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60268,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60268,619);  -- parry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60268,620);  -- sweep
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60268,764);  -- howl, retail (Mogsafe)
+
+-- 60269: copy of list 270 + 617,618,620 for 94/Divine_Templar
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60269,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60269,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60269,619);  -- parry
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60269,620);  -- sweep, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60269,764);  -- howl
+
+-- 60270: copy of list 270 + 617,619,764 for 95/Divine_Inspirer
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60270,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60270,618);  -- double_kick
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60270,619);  -- parry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60270,620);  -- sweep
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60270,764);  -- howl, retail (Mogsafe)
+
+-- 60271: copy of list 270 + 617,620,764 for 96/Divine_Sentinel
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60271,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60271,618);  -- double_kick
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60271,619);  -- parry
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60271,620);  -- sweep, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60271,764);  -- howl, retail (Mogsafe)
+
+-- 60272: copy of list 270 + 618,619,764 for 151/Yagudo_Flagellant
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60272,617);  -- feather_storm
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60272,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60272,619);  -- parry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60272,620);  -- sweep
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60272,764);  -- howl, retail (Mogsafe)
+
+-- 60273: copy of list 270 + 620 for 115/Yagudo_Theologist_G 151/Yagudo_Assassin
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60273,617);  -- feather_storm
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60273,618);  -- double_kick
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60273,619);  -- parry
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60273,620);  -- sweep, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60273,764);  -- howl
+
+-- 60274: copy of list 270 + 764 for 95/Yagudo_Parivir
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60274,617);  -- feather_storm
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60274,618);  -- double_kick
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60274,619);  -- parry
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60274,620);  -- sweep
+INSERT INTO `mob_skill_lists` VALUES ('Yagudo',60274,764);  -- howl, retail (Mogsafe)
+
+-- 60275: copy of list 277 + 806 for 289/Genbu_ER
+INSERT INTO `mob_skill_lists` VALUES ('Genbu',60275,805);  -- head_butt_turtle
+INSERT INTO `mob_skill_lists` VALUES ('Genbu',60275,806);  -- tortoise_stomp, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Genbu',60275,807);  -- harden_shell
+INSERT INTO `mob_skill_lists` VALUES ('Genbu',60275,808);  -- earth_breath
+INSERT INTO `mob_skill_lists` VALUES ('Genbu',60275,809);  -- aqua_breath
+
+-- 60276: copy of list 278 + 813,821 for 289/Seiryu_ER
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,813);  -- dispelling_wind, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,814);  -- deadly_drive
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,815);  -- wind_wall
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,816);  -- fang_rush
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,817);  -- dread_shriek
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,818);  -- tail_crush
+INSERT INTO `mob_skill_lists` VALUES ('Seiryu',60276,821);  -- radiant_breath, retail (Mogsafe)
+
+-- 60277: copy of list 279 + 270,271,273 for 130/Byakko
+INSERT INTO `mob_skill_lists` VALUES ('Byakko',60277,270);  -- roar, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Byakko',60277,271);  -- razor_fang, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Byakko',60277,273);  -- claw_cyclone, retail (Mogsafe)
+
+-- 60278: copy of list 285 + 1798,1799,1800,1801 for 48/Gulool_Ja_Ja_Besieged
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',60278,1797);  -- rushing_slash
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',60278,1798);  -- decussate, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',60278,1799);  -- tyrannic_blare, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',60278,1800);  -- miasma, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Gulool',60278,1801);  -- vorpal_wheel, retail (Mogsafe)
+
+-- 60279: copy of list 309 + 2110 for 167/Wurdalak
+INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',60279,2106);  -- bloodrake
+INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',60279,2110);  -- wings_of_gehenna, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Nosferatu',60279,2111);  -- eternal_damnation
+
+-- 60280: copy of list 358 + 559 for 136/Count_Halphas
+INSERT INTO `mob_skill_lists` VALUES ('Kindred',60280,559);  -- soul_drain, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Kindred',60280,560);  -- hecatomb_wave
+INSERT INTO `mob_skill_lists` VALUES ('Kindred',60280,563);  -- demonic_howl
+INSERT INTO `mob_skill_lists` VALUES ('Kindred',60280,1148);  -- condemnation
+INSERT INTO `mob_skill_lists` VALUES ('Kindred',60280,1149);  -- quadrastrike
+
+-- 60281: copy of list 360 + 617,618,619,620,764 for 97/Vaa_Oozu_the_Redolent
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60281,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60281,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60281,619);  -- parry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60281,620);  -- sweep, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60281,764);  -- howl, retail (Mogsafe)
+
+-- 60282: copy of list 360 + 617,618,620 for 96/Yuu_Mjuu_the_Awakened
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60282,617);  -- feather_storm, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60282,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60282,619);  -- parry
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60282,620);  -- sweep, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60282,764);  -- howl
+
+-- 60283: copy of list 360 + 618,619,764 for 94/Divine_Assassin
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60283,617);  -- feather_storm
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60283,618);  -- double_kick, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60283,619);  -- parry, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60283,620);  -- sweep
+INSERT INTO `mob_skill_lists` VALUES ('YagudoNM',60283,764);  -- howl, retail (Mogsafe)
+
+-- 60284: copy of list 411 + 725,726 for 204/Carousing_Celine
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60284,725);  -- impale, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60284,726);  -- drain_whip, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60284,727);  -- bad_breath
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60284,728);  -- sweet_breath
+
+-- 60285: copy of list 411 + 725,726,727,728 for 153/Voluptuous_Vivian
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60285,725);  -- impale, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60285,726);  -- drain_whip, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60285,727);  -- bad_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60285,728);  -- sweet_breath, retail (Mogsafe)
+
+-- 60286: copy of list 411 + 725,726,728 for 204/Capricious_Cassie
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60286,725);  -- impale, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60286,726);  -- drain_whip, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60286,727);  -- bad_breath
+INSERT INTO `mob_skill_lists` VALUES ('Capricious_Cassie',60286,728);  -- sweet_breath, retail (Mogsafe)
+
+-- 60287: copy of list 437 + 685 for 108/Ghillie_Dhu
+INSERT INTO `mob_skill_lists` VALUES ('Ghillie_Dhu',60287,685);  -- sprout_spin, retail (Mogsafe)
+
+-- 60288: copy of list 459 + 2923 for 288/Eschan_Yztarg
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60288,2922);  -- soulshattering_roar
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60288,2923);  -- calcifying_claw, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60288,2924);  -- divesting_stampede
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60288,2925);  -- bonebreaking_barrage
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60288,2926);  -- beastruction
+
+-- 60289: copy of list 459 + 3506,3507 for 288/Fleetstalker
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,2922);  -- soulshattering_roar
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,2923);  -- calcifying_claw
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,2924);  -- divesting_stampede
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,2925);  -- bonebreaking_barrage
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,2926);  -- beastruction
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,3506);  -- hellfire_arrow, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Yztarg',60289,3507);  -- incensed_pummel, retail (Mogsafe)
+
+-- 60290: copy of list 479 + 628,632,633 for 127/King_Behemoth
+INSERT INTO `mob_skill_lists` VALUES ('King_Behemoth',60290,628);  -- wild_horn, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('King_Behemoth',60290,629);  -- thunderbolt_behemoth
+INSERT INTO `mob_skill_lists` VALUES ('King_Behemoth',60290,630);  -- kick_out
+INSERT INTO `mob_skill_lists` VALUES ('King_Behemoth',60290,631);  -- shock_wave_behemoth
+INSERT INTO `mob_skill_lists` VALUES ('King_Behemoth',60290,632);  -- flame_armor, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('King_Behemoth',60290,633);  -- howl, retail (Mogsafe)
+
+-- 60291: copy of list 700 + 334 for 197/Demonic_Tiphia
+INSERT INTO `mob_skill_lists` VALUES ('Demonic_Tiphia',60291,334);  -- sharp_sting, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Demonic_Tiphia',60291,335);  -- pollen
+INSERT INTO `mob_skill_lists` VALUES ('Demonic_Tiphia',60291,336);  -- final_sting
+
+-- 60292: copy of list 707 + 1233 for 22/Solicitor
+INSERT INTO `mob_skill_lists` VALUES ('Craver_NM',60292,1232);  -- murk
+INSERT INTO `mob_skill_lists` VALUES ('Craver_NM',60292,1233);  -- material_fend, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Craver_NM',60292,1234);  -- carousel
+INSERT INTO `mob_skill_lists` VALUES ('Craver_NM',60292,1274);  -- impalement
+INSERT INTO `mob_skill_lists` VALUES ('Craver_NM',60292,1275);  -- empty_thrash
+INSERT INTO `mob_skill_lists` VALUES ('Craver_NM',60292,1276);  -- promyvion_brume
+
+-- 60293: copy of list 712 + 770 for 176/Brook_Sahagin
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin DRG',60293,770);  -- jumping_thrust, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin DRG',60293,771);  -- hydro_ball
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin DRG',60293,774);  -- bubble_armor
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin DRG',60293,777);  -- hydro_shot
+INSERT INTO `mob_skill_lists` VALUES ('Sahagin DRG',60293,780);  -- spinning_fin
+
+-- 60294: copy of list 713 + 733 for 82/Orcish_Dragonbrander_Small
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,605);  -- aerial_wheel
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,606);  -- shoulder_attack
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,607);  -- slam_dunk
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,608);  -- arm_block
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,609);  -- battle_dance
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,733);  -- jump, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Orc DRG',60294,766);  -- howl
+
+-- 60295: copy of list 775 + 445 for 118/Wake_Warder_Wanda
+INSERT INTO `mob_skill_lists` VALUES ('Wake_Warder_Wanda',60295,442);  -- bubble_shower
+INSERT INTO `mob_skill_lists` VALUES ('Wake_Warder_Wanda',60295,445);  -- scissor_guard, retail (Mogsafe)
+
+-- 60296: copy of list 784 + 2141,2142,2143,2144,2146,2147 for 72/Alexander_Strange_Happenings
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2141);  -- radiant_sacrament, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2142);  -- mega_holy, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2143);  -- perfect_defense, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2144);  -- divine_spear, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2145);  -- gospel_of_the_lost
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2146);  -- void_of_repentance, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Alexander',60296,2147);  -- divine_judgment, retail (Mogsafe)
+
+-- 60297: copy of list 889 + 1694,1695,1696,1697,1698 for 262/Insidio
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',60297,1693);  -- gnash
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',60297,1694);  -- vile_belch, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',60297,1695);  -- hypnic_lamp, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',60297,1696);  -- seismic_tail, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',60297,1697);  -- seaspray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',60297,1698);  -- leeching_current, retail (Mogsafe)
+
+-- 60298: copy of list 1004 + 399,400,402,403 for 120/Roc
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,399);  -- blind_vortex, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,400);  -- giga_scream, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,402);  -- feather_barrier, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,403);  -- stormwind, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,922);  -- blind_vortex
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,923);  -- giga_scream
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,924);  -- dread_dive
+INSERT INTO `mob_skill_lists` VALUES ('NM_Rocs',60298,926);  -- stormwind
+
+-- 60299: copy of list 2044 + 317 for 68/Great_Ameretat
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60299,316);  -- impale_bind
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60299,317);  -- vampiric_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60299,319);  -- bad_breath
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60299,320);  -- sweet_breath
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60299,1793);  -- vampiric_root
+
+-- 60300: copy of list 2044 + 317,319 for 52/Ameretat
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60300,316);  -- impale_bind
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60300,317);  -- vampiric_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60300,319);  -- bad_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60300,320);  -- sweet_breath
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60300,1793);  -- vampiric_root
+
+-- 60301: copy of list 2044 + 317,320 for 51/Jaded_Jody
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60301,316);  -- impale_bind
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60301,317);  -- vampiric_lash, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60301,319);  -- bad_breath
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60301,320);  -- sweet_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Morbol_ToAU',60301,1793);  -- vampiric_root
+
+-- 60302: copy of list 2049 + 642,645,646,647,648,650,651,1792 for 126/Awoken_Tanngrisnir
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,642);  -- flame_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,645);  -- body_slam, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,646);  -- heavy_stomp, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,647);  -- chaos_blade, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,648);  -- petro_eyes, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,650);  -- thornsong, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,651);  -- lodesong, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Tanngrisnir',60302,1792);  -- nullsong, retail (Mogsafe)
+
+-- 60303: copy of list 2069 + 642,647,649 for 205/Ash_Dragon
+INSERT INTO `mob_skill_lists` VALUES ('Flame_Dragon',60303,642);  -- flame_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Flame_Dragon',60303,645);  -- body_slam
+INSERT INTO `mob_skill_lists` VALUES ('Flame_Dragon',60303,647);  -- chaos_blade, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Flame_Dragon',60303,649);  -- voidsong, retail (Mogsafe)
+
+-- 60304: copy of list 2071 + 644,646,648,650 for 288/Eschan_Shadow_Dragon
+INSERT INTO `mob_skill_lists` VALUES ('Wind_Dragon',60304,644);  -- wind_breath, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wind_Dragon',60304,646);  -- heavy_stomp, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wind_Dragon',60304,648);  -- petro_eyes, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Wind_Dragon',60304,650);  -- thornsong, retail (Mogsafe)
+
+-- 60305: copy of list 2091 + 437 for 5/Mindgazer
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes_Expansion',60305,437);  -- death_ray, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes_Expansion',60305,438);  -- hex_eye
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes_Expansion',60305,439);  -- petro_gaze
+INSERT INTO `mob_skill_lists` VALUES ('Hecteyes_Expansion',60305,440);  -- catharsis
+-- End of the lists made from Mogsafe retail captures

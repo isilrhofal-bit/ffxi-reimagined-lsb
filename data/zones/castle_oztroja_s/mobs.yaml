@@ -402,7 +402,7 @@ templates:
   Blooming_Rafflesia:
     id:            474
     species:       rafflesia
-    skill_list_id: 207
+    skill_list_id: 60188
     attributes:
       combat:
         skill: scythe

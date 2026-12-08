@@ -1782,7 +1782,7 @@ templates:
     id:            1780
     species:       quadav_s
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list_id: 60179
     attributes:
       combat:
         skill: great_sword
@@ -2020,7 +2020,7 @@ templates:
   Grauberg_Hippogryph:
     id:            1793
     species:       hippogryph
-    skill_list_id: 141
+    skill_list_id: 60104
     attributes:
       combat:
         skill: dagger

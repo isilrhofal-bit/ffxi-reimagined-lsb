@@ -74,7 +74,7 @@ templates:
   Beach_Bunny:
     id:            378
     species:       rabbit
-    skill_list_id: 206
+    skill_list_id: 60186
     attributes:
       combat:
         skill: scythe
@@ -1208,7 +1208,7 @@ templates:
     id:            6836
     species:       roc
     type:          [notorious]
-    skill_list_id: 125
+    skill_list_id: 60086
     attributes:
       combat:
         skill: club

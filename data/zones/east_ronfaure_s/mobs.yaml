@@ -182,7 +182,7 @@ templates:
   Anderss_Guard:
     id:            132
     species:       gnole
-    skill_list_id: 132
+    skill_list_id: 60089
     attributes:
       combat:
         skill: hand_to_hand
@@ -629,7 +629,7 @@ templates:
   Clan_Reaper_Grunt:
     id:            737
     species:       orc_s
-    skill_list_id: 189
+    skill_list_id: 60160
     attributes:
       combat:
         skill: axe
@@ -735,7 +735,7 @@ templates:
     id:            777
     species:       warchief
     spell_list_id: 4029
-    skill_list_id: 189
+    skill_list_id: 60157
     attributes:
       combat:
         skill: sword
@@ -927,7 +927,7 @@ templates:
   Dismemberment_Grappler:
     id:            1051
     species:       orc_s
-    skill_list_id: 189
+    skill_list_id: 60156
     attributes:
       combat:
         skill: hand_to_hand
@@ -1690,7 +1690,7 @@ templates:
     id:            1852
     species:       orc_s
     spell_list_id: 4029
-    skill_list_id: 189
+    skill_list_id: 60154
     attributes:
       combat:
         skill: hand_to_hand
@@ -1750,7 +1750,7 @@ templates:
   Jagidbods_Warmachine:
     id:            2127
     species:       orcish_warmachine
-    skill_list_id: 190
+    skill_list_id: 60162
     attributes:
       combat:
         skill: scythe
@@ -2199,7 +2199,7 @@ templates:
   Moonfang_Warrior:
     id:            2734
     species:       gnole
-    skill_list_id: 132
+    skill_list_id: 60089
     attributes:
       combat:
         skill: hand_to_hand
@@ -2666,7 +2666,7 @@ templates:
     display_name:  Poisonhand_Gnadgad
     species:       orc_s
     type:          [notorious]
-    skill_list_id: 189
+    skill_list_id: 60155
     attributes:
       combat:
         skill: hand_to_hand
@@ -3507,7 +3507,7 @@ templates:
     id:            3767
     species:       orc_s
     spell_list_id: 4032
-    skill_list_id: 189
+    skill_list_id: 60151
     attributes:
       combat:
         skill: sword
@@ -3683,7 +3683,7 @@ templates:
     id:            7180
     display_name:  War_Smilodon
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60236
     attributes:
       combat:
         skill: scythe

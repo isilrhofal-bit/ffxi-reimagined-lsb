@@ -771,7 +771,7 @@ templates:
     id:            6977
     display_name:  Orcish_Chasseur
     species:       orc
-    skill_list_id: 189
+    skill_list_id: 60152
     attributes:
       combat:
         skill: axe
@@ -828,7 +828,7 @@ templates:
     id:            6976
     display_name:  Orcish_Fighter
     species:       orc
-    skill_list_id: 189
+    skill_list_id: 60156
     attributes:
       combat:
         skill: dagger
@@ -910,7 +910,7 @@ templates:
   Orcish_Grappler:
     id:            3016
     species:       orc
-    skill_list_id: 189
+    skill_list_id: 60161
     attributes:
       combat:
         skill: hand_to_hand
@@ -970,7 +970,7 @@ templates:
     id:            3032
     species:       orc
     spell_list_id: 4
-    skill_list_id: 189
+    skill_list_id: 60158
     attributes:
       combat:
         skill: sword
@@ -1281,7 +1281,7 @@ templates:
   Wild_Sheep:
     id:            4344
     species:       sheep
-    skill_list_id: 226
+    skill_list_id: 60205
     attributes:
       combat:
         skill: scythe

@@ -719,7 +719,7 @@ templates:
     id:            6413
     display_name:  Rotten_Jam
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60217
     attributes:
       combat:
         skill: scythe
@@ -1161,7 +1161,7 @@ templates:
     id:            2883
     species:       batons
     spell_list_id: 4073
-    skill_list_id: 61
+    skill_list_id: 60037
     attributes:
       combat:
         skill: staff
@@ -1215,7 +1215,7 @@ templates:
     id:            2885
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list_id: 60038
     attributes:
       combat:
         skill: staff

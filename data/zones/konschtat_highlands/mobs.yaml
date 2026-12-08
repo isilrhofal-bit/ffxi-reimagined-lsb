@@ -348,7 +348,7 @@ templates:
     id:            5544
     species:       sapling
     type:          [notorious]
-    skill_list_id: 437
+    skill_list_id: 60287
     attributes:
       combat:
         skill:    scythe

@@ -786,7 +786,7 @@ templates:
     id:            1056
     species:       yagudo_s
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list_id: 60283
     attributes:
       combat:
         skill: dagger
@@ -849,7 +849,7 @@ templates:
   Divine_Templar:
     id:            1064
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60269
     attributes:
       combat:
         skill: great_axe

@@ -1585,7 +1585,7 @@ templates:
   GiGhis_Peiste:
     id:            1613
     species:       peiste
-    skill_list_id: 192
+    skill_list_id: 60166
     attributes:
       combat:
         skill: scythe
@@ -2474,7 +2474,7 @@ templates:
   Mousse_DoR_PMS:
     id:            6409
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60217
     attributes:
       combat:
         skill: scythe
@@ -3764,7 +3764,7 @@ templates:
   Virulent_Peiste:
     id:            4238
     species:       peiste
-    skill_list_id: 192
+    skill_list_id: 60166
     attributes:
       combat:
         skill: scythe

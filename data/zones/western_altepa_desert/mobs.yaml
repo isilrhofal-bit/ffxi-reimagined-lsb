@@ -1204,7 +1204,7 @@ templates:
     id:            3430
     species:       sabotender
     type:          [notorious]
-    skill_list_id: 212
+    skill_list_id: 60194
     attributes:
       combat:
         skill: scythe

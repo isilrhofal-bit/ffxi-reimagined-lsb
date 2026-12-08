@@ -114,7 +114,7 @@ templates:
   Ameretat:
     id:            106
     species:       ameretat
-    skill_list_id: 2044
+    skill_list_id: 60300
     attributes:
       combat:
         skill: scythe
@@ -414,7 +414,7 @@ templates:
   Colibri:
     id:            765
     species:       colibri
-    skill_list_id: 72
+    skill_list_id: 60045
     attributes:
       combat:
         skill: dagger
@@ -1451,7 +1451,7 @@ templates:
   Locus_Colibri:
     id:            1802
     species:       colibri
-    skill_list_id: 72
+    skill_list_id: 60044
     attributes:
       combat:
         skill: dagger
@@ -1818,7 +1818,7 @@ templates:
   Marid:
     id:            2562
     species:       marid
-    skill_list_id: 180
+    skill_list_id: 60144
     attributes:
       combat:
         skill: scythe
@@ -2462,7 +2462,7 @@ templates:
   Sea_Puk_BT:
     id:            3525
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60174
     attributes:
       combat:
         skill: scythe
@@ -2680,7 +2680,7 @@ templates:
   Wajaom_Tiger:
     id:            4275
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60236
     attributes:
       combat:
         skill: scythe

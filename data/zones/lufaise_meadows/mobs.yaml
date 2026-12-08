@@ -278,7 +278,7 @@ templates:
     id:            375
     species:       flytrap
     type:          [notorious]
-    skill_list_id: 114
+    skill_list_id: 60073
     attributes:
       combat:
         skill: hand_to_hand
@@ -443,7 +443,7 @@ templates:
     id:            767
     species:       treant
     type:          [notorious]
-    skill_list_id: 245
+    skill_list_id: 60245
     attributes:
       combat:
         skill: scythe
@@ -1545,7 +1545,7 @@ templates:
   Leshachikha:
     id:            2392
     species:       sapling
-    skill_list_id: 216
+    skill_list_id: 60198
     attributes:
       combat:
         skill: scythe
@@ -1576,7 +1576,7 @@ templates:
   Leshy:
     id:            2394
     species:       treant
-    skill_list_id: 245
+    skill_list_id: 60244
     attributes:
       combat:
         skill: scythe
@@ -1977,7 +1977,7 @@ templates:
     id:            3083
     species:       sheep
     type:          [notorious]
-    skill_list_id: 226
+    skill_list_id: 60204
     attributes:
       combat:
         skill: scythe

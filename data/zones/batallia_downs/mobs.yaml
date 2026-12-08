@@ -1343,7 +1343,7 @@ templates:
     id:            3424
     display_name:  Sabertooth_Tiger
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60235
     attributes:
       combat:
         skill: scythe

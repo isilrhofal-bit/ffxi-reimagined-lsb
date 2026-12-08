@@ -905,7 +905,7 @@ templates:
     id:            2488
     species:       taurus
     type:          [notorious]
-    skill_list_id: 240
+    skill_list_id: 60230
     attributes:
       combat:
         skill: scythe

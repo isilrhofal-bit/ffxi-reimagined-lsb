@@ -1746,7 +1746,7 @@ templates:
     species:       amphiptere
     type:          [notorious]
     roam:          [stealth]
-    skill_list_id: 6
+    skill_list_id: 60004
     attributes:
       render:
         look:
@@ -2709,7 +2709,7 @@ templates:
     id:            3414
     species:       imp
     spell_list_id: 4084
-    skill_list_id: 165
+    skill_list_id: 60112
     attributes:
       combat:
         skill: axe
@@ -3331,7 +3331,7 @@ templates:
     id:            5556
     species:       taurus
     type:          [notorious]
-    skill_list_id: 240
+    skill_list_id: 60231
     attributes:
       combat:
         skill: hand_to_hand

@@ -5,7 +5,7 @@ templates:
   Agloolik:
     id:            62
     species:       snoll
-    skill_list_id: 232
+    skill_list_id: 60225
     attributes:
       combat:
         skill: scythe
@@ -148,7 +148,7 @@ templates:
   Buffalo:
     id:            553
     species:       buffalo
-    skill_list_id: 57
+    skill_list_id: 60031
     attributes:
       combat:
         skill: scythe
@@ -902,7 +902,7 @@ templates:
   King_Buffalo:
     id:            2256
     species:       buffalo
-    skill_list_id: 57
+    skill_list_id: 60032
     attributes:
       combat:
         skill: staff
@@ -938,7 +938,7 @@ templates:
     id:            6812
     species:       apkallu
     type:          [notorious]
-    skill_list_id: 27
+    skill_list_id: 60013
     attributes:
       combat:
         skill: hand_to_hand
@@ -997,7 +997,7 @@ templates:
     id:            2669
     species:       hecteye
     spell_list_id: 4050
-    skill_list_id: 2091
+    skill_list_id: 60305
     attributes:
       combat:
         skill: staff
@@ -1389,7 +1389,7 @@ templates:
     id:            3690
     species:       snoll
     type:          [notorious]
-    skill_list_id: 232
+    skill_list_id: 60226
     attributes:
       combat:
         skill: scythe

@@ -103,7 +103,7 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 279
+    skill_list_id: 60277
     attributes:
       combat:
         skill:    scythe
@@ -313,7 +313,7 @@ templates:
   Flamingo:
     id:            1360
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger
@@ -410,7 +410,7 @@ templates:
     id:            1827
     display_name:  Groundskeeper
     species:       doll
-    skill_list_id: 85
+    skill_list_id: 60060
     attributes:
       combat:
         skill: staff
@@ -688,7 +688,7 @@ templates:
     id:            3744
     species:       magic_pot
     spell_list_id: 4107
-    skill_list_id: 175
+    skill_list_id: 60123
     attributes:
       combat:
         skill: scythe

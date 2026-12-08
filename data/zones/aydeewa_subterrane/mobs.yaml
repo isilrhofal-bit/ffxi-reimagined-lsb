@@ -422,7 +422,7 @@ templates:
   Great_Ameretat:
     id:            1809
     species:       ameretat
-    skill_list_id: 2044
+    skill_list_id: 60299
     attributes:
       combat:
         skill: scythe
@@ -692,7 +692,7 @@ templates:
     id:            2911
     species:       flock_bat
     type:          [notorious]
-    skill_list_id: 47
+    skill_list_id: 60018
     attributes:
       combat:
         skill: axe
@@ -735,7 +735,7 @@ templates:
     id:            2913
     species:       hound
     type:          [notorious]
-    skill_list_id: 143
+    skill_list_id: 60107
     attributes:
       combat:
         skill: sword
@@ -1531,7 +1531,7 @@ templates:
     id:            5187
     species:       rafflesia
     type:          [notorious]
-    skill_list_id: 207
+    skill_list_id: 60190
     attributes:
       combat:
         skill: scythe

@@ -5,7 +5,7 @@ templates:
   Apocalyptic_Weapon:
     id:            199
     species:       evil_weapon
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword
@@ -55,7 +55,7 @@ templates:
   Cursed_Puppet:
     id:            867
     species:       doll
-    skill_list_id: 85
+    skill_list_id: 60059
     attributes:
       combat:
         skill: staff
@@ -119,7 +119,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword
@@ -246,7 +246,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 3
-    skill_list_id: 110
+    skill_list_id: 60067
     attributes:
       combat:
         skill: sword
@@ -270,7 +270,7 @@ templates:
   Killing_Weapon:
     id:            2231
     species:       evil_weapon
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword
@@ -622,7 +622,7 @@ templates:
     id:            2974
     species:       evil_weapon
     spell_list_id: 4108
-    skill_list_id: 110
+    skill_list_id: 60069
     attributes:
       combat:
         skill: sword
@@ -680,7 +680,7 @@ templates:
     species:       evil_weapon
     type:          [notorious]
     spell_list_id: 4108
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: club

@@ -75,7 +75,7 @@ templates:
     species:       red_golems
     type:          [notorious]
     spell_list_id: 4059
-    skill_list_id: 135
+    skill_list_id: 60095
     attributes:
       combat:
         skill: club
@@ -132,7 +132,7 @@ templates:
     species:       dragon
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 87
+    skill_list_id: 60062
     attributes:
       combat:
         skill: staff
@@ -268,7 +268,7 @@ templates:
   Eschan_Bugard:
     id:            5637
     species:       bugard
-    skill_list_id: 58
+    skill_list_id: 60035
     attributes:
       combat:
         skill: great_axe
@@ -288,7 +288,7 @@ templates:
   Eschan_Coeurl:
     id:            5349
     species:       coeurl
-    skill_list_id: 71
+    skill_list_id: 60043
     attributes:
       combat:
         skill: dagger
@@ -308,7 +308,7 @@ templates:
     id:            6482
     species:       corse
     spell_list_id: 4104
-    skill_list_id: 74
+    skill_list_id: 60046
     attributes:
       combat:
         skill: club
@@ -330,7 +330,7 @@ templates:
   Eschan_Crawler:
     id:            6317
     species:       crawler
-    skill_list_id: 79
+    skill_list_id: 60053
     attributes:
       combat:
         skill: club
@@ -349,7 +349,7 @@ templates:
   Eschan_Dhalmel:
     id:            5350
     species:       dhalmel
-    skill_list_id: 80
+    skill_list_id: 60055
     attributes:
       combat:
         skill: staff
@@ -367,7 +367,7 @@ templates:
   Eschan_Goobbue:
     id:            5540
     species:       goobbue
-    skill_list_id: 136
+    skill_list_id: 60097
     attributes:
       combat:
         skill: staff
@@ -429,7 +429,7 @@ templates:
   Eschan_Obdella:
     id:            6406
     species:       leech
-    skill_list_id: 172
+    skill_list_id: 60116
     attributes:
       combat:
         skill: scythe
@@ -465,7 +465,7 @@ templates:
   Eschan_Puk:
     id:            4848
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60174
     attributes:
       combat:
         skill: sword
@@ -484,7 +484,7 @@ templates:
   Eschan_Shadow_Dragon:
     id:            5541
     species:       dragon
-    skill_list_id: 2071
+    skill_list_id: 60304
     attributes:
       combat:
         skill: staff
@@ -547,7 +547,7 @@ templates:
   Eschan_Tarichuk:
     id:            5542
     species:       eft
-    skill_list_id: 98
+    skill_list_id: 60064
     attributes:
       combat:
         skill: polearm
@@ -566,7 +566,7 @@ templates:
   Eschan_Vulture:
     id:            6446
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger
@@ -585,7 +585,7 @@ templates:
   Eschan_Warrior:
     id:            6553
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60210
     attributes:
       combat:
         skill: axe
@@ -604,7 +604,7 @@ templates:
   Eschan_Wasp:
     id:            5539
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: axe
@@ -624,7 +624,7 @@ templates:
     id:            6591
     species:       evil_weapon
     spell_list_id: 4015
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword
@@ -647,7 +647,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60253
     attributes:
       combat:
         skill: scythe
@@ -669,7 +669,7 @@ templates:
   Eschan_Yztarg:
     id:            5365
     species:       yztarg
-    skill_list_id: 459
+    skill_list_id: 60288
     attributes:
       combat:
         skill: scythe
@@ -691,7 +691,7 @@ templates:
   Ferrodon:
     id:            5706
     species:       wivre
-    skill_list_id: 257
+    skill_list_id: 60252
     attributes:
       combat:
         skill: axe
@@ -711,7 +711,7 @@ templates:
   Fleetstalker:
     id:            5720
     species:       red_yztarg
-    skill_list_id: 459
+    skill_list_id: 60289
     attributes:
       combat:
         skill: scythe
@@ -737,7 +737,7 @@ templates:
     species:       hecteye
     type:          [notorious]
     spell_list_id: 4050
-    skill_list_id: 139
+    skill_list_id: 60099
     attributes:
       combat:
         skill: staff
@@ -875,7 +875,7 @@ templates:
     id:            5718
     species:       orobon
     type:          [notorious]
-    skill_list_id: 191
+    skill_list_id: 60164
     attributes:
       combat:
         skill: great_axe
@@ -1120,7 +1120,7 @@ templates:
     species:       taurus
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 240
+    skill_list_id: 60232
     attributes:
       combat:
         skill: staff
@@ -1279,7 +1279,7 @@ templates:
     id:            5722
     species:       skormoth
     type:          [notorious]
-    skill_list_id: 51
+    skill_list_id: 60026
     attributes:
       combat:
         skill:    great_axe
@@ -1405,7 +1405,7 @@ templates:
     id:            5713
     species:       rabbit
     type:          [notorious]
-    skill_list_id: 206
+    skill_list_id: 60187
     attributes:
       combat:
         skill: dagger

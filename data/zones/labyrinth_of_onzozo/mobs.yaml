@@ -38,7 +38,7 @@ templates:
   Babaulas:
     id:            6542
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60212
     attributes:
       combat:
         skill: polearm
@@ -1053,7 +1053,7 @@ templates:
   Torama:
     id:            3976
     species:       coeurl
-    skill_list_id: 71
+    skill_list_id: 60043
     attributes:
       combat:
         skill: dagger

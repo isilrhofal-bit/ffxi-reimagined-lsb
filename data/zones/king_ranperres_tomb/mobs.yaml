@@ -929,7 +929,7 @@ templates:
   Locus_Armet_Beetle:
     id:            244
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60024
     attributes:
       combat:
         skill: polearm
@@ -999,7 +999,7 @@ templates:
   Locus_Dire_Bat:
     id:            6460
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -1200,7 +1200,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60254
     attributes:
       combat:
         skill: scythe

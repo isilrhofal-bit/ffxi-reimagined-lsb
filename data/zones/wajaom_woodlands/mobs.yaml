@@ -1500,7 +1500,7 @@ templates:
     id:            2123
     species:       ameretat
     type:          [notorious]
-    skill_list_id: 2044
+    skill_list_id: 60301
     attributes:
       combat:
         skill: scythe
@@ -1587,7 +1587,7 @@ templates:
   Lesser_Colibri:
     id:            2396
     species:       colibri
-    skill_list_id: 72
+    skill_list_id: 60044
     attributes:
       combat:
         skill: dagger
@@ -1848,7 +1848,7 @@ templates:
     id:            2526
     species:       warrior
     spell_list_id: 8
-    skill_list_id: 176
+    skill_list_id: 60135
     attributes:
       combat:
         skill: dagger
@@ -2249,7 +2249,7 @@ templates:
   Puk_WW:
     id:            3223
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60176
     attributes:
       combat:
         skill: scythe
@@ -3666,7 +3666,7 @@ templates:
   Worker_Pephredo:
     id:            4376
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60022
     attributes:
       combat:
         skill: dagger

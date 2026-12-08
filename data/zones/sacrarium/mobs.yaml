@@ -1075,7 +1075,7 @@ templates:
     id:            2566
     species:       ghost
     type:          [notorious]
-    skill_list_id: 121
+    skill_list_id: 60079
     attributes:
       combat:
         skill: staff
@@ -1129,7 +1129,7 @@ templates:
     species:       ghost
     type:          [notorious]
     spell_list_id: 4024
-    skill_list_id: 121
+    skill_list_id: 60082
     attributes:
       combat:
         skill: staff

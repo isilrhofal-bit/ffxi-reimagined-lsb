@@ -537,7 +537,7 @@ templates:
     id:            7557
     display_name:  Apex Hornfly
     species:       apex_flys
-    skill_list_id: 113
+    skill_list_id: 60070
     attributes:
       combat:
         skill: polearm

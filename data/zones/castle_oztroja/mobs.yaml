@@ -609,7 +609,7 @@ templates:
     id:            4407
     species:       yagudo
     spell_list_id: 7
-    skill_list_id: 270
+    skill_list_id: 60273
     attributes:
       combat:
         skill: dagger
@@ -724,7 +724,7 @@ templates:
     id:            4412
     species:       yagudo
     spell_list_id: 4043
-    skill_list_id: 270
+    skill_list_id: 60266
     attributes:
       combat:
         skill: axe
@@ -847,7 +847,7 @@ templates:
   Yagudo_Flagellant:
     id:            4418
     species:       yagudo
-    skill_list_id: 270
+    skill_list_id: 60272
     attributes:
       combat:
         skill: hand_to_hand

@@ -322,7 +322,7 @@ templates:
   Demonic_Pugil:
     id:            976
     species:       pugil
-    skill_list_id: 197
+    skill_list_id: 60172
     attributes:
       combat:
         skill: scythe
@@ -547,7 +547,7 @@ templates:
     id:            2662
     species:       hecteye
     spell_list_id: 4050
-    skill_list_id: 139
+    skill_list_id: 60098
     attributes:
       combat:
         skill: staff
@@ -641,7 +641,7 @@ templates:
   Mousse_DoR_PMS:
     id:            6409
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60223
     attributes:
       combat:
         skill: scythe

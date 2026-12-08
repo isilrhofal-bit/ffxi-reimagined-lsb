@@ -696,7 +696,7 @@ templates:
     species:       amphiptere
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 6
+    skill_list_id: 60005
     attributes:
       combat:
         skill: staff
@@ -1126,7 +1126,7 @@ templates:
     species:       tonberry
     type:          [notorious]
     spell_list_id: 4073
-    skill_list_id: 243
+    skill_list_id: 60243
     attributes:
       combat:
         skill: dagger
@@ -1360,7 +1360,7 @@ templates:
   Quarrelsome_Hippogryph:
     id:            5382
     species:       hippogryph
-    skill_list_id: 140
+    skill_list_id: 60100
     attributes:
       combat:
         skill: dagger
@@ -1383,7 +1383,7 @@ templates:
     species:       black_wyrm
     type:          [notorious]
     spell_list_id: 4092
-    skill_list_id: 263
+    skill_list_id: 60260
     attributes:
       combat:
         skill: staff
@@ -1407,7 +1407,7 @@ templates:
   Quetzalcoatls_Sibilus:
     id:            5614
     species:       peiste
-    skill_list_id: 192
+    skill_list_id: 60166
     attributes:
       combat:
         skill: scythe
@@ -1428,7 +1428,7 @@ templates:
   Rampaging_Beetle:
     id:            5372
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60024
     attributes:
       combat:
         skill: polearm
@@ -1671,7 +1671,7 @@ templates:
   Snaggletoothed_Tiger:
     id:            5366
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60236
     attributes:
       combat:
         skill: scythe
@@ -1970,7 +1970,7 @@ templates:
     id:            5375
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list_id: 60170
     attributes:
       combat:
         skill: axe

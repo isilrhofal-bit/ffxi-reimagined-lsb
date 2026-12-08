@@ -769,7 +769,7 @@ templates:
   Natty_Gibbon:
     id:            5352
     species:       opo_opo
-    skill_list_id: 188
+    skill_list_id: 60149
     attributes:
       combat:
         skill: scythe

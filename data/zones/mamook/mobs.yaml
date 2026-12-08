@@ -90,7 +90,7 @@ templates:
   Brei:
     id:            527
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60222
     attributes:
       combat:
         skill: scythe
@@ -115,7 +115,7 @@ templates:
   Carpophagous_Puk:
     id:            647
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60174
     attributes:
       combat:
         skill: scythe

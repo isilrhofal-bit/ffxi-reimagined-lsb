@@ -221,7 +221,7 @@ templates:
   Death_Jacket_jungle:
     id:            6307
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: dagger
@@ -414,7 +414,7 @@ templates:
   Goblin_Furrier:
     id:            1665
     species:       goblin
-    skill_list_id: 133
+    skill_list_id: 60090
     attributes:
       combat:
         skill: dagger
@@ -853,7 +853,7 @@ templates:
   Ivory_Lizard:
     id:            2110
     species:       ash_lizard
-    skill_list_id: 174
+    skill_list_id: 60120
     attributes:
       combat:
         skill: scythe
@@ -1032,7 +1032,7 @@ templates:
     species:       yellow_sahagin
     type:          [notorious]
     spell_list_id: 20
-    skill_list_id: 213
+    skill_list_id: 60195
     attributes:
       combat:
         skill: sword
@@ -1127,7 +1127,7 @@ templates:
     id:            2811
     species:       yellow_bee
     type:          [notorious]
-    skill_list_id: 48
+    skill_list_id: 60020
     attributes:
       combat:
         skill: axe
@@ -1163,7 +1163,7 @@ templates:
   Overgrown_Rose:
     id:            3073
     species:       morbol
-    skill_list_id: 186
+    skill_list_id: 60147
     attributes:
       combat:
         skill: scythe
@@ -1529,7 +1529,7 @@ templates:
     id:            4252
     species:       morbol
     type:          [notorious]
-    skill_list_id: 186
+    skill_list_id: 60146
     attributes:
       combat:
         skill: scythe
@@ -1599,7 +1599,7 @@ templates:
   Young_Opo-opo:
     id:            4476
     species:       opo_opo
-    skill_list_id: 188
+    skill_list_id: 60149
     attributes:
       combat:
         skill: scythe

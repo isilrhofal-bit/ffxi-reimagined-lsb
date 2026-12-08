@@ -6,7 +6,7 @@ templates:
     id:            265
     species:       dragon
     type:          [notorious]
-    skill_list_id: 2069
+    skill_list_id: 60303
     title:         dragon_asher
     attributes:
       combat:
@@ -721,7 +721,7 @@ templates:
     id:            2842
     display_name:  Nightmare_Bats
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60018
     attributes:
       combat:
         skill: axe
@@ -791,7 +791,7 @@ templates:
     id:            3444
     species:       ash_lizard
     type:          [notorious]
-    skill_list_id: 174
+    skill_list_id: 60121
     attributes:
       combat:
         skill: scythe
@@ -943,7 +943,7 @@ templates:
   Volcanic_Gas:
     id:            4246
     species:       bomb
-    skill_list_id: 56
+    skill_list_id: 60029
     attributes:
       combat:
         skill: club
@@ -977,7 +977,7 @@ templates:
   Volcano_Wasp:
     id:            4248
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: dagger

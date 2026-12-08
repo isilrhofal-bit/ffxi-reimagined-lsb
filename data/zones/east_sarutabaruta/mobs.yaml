@@ -745,7 +745,7 @@ templates:
     id:            4851
     species:       crawler
     type:          [notorious]
-    skill_list_id: 79
+    skill_list_id: 60054
     attributes:
       combat:
         skill: club

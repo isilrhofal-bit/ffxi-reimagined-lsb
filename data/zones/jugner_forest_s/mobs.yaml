@@ -1129,7 +1129,7 @@ templates:
   Fingerfilcher_Dradzad:
     id:            1339
     species:       orc_s
-    skill_list_id: 189
+    skill_list_id: 60153
     attributes:
       combat:
         skill: dagger
@@ -2529,7 +2529,7 @@ templates:
     id:            7279
     display_name:  Orcish_Champion_past
     species:       orc_s
-    skill_list_id: 189
+    skill_list_id: 60150
     attributes:
       combat:
         skill: hand_to_hand
@@ -2587,7 +2587,7 @@ templates:
     id:            7273
     display_name:  Orcish_Dragonbrander
     species:       orc_s
-    skill_list_id: 713
+    skill_list_id: 60294
     attributes:
       combat:
         skill: polearm

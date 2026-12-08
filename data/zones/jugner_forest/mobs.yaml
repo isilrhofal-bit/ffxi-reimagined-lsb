@@ -179,7 +179,7 @@ templates:
     id:            1129
     species:       sapling
     type:          [called]
-    skill_list_id: 216
+    skill_list_id: 60197
     attributes:
       combat:
         skill: scythe

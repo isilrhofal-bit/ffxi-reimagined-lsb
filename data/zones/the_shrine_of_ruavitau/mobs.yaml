@@ -90,7 +90,7 @@ templates:
     id:            288
     species:       magic_pot
     spell_list_id: 4107
-    skill_list_id: 175
+    skill_list_id: 60123
     attributes:
       combat:
         skill: scythe
@@ -202,7 +202,7 @@ templates:
     id:            290
     species:       evil_weapon
     spell_list_id: 4108
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword

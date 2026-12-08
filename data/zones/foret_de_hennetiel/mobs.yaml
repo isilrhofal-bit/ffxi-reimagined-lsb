@@ -373,7 +373,7 @@ templates:
     id:            6920
     species:       orobon
     type:          [notorious]
-    skill_list_id: 889
+    skill_list_id: 60297
     attributes:
       combat:
         skill: great_axe

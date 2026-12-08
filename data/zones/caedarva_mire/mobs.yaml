@@ -889,7 +889,7 @@ templates:
     id:            6636
     species:       imp
     spell_list_id: 4079
-    skill_list_id: 165
+    skill_list_id: 60111
     attributes:
       combat:
         skill: axe
@@ -1047,7 +1047,7 @@ templates:
   Lamia_Deathdancer:
     id:            2330
     species:       lamiae
-    skill_list_id: 171
+    skill_list_id: 60114
     attributes:
       combat:
         skill: axe
@@ -1139,7 +1139,7 @@ templates:
     display_name:  Lamia_Idolater
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list_id: 60183
     attributes:
       combat:
         skill: axe
@@ -1205,7 +1205,7 @@ templates:
     species:       lamiae
     type:          [notorious]
     spell_list_id: 4097
-    skill_list_id: 171
+    skill_list_id: 60115
     attributes:
       combat:
         skill: axe
@@ -1299,7 +1299,7 @@ templates:
     id:            7356
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list_id: 60110
     attributes:
       combat:
         skill: scythe
@@ -1345,7 +1345,7 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 234
+    skill_list_id: 60228
     attributes:
       combat:
         skill: axe
@@ -1533,7 +1533,7 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list_id: 60184
     attributes:
       combat:
         skill: axe
@@ -1692,7 +1692,7 @@ templates:
   Puktrap:
     id:            3224
     species:       flytrap
-    skill_list_id: 114
+    skill_list_id: 60072
     attributes:
       combat:
         skill: polearm
@@ -1916,7 +1916,7 @@ templates:
   Slough_Skua:
     id:            5336
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger
@@ -2266,7 +2266,7 @@ templates:
   Wild_Karakul:
     id:            4342
     species:       karakul
-    skill_list_id: 167
+    skill_list_id: 60113
     attributes:
       combat:
         skill: scythe

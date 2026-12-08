@@ -68,7 +68,7 @@ templates:
   Borer_Beetle:
     id:            512
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60024
     attributes:
       combat:
         skill: polearm
@@ -164,7 +164,7 @@ templates:
   Citadel_Bats:
     id:            731
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60017
     attributes:
       combat:
         skill: club
@@ -248,7 +248,7 @@ templates:
   Donjon_Bat:
     id:            6463
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -341,7 +341,7 @@ templates:
   Explosure:
     id:            1275
     species:       bomb
-    skill_list_id: 56
+    skill_list_id: 60029
     attributes:
       combat:
         skill: club
@@ -666,7 +666,7 @@ templates:
   Fortalice_Bats:
     id:            6425
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60017
     attributes:
       combat:
         skill: club
@@ -1078,7 +1078,7 @@ templates:
   Over_Weapon:
     id:            3078
     species:       evil_weapon
-    skill_list_id: 110
+    skill_list_id: 60067
     attributes:
       combat:
         skill: sword
@@ -1235,7 +1235,7 @@ templates:
   Siege_Bat:
     id:            3619
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -1395,7 +1395,7 @@ templates:
   Warden_Beetle:
     id:            6072
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60023
     attributes:
       combat:
         skill: polearm
@@ -1428,7 +1428,7 @@ templates:
   Wingrats_GC:
     id:            6439
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60017
     attributes:
       combat:
         skill: club

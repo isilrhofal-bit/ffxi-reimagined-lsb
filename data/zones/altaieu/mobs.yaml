@@ -922,7 +922,7 @@ templates:
     id:            2978
     display_name:  Omxzomit
     species:       xzomit
-    skill_list_id: 269
+    skill_list_id: 60265
     attributes:
       combat:
         skill: scythe
@@ -958,7 +958,7 @@ templates:
     display_name:  Omxzomit
     species:       xzomit
     roam:          [scripted]
-    skill_list_id: 269
+    skill_list_id: 60264
     attributes:
       combat:
         skill: scythe
@@ -1825,7 +1825,7 @@ templates:
   Ulhpemde:
     id:            4086
     species:       hpemde
-    skill_list_id: 144
+    skill_list_id: 60108
     attributes:
       combat:
         skill: polearm
@@ -1863,7 +1863,7 @@ templates:
     id:            4087
     species:       phuabo
     roam:          [stealth]
-    skill_list_id: 194
+    skill_list_id: 60168
     attributes:
       combat:
         skill: scythe

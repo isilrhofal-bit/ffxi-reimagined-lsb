@@ -207,7 +207,7 @@ templates:
     id:            1080
     species:       doomed
     type:          [notorious]
-    skill_list_id: 86
+    skill_list_id: 60061
     attributes:
       combat:
         skill: axe
