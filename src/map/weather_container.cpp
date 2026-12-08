@@ -63,27 +63,65 @@ auto WeatherContainer::entryForDay(uint16 day) const -> ZoneWeather
     return entry;
 }
 
-void WeatherContainer::setFogLevels(const std::array<uint8, 24>& levels)
+auto WeatherContainer::parseFogRule(const std::string_view hours, const int32 holdMin, const int32 holdMax) -> std::optional<FogRule>
 {
-    fogLevels_ = levels;
+    FogRule rule{};
+    if (hours.size() != rule.levels.size() || holdMin < 1 || holdMax < holdMin || holdMax > 0xFFFF)
+    {
+        return std::nullopt;
+    }
+
+    for (std::size_t hour = 0; hour < rule.levels.size(); hour++)
+    {
+        const char digit = hours[hour];
+        if (digit >= '0' && digit <= '9')
+        {
+            rule.levels[hour] = static_cast<uint8>(digit - '0');
+        }
+        else if (digit >= 'a' && digit <= 'f')
+        {
+            rule.levels[hour] = static_cast<uint8>(digit - 'a' + 10);
+        }
+        else if (digit >= 'A' && digit <= 'F')
+        {
+            rule.levels[hour] = static_cast<uint8>(digit - 'A' + 10);
+        }
+        else
+        {
+            return std::nullopt;
+        }
+    }
+
+    rule.holdMin = static_cast<uint16>(holdMin);
+    rule.holdMax = static_cast<uint16>(holdMax);
+    return rule;
+}
+
+void WeatherContainer::setFogRule(const FogRule& rule)
+{
+    fogRule_ = rule;
+}
+
+auto WeatherContainer::fogRule() const -> const std::optional<FogRule>&
+{
+    return fogRule_;
 }
 
 auto WeatherContainer::fogLevel(const uint8 hour) const -> uint8
 {
-    return fogLevels_[hour % 24];
-}
-
-auto WeatherContainer::fogHoursLeft(const uint8 hour) const -> uint8
-{
-    for (uint8 ahead = 1; ahead <= 24; ahead++)
+    if (!fogRule_.has_value())
     {
-        if (fogLevels_[(hour + ahead) % 24] == 0)
-        {
-            return ahead;
-        }
+        return FogLevelMax;
     }
 
-    return 0;
+    return fogRule_->levels[hour % 24];
+}
+
+auto WeatherContainer::legacyForcesFog(const uint32 minuteOfDay, const xi::Weather selected, const bool city) -> bool
+{
+    constexpr uint32 fogStart = 2 * 60;
+    constexpr uint32 fogEnd   = 7 * 60;
+    return !city && selected < xi::Weather::HotSpell && minuteOfDay >= fogStart && minuteOfDay + LegacyFogMinMinutes <= fogEnd;
 }
 
 auto WeatherContainer::select(const uint16 day, const uint8 hour, const std::function<uint32(uint32)>& random) const -> xi::Weather

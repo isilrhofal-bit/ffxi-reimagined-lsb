@@ -1,0 +1,58 @@
+# Mogsafe queries of the zone weather generator (gen_zone_weather.py). See
+# tools/mogsafe/README.md for how they are run and saved.
+
+# One row per zone and weather.
+#   seconds:         Earth seconds the captures spent in the zone while it had that weather. A
+#                    capture's time runs from one weather row (zone-in 0x00A or weather 0x057)
+#                    to the next row of the same capture, or to the end of the capture. One span
+#                    counts at most 7200 s (the 99th percentile is 44 minutes).
+#   captures:        captures that spent time in the zone with that weather.
+#   starts:          times the weather was seen to begin (weather_starts: one row per begin,
+#                    however many captures saw it).
+#   starts_by_hour:  those begins by Vana'diel hour (tick % 1440 / 60).
+#   durations:       begins whose end was also seen; duration_sum, duration_p10 and
+#                    duration_p90 are over them, in Vana'diel minutes.
+#   capture_ids:     the captures behind the row: those that spent time in it, and the first
+#                    capture of each begin.
+[queries.weather_by_zone]
+sql = """
+WITH seg AS (
+    SELECT w.capture_id AS capture_id, w.zone_id AS zone_id, w.weather_id AS weather_id,
+           w.ts_ms AS ts_ms,
+           leadInFrame(w.ts_ms, 1, toInt64(0)) OVER (
+               PARTITION BY w.capture_id ORDER BY w.idx
+               ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) AS nxt
+    FROM weather w
+    WHERE w.zone_id IS NOT NULL AND w.weather_id IS NOT NULL),
+obs AS (
+    SELECT s.zone_id AS zone, s.weather_id AS weather,
+           toInt64(sum(least(if(s.nxt = 0, ifNull(c.end_ms, s.ts_ms), s.nxt) - s.ts_ms,
+                             7200000)) / 1000) AS seconds,
+           uniqExact(s.capture_id) AS captures,
+           groupUniqArray(s.capture_id) AS obs_ids
+    FROM seg s LEFT JOIN (SELECT capture_id, end_ms FROM captures) c
+        ON c.capture_id = s.capture_id
+    GROUP BY zone, weather),
+st AS (
+    SELECT zone_id AS zone, weather_id AS weather, count() AS starts,
+           sumForEach(arrayMap(h -> toUInt32(h = intDiv(tick % 1440, 60)), range(24)))
+               AS starts_by_hour,
+           countIf(end_vmin IS NOT NULL) AS durations,
+           sumIf(end_vmin - vmin, end_vmin IS NOT NULL) AS duration_sum,
+           quantileExactIf(0.1)(end_vmin - vmin, end_vmin IS NOT NULL) AS duration_p10,
+           quantileExactIf(0.9)(end_vmin - vmin, end_vmin IS NOT NULL) AS duration_p90,
+           groupUniqArray(first_capture) AS start_ids
+    FROM weather_starts
+    WHERE zone_id IS NOT NULL AND weather_id IS NOT NULL
+    GROUP BY zone, weather)
+SELECT coalesce(obs.zone, st.zone) AS zone_id, coalesce(obs.weather, st.weather) AS weather_id,
+       ifNull(obs.seconds, 0) AS seconds, ifNull(obs.captures, 0) AS captures,
+       ifNull(st.starts, 0) AS starts,
+       if(st.zone IS NULL, arrayResize([toUInt64(0)], 24), st.starts_by_hour) AS starts_by_hour,
+       ifNull(st.durations, 0) AS durations, ifNull(st.duration_sum, 0) AS duration_sum,
+       ifNull(st.duration_p10, 0) AS duration_p10, ifNull(st.duration_p90, 0) AS duration_p90,
+       arraySort(arrayDistinct(arrayConcat(ifNull(obs.obs_ids, []), ifNull(st.start_ids, []))))
+           AS capture_ids
+FROM obs FULL OUTER JOIN st ON obs.zone = st.zone AND obs.weather = st.weather
+ORDER BY zone_id, weather_id
+"""

@@ -417,38 +417,22 @@ void CZone::LoadZoneWeather()
         }
     }
 
-    const auto fogRset = db::preparedStmt("SELECT hours "
+    const auto fogRset = db::preparedStmt("SELECT hours, hold_min, hold_max "
                                           "FROM zone_weather_fog "
                                           "WHERE zone = ? LIMIT 1",
                                           m_zoneID);
     FOR_DB_SINGLE_RESULT(fogRset)
     {
         const auto hours = fogRset->get<std::string>("hours");
-        if (hours.size() != 24)
+        const auto rule  = WeatherContainer::parseFogRule(hours, fogRset->get<int32>("hold_min"), fogRset->get<int32>("hold_max"));
+        if (!rule.has_value())
         {
-            ShowWarningFmt("zone_weather_fog: zone {} has {} hours, not 24.", m_zoneID, hours.size());
+            ShowErrorFmt("zone_weather_fog: zone {} has a malformed row ('{}'); the zone gets no fog.", m_zoneID, hours);
+            weather_.setFogRule(WeatherContainer::ClosedFog);
             return;
         }
 
-        std::array<uint8, 24> levels{};
-        for (std::size_t hour = 0; hour < levels.size(); hour++)
-        {
-            const char digit = hours[hour];
-            if (digit >= '0' && digit <= '9')
-            {
-                levels[hour] = static_cast<uint8>(digit - '0');
-            }
-            else if (digit >= 'a' && digit <= 'f')
-            {
-                levels[hour] = static_cast<uint8>(digit - 'a' + 10);
-            }
-            else
-            {
-                ShowWarningFmt("zone_weather_fog: zone {} has '{}' at hour {}.", m_zoneID, digit, hour);
-                return;
-            }
-        }
-        weather_.setFogLevels(levels);
+        weather_.setFogRule(*rule);
     }
 }
 
@@ -836,19 +820,32 @@ void CZone::UpdateWeather()
     const auto WeatherDay = static_cast<uint16>(vanadiel_time::count_days(CurrentVanaDate.time_since_epoch()) % WeatherCycle);
     const auto hour       = static_cast<uint8>(vanadiel_time::get_hour(CurrentVanaDate));
 
-    const auto selectedWeather = weather_.select(WeatherDay, hour, [](const uint32 max)
-                                                 {
-                                                     return xirand::GetRandomNumber(max);
-                                                 });
+    auto selectedWeather = weather_.select(WeatherDay, hour, [](const uint32 max)
+                                           {
+                                               return xirand::GetRandomNumber(max);
+                                           });
 
-    // Fog lasts until the zone's next hour without fog at the latest (WeatherContainer::fogHoursLeft).
-    if (selectedWeather == xi::Weather::Fog)
+    if (const auto& fogRule = weather_.fogRule(); fogRule.has_value())
     {
-        if (const uint8 hoursLeft = weather_.fogHoursLeft(hour); hoursLeft > 0)
+        // Kept fog lasts as long as the zone's retail fog does (sql/zone_weather_fog.sql).
+        if (selectedWeather == xi::Weather::Fog)
         {
-            const auto hourStart = std::chrono::floor<xi::vanadiel_clock::hours>(CurrentVanaDate);
-            const auto fogEnd    = hourStart + xi::vanadiel_clock::hours(hoursLeft);
-            WeatherNextUpdate    = std::min<vanadiel_time::duration>(WeatherNextUpdate, fogEnd - CurrentVanaDate);
+            WeatherNextUpdate = xi::vanadiel_clock::minutes(xirand::GetRandomNumber<int32>(fogRule->holdMin, fogRule->holdMax + 1));
+        }
+    }
+    else
+    {
+        // LSB's fixed fog rule, for a zone the captures do not settle (WeatherContainer::legacyForcesFog).
+        const auto minuteOfDay = hour * 60 + vanadiel_time::get_minute(CurrentVanaDate);
+        const bool city        = (GetTypeMask() & xi::ZoneType::City) != xi::ZoneType::Unknown;
+        if (WeatherContainer::legacyForcesFog(minuteOfDay, selectedWeather, city))
+        {
+            const vanadiel_time::time_point nextVanaMidnight = vanadiel_time::get_next_midnight(CurrentVanaDate);
+            const vanadiel_time::time_point EndFogVanaDate   = nextVanaMidnight - xi::vanadiel_clock::days(1) + xi::vanadiel_clock::hours(7);
+
+            selectedWeather = xi::Weather::Fog;
+            // Force the weather to change by 7 am
+            WeatherNextUpdate = EndFogVanaDate - CurrentVanaDate;
         }
     }
 

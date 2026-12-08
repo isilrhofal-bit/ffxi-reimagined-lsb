@@ -4,11 +4,12 @@ Tests for the retail zone weather change. None of them opens a database connecti
 
     python3 -I tools/weather/test_zone_weather.py
 
-- blob encoding and decoding, against LandSandBoat's own zone_weather.sql
+- blob encoding, and how generated rows are applied to the current zone_weather.sql
 - fog level derivation
-- WeatherContainer::select (C++, built standalone with g++ when it is installed) against the
-  generator's model of it, and the model's time shares against a simulation of the rolls
-- the committed SQL files are what the generator writes
+- WeatherContainer's roll and fog rules (C++, built standalone with g++ when it is installed)
+  against the generator's model, and the model's time shares against a simulation of the rolls
+- the committed SQL files are what the generator writes, and the evidence minimums hold
+- mobs that spawn in a weather or in fog still get it
 - the SQL files' syntax, checked statement by statement without a database
 """
 
@@ -20,42 +21,50 @@ import sys
 import tempfile
 import unittest
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-import gen_zone_weather as gen
-from mogsafe_data import load_weather_by_zone
+from tools.weather import gen_zone_weather as gen  # noqa: E402
 
 REPO_ROOT = gen.REPO_ROOT
 
 
+@cache
 def base_sql() -> str:
-    return subprocess.run(
-        [
-            "git",
-            "-C",
-            str(REPO_ROOT),
-            "show",
-            f"{gen.BASE_COMMIT}:sql/zone_weather.sql",
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
+    return gen.git_show(gen.BASE_COMMIT, "sql/zone_weather.sql")
+
+
+@cache
+def seen_by_zone():
+    return gen.load_weather_by_zone()
+
+
+@cache
+def current_zones():
+    return gen.read_zone_weather(gen.ZONE_WEATHER_SQL.read_text())
+
+
+@cache
+def fog_rows() -> dict[int, gen.FogRule]:
+    rows = re.findall(
+        r"VALUES \((\d+),'([0-9a-f]{24})',(\d+),(\d+)\);",
+        gen.ZONE_WEATHER_FOG_SQL.read_text(),
+    )
+    return {
+        int(zone): gen.FogRule(tuple(int(d, 16) for d in hours), int(low), int(high))
+        for zone, hours, low, high in rows
+    }
 
 
 class BlobTest(unittest.TestCase):
     def test_round_trip_of_every_lsb_zone(self):
-        self.assertEqual(len(gen.read_zone_weather(base_sql())), 300)
-        for line in base_sql().splitlines():
-            match = gen.INSERT_RE.match(line)
-            if not match:
-                continue
-            blob = bytes.fromhex(match.group(2))
-            self.assertEqual(
-                gen.encode_blob(gen.decode_blob(blob)), blob, match.group(1)
-            )
+        rows = gen.read_rows(base_sql())
+        self.assertEqual(len(rows), 300)
+        for row in rows.values():
+            blob = bytes.fromhex(row.blob)
+            self.assertEqual(gen.encode_blob(gen.decode_blob(blob)), blob, row.zone)
 
     def test_all_none_day_is_stored_with_the_flag(self):
         days = (
@@ -68,17 +77,78 @@ class BlobTest(unittest.TestCase):
         self.assertEqual(values[15], 1 << 10 | 2 << 5 | 2)
         self.assertEqual(gen.decode_blob(blob), days)
 
-    def test_only_changed_rows_are_rewritten(self):
-        text = base_sql()
-        new_text, _, report = gen.generate(text, load_weather_by_zone())
-        changed = {row["zone"] for row in report}
-        old_lines, new_lines = text.split("\n"), new_text.split("\n")
-        self.assertEqual(len(old_lines), len(new_lines))
-        for old, new in zip(old_lines, new_lines):
-            match = gen.INSERT_RE.match(old)
-            if match and int(match.group(1)) in changed:
-                continue
-            self.assertEqual(old, new)
+
+def replace_row(text: str, zone: int, row: gen.Row) -> str:
+    return "\n".join(
+        (
+            row.text()
+            if line.startswith(f"INSERT INTO `zone_weather` VALUES ({zone},")
+            else line
+        )
+        for line in text.split("\n")
+    )
+
+
+class ApplyRowsTest(unittest.TestCase):
+    """Generated rows go into the current file; LandSandBoat's later changes are not undone."""
+
+    def setUp(self):
+        self.base = base_sql()
+        self.rows = gen.read_rows(self.base)
+        self.days = gen.read_zone_weather(self.base)
+        # Zone 249 gains rain; zone 136 keeps LSB's comment after its row.
+        self.wanted = {
+            249: [(10, 6, 6)] + self.days[249][1:],
+            136: [(1, 1, 6)] + self.days[136][1:],
+        }
+
+    def test_from_the_base(self):
+        out = gen.apply_rows(self.base, self.base, self.wanted)
+        rows = gen.read_rows(out)
+        for zone, days in self.wanted.items():
+            self.assertEqual(gen.decode_blob(bytes.fromhex(rows[zone].blob)), days)
+            self.assertEqual(rows[zone].mark, gen.row_hash(self.rows[zone]))
+        self.assertTrue(rows[136].comment.startswith(self.rows[136].comment + "; "))
+        self.assertEqual(rows[136].lsb_comment, self.rows[136].comment)
+        changed = [z for z in rows if rows[z] != self.rows[z]]
+        self.assertEqual(sorted(changed), [136, 249])
+
+    def test_rerun_on_its_own_output(self):
+        once = gen.apply_rows(self.base, self.base, self.wanted)
+        self.assertEqual(gen.apply_rows(once, self.base, self.wanted), once)
+
+    def test_a_zone_no_longer_fitted_gets_lsb_row_back(self):
+        once = gen.apply_rows(self.base, self.base, self.wanted)
+        out = gen.apply_rows(once, self.base, {249: self.wanted[249]})
+        self.assertEqual(gen.read_rows(out)[136], self.rows[136])
+
+    def test_lsb_change_to_a_fitted_zone_is_refused(self):
+        upstream = gen.Row(249, gen.encode_blob([(2, 2, 2)] * 2160).hex().upper(), None)
+        current = replace_row(self.base, 249, upstream)
+        with self.assertRaises(gen.BaseMismatch):
+            gen.apply_rows(current, self.base, self.wanted)
+
+    def test_row_made_from_another_base_is_refused(self):
+        other_base = gen.Row(
+            249, gen.encode_blob([(2, 2, 2)] * 2160).hex().upper(), None
+        )
+        ours = gen.generated_row(other_base, self.wanted[249])
+        current = replace_row(self.base, 249, ours)
+        with self.assertRaises(gen.BaseMismatch):
+            gen.apply_rows(current, self.base, self.wanted)
+
+    def test_lsb_change_to_another_zone_is_kept(self):
+        upstream = gen.Row(100, gen.encode_blob([(2, 2, 2)] * 2160).hex().upper(), None)
+        current = replace_row(self.base, 100, upstream)
+        out = gen.apply_rows(current, self.base, self.wanted)
+        self.assertEqual(gen.read_rows(out)[100], upstream)
+
+    def test_main_refuses_without_writing(self):
+        upstream = gen.Row(249, gen.encode_blob([(2, 2, 2)] * 2160).hex().upper(), None)
+        with self.assertRaises(gen.BaseMismatch):
+            gen.generate(
+                self.base, replace_row(self.base, 249, upstream), seen_by_zone()
+            )
 
 
 class FogLevelTest(unittest.TestCase):
@@ -90,11 +160,9 @@ class FogLevelTest(unittest.TestCase):
         self.assertEqual(max(levels), gen.FOG_LEVEL_MAX)
 
     def test_any_hour(self):
-        levels = gen.fog_levels((10,) * 24)
-        self.assertEqual(levels, (gen.FOG_LEVEL_MAX,) * 24)
+        self.assertEqual(gen.fog_levels((10,) * 24), (gen.FOG_LEVEL_MAX,) * 24)
 
     def test_few_begins_close_no_hour(self):
-        # Two begins cannot show that fog never begins in the other 22 hours.
         levels = gen.fog_levels((0, 0, 0, 1) + (0,) * 18 + (1, 0))
         self.assertTrue(all(level > 0 for level in levels))
 
@@ -103,19 +171,13 @@ class FogLevelTest(unittest.TestCase):
         begins = [2] * 24
         begins[11] = begins[12] = 0
         begins[0] = begins[1] = 4
-        levels = gen.fog_levels(tuple(begins))
-        self.assertTrue(all(level > 0 for level in levels))
+        self.assertTrue(all(level > 0 for level in gen.fog_levels(tuple(begins))))
 
     def test_short_gap_with_many_begins_closes(self):
         begins = [20] * 24
         begins[11] = begins[12] = 0
         levels = gen.fog_levels(tuple(begins))
         self.assertEqual([h for h in range(24) if levels[h] == 0], [11, 12])
-
-    def test_hold_limit(self):
-        levels = gen.fog_levels((40, 31, 33, 33, 35, 39, 13) + (0,) * 14 + (9, 34, 36))
-        self.assertEqual(gen.fog_hold_limit(levels, 5 * 60 + 30), 90)
-        self.assertEqual(gen.fog_hold_limit((15,) * 24, 0), float("inf"))
 
 
 SELECT_CASES = [
@@ -193,20 +255,18 @@ def build_select_test(tmp: Path) -> str:
 class ModelTest(unittest.TestCase):
     def test_time_shares_match_a_simulation(self):
         """The model's shares against rolls simulated the way CZone::UpdateWeather makes them."""
-        zones = gen.read_zone_weather(gen.ZONE_WEATHER_SQL.read_text())
-        fog = read_fog_sql()
         rng = random.Random(7)
         for zone in (245, 249, 102):
-            days, levels = zones[zone], fog[zone]
-            expected = gen.time_shares(days, levels)
-            simulated = simulate(days, levels, rng, rolls=200_000)
+            days, rule = current_zones()[zone], fog_rows()[zone]
+            expected = gen.time_shares(days, rule)
+            simulated = simulate(days, rule, rng, rolls=200_000)
             for weather, share in expected.items():
                 self.assertAlmostEqual(
                     simulated.get(weather, 0), share, delta=0.01, msg=zone
                 )
 
 
-def simulate(days, levels, rng, rolls):
+def simulate(days, rule, rng, rolls):
     time: Counter = Counter()
     minute = 0.0  # Vana'diel minutes since the start of the cycle
     for _ in range(rolls):
@@ -218,7 +278,7 @@ def simulate(days, levels, rng, rolls):
             if slot < 15
             else day[gen.COMMON] if slot < 50 else day[gen.NORMAL]
         )
-        if picked == gen.FOG and rng.randrange(15) >= levels[hour]:
+        if picked == gen.FOG and rng.randrange(15) >= rule.levels[hour]:
             others = [(w, wt) for w, wt in zip(day, (50, 35, 15)) if w != gen.FOG]
             total = sum(wt for _, wt in others)
             picked = gen.NONE
@@ -231,44 +291,168 @@ def simulate(days, levels, rng, rolls):
                     pick -= weight
         hold = rng.randint(180, 1800) * 25 / 60
         if picked == gen.FOG:
-            hold = min(hold, gen.fog_hold_limit(levels, minute % 1440))
+            hold = rng.randint(rule.hold_min, rule.hold_max)
         time[picked] += hold
         minute += hold
     whole = sum(time.values())
     return {weather: t / whole for weather, t in time.items()}
 
 
-def read_fog_sql() -> dict[int, tuple[int, ...]]:
-    rows = re.findall(
-        r"VALUES \((\d+),'([0-9a-f]{24})'\);", gen.ZONE_WEATHER_FOG_SQL.read_text()
-    )
-    return {int(zone): tuple(int(d, 16) for d in hours) for zone, hours in rows}
-
-
 class GeneratedTest(unittest.TestCase):
     def test_committed_sql_is_the_generator_output(self):
-        weather_sql, fog_sql, _ = gen.generate(base_sql(), load_weather_by_zone())
-        self.assertTrue(
-            weather_sql == gen.ZONE_WEATHER_SQL.read_text(), "sql/zone_weather.sql"
-        )
+        current = gen.ZONE_WEATHER_SQL.read_text()
+        weather_sql, fog_sql, _ = gen.generate(base_sql(), current, seen_by_zone())
+        self.assertTrue(weather_sql == current, "sql/zone_weather.sql")
         self.assertTrue(
             fog_sql == gen.ZONE_WEATHER_FOG_SQL.read_text(), "zone_weather_fog.sql"
         )
 
-    def test_every_retail_weather_is_in_the_table(self):
-        zones = gen.read_zone_weather(gen.ZONE_WEATHER_SQL.read_text())
-        for zone, seen in load_weather_by_zone().items():
-            if zone not in zones:
+    def test_every_weather_seen_is_in_the_table(self):
+        types = gen.zone_types()
+        for zone, seen in seen_by_zone().items():
+            if zone not in current_zones() or not gen.zone_settled(
+                seen, types.get(zone), zone in types
+            ):
                 continue
-            present = {w for day in zones[zone] for w in day}
-            self.assertLessEqual(set(seen), present, zone)
+            present = {w for day in current_zones()[zone] for w in day}
+            self.assertLessEqual(set(gen.retail_shares(seen)), present, zone)
+
+    def test_every_lsb_weather_stays(self):
+        base = gen.read_zone_weather(base_sql())
+        for zone, days in current_zones().items():
+            before = {w for day in base[zone] for w in day}
+            after = {w for day in days for w in day}
+            self.assertLessEqual(before, after, zone)
+
+    def test_zones_below_the_minimum_keep_lsb(self):
+        base = gen.read_rows(base_sql())
+        rows = gen.read_rows(gen.ZONE_WEATHER_SQL.read_text())
+        types = gen.zone_types()
+        kept = 0
+        for zone, seen in seen_by_zone().items():
+            if zone in base and not gen.zone_settled(
+                seen, types.get(zone), zone in types
+            ):
+                self.assertEqual(rows[zone], base[zone], zone)
+                self.assertNotIn(zone, fog_rows(), zone)
+                kept += 1
+        self.assertGreater(kept, 0)
+        # Throne Room (709 s), Ship bound for Selbina, pirates (0.8 h), Walk of Echoes, Dynamis.
+        for zone in (229, 227, 182, 134):
+            self.assertEqual(rows[zone], base[zone], zone)
+
+    def test_weathers_below_the_minimum_are_not_added(self):
+        base = gen.read_zone_weather(base_sql())
+        for zone, seen in seen_by_zone().items():
+            if zone not in base:
+                continue
+            before = {w for day in base[zone] for w in day}
+            after = {w for day in current_zones()[zone] for w in day}
+            for weather in after - before:
+                self.assertTrue(gen.weather_seen(seen[weather]), (zone, weather))
+        # Fog in Mog Garden: one observation of 124 s.
+        self.assertNotIn(gen.FOG, {w for day in current_zones()[280] for w in day})
 
     def test_fog_rows_are_the_zones_with_fog(self):
-        zones = gen.read_zone_weather(gen.ZONE_WEATHER_SQL.read_text())
         with_fog = {
-            zone for zone, days in zones.items() if any(gen.FOG in day for day in days)
+            z for z, days in current_zones().items() if any(gen.FOG in d for d in days)
         }
-        self.assertEqual(set(read_fog_sql()), with_fog)
+        open_rows = {z for z, rule in fog_rows().items() if any(rule.levels)}
+        self.assertEqual(open_rows, with_fog)
+        for rule in fog_rows().values():
+            self.assertTrue(1 <= rule.hold_min <= rule.hold_max, rule)
+
+
+# ----------------------------------------------------------------------------------------------
+# Mobs that need a weather
+
+# zoneutils::GetWeatherElement, by weather id.
+WEATHER_ELEMENT = [0, 0, 0, 0, 1, 1, 6, 6, 4, 4, 3, 3, 2, 2, 5, 5, 7, 7, 8, 8]
+
+
+@cache
+def species_elements() -> dict[str, tuple[str, int]]:
+    """{species: (ecosystem, element id)} from data/ecosystems.yaml; element 0 when none."""
+    elements = {}
+    for line in (
+        (REPO_ROOT / "data" / "enums" / "element.yaml").read_text().splitlines()
+    ):
+        match = re.match(r"^\s+(\w+):\s+(\d+)\s*$", line)
+        if match:
+            elements[match.group(1)] = int(match.group(2))
+    stack: list[tuple[int, str]] = []
+    found: dict[str, tuple[str, int]] = {}
+    for line in (REPO_ROOT / "data" / "ecosystems.yaml").read_text().splitlines():
+        match = re.match(r"^(\s*)([a-z_]+):\s*(\S*)", line)
+        if not match:
+            continue
+        indent, key, value = len(match.group(1)), match.group(2), match.group(3)
+        while stack and stack[-1][0] >= indent:
+            stack.pop()
+        stack.append((indent, key))
+        path = [k for _, k in stack]
+        if (
+            len(path) >= 6
+            and path[0] == "ecosystems"
+            and path[4] == "species"
+            and len(path) == 6
+        ):
+            found.setdefault(path[5], (path[1], 0))
+        if key == "element" and value and "species" in path:
+            species = path[path.index("species") + 1]
+            found[species] = (path[1], elements[value])
+    return found
+
+
+class MobTest(unittest.TestCase):
+    def test_weather_mobs_keep_their_weather(self):
+        """A mob that spawns in its element's weather (spawn type [weather]) still gets it."""
+        base = gen.read_zone_weather(base_sql())
+        checked = 0
+        for zone, mobs in gen.spawn_type_mobs("weather").items():
+            if zone not in base:
+                continue
+            for mob, species in mobs:
+                ecosystem, element = species_elements().get(species, (None, 0))
+                if ecosystem != "elemental":
+                    continue  # SpawnHandler applies the weather only to elementals
+                had = {
+                    w
+                    for day in base[zone]
+                    for w in day
+                    if WEATHER_ELEMENT[w] == element
+                }
+                has = {
+                    w
+                    for d in current_zones()[zone]
+                    for w in d
+                    if WEATHER_ELEMENT[w] == element
+                }
+                if had:
+                    self.assertTrue(has, (zone, mob))
+                    checked += 1
+        self.assertGreater(checked, 100)
+        # Light_Elemental in Behemoth's Dominion: auroras and stellar glare.
+        self.assertTrue({16, 17} <= {w for d in current_zones()[127] for w in d})
+
+    def test_every_zone_with_a_fog_mob_has_fog(self):
+        types = gen.zone_types()
+        for zone, mobs in gen.spawn_type_mobs("fog").items():
+            days = current_zones()[zone]
+            rule = fog_rows().get(zone)
+            if rule is not None:
+                self.assertTrue(any(rule.levels), (zone, mobs))
+                self.assertTrue(any(gen.FOG in day for day in days), (zone, mobs))
+                continue
+            # LSB's fixed rule: fog outside cities, over a weather below hot spell.
+            self.assertNotEqual(types.get(zone), "city", (zone, mobs))
+            self.assertTrue(
+                any(w < gen.HOT_SPELL for d in days for w in d), (zone, mobs)
+            )
+        # Will-o-the-Wisp (Meriphataud Mountains), Ignis Fatuus (Sauromugue Champaign): the
+        # captures show no fog there, and no spawn of these mobs, so LSB's rule stays.
+        self.assertNotIn(119, fog_rows())
+        self.assertNotIn(120, fog_rows())
 
 
 # ----------------------------------------------------------------------------------------------
@@ -354,12 +538,14 @@ class SqlSyntaxTest(unittest.TestCase):
         self.assertEqual(check_sql(gen.ZONE_WEATHER_SQL.read_text()), 300)
 
     def test_zone_weather_fog(self):
-        self.assertGreater(check_sql(gen.ZONE_WEATHER_FOG_SQL.read_text()), 0)
+        self.assertEqual(
+            check_sql(gen.ZONE_WEATHER_FOG_SQL.read_text()), len(fog_rows())
+        )
 
     def test_checker_rejects_bad_sql(self):
         good = gen.ZONE_WEATHER_FOG_SQL.read_text()
         for bad in (
-            good.replace("'),", "',") if "')," in good else good.replace("');", "'"),
+            good.replace(");\n", ",1);\n", 1),
             good.replace("char(24)", "char(2)"),
             good.replace("CREATE TABLE", "CREATE TABEL"),
             good.replace(",'", ",'g", 1),

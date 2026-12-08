@@ -1,5 +1,5 @@
 /*
-  Standalone check of WeatherContainer::select and fogHoursLeft, without a database or the
+  Standalone check of WeatherContainer's weather roll and fog rules, without a database or the
   server. tools/weather/test_zone_weather.py builds and runs it.
 
   stdin, one case per line:  <normal> <common> <rare> <fog level for hour 0>
@@ -54,62 +54,64 @@ void enumerate(const WeatherContainer& weather, const std::vector<uint32>& prefi
     }
 }
 
-auto levelsFor(const uint8 hourZero) -> std::array<uint8, 24>
+auto check(const bool ok, const char* what) -> int
 {
-    std::array<uint8, 24> levels{};
-    levels.fill(WeatherContainer::FogLevelMax);
-    levels[0] = hourZero;
-    return levels;
+    if (ok)
+    {
+        return 0;
+    }
+
+    std::fprintf(stderr, "failed: %s\n", what);
+    return 1;
 }
 
 auto fixedChecks() -> int
 {
     int failures = 0;
 
-    WeatherContainer window;
-    // Fog from 21:00 to 06:59, like Jeuno.
-    std::array<uint8, 24> levels{};
-    for (const uint8 hour : { 21, 22, 23, 0, 1, 2, 3, 4, 5, 6 })
-    {
-        levels[hour] = 15;
-    }
-    window.setFogLevels(levels);
+    // Fog rows: hex digits in either case; anything malformed is refused (the zone then gets
+    // WeatherContainer::ClosedFog).
+    const auto upper = WeatherContainer::parseFogRule("FEDEFCB000000000000009BF", 149, 463);
+    const auto lower = WeatherContainer::parseFogRule("fedefcb000000000000009bf", 149, 463);
+    failures += check(upper.has_value() && lower.has_value() && upper->levels == lower->levels, "A-F and a-f read alike");
+    failures += check(lower.has_value() && lower->levels[0] == 15 && lower->levels[7] == 0 && lower->levels[21] == 9 && lower->holdMin == 149 && lower->holdMax == 463,
+                      "fog row values");
+    failures += check(!WeatherContainer::parseFogRule("fedefcb00000000000000", 149, 463).has_value(), "short row refused");
+    failures += check(!WeatherContainer::parseFogRule("fedefcb000000000000009bg", 149, 463).has_value(), "bad digit refused");
+    failures += check(!WeatherContainer::parseFogRule("fedefcb000000000000009bf", 0, 463).has_value(), "hold_min 0 refused");
+    failures += check(!WeatherContainer::parseFogRule("fedefcb000000000000009bf", 200, 100).has_value(), "hold_max < hold_min refused");
 
-    const std::map<uint8, uint8> expectedLeft{ { 21, 10 }, { 0, 7 }, { 6, 1 }, { 7, 1 }, { 20, 11 } };
-    for (const auto& [hour, left] : expectedLeft)
-    {
-        if (window.fogHoursLeft(hour) != left)
-        {
-            std::fprintf(stderr, "fogHoursLeft(%u) = %u, expected %u\n", hour, window.fogHoursLeft(hour), left);
-            failures++;
-        }
-    }
+    WeatherContainer closed;
+    closed.addEntry(0, ZoneWeather(xi::Weather::Fog, xi::Weather::Fog, xi::Weather::Sunshine));
+    closed.setFogRule(WeatherContainer::ClosedFog);
+    std::map<int, double> closedOut;
+    enumerate(closed, {}, 1.0, closedOut);
+    failures += check(closedOut.count(static_cast<int>(xi::Weather::Fog)) == 0, "a closed rule never keeps fog");
 
-    WeatherContainer always;
-    if (always.fogHoursLeft(5) != 0 || always.fogLevel(5) != WeatherContainer::FogLevelMax)
-    {
-        std::fprintf(stderr, "a zone without fog levels must allow fog at every hour\n");
-        failures++;
-    }
+    // A zone without a rule: no gate on fog, and LSB's fixed rule decides.
+    WeatherContainer legacy;
+    failures += check(!legacy.fogRule().has_value() && legacy.fogLevel(5) == WeatherContainer::FogLevelMax, "no rule: no gate");
+    failures += check(WeatherContainer::legacyForcesFog(2 * 60, xi::Weather::Sunshine, false), "02:00 outside a city forces fog");
+    failures += check(WeatherContainer::legacyForcesFog(7 * 60 - 75, xi::Weather::Clouds, false), "75 minutes before 07:00 forces fog");
+    failures += check(!WeatherContainer::legacyForcesFog(7 * 60 - 74, xi::Weather::Clouds, false), "under 75 minutes before 07:00: no fog");
+    failures += check(!WeatherContainer::legacyForcesFog(2 * 60 - 1, xi::Weather::Sunshine, false), "01:59: no fog");
+    failures += check(!WeatherContainer::legacyForcesFog(3 * 60, xi::Weather::Sunshine, true), "no fog in a city");
+    failures += check(!WeatherContainer::legacyForcesFog(3 * 60, xi::Weather::HotSpell, false), "hot spell stays");
 
     // A fog day outside the fog hours: the roll picks fog (common), fog is not kept, and the
     // second pick lands on the rare weather (reroll 60 of 65: past normal's 50).
     WeatherContainer day;
     day.addEntry(0, ZoneWeather(xi::Weather::Sunshine, xi::Weather::Fog, xi::Weather::Rain));
-    day.setFogLevels(levels);
-    std::vector<uint32> draws{ 20, 0, 60 };
-    std::vector<uint32> maxima;
-    std::size_t         next   = 0;
-    const auto          picked = day.select(0, 12, [&](const uint32 max) -> uint32
-                                            {
+    day.setFogRule(*lower);
+    const std::vector<uint32> draws{ 20, 0, 60 };
+    std::vector<uint32>       maxima;
+    std::size_t               next   = 0;
+    const auto                picked = day.select(0, 12, [&](const uint32 max) -> uint32
+                                                  {
                                        maxima.push_back(max);
                                        return draws[next++];
-                                            });
-    if (picked != xi::Weather::Rain || maxima != std::vector<uint32>{ 100, 15, 65 })
-    {
-        std::fprintf(stderr, "fog outside its hours: got weather %d\n", static_cast<int>(picked));
-        failures++;
-    }
+                                                  });
+    failures += check(picked == xi::Weather::Rain && maxima == std::vector<uint32>{ 100, 15, 65 }, "fog outside its hours picks again");
 
     return failures;
 }
@@ -128,7 +130,12 @@ auto main() -> int
     {
         WeatherContainer weather;
         weather.addEntry(0, ZoneWeather(static_cast<xi::Weather>(normal), static_cast<xi::Weather>(common), static_cast<xi::Weather>(rare)));
-        weather.setFogLevels(levelsFor(static_cast<uint8>(level)));
+        WeatherContainer::FogRule rule{};
+        rule.levels.fill(WeatherContainer::FogLevelMax);
+        rule.levels[0] = static_cast<uint8>(level);
+        rule.holdMin   = 100;
+        rule.holdMax   = 200;
+        weather.setFogRule(rule);
 
         std::map<int, double> out;
         enumerate(weather, {}, 1.0, out);
