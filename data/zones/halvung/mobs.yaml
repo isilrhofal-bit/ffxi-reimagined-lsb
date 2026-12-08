@@ -6,12 +6,13 @@ templates:
     id:            34
     species:       wamoura
     type:          [notorious]
+    spell_list_id: 4003
     skill_list_id: 253
     attributes:
       combat:
         skill: scythe
       resists:
-        immune_status: [light_sleep, dark_sleep]
+        immune_status: [silence, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -44,7 +45,7 @@ templates:
   Achamoth_Nympha:
     id:            36
     species:       wamoura
-    skill_list_id: 253
+    skill_list_id: 60249
     attributes:
       combat:
         skill: scythe
@@ -528,8 +529,8 @@ templates:
   Friars_Lantern:
     id:            1426
     species:       bomb
-    spell_list_id: 17
-    skill_list_id: 56
+    spell_list_id: 4057
+    skill_list_id: 60029
     attributes:
       combat:
         skill: club
@@ -667,7 +668,7 @@ templates:
     id:            1947
     species:       heavy_troll
     type:          [notorious]
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 247
     attributes:
       combat:
@@ -691,7 +692,7 @@ templates:
   Hilltroll_Mirror_Guard:
     id:            1948
     species:       light_troll
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 246
     attributes:
       combat:
@@ -1099,7 +1100,7 @@ templates:
   Troll_Cameist:
     id:            4010
     species:       light_troll
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 246
     attributes:
       combat:
@@ -1138,7 +1139,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 390
       jobs: [mnk, mnk]
       render:
         look:
@@ -1236,8 +1237,8 @@ templates:
   Troll_Gemologist:
     id:            4017
     species:       heavy_troll
-    spell_list_id: 4
-    skill_list_id: 247
+    spell_list_id: 4029
+    skill_list_id: 60247
     attributes:
       combat:
         skill: dagger
@@ -1432,7 +1433,7 @@ templates:
     attributes:
       combat:
         skill: axe
-        delay: 280
+        delay: 300
       render:
         look:
           type:  automaton
@@ -1525,7 +1526,7 @@ templates:
   Troll_Targeteer:
     id:            4036
     species:       heavy_troll
-    spell_list_id: 4
+    spell_list_id: 4030
     skill_list_id: 247
     attributes:
       combat:
@@ -1698,7 +1699,7 @@ templates:
   Wheel_Wamoura:
     id:            4327
     species:       wamouracampa
-    skill_list_id: 254
+    skill_list_id: 60250
     attributes:
       combat:
         skill: scythe
@@ -1715,6 +1716,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [poison, dark_sleep, petrify]
 
   Woodtroll_Elite_Guard:
     id:            4365
@@ -2498,7 +2501,7 @@ spawns:
   17031349:
     template: Moblin_Billionaire
     region:   w_181
-    level:    [74, 75]
+    level:    [74, 76]
   17031350:
     template: Troll_Gemologist
     region:   w_182
@@ -2526,7 +2529,7 @@ spawns:
   17031356:
     template: Moblin_Billionaire
     region:   w_188
-    level:    [74, 75]
+    level:    [74, 76]
   17031357:
     template: Troll_Ironworker
     region:   n_189
@@ -3554,7 +3557,7 @@ spawns:
   17031600:
     template: Achamoth
     at:       [-13.170, 9.699, 339.540, 229]
-    level:    [86, 88]
+    level:    [85, 88]
   17031601:
     template: Achamothcampa
     at:       [-23.190, 9.474, 338.281, 251]

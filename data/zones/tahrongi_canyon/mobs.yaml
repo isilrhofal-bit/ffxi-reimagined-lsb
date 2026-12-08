@@ -2125,7 +2125,7 @@ spawns:
   17256567:
     template: Yagudos_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [8, 9]
+    level:    [8, 10]
   17256568:
     template: Yagudo_Acolyte
     region:   c_117
@@ -2641,7 +2641,7 @@ spawns:
   17256696:
     template: Yagudos_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [8, 9]
+    level:    [8, 10]
   17256697:
     template: Yagudo_Acolyte
     region:   n_231
@@ -3112,7 +3112,7 @@ spawns:
   17256811:
     template: Yagudos_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [8, 9]
+    level:    [8, 10]
   17256812:
     template: Yagudo_Acolyte
     region:   n_362
@@ -3212,7 +3212,7 @@ spawns:
   17256836:
     template: Herbage_Hunter
     region:   n_386
-    level:    [29, 29]
+    level:    [28, 29]
   17256837:
     template: Canyon_Rarab
     region:   n_389
@@ -3356,7 +3356,7 @@ spawns:
   17256872:
     template: Yagudos_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [8, 9]
+    level:    [8, 10]
   17256873:
     template: Yagudo_Mendicant
     region:   nw_423
@@ -3364,7 +3364,7 @@ spawns:
   17256874:
     template: Yagudos_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [8, 9]
+    level:    [8, 10]
   17256875:
     template: Yagudo_Piper
     region:   nw_423

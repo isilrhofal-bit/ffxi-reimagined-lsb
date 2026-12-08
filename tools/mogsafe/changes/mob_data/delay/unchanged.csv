@@ -1,0 +1,1033 @@
+gap_id,category,reason
+delay/10/Diabolos_WD_2,battlefield,battlefield zone: Lua sets the battles up
+delay/100/Marauder_Dvogzog,weak,middle half 190 to 218 around median 199 is wider than 10%
+delay/102/Nihniknoovi,weak,78 intervals in 1 fights from 1 captures
+delay/1025/moved/20975632,moved,moved row: no spawn with this id
+delay/103/Valkurm_Imperator,moved,no template Valkurm_Imperator in data/zones/valkurm_dunes/mobs.yaml
+delay/104/Duessa,weak,middle half 173 to 198 around median 191 is wider than 10%
+delay/105/moved/17207783,moved,moved row: no spawn with this id
+delay/105/moved/17207784,moved,moved row: no spawn with this id
+delay/108/Haty,weak,98 intervals in 1 fights from 1 captures
+delay/109/Jolly_Green,weak,100 intervals in 2 fights from 2 captures
+delay/111/Gargantua,weak,178 intervals in 2 fights from 2 captures
+delay/114/Antican_Sagittarius,weak,33 intervals in 6 fights from 3 captures
+delay/119/Daggerclaw_Dracos,weak,84 intervals in 1 fights from 1 captures
+delay/12/Goblin_Swordsman,weak,232 intervals in 4 fights from 2 captures
+delay/12/Moblin_Groundman,weak,278 intervals in 3 fights from 2 captures
+delay/12/Moblin_Roadman,weak,192 intervals in 3 fights from 2 captures
+delay/12/Moblin_Yardman,weak,middle half 183 to 225 around median 204 is wider than 10%
+delay/122/Lode_Golem,weak,middle half 243 to 284 around median 246 is wider than 10%
+delay/122/Steely_Weapon,weak,middle half 244 to 336 around median 256 is wider than 10%
+delay/124/Edacious_Opo-opo,weak,25 intervals in 1 fights from 1 captures
+delay/125/Antican_Essedarius,weak,39 intervals in 6 fights from 2 captures
+delay/125/Antican_Retiarius,weak,62 intervals in 3 fights from 2 captures
+delay/126/Atkorkamuy,weak,34 intervals in 4 fights from 4 captures
+delay/126/Gloom_Phantom_Qufim,weak,22 intervals in 1 fights from 1 captures
+delay/129/moved/17305647,moved,moved row: no spawn with this id
+delay/129/moved/17305648,moved,moved row: no spawn with this id
+delay/129/moved/17305649,moved,moved row: no spawn with this id
+delay/129/moved/17305650,moved,moved row: no spawn with this id
+delay/129/moved/17305651,moved,moved row: no spawn with this id
+delay/129/moved/17305652,moved,moved row: no spawn with this id
+delay/129/moved/17305653,moved,moved row: no spawn with this id
+delay/129/moved/17305654,moved,moved row: no spawn with this id
+delay/129/moved/17305655,moved,moved row: no spawn with this id
+delay/129/moved/17305656,moved,moved row: no spawn with this id
+delay/129/moved/17305657,moved,moved row: no spawn with this id
+delay/129/moved/17305658,moved,moved row: no spawn with this id
+delay/129/moved/17305659,moved,moved row: no spawn with this id
+delay/129/moved/17305661,moved,moved row: no spawn with this id
+delay/129/moved/17305662,moved,moved row: no spawn with this id
+delay/129/moved/17305666,moved,moved row: no spawn with this id
+delay/129/moved/17305742,moved,moved row: no spawn with this id
+delay/129/moved/17305744,moved,moved row: no spawn with this id
+delay/129/moved/17305748,moved,moved row: no spawn with this id
+delay/129/moved/17305750,moved,moved row: no spawn with this id
+delay/129/moved/17305752,moved,moved row: no spawn with this id
+delay/129/moved/17305756,moved,moved row: no spawn with this id
+delay/129/moved/17305758,moved,moved row: no spawn with this id
+delay/129/moved/17305760,moved,moved row: no spawn with this id
+delay/129/moved/17305777,moved,moved row: no spawn with this id
+delay/129/moved/17305778,moved,moved row: no spawn with this id
+delay/129/moved/17305779,moved,moved row: no spawn with this id
+delay/129/moved/17305780,moved,moved row: no spawn with this id
+delay/129/moved/17305781,moved,moved row: no spawn with this id
+delay/129/moved/17305782,moved,moved row: no spawn with this id
+delay/129/moved/17305783,moved,moved row: no spawn with this id
+delay/129/moved/17305784,moved,moved row: no spawn with this id
+delay/129/moved/17305785,moved,moved row: no spawn with this id
+delay/129/moved/17305786,moved,moved row: no spawn with this id
+delay/129/moved/17305787,moved,moved row: no spawn with this id
+delay/129/moved/17305790,moved,moved row: no spawn with this id
+delay/129/moved/17305791,moved,moved row: no spawn with this id
+delay/129/moved/17305792,moved,moved row: no spawn with this id
+delay/129/moved/17305793,moved,moved row: no spawn with this id
+delay/129/moved/17305794,moved,moved row: no spawn with this id
+delay/129/moved/17305795,moved,moved row: no spawn with this id
+delay/129/moved/17305796,moved,moved row: no spawn with this id
+delay/129/moved/17305797,moved,moved row: no spawn with this id
+delay/129/moved/17305800,moved,moved row: no spawn with this id
+delay/129/moved/17305806,moved,moved row: no spawn with this id
+delay/129/moved/17305807,moved,moved row: no spawn with this id
+delay/129/moved/17305808,moved,moved row: no spawn with this id
+delay/129/moved/17305809,moved,moved row: no spawn with this id
+delay/129/moved/17305810,moved,moved row: no spawn with this id
+delay/129/moved/17305811,moved,moved row: no spawn with this id
+delay/129/moved/17305812,moved,moved row: no spawn with this id
+delay/129/moved/17305813,moved,moved row: no spawn with this id
+delay/129/moved/17305814,moved,moved row: no spawn with this id
+delay/129/moved/17305815,moved,moved row: no spawn with this id
+delay/129/moved/17305816,moved,moved row: no spawn with this id
+delay/129/moved/17305817,moved,moved row: no spawn with this id
+delay/129/moved/17305818,moved,moved row: no spawn with this id
+delay/129/moved/17305819,moved,moved row: no spawn with this id
+delay/129/moved/17305820,moved,moved row: no spawn with this id
+delay/129/moved/17305821,moved,moved row: no spawn with this id
+delay/129/moved/17305822,moved,moved row: no spawn with this id
+delay/129/moved/17305823,moved,moved row: no spawn with this id
+delay/129/moved/17305824,moved,moved row: no spawn with this id
+delay/129/moved/17305825,moved,moved row: no spawn with this id
+delay/129/moved/17305826,moved,moved row: no spawn with this id
+delay/129/moved/17305827,moved,moved row: no spawn with this id
+delay/129/moved/17305828,moved,moved row: no spawn with this id
+delay/129/moved/17305829,moved,moved row: no spawn with this id
+delay/129/moved/17305830,moved,moved row: no spawn with this id
+delay/129/moved/17305831,moved,moved row: no spawn with this id
+delay/129/moved/17305833,moved,moved row: no spawn with this id
+delay/129/moved/17305834,moved,moved row: no spawn with this id
+delay/129/moved/17305835,moved,moved row: no spawn with this id
+delay/129/moved/17305836,moved,moved row: no spawn with this id
+delay/129/moved/17305837,moved,moved row: no spawn with this id
+delay/129/moved/17305838,moved,moved row: no spawn with this id
+delay/129/moved/17305839,moved,moved row: no spawn with this id
+delay/129/moved/20910082,moved,moved row: no spawn with this id
+delay/129/moved/20910087,moved,moved row: no spawn with this id
+delay/129/moved/20910090,moved,moved row: no spawn with this id
+delay/129/moved/20910091,moved,moved row: no spawn with this id
+delay/129/moved/20910093,moved,moved row: no spawn with this id
+delay/129/moved/20910094,moved,moved row: no spawn with this id
+delay/129/moved/20910095,moved,moved row: no spawn with this id
+delay/129/moved/20910096,moved,moved row: no spawn with this id
+delay/129/moved/20910098,moved,moved row: no spawn with this id
+delay/129/moved/20910099,moved,moved row: no spawn with this id
+delay/129/moved/20910100,moved,moved row: no spawn with this id
+delay/129/moved/20910101,moved,moved row: no spawn with this id
+delay/129/moved/20910102,moved,moved row: no spawn with this id
+delay/129/moved/20910103,moved,moved row: no spawn with this id
+delay/129/moved/20910132,moved,moved row: no spawn with this id
+delay/129/moved/20910133,moved,moved row: no spawn with this id
+delay/129/moved/20910134,moved,moved row: no spawn with this id
+delay/129/moved/20910156,moved,moved row: no spawn with this id
+delay/129/moved/20910157,moved,moved row: no spawn with this id
+delay/129/moved/20910158,moved,moved row: no spawn with this id
+delay/129/moved/20914177,moved,moved row: no spawn with this id
+delay/129/moved/20914180,moved,moved row: no spawn with this id
+delay/13/Swipostik,battlefield,battlefield zone: Lua sets the battles up
+delay/13/Trikotrak,battlefield,battlefield zone: Lua sets the battles up
+delay/130/Kirin_Strange_Happenings,weak,47 intervals in 2 fights from 2 captures
+delay/134/Goblin_Statue,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/134/Vanguard_Alchemist,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/134/Vanguard_Priest,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Adamantking_Effigy,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Avatar_Icon,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Kindred_Red_Mage_HI,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Claymores,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Daggers,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Horns,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Knuckles,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Kunai,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Scythes,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Shield,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Spears,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Staves,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Satellite_Tachi,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/135/Serjeant_Tombstone,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/136/Dryptotaur,weak,28 intervals in 3 fights from 2 captures
+delay/136/Icefang_Tiger,weak,27 intervals in 6 fights from 1 captures
+delay/136/Orcish_Bloodletter,weak,156 intervals in 4 fights from 4 captures
+delay/137/Gorgotaur,weak,32 intervals in 6 fights from 4 captures
+delay/138/Ancient_Quadav_past,weak,220 intervals in 4 fights from 2 captures
+delay/138/Orcish_Champion_CZBS,weak,38 intervals in 3 fights from 2 captures
+delay/138/Shadowclaw_Devastator,moved,no template Shadowclaw_Devastator in data/zones/castle_zvahl_baileys_s/mobs.yaml
+delay/138/Shadowhorn,battlefield,template type [event]: setup comes from Lua
+delay/138/Shadowhorn_Stormer,weak,47 intervals in 7 fights from 1 captures
+delay/138/Vajra_Quadav_CZBS,weak,82 intervals in 2 fights from 2 captures
+delay/139/Atori-Tutori_qm,battlefield,battlefield zone: Lua sets the battles up
+delay/139/Orcs_Wyvern_SW,battlefield,battlefield zone: Lua sets the battles up
+delay/143/BuGhi_Howlblade,weak,27 intervals in 1 fights from 1 captures
+delay/144/Atori-Tutori_qm,battlefield,battlefield zone: Lua sets the battles up
+delay/146/Bitoso,battlefield,battlefield zone: Lua sets the battles up
+delay/147/Elder_Quadav,weak,595 intervals in 4 fights from 3 captures
+delay/149/Orcish_Brawler,weak,45 intervals in 10 fights from 5 captures
+delay/151/Yagudo_Zealot,weak,28 intervals in 3 fights from 2 captures
+delay/153/Ancient_Goobbue,weak,147 intervals in 2 fights from 1 captures
+delay/153/Ayapec,weak,20 intervals in 1 fights from 1 captures
+delay/153/Ellyllon,weak,25 intervals in 1 fights from 1 captures
+delay/153/Fafnir_Strange_Happenings,weak,408 intervals in 3 fights from 2 captures
+delay/155/Chatoyant_Quadav_CZKS,weak,middle half 203 to 234 around median 227 is wider than 10%
+delay/155/Orcish_Cupholder_CZKS,weak,153 intervals in 4 fights from 2 captures
+delay/155/Orcish_Farkiller_CZKS,weak,154 intervals in 4 fights from 2 captures
+delay/155/Platinum_Quadav_CZKS,weak,middle half 189 to 220 around median 214 is wider than 10%
+delay/155/Varkolak,weak,173 intervals in 3 fights from 1 captures
+delay/155/Yagudo_Flagellant_past,weak,203 intervals in 2 fights from 2 captures
+delay/163/D_Shantotto,battlefield,battlefield zone: Lua sets the battles up
+delay/163/Shantotto,battlefield,battlefield zone: Lua sets the battles up
+delay/164/Elatha,weak,67 intervals in 1 fights from 1 captures
+delay/164/Yagudo_Missionary,weak,27 intervals in 5 fights from 3 captures
+delay/164/Yagudo_Zealot_past,weak,39 intervals in 4 fights from 2 captures
+delay/165/Henchman_Moogle,battlefield,battlefield zone: Lua sets the battles up
+delay/166/Bat_Eye,weak,29 intervals in 1 fights from 1 captures
+delay/168/Nanaa_Mihgo,battlefield,battlefield zone: Lua sets the battles up
+delay/169/Canal_Moocher,weak,171 intervals in 1 fights from 1 captures
+delay/170/Clone_of_Boulders,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Flames,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Glaciers,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Gusts,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Lights,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Shadows,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Sparks,battlefield,battlefield zone: Lua sets the battles up
+delay/170/Clone_of_Torrents,battlefield,battlefield zone: Lua sets the battles up
+delay/174/Machairodus,weak,22 intervals in 3 fights from 1 captures
+delay/175/Ethniu,weak,101 intervals in 3 fights from 2 captures
+delay/175/Western_Spriggan,weak,40 intervals in 7 fights from 2 captures
+delay/179/Curilla,battlefield,battlefield zone: Lua sets the battles up
+delay/179/Seed_Thrall,battlefield,battlefield zone: Lua sets the battles up
+delay/18/Apex_Livid_Rager,weak,47 intervals in 1 fights from 1 captures
+delay/180/Ark_Angels_Wyvern,battlefield,battlefield zone: Lua sets the battles up
+delay/181/Ealdnarche_2_4676,battlefield,battlefield zone: Lua sets the battles up
+delay/182/Larzos,era,era content: retail values come from era bonuses and level scaling
+delay/182/Portia,era,era content: retail values come from era bonuses and level scaling
+delay/183/moved/17526785,moved,moved row: no spawn with this id
+delay/183/moved/17526786,moved,moved row: no spawn with this id
+delay/183/moved/17526787,moved,moved row: no spawn with this id
+delay/183/moved/17526788,moved,moved row: no spawn with this id
+delay/183/moved/17526789,moved,moved row: no spawn with this id
+delay/183/moved/17526790,moved,moved row: no spawn with this id
+delay/183/moved/17526883,moved,moved row: no spawn with this id
+delay/183/moved/17526885,moved,moved row: no spawn with this id
+delay/183/moved/17526886,moved,moved row: no spawn with this id
+delay/183/moved/17526887,moved,moved row: no spawn with this id
+delay/183/moved/17526889,moved,moved row: no spawn with this id
+delay/183/moved/17526890,moved,moved row: no spawn with this id
+delay/183/moved/17526892,moved,moved row: no spawn with this id
+delay/183/moved/17526893,moved,moved row: no spawn with this id
+delay/183/moved/17526894,moved,moved row: no spawn with this id
+delay/183/moved/17526895,moved,moved row: no spawn with this id
+delay/183/moved/17526898,moved,moved row: no spawn with this id
+delay/184/Hippolytos,weak,85 intervals in 1 fights from 1 captures
+delay/185/Serjeant_Tombstone,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/185/Vanguard_Vexer,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/186/Adamantking_Image,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/187/Vanguard_Sentinel,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/188/Goblin_Replica,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/188/Goblin_Statue,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/188/Vanguard_Pitfighter_Large,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/19/Offspring,battlefield,battlefield zone: Lua sets the battles up
+delay/196/Juggler_Hecatomb,weak,57 intervals in 1 fights from 1 captures
+delay/2/Overgrown_Ivy,weak,middle half 99 to 112 around median 106 is wider than 10%
+delay/200/Demonic_Weapon,weak,24 intervals in 4 fights from 2 captures
+delay/200/Frogamander,weak,42 intervals in 2 fights from 2 captures
+delay/201/Garuda_Prime_ASA,battlefield,battlefield zone: Lua sets the battles up
+delay/201/Garuda_Prime_WTB,battlefield,battlefield zone: Lua sets the battles up
+delay/203/Shiva_Prime_ASA,battlefield,battlefield zone: Lua sets the battles up
+delay/203/Shiva_Prime_WTB,battlefield,battlefield zone: Lua sets the battles up
+delay/206/Archlich_Taberquoan,battlefield,battlefield zone: Lua sets the battles up
+delay/206/Seed_Quadav,battlefield,battlefield zone: Lua sets the battles up
+delay/206/Yukvok_of_Clan_Death,battlefield,battlefield zone: Lua sets the battles up
+delay/208/Antican_Signifer,weak,210 intervals in 4 fights from 4 captures
+delay/208/Diamond_Daig,weak,64 intervals in 1 fights from 1 captures
+delay/208/Oggbi_TVR,weak,37 intervals in 1 fights from 1 captures
+delay/208/Sabotender_Bailaor,weak,34 intervals in 5 fights from 2 captures
+delay/208/Spelunking_Sabotender,weak,39 intervals in 9 fights from 3 captures
+delay/209/Titan_Prime_ASA,battlefield,battlefield zone: Lua sets the battles up
+delay/212/Nanoplasm,weak,67 intervals in 8 fights from 1 captures
+delay/227/Blackbeard,weak,206 intervals in 3 fights from 3 captures
+delay/23/Agonizer,battlefield,battlefield zone: Lua sets the battles up
+delay/23/Cumulator,battlefield,battlefield zone: Lua sets the battles up
+delay/23/Procreator,battlefield,battlefield zone: Lua sets the battles up
+delay/25/Boggelmann,weak,30 intervals in 2 fights from 2 captures
+delay/25/Upyri,weak,428 intervals in 4 fights from 4 captures
+delay/25/Warder_Aglaia,battlefield,"template type [notorious, event]: setup comes from Lua"
+delay/25/Warder_Euphrosyne,battlefield,"template type [notorious, event]: setup comes from Lua"
+delay/25/Warder_Thalia,battlefield,"template type [notorious, event]: setup comes from Lua"
+delay/253/Awahondo,era,era content: retail values come from era bonuses and level scaling
+delay/253/Hoarmite,era,era content: retail values come from era bonuses and level scaling
+delay/258/Rustwater_Toad,weak,42 intervals in 6 fights from 2 captures
+delay/259/The_Keeper,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/259/moved/17838182,moved,moved row: no spawn with this id
+delay/259/moved/17838184,moved,moved row: no spawn with this id
+delay/259/moved/17838186,moved,moved row: no spawn with this id
+delay/259/moved/17838187,moved,moved row: no spawn with this id
+delay/259/moved/17838189,moved,moved row: no spawn with this id
+delay/259/moved/17838191,moved,moved row: no spawn with this id
+delay/259/moved/17838212,moved,moved row: no spawn with this id
+delay/259/moved/17838215,moved,moved row: no spawn with this id
+delay/259/moved/17838216,moved,moved row: no spawn with this id
+delay/259/moved/17838217,moved,moved row: no spawn with this id
+delay/259/moved/17838220,moved,moved row: no spawn with this id
+delay/259/moved/17838242,moved,moved row: no spawn with this id
+delay/259/moved/17838243,moved,moved row: no spawn with this id
+delay/259/moved/17838244,moved,moved row: no spawn with this id
+delay/259/moved/17838245,moved,moved row: no spawn with this id
+delay/259/moved/17838246,moved,moved row: no spawn with this id
+delay/259/moved/17838248,moved,moved row: no spawn with this id
+delay/259/moved/17838251,moved,moved row: no spawn with this id
+delay/259/moved/17838278,moved,moved row: no spawn with this id
+delay/259/moved/17838283,moved,moved row: no spawn with this id
+delay/259/moved/17838287,moved,moved row: no spawn with this id
+delay/259/moved/17838288,moved,moved row: no spawn with this id
+delay/259/moved/17838289,moved,moved row: no spawn with this id
+delay/260/Edacious_Orobon,weak,30 intervals in 3 fights from 1 captures
+delay/260/Monstrosiraptor,weak,23 intervals in 2 fights from 1 captures
+delay/260/moved/17842221,moved,moved row: this id is Burning_Mantis
+delay/260/moved/17842270,moved,moved row: this id is Umbril
+delay/260/moved/17842271,moved,moved row: this id is Ulbukan_Sheep
+delay/260/moved/17842323,moved,moved row: this id is Nettled_Wasp
+delay/260/moved/17842352,moved,moved row: this id is Edacious_Orobon
+delay/260/moved/17842362,moved,moved row: this id is Bight_Uragnite
+delay/260/moved/17842370,moved,moved row: this id is Numbing_Blossom
+delay/260/moved/17842374,moved,moved row: this id is Numbing_Blossom
+delay/260/moved/17842382,moved,moved row: this id is Hinterland_Peiste
+delay/260/moved/17842383,moved,moved row: this id is Jungle_Baelfyr
+delay/260/moved/17842386,moved,moved row: this id is Hinterland_Peiste
+delay/260/moved/17842407,moved,moved row: this id is Verdant_Treant
+delay/260/moved/17842411,moved,moved row: this id is Verdant_Treant
+delay/260/moved/17842425,moved,moved row: this id is Jungle_Baelfyr
+delay/260/moved/17842451,moved,moved row: this id is Fiery_Wasp
+delay/260/moved/17842468,moved,moved row: this id is Wooded_Ungeweder
+delay/260/moved/17842530,moved,moved row: this id is Shy_Heartwing
+delay/260/moved/17842531,moved,moved row: this id is Frondescent_Leafkin
+delay/260/moved/17842532,moved,moved row: this id is Velkk_Marauder
+delay/260/moved/17842536,moved,moved row: this id is Alluring_Orobon
+delay/260/moved/17842554,moved,moved row: this id is Quivering_Twitherym
+delay/261/moved/17846356,moved,moved row: this id is Careening_Twitherym
+delay/261/moved/17846359,moved,moved row: this id is Fernfelling_Chapuli
+delay/261/moved/17846360,moved,moved row: this id is Frenzied_Mantis
+delay/261/moved/17846363,moved,moved row: this id is Fernfelling_Chapuli
+delay/261/moved/17846364,moved,moved row: this id is Twigtrip_Lapinion
+delay/261/moved/17846439,moved,moved row: this id is Belaboring_Wasp
+delay/261/moved/17846442,moved,moved row: this id is Appetent_Umbril
+delay/261/moved/17846443,moved,moved row: this id is Fluffy_Sheep
+delay/261/moved/17846446,moved,moved row: this id is Belaboring_Wasp
+delay/261/moved/17846449,moved,moved row: this id is Unbridled_Ungeweder
+delay/261/moved/17846454,moved,moved row: this id is Fluffy_Sheep
+delay/261/moved/17846455,moved,moved row: this id is Undergrowth_Hornet
+delay/261/moved/17846456,moved,moved row: this id is Fluffy_Sheep
+delay/261/moved/17846458,moved,moved row: this id is Undergrowth_Hornet
+delay/261/moved/17846460,moved,moved row: this id is Fluffy_Sheep
+delay/261/moved/17846461,moved,moved row: this id is Undergrowth_Hornet
+delay/261/moved/17846462,moved,moved row: this id is Unbridled_Ungeweder
+delay/261/moved/17846465,moved,moved row: this id is Undergrowth_Hornet
+delay/261/moved/17846478,moved,moved row: this id is Fluffy_Sheep
+delay/261/moved/17846515,moved,moved row: this id is Appetent_Umbril
+delay/261/moved/17846563,moved,moved row: this id is Longclaw_Raptor
+delay/261/moved/17846576,moved,moved row: this id is Careening_Twitherym
+delay/261/moved/17846601,moved,moved row: this id is Longclaw_Raptor
+delay/261/moved/17846607,moved,moved row: this id is Lightfoot_Lapinion
+delay/261/moved/17846619,moved,moved row: this id is Floodplain_Spider
+delay/261/moved/17846620,moved,moved row: this id is Wasp_Nest
+delay/261/moved/17846623,moved,moved row: this id is Bounding_Chapuli
+delay/261/moved/17846624,moved,moved row: this id is Knotted_Root_YHG_CB
+delay/261/moved/17846640,moved,moved row: this id is Knotted_Root_YHG_CB
+delay/261/moved/17846649,moved,moved row: this id is Knotted_Root_YHG_CB
+delay/261/moved/17846658,moved,moved row: this id is Colkhab
+delay/262/moved/17850468,moved,moved row: this id is Hoary_Craklaw
+delay/262/moved/17850479,moved,moved row: this id is Hoary_Craklaw
+delay/262/moved/17850482,moved,moved row: this id is Scummy_Slug
+delay/262/moved/17850515,moved,moved row: this id is Treefrost_Gefyrst
+delay/262/moved/17850519,moved,moved row: this id is Treefrost_Gefyrst
+delay/262/moved/17850520,moved,moved row: this id is Careening_Twitherym
+delay/262/moved/17850573,moved,moved row: this id is Treefrost_Gefyrst
+delay/262/moved/17850593,moved,moved row: this id is Vorst_Gnat
+delay/262/moved/17850594,moved,moved row: this id is Vorst_Gnat
+delay/262/moved/17850595,moved,moved row: this id is Scummy_Slug
+delay/262/moved/17850596,moved,moved row: this id is Velkk_Destructeur
+delay/262/moved/17850599,moved,moved row: this id is Velkk_Destructeur
+delay/262/moved/17850600,moved,moved row: this id is Velkk_Sage
+delay/262/moved/17850601,moved,moved row: this id is Vampire_Leech
+delay/262/moved/17850652,moved,moved row: this id is Treefrost_Gefyrst
+delay/262/moved/17850653,moved,moved row: this id is Shrouded_Obdella
+delay/263/Swollen_Chigoe,weak,28 intervals in 5 fights from 2 captures
+delay/263/moved/17854633,moved,moved row: this id is Nascent_Sapling
+delay/263/moved/17854635,moved,moved row: this id is Shadowscourge_Umbril
+delay/263/moved/17854674,moved,moved row: this id is Luckybug
+delay/263/moved/17854687,moved,moved row: this id is Shade-speckled_Spider
+delay/263/moved/17854688,moved,moved row: this id is Shade-speckled_Spider
+delay/263/moved/17854716,moved,moved row: this id is Grove_Wasp
+delay/263/moved/17854717,moved,moved row: this id is Grove_Wasp
+delay/263/moved/17854795,moved,moved row: this id is Irksome_Leafkin
+delay/264/moved/17859046,moved,moved row: no spawn with this id
+delay/266/Velkk_Defiler_TVR,weak,35 intervals in 2 fights from 1 captures
+delay/266/Velkk_Inquisitor_TVR,weak,41 intervals in 2 fights from 1 captures
+delay/266/moved/17866796,moved,moved row: this id is Vinelash_Vulture
+delay/266/moved/17866799,moved,moved row: this id is Spinescent_Protuberance
+delay/266/moved/17866804,moved,moved row: this id is Velkk_Shadowmancer
+delay/266/moved/17866806,moved,moved row: this id is Velkk_Inquisitor
+delay/266/moved/17866836,moved,moved row: this id is Dirtcaked_Jagil
+delay/266/moved/17866838,moved,moved row: this id is Cliffclinger_Toad
+delay/266/moved/17866937,moved,moved row: this id is Velkk_Jaguar
+delay/267/moved/17870927,moved,moved row: this id is Shaggy_Ovim
+delay/267/moved/17870930,moved,moved row: this id is Cicatricose_Raaz
+delay/267/moved/17870943,moved,moved row: this id is Graupel_Formation
+delay/268/moved/17875136,moved,moved row: this id is Dullahan_generic
+delay/269/Apex_Raptor,weak,414 intervals in 6 fights from 1 captures
+delay/27/Fomor_Black_Mage,weak,60 intervals in 4 fights from 2 captures
+delay/27/Fomor_Summoner,weak,74 intervals in 2 fights from 2 captures
+delay/27/Foul_Meat,weak,46 intervals in 4 fights from 2 captures
+delay/27/Mahisha,weak,284 intervals in 3 fights from 1 captures
+delay/271/moved/17887233,moved,moved row: no spawn with this id
+delay/271/moved/17887234,moved,moved row: no spawn with this id
+delay/271/moved/17887235,moved,moved row: no spawn with this id
+delay/271/moved/17887236,moved,moved row: no spawn with this id
+delay/271/moved/17887237,moved,moved row: no spawn with this id
+delay/271/moved/17887238,moved,moved row: no spawn with this id
+delay/271/moved/17887239,moved,moved row: no spawn with this id
+delay/271/moved/17887240,moved,moved row: no spawn with this id
+delay/271/moved/17887241,moved,moved row: no spawn with this id
+delay/271/moved/17887242,moved,moved row: no spawn with this id
+delay/271/moved/17887245,moved,moved row: no spawn with this id
+delay/271/moved/17887246,moved,moved row: no spawn with this id
+delay/271/moved/17887247,moved,moved row: no spawn with this id
+delay/271/moved/17887248,moved,moved row: no spawn with this id
+delay/271/moved/17887249,moved,moved row: no spawn with this id
+delay/271/moved/17887250,moved,moved row: no spawn with this id
+delay/271/moved/17887251,moved,moved row: no spawn with this id
+delay/271/moved/17887252,moved,moved row: no spawn with this id
+delay/271/moved/17887253,moved,moved row: no spawn with this id
+delay/271/moved/17887254,moved,moved row: no spawn with this id
+delay/271/moved/17887255,moved,moved row: no spawn with this id
+delay/271/moved/17887256,moved,moved row: no spawn with this id
+delay/271/moved/17887257,moved,moved row: no spawn with this id
+delay/271/moved/17887258,moved,moved row: no spawn with this id
+delay/271/moved/17887259,moved,moved row: no spawn with this id
+delay/271/moved/17887260,moved,moved row: no spawn with this id
+delay/271/moved/17887261,moved,moved row: no spawn with this id
+delay/271/moved/17887262,moved,moved row: no spawn with this id
+delay/271/moved/17887268,moved,moved row: no spawn with this id
+delay/271/moved/17887271,moved,moved row: no spawn with this id
+delay/271/moved/17887272,moved,moved row: no spawn with this id
+delay/271/moved/17887277,moved,moved row: no spawn with this id
+delay/271/moved/17887278,moved,moved row: no spawn with this id
+delay/271/moved/17887282,moved,moved row: no spawn with this id
+delay/271/moved/17887288,moved,moved row: no spawn with this id
+delay/271/moved/17887289,moved,moved row: no spawn with this id
+delay/271/moved/17887290,moved,moved row: no spawn with this id
+delay/271/moved/17887292,moved,moved row: no spawn with this id
+delay/271/moved/17887293,moved,moved row: no spawn with this id
+delay/271/moved/17887294,moved,moved row: no spawn with this id
+delay/271/moved/17887295,moved,moved row: no spawn with this id
+delay/271/moved/17887296,moved,moved row: no spawn with this id
+delay/271/moved/17887304,moved,moved row: no spawn with this id
+delay/271/moved/17887305,moved,moved row: no spawn with this id
+delay/271/moved/17887306,moved,moved row: no spawn with this id
+delay/271/moved/17887307,moved,moved row: no spawn with this id
+delay/271/moved/17887308,moved,moved row: no spawn with this id
+delay/271/moved/17887309,moved,moved row: no spawn with this id
+delay/271/moved/17887310,moved,moved row: no spawn with this id
+delay/271/moved/17887311,moved,moved row: no spawn with this id
+delay/271/moved/17887312,moved,moved row: no spawn with this id
+delay/271/moved/17887313,moved,moved row: no spawn with this id
+delay/271/moved/17887314,moved,moved row: no spawn with this id
+delay/271/moved/17887467,moved,moved row: no spawn with this id
+delay/271/moved/17887471,moved,moved row: no spawn with this id
+delay/271/moved/17887472,moved,moved row: no spawn with this id
+delay/271/moved/17887473,moved,moved row: no spawn with this id
+delay/271/moved/17887474,moved,moved row: no spawn with this id
+delay/271/moved/17887475,moved,moved row: no spawn with this id
+delay/271/moved/17887476,moved,moved row: no spawn with this id
+delay/271/moved/17887477,moved,moved row: no spawn with this id
+delay/271/moved/17887478,moved,moved row: no spawn with this id
+delay/271/moved/17887493,moved,moved row: no spawn with this id
+delay/271/moved/17887494,moved,moved row: no spawn with this id
+delay/271/moved/17887495,moved,moved row: no spawn with this id
+delay/271/moved/17887496,moved,moved row: no spawn with this id
+delay/271/moved/17887497,moved,moved row: no spawn with this id
+delay/271/moved/17887498,moved,moved row: no spawn with this id
+delay/271/moved/17887499,moved,moved row: no spawn with this id
+delay/271/moved/17887500,moved,moved row: no spawn with this id
+delay/271/moved/17888098,moved,moved row: no spawn with this id
+delay/271/moved/17888099,moved,moved row: no spawn with this id
+delay/271/moved/17888100,moved,moved row: no spawn with this id
+delay/276/Deserter_Draugar_drg,weak,27 intervals in 5 fights from 2 captures
+delay/276/moved/17907925,moved,moved row: this id is Dullahan_generic
+delay/276/moved/17907928,moved,moved row: this id is Dullahan_generic
+delay/278/Gloom_Phantom_Gwora_Corridor,weak,32 intervals in 1 fights from 1 captures
+delay/28/Balor,weak,76 intervals in 2 fights from 2 captures
+delay/28/Fomor_Red_Mage,weak,middle half 191 to 212 around median 205 is wider than 10%
+delay/28/Fomor_Summoner,weak,110 intervals in 3 fights from 2 captures
+delay/287/moved/17952867,moved,moved row: no spawn with this id
+delay/287/moved/17952869,moved,moved row: no spawn with this id
+delay/287/moved/17952870,moved,moved row: no spawn with this id
+delay/287/moved/17952871,moved,moved row: no spawn with this id
+delay/287/moved/17952873,moved,moved row: no spawn with this id
+delay/287/moved/17952874,moved,moved row: no spawn with this id
+delay/287/moved/17952876,moved,moved row: no spawn with this id
+delay/287/moved/17952877,moved,moved row: no spawn with this id
+delay/287/moved/17952878,moved,moved row: no spawn with this id
+delay/287/moved/17952879,moved,moved row: no spawn with this id
+delay/287/moved/17952880,moved,moved row: no spawn with this id
+delay/287/moved/17952881,moved,moved row: no spawn with this id
+delay/287/moved/17952882,moved,moved row: no spawn with this id
+delay/287/moved/17952883,moved,moved row: no spawn with this id
+delay/288/Beist,battlefield,"template type [notorious, battlefield]: setup comes from Lua"
+delay/288/Eschan_Bugard,weak,31 intervals in 9 fights from 1 captures
+delay/289/Eschan_Ghrah,weak,43 intervals in 6 fights from 1 captures
+delay/289/Kouryu,weak,62 intervals in 4 fights from 1 captures
+delay/289/Seiryu_ER,weak,28 intervals in 3 fights from 1 captures
+delay/289/moved/17961002,moved,moved row: this id is Ilaern_blm
+delay/289/moved/17961003,moved,moved row: this id is Ilaern_blm
+delay/289/moved/17961228,moved,moved row: this id is Ilaern_thf
+delay/289/moved/17961229,moved,moved row: this id is Ilaern_thf
+delay/289/moved/17961230,moved,moved row: this id is Ilaern_sam
+delay/289/moved/17961231,moved,moved row: this id is Ilaern_sam
+delay/289/moved/17961232,moved,moved row: this id is Ilaern_smn
+delay/289/moved/17961248,moved,moved row: this id is Ilaern_thf
+delay/289/moved/17961249,moved,moved row: this id is Ilaern_thf
+delay/289/moved/17961250,moved,moved row: this id is Ilaern_thf
+delay/291/Albumen,weak,38 intervals in 2 fights from 2 captures
+delay/291/Devouring_Mosquito,weak,middle half 198 to 219 around median 202 is wider than 10%
+delay/291/Mauve-Wristed_Gomberry,weak,76 intervals in 4 fights from 1 captures
+delay/291/Quarrelsome_Hippogryph,weak,26 intervals in 2 fights from 1 captures
+delay/294/Corporal_Tombstone,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/298/moved/20951081,moved,moved row: no spawn with this id
+delay/298/moved/20951083,moved,moved row: no spawn with this id
+delay/298/moved/20951085,moved,moved row: no spawn with this id
+delay/298/moved/20951086,moved,moved row: no spawn with this id
+delay/298/moved/20951090,moved,moved row: no spawn with this id
+delay/298/moved/20951098,moved,moved row: no spawn with this id
+delay/298/moved/20951141,moved,moved row: no spawn with this id
+delay/298/moved/20951142,moved,moved row: no spawn with this id
+delay/298/moved/20951147,moved,moved row: no spawn with this id
+delay/298/moved/20951166,moved,moved row: no spawn with this id
+delay/298/moved/20951168,moved,moved row: no spawn with this id
+delay/298/moved/20951170,moved,moved row: no spawn with this id
+delay/298/moved/20951291,moved,moved row: no spawn with this id
+delay/298/moved/20951294,moved,moved row: no spawn with this id
+delay/298/moved/20951300,moved,moved row: no spawn with this id
+delay/298/moved/20951359,moved,moved row: no spawn with this id
+delay/298/moved/20951493,moved,moved row: no spawn with this id
+delay/298/moved/20967425,moved,moved row: no spawn with this id
+delay/298/moved/20967426,moved,moved row: no spawn with this id
+delay/298/moved/20967427,moved,moved row: no spawn with this id
+delay/298/moved/20967428,moved,moved row: no spawn with this id
+delay/298/moved/20967430,moved,moved row: no spawn with this id
+delay/298/moved/20967431,moved,moved row: no spawn with this id
+delay/298/moved/20967432,moved,moved row: no spawn with this id
+delay/298/moved/20967433,moved,moved row: no spawn with this id
+delay/298/moved/20967434,moved,moved row: no spawn with this id
+delay/298/moved/20967516,moved,moved row: no spawn with this id
+delay/298/moved/20967517,moved,moved row: no spawn with this id
+delay/298/moved/20967521,moved,moved row: no spawn with this id
+delay/298/moved/20967522,moved,moved row: no spawn with this id
+delay/298/moved/20967523,moved,moved row: no spawn with this id
+delay/298/moved/20967524,moved,moved row: no spawn with this id
+delay/298/moved/20967585,moved,moved row: no spawn with this id
+delay/298/moved/20967586,moved,moved row: no spawn with this id
+delay/298/moved/20967587,moved,moved row: no spawn with this id
+delay/298/moved/20967588,moved,moved row: no spawn with this id
+delay/298/moved/20967589,moved,moved row: no spawn with this id
+delay/298/moved/20967591,moved,moved row: no spawn with this id
+delay/298/moved/20967592,moved,moved row: no spawn with this id
+delay/298/moved/20967593,moved,moved row: no spawn with this id
+delay/298/moved/20967594,moved,moved row: no spawn with this id
+delay/298/moved/20967595,moved,moved row: no spawn with this id
+delay/298/moved/20967596,moved,moved row: no spawn with this id
+delay/298/moved/20967597,moved,moved row: no spawn with this id
+delay/298/moved/20967598,moved,moved row: no spawn with this id
+delay/298/moved/20967599,moved,moved row: no spawn with this id
+delay/298/moved/20967600,moved,moved row: no spawn with this id
+delay/298/moved/20967601,moved,moved row: no spawn with this id
+delay/298/moved/20967602,moved,moved row: no spawn with this id
+delay/298/moved/20967603,moved,moved row: no spawn with this id
+delay/298/moved/20967604,moved,moved row: no spawn with this id
+delay/298/moved/20967645,moved,moved row: no spawn with this id
+delay/298/moved/20967646,moved,moved row: no spawn with this id
+delay/298/moved/20967647,moved,moved row: no spawn with this id
+delay/298/moved/20967648,moved,moved row: no spawn with this id
+delay/298/moved/20967649,moved,moved row: no spawn with this id
+delay/298/moved/20967650,moved,moved row: no spawn with this id
+delay/298/moved/20967651,moved,moved row: no spawn with this id
+delay/298/moved/20967652,moved,moved row: no spawn with this id
+delay/298/moved/20967653,moved,moved row: no spawn with this id
+delay/298/moved/20967654,moved,moved row: no spawn with this id
+delay/298/moved/20967655,moved,moved row: no spawn with this id
+delay/298/moved/20967656,moved,moved row: no spawn with this id
+delay/298/moved/20967657,moved,moved row: no spawn with this id
+delay/298/moved/20967658,moved,moved row: no spawn with this id
+delay/298/moved/20967659,moved,moved row: no spawn with this id
+delay/298/moved/20967660,moved,moved row: no spawn with this id
+delay/298/moved/20967662,moved,moved row: no spawn with this id
+delay/298/moved/20967663,moved,moved row: no spawn with this id
+delay/298/moved/20967664,moved,moved row: no spawn with this id
+delay/298/moved/20967665,moved,moved row: no spawn with this id
+delay/298/moved/20967666,moved,moved row: no spawn with this id
+delay/298/moved/20967667,moved,moved row: no spawn with this id
+delay/298/moved/20967668,moved,moved row: no spawn with this id
+delay/298/moved/20967669,moved,moved row: no spawn with this id
+delay/298/moved/20967670,moved,moved row: no spawn with this id
+delay/298/moved/20967671,moved,moved row: no spawn with this id
+delay/298/moved/20967672,moved,moved row: no spawn with this id
+delay/298/moved/20967673,moved,moved row: no spawn with this id
+delay/298/moved/20967674,moved,moved row: no spawn with this id
+delay/298/moved/20967685,moved,moved row: no spawn with this id
+delay/298/moved/20967686,moved,moved row: no spawn with this id
+delay/298/moved/20967687,moved,moved row: no spawn with this id
+delay/298/moved/20967688,moved,moved row: no spawn with this id
+delay/298/moved/20967689,moved,moved row: no spawn with this id
+delay/298/moved/20967690,moved,moved row: no spawn with this id
+delay/298/moved/20967691,moved,moved row: no spawn with this id
+delay/298/moved/20967692,moved,moved row: no spawn with this id
+delay/298/moved/20967693,moved,moved row: no spawn with this id
+delay/298/moved/20967694,moved,moved row: no spawn with this id
+delay/298/moved/20967705,moved,moved row: no spawn with this id
+delay/298/moved/20967706,moved,moved row: no spawn with this id
+delay/298/moved/20967707,moved,moved row: no spawn with this id
+delay/298/moved/20967708,moved,moved row: no spawn with this id
+delay/298/moved/20967709,moved,moved row: no spawn with this id
+delay/298/moved/20967710,moved,moved row: no spawn with this id
+delay/298/moved/20967711,moved,moved row: no spawn with this id
+delay/298/moved/20967712,moved,moved row: no spawn with this id
+delay/298/moved/20967713,moved,moved row: no spawn with this id
+delay/298/moved/20967714,moved,moved row: no spawn with this id
+delay/298/moved/20967715,moved,moved row: no spawn with this id
+delay/298/moved/20967716,moved,moved row: no spawn with this id
+delay/298/moved/20967717,moved,moved row: no spawn with this id
+delay/298/moved/20967718,moved,moved row: no spawn with this id
+delay/298/moved/20967719,moved,moved row: no spawn with this id
+delay/298/moved/20967720,moved,moved row: no spawn with this id
+delay/298/moved/20967721,moved,moved row: no spawn with this id
+delay/298/moved/20967722,moved,moved row: no spawn with this id
+delay/298/moved/20967723,moved,moved row: no spawn with this id
+delay/298/moved/20967724,moved,moved row: no spawn with this id
+delay/298/moved/20967745,moved,moved row: no spawn with this id
+delay/298/moved/20967746,moved,moved row: no spawn with this id
+delay/298/moved/20967747,moved,moved row: no spawn with this id
+delay/298/moved/20967748,moved,moved row: no spawn with this id
+delay/298/moved/20967750,moved,moved row: no spawn with this id
+delay/298/moved/20967775,moved,moved row: no spawn with this id
+delay/298/moved/20967776,moved,moved row: no spawn with this id
+delay/298/moved/20967777,moved,moved row: no spawn with this id
+delay/298/moved/20967778,moved,moved row: no spawn with this id
+delay/298/moved/20967779,moved,moved row: no spawn with this id
+delay/298/moved/20967780,moved,moved row: no spawn with this id
+delay/298/moved/20967781,moved,moved row: no spawn with this id
+delay/298/moved/20967782,moved,moved row: no spawn with this id
+delay/298/moved/20967783,moved,moved row: no spawn with this id
+delay/298/moved/20967784,moved,moved row: no spawn with this id
+delay/298/moved/20967805,moved,moved row: no spawn with this id
+delay/298/moved/20967807,moved,moved row: no spawn with this id
+delay/298/moved/20967808,moved,moved row: no spawn with this id
+delay/298/moved/20967809,moved,moved row: no spawn with this id
+delay/298/moved/20967810,moved,moved row: no spawn with this id
+delay/298/moved/20967811,moved,moved row: no spawn with this id
+delay/298/moved/20967812,moved,moved row: no spawn with this id
+delay/298/moved/20967813,moved,moved row: no spawn with this id
+delay/298/moved/20967814,moved,moved row: no spawn with this id
+delay/298/moved/20967815,moved,moved row: no spawn with this id
+delay/298/moved/20967817,moved,moved row: no spawn with this id
+delay/298/moved/20967818,moved,moved row: no spawn with this id
+delay/298/moved/20967819,moved,moved row: no spawn with this id
+delay/298/moved/20967820,moved,moved row: no spawn with this id
+delay/298/moved/20967821,moved,moved row: no spawn with this id
+delay/298/moved/20967822,moved,moved row: no spawn with this id
+delay/298/moved/20967823,moved,moved row: no spawn with this id
+delay/298/moved/20967824,moved,moved row: no spawn with this id
+delay/298/moved/20967845,moved,moved row: no spawn with this id
+delay/298/moved/20967846,moved,moved row: no spawn with this id
+delay/298/moved/20967847,moved,moved row: no spawn with this id
+delay/298/moved/20967848,moved,moved row: no spawn with this id
+delay/298/moved/20967850,moved,moved row: no spawn with this id
+delay/298/moved/20967851,moved,moved row: no spawn with this id
+delay/298/moved/20967852,moved,moved row: no spawn with this id
+delay/298/moved/20967853,moved,moved row: no spawn with this id
+delay/298/moved/20967854,moved,moved row: no spawn with this id
+delay/298/moved/20967865,moved,moved row: no spawn with this id
+delay/298/moved/20967868,moved,moved row: no spawn with this id
+delay/298/moved/20967869,moved,moved row: no spawn with this id
+delay/298/moved/20967870,moved,moved row: no spawn with this id
+delay/298/moved/20967871,moved,moved row: no spawn with this id
+delay/298/moved/20967872,moved,moved row: no spawn with this id
+delay/298/moved/20967874,moved,moved row: no spawn with this id
+delay/298/moved/20967875,moved,moved row: no spawn with this id
+delay/298/moved/20967876,moved,moved row: no spawn with this id
+delay/298/moved/20967877,moved,moved row: no spawn with this id
+delay/298/moved/20967878,moved,moved row: no spawn with this id
+delay/298/moved/20967879,moved,moved row: no spawn with this id
+delay/298/moved/20967880,moved,moved row: no spawn with this id
+delay/298/moved/20967881,moved,moved row: no spawn with this id
+delay/298/moved/20967882,moved,moved row: no spawn with this id
+delay/298/moved/20967883,moved,moved row: no spawn with this id
+delay/298/moved/20967884,moved,moved row: no spawn with this id
+delay/298/moved/20967886,moved,moved row: no spawn with this id
+delay/298/moved/20967887,moved,moved row: no spawn with this id
+delay/298/moved/20967888,moved,moved row: no spawn with this id
+delay/298/moved/20967889,moved,moved row: no spawn with this id
+delay/298/moved/20967890,moved,moved row: no spawn with this id
+delay/298/moved/20967891,moved,moved row: no spawn with this id
+delay/298/moved/20967892,moved,moved row: no spawn with this id
+delay/298/moved/20967893,moved,moved row: no spawn with this id
+delay/298/moved/20967894,moved,moved row: no spawn with this id
+delay/298/moved/20967916,moved,moved row: no spawn with this id
+delay/298/moved/20967917,moved,moved row: no spawn with this id
+delay/298/moved/20967918,moved,moved row: no spawn with this id
+delay/298/moved/20967919,moved,moved row: no spawn with this id
+delay/298/moved/20967920,moved,moved row: no spawn with this id
+delay/298/moved/20967921,moved,moved row: no spawn with this id
+delay/298/moved/20967923,moved,moved row: no spawn with this id
+delay/298/moved/20967924,moved,moved row: no spawn with this id
+delay/298/moved/20967925,moved,moved row: no spawn with this id
+delay/298/moved/20967926,moved,moved row: no spawn with this id
+delay/298/moved/20967928,moved,moved row: no spawn with this id
+delay/298/moved/20967930,moved,moved row: no spawn with this id
+delay/298/moved/20967932,moved,moved row: no spawn with this id
+delay/298/moved/20967933,moved,moved row: no spawn with this id
+delay/298/moved/20967934,moved,moved row: no spawn with this id
+delay/298/moved/20967935,moved,moved row: no spawn with this id
+delay/298/moved/20967945,moved,moved row: no spawn with this id
+delay/298/moved/20967948,moved,moved row: no spawn with this id
+delay/3/Clot,weak,24 intervals in 2 fights from 2 captures
+delay/30/Arcane_Phantasm,weak,130 intervals in 1 fights from 1 captures
+delay/30/Cloud_Hippogryph,weak,94 intervals in 1 fights from 1 captures
+delay/30/Hippogryph,weak,180 intervals in 2 fights from 2 captures
+delay/32/Tenzen,unknown,unknown row: unknown: setDelay
+delay/33/Ruaern_drk,unknown,unknown row: unknown: xi.mod.DELAYP
+delay/33/Ruaern_mnk,unknown,unknown row: unknown: xi.mod.DELAYP
+delay/33/Ruaern_pld,unknown,unknown row: unknown: xi.mod.DELAYP
+delay/33/Ruaern_rdm,unknown,unknown row: unknown: xi.mod.DELAYP
+delay/33/Ruaern_sam,unknown,unknown row: unknown: xi.mod.DELAYP
+delay/33/Ruaern_whm,unknown,unknown row: unknown: xi.mod.DELAYP
+delay/34/Ixghrah,unknown,unknown row: unknown: setDelay
+delay/34/moved/16916566,moved,moved row: this id is Indoor_aern_blm
+delay/34/moved/16916598,moved,moved row: this id is Indoor_aern_drg
+delay/35/moved/16920589,moved,moved row: this id is Indoor_aern_blm
+delay/37/Temenos_Meeble,battlefield,battlefield zone: Lua sets the battles up
+delay/37/Yagudos_Elemental,battlefield,battlefield zone: Lua sets the battles up
+delay/37/moved/16929224,moved,moved row: this id is Piety
+delay/37/moved/16929380,moved,moved row: no spawn with this id
+delay/37/moved/16929552,moved,moved row: no spawn with this id
+delay/38/Apollyon_Hecteyes,battlefield,battlefield zone: Lua sets the battles up
+delay/38/Apollyon_Taurus,battlefield,battlefield zone: Lua sets the battles up
+delay/4/Shankha,weak,82 intervals in 1 fights from 1 captures
+delay/40/Alklha,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/40/Nightmare_Scorpion,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Hydra_Monk,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Hydra_White_Mage,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Icon_Prototype,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Manifest_Icon,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Nightmare_Taurus,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Nightmare_Worm,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Serjeant_Tombstone,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/42/Tombstone_Prototype,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+delay/46/Gugru_Orobon,weak,31 intervals in 1 fights from 1 captures
+delay/47/Southern_Piranu,weak,122 intervals in 2 fights from 2 captures
+delay/48/Bull_Bugard,weak,23 intervals in 3 fights from 1 captures
+delay/48/Mamool_Ja_Handler,weak,27 intervals in 4 fights from 2 captures
+delay/48/Raid_Raptor,weak,23 intervals in 2 fights from 2 captures
+delay/48/moved/16974035,moved,moved row: this id is Troll_Destroyer_Small
+delay/48/moved/16974036,moved,moved row: this id is Troll_Destroyer
+delay/48/moved/16974041,moved,moved row: this id is Lamia_Immolator
+delay/48/moved/16974044,moved,moved row: this id is Lamias_Elemental
+delay/48/moved/16974045,moved,moved row: this id is Lamias_Avatar
+delay/48/moved/16974047,moved,moved row: this id is Merrow_Seafarer
+delay/48/moved/16974048,moved,moved row: this id is Merrow_Cantatrice
+delay/48/moved/16974049,moved,moved row: this id is Merrow_Shiranuhi
+delay/48/moved/16974050,moved,moved row: this id is Lamia_Immolator
+delay/48/moved/16974051,moved,moved row: this id is Lamia_Jaeger
+delay/48/moved/16974052,moved,moved row: this id is Lamia_Commandress_Small
+delay/48/moved/16974053,moved,moved row: this id is Lamias_Elemental
+delay/48/moved/16974056,moved,moved row: this id is Merrow_Seafarer_Small
+delay/48/moved/16974058,moved,moved row: this id is Merrow_Shiranuhi_Small
+delay/48/moved/16974059,moved,moved row: this id is Lamia_Immolator
+delay/48/moved/16974060,moved,moved row: this id is Lamia_Jaeger
+delay/48/moved/16974061,moved,moved row: this id is Lamia_Commandress_Small
+delay/48/moved/16974062,moved,moved row: this id is Lamias_Elemental
+delay/48/moved/16974063,moved,moved row: this id is Lamias_Avatar
+delay/48/moved/16974065,moved,moved row: this id is Merrow_Seafarer_Small
+delay/48/moved/16974067,moved,moved row: this id is Merrow_Shiranuhi_Small
+delay/48/moved/16974069,moved,moved row: this id is Gespenst
+delay/48/moved/16974070,moved,moved row: this id is Gespenst_Small
+delay/48/moved/16974071,moved,moved row: this id is Gespenst_Small
+delay/48/moved/16974073,moved,moved row: this id is Assault_Draugar_drg
+delay/48/moved/16974074,moved,moved row: this id is Assault_Draugar_drg
+delay/48/moved/16974076,moved,moved row: this id is Assault_Draugar_thf
+delay/48/moved/16974077,moved,moved row: this id is Assault_Draugar_drk
+delay/48/moved/16974078,moved,moved row: this id is Assault_Draugar_drk
+delay/48/moved/16974080,moved,moved row: this id is Assault_Draugar_drg
+delay/48/moved/16974081,moved,moved row: this id is Draugars_Wyvern
+delay/48/moved/16974082,moved,moved row: this id is Assault_Bhoot
+delay/48/moved/16974083,moved,moved row: this id is Assault_Bhoot_Small
+delay/48/moved/16974084,moved,moved row: this id is Assault_Bhoot_Small
+delay/48/moved/16974087,moved,moved row: this id is Qutrub_Extortionist
+delay/48/moved/16974090,moved,moved row: this id is Qutrub_Extortionist_Small
+delay/48/moved/16974091,moved,moved row: this id is Qutrub_Wastrel
+delay/48/moved/16974093,moved,moved row: this id is Qutrub_Wastrel
+delay/48/moved/16974095,moved,moved row: this id is Expunger
+delay/48/moved/16974096,moved,moved row: this id is Expunger
+delay/48/moved/16974103,moved,moved row: this id is Bhoot_Intruder
+delay/48/moved/16974106,moved,moved row: this id is Bhoot_Intruder
+delay/48/moved/16974108,moved,moved row: this id is Bhoot_Intruder
+delay/48/moved/16974110,moved,moved row: this id is Lamia_No4
+delay/48/moved/16974113,moved,moved row: this id is Lamia_Freebooter
+delay/48/moved/16974116,moved,moved row: this id is Qutrub_Forayer
+delay/48/moved/16974117,moved,moved row: this id is Qutrub_Forayer
+delay/48/moved/16974118,moved,moved row: this id is Medusa_Besieged
+delay/48/moved/16974119,moved,moved row: this id is Nemean_Lion
+delay/48/moved/16974123,moved,moved row: this id is Merrow_No11
+delay/48/moved/16974124,moved,moved row: this id is Lamia_No9
+delay/48/moved/16974126,moved,moved row: this id is Lamias_Elemental
+delay/48/moved/16974127,moved,moved row: this id is Lamias_Elemental
+delay/48/moved/16974128,moved,moved row: this id is Lamias_Avatar
+delay/48/moved/16974129,moved,moved row: this id is Lamias_Avatar
+delay/48/moved/16974131,moved,moved row: this id is Merrow_No12
+delay/48/moved/16974133,moved,moved row: this id is Lamia_No2
+delay/48/moved/16974134,moved,moved row: this id is Akhty
+delay/48/moved/16974135,moved,moved row: this id is Restless_Apkallu
+delay/48/moved/16974136,moved,moved row: this id is Restless_Apkallu
+delay/48/moved/16974137,moved,moved row: this id is Restless_Apkallu
+delay/48/moved/16974138,moved,moved row: this id is Ikatere
+delay/48/moved/16974157,moved,moved row: this id is City_Gate
+delay/5/Buffalo,weak,middle half 230 to 317 around median 238 is wider than 10%
+delay/5/Giant_Buffalo,weak,184 intervals in 5 fights from 1 captures
+delay/5/Glacier_Eater,weak,35 intervals in 1 fights from 1 captures
+delay/5/Kindred_Summoner_UR,weak,42 intervals in 5 fights from 2 captures
+delay/5/Nival_Raptor,weak,91 intervals in 5 fights from 1 captures
+delay/51/Berried_Chigoe,weak,188 intervals in 1 fights from 1 captures
+delay/51/Chelicerata,weak,66 intervals in 3 fights from 3 captures
+delay/51/Chigoes_Nit,weak,494 intervals in 19 fights from 1 captures
+delay/51/Mamool_Ja_Zenist,weak,53 intervals in 3 fights from 2 captures
+delay/52/Plague_Chigoe,weak,328 intervals in 4 fights from 3 captures
+delay/52/Trolls_Automaton,unknown,unknown row: unknown: setDelay
+delay/54/Draugar_Servant_drg,weak,28 intervals in 1 fights from 1 captures
+delay/54/Draugars_Wyvern,weak,125 intervals in 5 fights from 1 captures
+delay/54/Ephramadian_Shade_rdm,weak,middle half 205 to 244 around median 237 is wider than 10%
+delay/54/Jnun_AR,weak,25 intervals in 3 fights from 1 captures
+delay/54/Lamia_Idolater_blm,weak,87 intervals in 4 fights from 2 captures
+delay/54/Merrow_Bladedancer,weak,140 intervals in 3 fights from 1 captures
+delay/54/Merrow_Shadowdancer,weak,45 intervals in 6 fights from 2 captures
+delay/54/Merrow_Wavedancer,weak,30 intervals in 5 fights from 1 captures
+delay/54/Reserve_Draugar_AR_drg,weak,55 intervals in 2 fights from 1 captures
+delay/54/Reserve_Draugar_AR_drk,weak,160 intervals in 7 fights from 1 captures
+delay/56/Debaucher,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/56/K23H1-LAMIA,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/56/Periqia_Pugil,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/57/Gessho,battlefield,battlefield zone: Lua sets the battles up
+delay/57/Gessho_2,battlefield,battlefield zone: Lua sets the battles up
+delay/58/Orobon_fished,weak,28 intervals in 1 fights from 1 captures
+delay/59/Almighty_Apkallu,weak,33 intervals in 2 fights from 2 captures
+delay/6/Snoll_Tzar,battlefield,battlefield zone: Lua sets the battles up
+delay/60/Ashu_Talif_Crew_mnk,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/60/Ashu_Talif_Crew_rdm,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/60/Ashu_Talif_Crew_rng,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/61/Hilltroll_Dark_Knight,weak,45 intervals in 14 fights from 4 captures
+delay/61/Troll_Speculator_MtZhayolm,weak,21 intervals in 1 fights from 1 captures
+delay/61/Trolls_Automaton,unknown,unknown row: unknown: setDelay
+delay/62/Antares_H,weak,44 intervals in 7 fights from 2 captures
+delay/62/Trolls_Automaton,unknown,unknown row: unknown: setDelay
+delay/64/Khimaira_13,battlefield,battlefield zone: Lua sets the battles up
+delay/65/Hunting_Raptor,weak,24 intervals in 6 fights from 2 captures
+delay/65/Mamool_Ja_Bounder,weak,21 intervals in 5 fights from 3 captures
+delay/65/Mamool_Ja_Lurker_Mamook,weak,67 intervals in 3 fights from 2 captures
+delay/65/Mamool_Jas_Wyvern,weak,34 intervals in 6 fights from 2 captures
+delay/65/Mikilulu,weak,830 intervals in 3 fights from 1 captures
+delay/65/Mikiluru,weak,376 intervals in 3 fights from 1 captures
+delay/65/Mikirulu,weak,356 intervals in 3 fights from 1 captures
+delay/65/Mikiruru,weak,280 intervals in 3 fights from 1 captures
+delay/65/Nikilulu,weak,385 intervals in 3 fights from 1 captures
+delay/65/Poroggo,weak,43 intervals in 6 fights from 3 captures
+delay/65/Poroggo_Casanova,weak,207 intervals in 3 fights from 1 captures
+delay/65/Yalungur,weak,20 intervals in 1 fights from 1 captures
+delay/67/Lancelord_Gaheel_Ja,battlefield,battlefield zone: Lua sets the battles up
+delay/67/Shadowhand_Kajeel_Ja,battlefield,battlefield zone: Lua sets the battles up
+delay/72/Cheese_Hoarder_Gigiroon,weak,45 intervals in 1 fights from 1 captures
+delay/72/Cookieduster_Lipiroon,weak,127 intervals in 1 fights from 1 captures
+delay/72/moved/17072277,moved,moved row: this id is Alexander_Strange_Happenings
+delay/73/Archaic_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Battleclad_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Draco_Lizard,unknown,unknown row: unknown: setDelay
+delay/73/Mamool_Ja_Savant,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Mamool_Ja_Sophist,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Mamool_Ja_Spearman,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Mamool_Ja_Strapper,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Mamool_Ja_Zenist,unknown,unknown row: unknown: setDelay
+delay/73/Mamool_Jas_Lizard,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Mamool_Jas_Wyvern,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/73/Poroggo_Gent,unknown,unknown row: unknown: setDelay
+delay/73/Poroggo_Madame,unknown,unknown row: unknown: setDelay
+delay/73/Puk_WW,unknown,unknown row: unknown: setDelay
+delay/73/Wyvern,unknown,unknown row: unknown: setDelay
+delay/73/Ziz,unknown,unknown row: unknown: setDelay
+delay/74/Archaic_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Armored_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Lamia_Dancer,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Lamia_Dartist,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Lamia_Fatedealer,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Merrow_Chantress,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Merrow_Icedancer,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Merrow_Kabukidancer,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Merrow_Shadowdancer,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Reserve_Draugar_AR_drg,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Reserve_Draugar_AR_drk,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/74/Sabotender_Maestro,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Archaic_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Bifrons,unknown,unknown row: unknown: setDelay
+delay/75/Carmine_Eruca,unknown,unknown row: unknown: setDelay
+delay/75/Empathic_Flan,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Long-Bowed_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Sulfur_Scorpion,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Troll_Ironworker,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Troll_Lapidarist,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/75/Wamouracampa,unknown,unknown row: unknown: setDelay
+delay/76/Archaic_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Ashu_Talif_Crew_cor,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Ashu_Talif_Crew_mnk,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Ashu_Talif_Crew_rdm,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Citadel_Chelonian,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Deadpan_Devilet,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Deinonychus,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Dekka,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Don_Poroggo,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Gakke,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Hammerblow_Majanun,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/76/Long-Armed_Chariot,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/77/Cactuar_Cantautor,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/77/Eriri_Samariri,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/77/Gargantua,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/77/Peallaidh_NI,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/77/Raubahn,instance,instanced zone: sql/mob_pools.sql and instance Lua set the mobs up
+delay/77/moved/17093138,moved,moved row: no spawn with this id
+delay/77/moved/17093139,moved,moved row: no spawn with this id
+delay/77/moved/17093140,moved,moved row: no spawn with this id
+delay/77/moved/17093141,moved,moved row: no spawn with this id
+delay/79/Khimaira,weak,455 intervals in 2 fights from 2 captures
+delay/79/Lamia_Chaukidar,weak,36 intervals in 1 fights from 1 captures
+delay/79/Lamia_Deathdancer,weak,196 intervals in 3 fights from 3 captures
+delay/79/Lamia_Fatedealer,weak,28 intervals in 3 fights from 3 captures
+delay/79/Moshdahn,weak,middle half 125 to 172 around median 165 is wider than 10%
+delay/8/Cadaver_Warrior,battlefield,battlefield zone: Lua sets the battles up
+delay/8/Cadaver_Witch,battlefield,battlefield zone: Lua sets the battles up
+delay/8/Shikaree_Zs_Wyvern,battlefield,battlefield zone: Lua sets the battles up
+delay/81/Alpha_Gnole_Anders,weak,35 intervals in 1 fights from 1 captures
+delay/81/Anderss_Guard,weak,46 intervals in 13 fights from 1 captures
+delay/81/Conqueror_Bakgodek,weak,623 intervals in 3 fights from 3 captures
+delay/81/Deathlord_Rojgnoj,weak,24 intervals in 2 fights from 2 captures
+delay/81/Jagidbod_of_Clan_Reaper,battlefield,"template type [notorious, battlefield]: setup comes from Lua"
+delay/81/Jagidbods_Warmachine,weak,37 intervals in 2 fights from 2 captures
+delay/81/One-eyed_Gwajboj_S,weak,232 intervals in 2 fights from 2 captures
+delay/81/Poisonhand_Gnadgad_S,weak,middle half 70 to 146 around median 78 is wider than 10%
+delay/83/Warabouc,weak,90 intervals in 1 fights from 1 captures
+delay/84/Gnole,weak,37 intervals in 5 fights from 2 captures
+delay/84/Menechme,weak,36 intervals in 3 fights from 3 captures
+delay/84/Orcish_Brawler_past,weak,31 intervals in 8 fights from 2 captures
+delay/85/Lobison,weak,26 intervals in 4 fights from 1 captures
+delay/86/moved/17129494,moved,moved row: no spawn with this id
+delay/86/moved/17129497,moved,moved row: no spawn with this id
+delay/86/moved/17129519,moved,moved row: no spawn with this id
+delay/86/moved/17129520,moved,moved row: no spawn with this id
+delay/86/moved/17129521,moved,moved row: no spawn with this id
+delay/86/moved/17129522,moved,moved row: no spawn with this id
+delay/86/moved/17129523,moved,moved row: no spawn with this id
+delay/86/moved/17129524,moved,moved row: no spawn with this id
+delay/86/moved/17129525,moved,moved row: no spawn with this id
+delay/86/moved/17129526,moved,moved row: no spawn with this id
+delay/86/moved/17129527,moved,moved row: no spawn with this id
+delay/86/moved/17129528,moved,moved row: no spawn with this id
+delay/86/moved/17129529,moved,moved row: no spawn with this id
+delay/86/moved/17129530,moved,moved row: no spawn with this id
+delay/86/moved/17129531,moved,moved row: no spawn with this id
+delay/86/moved/17129570,moved,moved row: no spawn with this id
+delay/86/moved/17129572,moved,moved row: no spawn with this id
+delay/86/moved/17129574,moved,moved row: no spawn with this id
+delay/86/moved/17129576,moved,moved row: no spawn with this id
+delay/86/moved/17129577,moved,moved row: no spawn with this id
+delay/86/moved/17129578,moved,moved row: no spawn with this id
+delay/86/moved/17129579,moved,moved row: no spawn with this id
+delay/86/moved/17129580,moved,moved row: no spawn with this id
+delay/86/moved/17129581,moved,moved row: no spawn with this id
+delay/86/moved/17129582,moved,moved row: no spawn with this id
+delay/86/moved/17129583,moved,moved row: no spawn with this id
+delay/86/moved/17129584,moved,moved row: no spawn with this id
+delay/86/moved/17129585,moved,moved row: no spawn with this id
+delay/86/moved/17129586,moved,moved row: no spawn with this id
+delay/86/moved/17129587,moved,moved row: no spawn with this id
+delay/86/moved/17129588,moved,moved row: no spawn with this id
+delay/86/moved/17129589,moved,moved row: no spawn with this id
+delay/86/moved/17129590,moved,moved row: no spawn with this id
+delay/86/moved/17129591,moved,moved row: no spawn with this id
+delay/86/moved/17129592,moved,moved row: no spawn with this id
+delay/86/moved/17129593,moved,moved row: no spawn with this id
+delay/86/moved/17129594,moved,moved row: no spawn with this id
+delay/86/moved/17129595,moved,moved row: no spawn with this id
+delay/86/moved/17129596,moved,moved row: no spawn with this id
+delay/86/moved/17129597,moved,moved row: no spawn with this id
+delay/86/moved/17129598,moved,moved row: no spawn with this id
+delay/86/moved/17129599,moved,moved row: no spawn with this id
+delay/86/moved/17129600,moved,moved row: no spawn with this id
+delay/86/moved/17129601,moved,moved row: no spawn with this id
+delay/86/moved/17129611,moved,moved row: no spawn with this id
+delay/86/moved/17129613,moved,moved row: no spawn with this id
+delay/86/moved/17129614,moved,moved row: no spawn with this id
+delay/86/moved/17129615,moved,moved row: no spawn with this id
+delay/86/moved/17129616,moved,moved row: no spawn with this id
+delay/86/moved/17129617,moved,moved row: no spawn with this id
+delay/86/moved/17129618,moved,moved row: no spawn with this id
+delay/86/moved/17129621,moved,moved row: no spawn with this id
+delay/86/moved/17129623,moved,moved row: no spawn with this id
+delay/86/moved/17129624,moved,moved row: no spawn with this id
+delay/86/moved/17129625,moved,moved row: no spawn with this id
+delay/86/moved/17129626,moved,moved row: no spawn with this id
+delay/86/moved/20926471,moved,moved row: no spawn with this id
+delay/86/moved/20926473,moved,moved row: no spawn with this id
+delay/86/moved/20926474,moved,moved row: no spawn with this id
+delay/86/moved/20926476,moved,moved row: no spawn with this id
+delay/86/moved/20926492,moved,moved row: no spawn with this id
+delay/86/moved/20926502,moved,moved row: no spawn with this id
+delay/86/moved/20926520,moved,moved row: no spawn with this id
+delay/86/moved/20926521,moved,moved row: no spawn with this id
+delay/86/moved/20926522,moved,moved row: no spawn with this id
+delay/86/moved/20926523,moved,moved row: no spawn with this id
+delay/86/moved/20926524,moved,moved row: no spawn with this id
+delay/86/moved/20926525,moved,moved row: no spawn with this id
+delay/86/moved/20926526,moved,moved row: no spawn with this id
+delay/86/moved/20926527,moved,moved row: no spawn with this id
+delay/86/moved/20926528,moved,moved row: no spawn with this id
+delay/86/moved/20926529,moved,moved row: no spawn with this id
+delay/86/moved/20926530,moved,moved row: no spawn with this id
+delay/86/moved/20926531,moved,moved row: no spawn with this id
+delay/86/moved/20926532,moved,moved row: no spawn with this id
+delay/86/moved/20926533,moved,moved row: no spawn with this id
+delay/86/moved/20926534,moved,moved row: no spawn with this id
+delay/86/moved/20930561,moved,moved row: no spawn with this id
+delay/86/moved/20930562,moved,moved row: no spawn with this id
+delay/86/moved/20930564,moved,moved row: no spawn with this id
+delay/86/moved/20930573,moved,moved row: no spawn with this id
+delay/88/Amber_Quadav,weak,middle half 145 to 251 around median 238 is wider than 10%
+delay/88/Amethyst_Quadav,weak,48 intervals in 5 fights from 2 captures
+delay/88/Copper_Quadav_past,weak,middle half 207 to 233 around median 218 is wider than 10%
+delay/89/Bronze_Quadav_past,weak,66 intervals in 2 fights from 2 captures
+delay/89/Old_Quadav_past,weak,96 intervals in 4 fights from 2 captures
+delay/89/Onyx_Quadav_past,weak,79 intervals in 3 fights from 2 captures
+delay/89/Young_Quadav_past,weak,133 intervals in 3 fights from 2 captures
+delay/9/Magic_Millstone,weak,71 intervals in 1 fights from 1 captures
+delay/92/Adaman_Quadav_past,weak,22 intervals in 4 fights from 1 captures
+delay/92/EaTho_Cruelheart_past,weak,37 intervals in 2 fights from 1 captures
+delay/92/Gold_Quadav,weak,20 intervals in 4 fights from 1 captures
+delay/92/Magnes_Quadav_BS,weak,41 intervals in 10 fights from 1 captures
+delay/92/Star_Ruby_Quadav_BS,weak,45 intervals in 4 fights from 1 captures
+delay/92/Vajra_Quadav,weak,35 intervals in 6 fights from 1 captures
+delay/93/moved/17158191,moved,moved row: no spawn with this id
+delay/93/moved/17158293,moved,moved row: no spawn with this id
+delay/93/moved/17158294,moved,moved row: no spawn with this id
+delay/93/moved/20934666,moved,moved row: no spawn with this id
+delay/93/moved/20934667,moved,moved row: no spawn with this id
+delay/93/moved/20934668,moved,moved row: no spawn with this id
+delay/95/Ace_of_Cups,battlefield,"template type [notorious, battlefield]: setup comes from Lua"
+delay/95/Capricornian_Caster,weak,555 intervals in 11 fights from 1 captures
+delay/95/Divine_Ascetic,weak,75 intervals in 13 fights from 1 captures
+delay/95/Giganotaur,weak,45 intervals in 29 fights from 4 captures
+delay/95/Python_Mercenary,weak,41 intervals in 3 fights from 1 captures
+delay/95/Sandworm,weak,205 intervals in 2 fights from 2 captures
+delay/98/Sauromugue_Skink_past,weak,103 intervals in 4 fights from 2 captures
+delay/98/Yagudo_Zealot_past,weak,46 intervals in 3 fights from 3 captures
+delay/99/Gnat,weak,37 intervals in 7 fights from 4 captures
+delay/99/Tzee_Xicu_the_Manifest,weak,26 intervals in 4 fights from 4 captures
+delay/99/Yagudo_Sentinel_past,weak,37 intervals in 9 fights from 4 captures

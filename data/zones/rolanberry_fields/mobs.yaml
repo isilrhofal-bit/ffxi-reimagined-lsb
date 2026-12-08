@@ -160,7 +160,7 @@ templates:
   Brass_Quadav:
     id:            525
     species:       quadav
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 202
     attributes:
       combat:
@@ -477,6 +477,7 @@ templates:
   Evil_Weapon:
     id:            1267
     species:       evil_weapon
+    spell_list_id: 4006
     skill_list_id: 110
     attributes:
       combat:
@@ -530,8 +531,8 @@ templates:
   Garnet_Quadav:
     id:            1472
     species:       quadav
-    spell_list_id: 20
-    skill_list_id: 202
+    spell_list_id: 4067
+    skill_list_id: 60178
     attributes:
       combat:
         skill: sword
@@ -2604,7 +2605,7 @@ spawns:
   17227889:
     template: Goblin_Shaman
     region:   sw_106
-    level:    [31, 31]
+    level:    [31, 32]
   17227890:
     template: Wight_war
     script:   Wight

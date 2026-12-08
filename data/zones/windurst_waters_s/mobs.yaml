@@ -786,7 +786,7 @@ templates:
     id:            1056
     species:       yagudo_s
     spell_list_id: 7
-    skill_list_id: 360
+    skill_list_id: 60283
     attributes:
       combat:
         skill: dagger
@@ -849,7 +849,7 @@ templates:
   Divine_Templar:
     id:            1064
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60269
     attributes:
       combat:
         skill: great_axe
@@ -2592,39 +2592,39 @@ spawns:
   17162244:
     template: Aquarian_Caster
     at:       [-0.176, -1.500, 33.876, 84]
-    level:    [67, 67]
+    level:    [65, 67]
   17162245:
     template: Aquarian_Caster
     at:       [-0.840, -1.500, 29.021, 196]
-    level:    [67, 67]
+    level:    [65, 67]
   17162246:
     template: Aquarian_Caster
     at:       [-8.041, -1.500, 19.613, 8]
-    level:    [67, 67]
+    level:    [65, 67]
   17162247:
     template: Aquarian_Caster
     at:       [-9.048, -1.500, 21.080, 224]
-    level:    [67, 67]
+    level:    [65, 67]
   17162248:
     template: Aquarian_Caster
     at:       [-8.674, -1.500, 29.036, 43]
-    level:    [67, 67]
+    level:    [65, 67]
   17162249:
     template: Aquarian_Caster
     at:       [-7.522, -1.500, 13.019, 84]
-    level:    [67, 67]
+    level:    [65, 67]
   17162250:
     template: Aquarian_Caster
     at:       [-3.192, -1.500, 22.207, 221]
-    level:    [67, 67]
+    level:    [65, 67]
   17162251:
     template: Aquarian_Caster
     at:       [-7.965, -1.500, 23.415, 248]
-    level:    [67, 67]
+    level:    [65, 67]
   17162252:
     template: Aquarian_Caster
     at:       [-4.901, -1.500, 17.681, 178]
-    level:    [67, 67]
+    level:    [65, 67]
   17162253:
     template: Gariri
     level:    [1, 1]
@@ -2768,7 +2768,7 @@ spawns:
   17162296:
     template: Zonpa-Zippa
     at:       [144.782, -0.500, 167.097, 156]
-    level:    [65, 65]
+    level:    [65, 66]
   17162297:
     template: Ace_of_Cups
     at:       [144.533, -0.488, 166.340, 181]
@@ -2786,39 +2786,39 @@ spawns:
   17162301:
     template: Capricornian_Caster
     at:       [-9.031, -1.451, 39.673, 52]
-    level:    [65, 65]
+    level:    [65, 66]
   17162302:
     template: Capricornian_Caster
     at:       [-11.556, -1.446, 37.507, 36]
-    level:    [65, 65]
+    level:    [65, 66]
   17162303:
     template: Capricornian_Caster
     at:       [-5.605, -1.455, 32.257, 4]
-    level:    [65, 65]
+    level:    [65, 66]
   17162304:
     template: Capricornian_Caster
     at:       [-9.312, -1.464, 24.928, 28]
-    level:    [65, 65]
+    level:    [65, 66]
   17162305:
     template: Capricornian_Caster
     at:       [-10.808, -1.451, 38.050, 254]
-    level:    [65, 65]
+    level:    [65, 66]
   17162306:
     template: Capricornian_Caster
     at:       [-8.049, -1.458, 24.642, 255]
-    level:    [65, 65]
+    level:    [65, 66]
   17162307:
     template: Capricornian_Caster
     at:       [-5.935, -1.400, 39.905, 121]
-    level:    [65, 65]
+    level:    [65, 66]
   17162308:
     template: Capricornian_Caster
     at:       [-5.481, -1.459, 26.460, 233]
-    level:    [65, 65]
+    level:    [65, 66]
   17162309:
     template: Capricornian_Caster
     at:       [-6.027, -1.441, 25.636, 79]
-    level:    [65, 65]
+    level:    [65, 66]
   17162310:
     template: Nyumomo
     level:    [1, 1]

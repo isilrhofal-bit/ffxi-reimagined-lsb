@@ -348,7 +348,7 @@ templates:
     id:            2792
     species:       evil_weapon
     spell_list_id: 42
-    skill_list_id: 110
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword

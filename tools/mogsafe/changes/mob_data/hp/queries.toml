@@ -1,0 +1,49 @@
+# Mob max HP: the gaps table's hp rows, and for each of their subjects every level with
+# retail kills, built as the gap_hp view builds them (the bestiary's kept kills, HP not
+# shaky, matched to lsb_spawns by entity id and name), with LSB's HP at that level.
+
+[queries.hp_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, item, lsb_says, retail_says,
+       fights, casts, fights_against, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'hp' AND kind IN ('hp', 'unknown')
+ORDER BY gap_id
+"""
+page_size = 9000
+
+[queries.hp_levels]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+sp AS (SELECT * FROM lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+st AS (SELECT * FROM lsb_hp WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+gs AS (SELECT DISTINCT zone_id, subject FROM gaps WHERE check = 'hp' AND kind IN ('hp', 'unknown')),
+m AS (SELECT b.mob_id AS mob_id, b.capture_id AS capture_id, b.level AS level,
+             b.hp_min AS lo, b.hp_max AS hi, t.value AS lsb, t.state AS state,
+             s.zone_id AS lsb_zone, s.subject AS subject,
+             (s.spawn_id IS NOT NULL)
+             AND lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')) != ''
+             AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')),
+                             lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))
+                  OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')),
+                                lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))) AS matched
+      FROM bestiary AS b
+      LEFT JOIN sp AS s ON s.spawn_id = b.mob_id
+      LEFT JOIN st AS t ON t.spawn_id = b.mob_id AND t.level = b.level
+      WHERE b.kept AND b.hp_shaky = false AND b.hp_min IS NOT NULL AND b.hp_max IS NOT NULL
+        AND b.level IS NOT NULL)
+SELECT zone_id, subject, level, kills, mlo, mhi, lsbs, states, out, capture_ids
+FROM (
+  SELECT lsb_zone AS zone_id, subject, level, count() AS kills,
+         quantileExact(0.5)(lo) AS mlo, quantileExact(0.5)(hi) AS mhi,
+         arraySort(groupUniqArray(coalesce(lsb, -1))) AS lsbs,
+         arraySort(groupUniqArray(coalesce(state, ''))) AS states,
+         countIf(lsb IS NOT NULL AND (lsb < lo * 0.98 OR lsb > hi * 1.02)) AS out,
+         arraySort(groupUniqArray(capture_id)) AS capture_ids
+  FROM m
+  WHERE matched AND (lsb_zone, subject) IN (SELECT zone_id, subject FROM gs)
+  GROUP BY lsb_zone, subject, level)
+ORDER BY zone_id, subject, level
+"""
+page_size = 9000

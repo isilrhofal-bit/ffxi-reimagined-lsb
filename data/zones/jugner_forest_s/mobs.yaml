@@ -857,7 +857,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 220
       jobs: [mnk, mnk]
       render:
         look:
@@ -1129,7 +1129,7 @@ templates:
   Fingerfilcher_Dradzad:
     id:            1339
     species:       orc_s
-    skill_list_id: 189
+    skill_list_id: 60153
     attributes:
       combat:
         skill: dagger
@@ -1595,7 +1595,7 @@ templates:
     attributes:
       combat:
         skill: polearm
-        delay: 200
+        delay: 250
       render:
         look:
           type:  standard
@@ -2247,7 +2247,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 210
       jobs: [mnk, mnk]
       render:
         look:
@@ -2529,11 +2529,11 @@ templates:
     id:            7279
     display_name:  Orcish_Champion_past
     species:       orc_s
-    skill_list_id: 189
+    skill_list_id: 60150
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 390
       jobs: [mnk, mnk]
       render:
         look:
@@ -2587,7 +2587,7 @@ templates:
     id:            7273
     display_name:  Orcish_Dragonbrander
     species:       orc_s
-    skill_list_id: 713
+    skill_list_id: 60294
     attributes:
       combat:
         skill: polearm
@@ -4208,6 +4208,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 300
       render:
         look:
           type:  standard
@@ -4602,32 +4603,32 @@ spawns:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_24
-    level:    [59, 60]
+    level:    [57, 60]
   17113113:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_25
-    level:    [59, 60]
+    level:    [57, 60]
   17113114:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_26
-    level:    [59, 60]
+    level:    [57, 60]
   17113115:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_27
-    level:    [59, 60]
+    level:    [57, 60]
   17113116:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_28
-    level:    [59, 60]
+    level:    [57, 60]
   17113117:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_29
-    level:    [59, 60]
+    level:    [57, 60]
   17113118:
     template: Land_Pugil_Small
     script:   Land_Pugil
@@ -4677,27 +4678,27 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   c_39
-    level:    [42, 43]
+    level:    [40, 43]
   17113128:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   c_40
-    level:    [42, 43]
+    level:    [40, 43]
   17113129:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   c_41
-    level:    [42, 43]
+    level:    [40, 43]
   17113130:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_42
-    level:    [59, 60]
+    level:    [57, 60]
   17113131:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   c_43
-    level:    [59, 60]
+    level:    [57, 60]
   17113132:
     template: Wandering_Sapling_past
     script:   Wandering_Sapling
@@ -4725,57 +4726,57 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_49
-    level:    [42, 43]
+    level:    [40, 43]
   17113138:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   ne_50
-    level:    [59, 60]
+    level:    [57, 60]
   17113139:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_51
-    level:    [59, 60]
+    level:    [57, 60]
   17113140:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_52
-    level:    [59, 60]
+    level:    [57, 60]
   17113141:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_53
-    level:    [59, 60]
+    level:    [57, 60]
   17113142:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_54
-    level:    [59, 60]
+    level:    [57, 60]
   17113143:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_54
-    level:    [59, 60]
+    level:    [57, 60]
   17113144:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_56
-    level:    [59, 60]
+    level:    [57, 60]
   17113145:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_56
-    level:    [59, 60]
+    level:    [57, 60]
   17113146:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_58
-    level:    [59, 60]
+    level:    [57, 60]
   17113147:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   e_58
-    level:    [59, 60]
+    level:    [57, 60]
   17113148:
     template: Wandering_Sapling_past
     script:   Wandering_Sapling
@@ -4993,7 +4994,7 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_106
-    level:    [42, 43]
+    level:    [40, 43]
   17113195:
     template: Biddybug
     region:   ne_106
@@ -5018,27 +5019,27 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_112
-    level:    [42, 43]
+    level:    [40, 43]
   17113201:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_112
-    level:    [42, 43]
+    level:    [40, 43]
   17113202:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_114
-    level:    [42, 43]
+    level:    [40, 43]
   17113203:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_114
-    level:    [42, 43]
+    level:    [40, 43]
   17113204:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_114
-    level:    [42, 43]
+    level:    [40, 43]
   17113205:
     template: Jugner_Funguar_Small
     script:   Jugner_Funguar
@@ -5122,7 +5123,7 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   ne_133
-    level:    [42, 43]
+    level:    [40, 43]
   17113222:
     template: Snipper_Small
     script:   Snipper
@@ -5152,7 +5153,7 @@ spawns:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   ne_140
-    level:    [59, 60]
+    level:    [57, 60]
   17113229:
     template: Wandering_Sapling_past
     script:   Wandering_Sapling
@@ -5172,7 +5173,7 @@ spawns:
     template: Walking_Tree_past
     script:   Walking_Tree
     region:   ne_144
-    level:    [48, 49]
+    level:    [47, 49]
   17113233:
     template: Lobison_Large
     script:   Lobison
@@ -5182,7 +5183,7 @@ spawns:
     template: Walking_Tree_past
     script:   Walking_Tree
     region:   nw_146
-    level:    [48, 49]
+    level:    [47, 49]
   17113235:
     template: Water_Elemental
     region:   nw_147
@@ -5352,7 +5353,7 @@ spawns:
     template: War_Smilodon_Small
     script:   War_Smilodon
     region:   nw_182
-    level:    [59, 60]
+    level:    [57, 60]
   17113271:
     template: Ghoul_war_Small
     script:   Ghoul
@@ -5593,42 +5594,42 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_236
-    level:    [42, 43]
+    level:    [40, 43]
   17113325:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_237
-    level:    [42, 43]
+    level:    [40, 43]
   17113326:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_237
-    level:    [42, 43]
+    level:    [40, 43]
   17113327:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_239
-    level:    [42, 43]
+    level:    [40, 43]
   17113328:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_240
-    level:    [42, 43]
+    level:    [40, 43]
   17113329:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_240
-    level:    [42, 43]
+    level:    [40, 43]
   17113330:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_242
-    level:    [42, 43]
+    level:    [40, 43]
   17113331:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_243
-    level:    [42, 43]
+    level:    [40, 43]
   17113332:
     template: Boll_Weevil
     region:   e_243
@@ -5637,22 +5638,22 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_245
-    level:    [42, 43]
+    level:    [40, 43]
   17113334:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_245
-    level:    [42, 43]
+    level:    [40, 43]
   17113335:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_245
-    level:    [42, 43]
+    level:    [40, 43]
   17113336:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   e_248
-    level:    [42, 43]
+    level:    [40, 43]
   17113337:
     template: Ignis_Djinn
     region:   e_249
@@ -5661,7 +5662,7 @@ spawns:
     template: Walking_Tree_past
     script:   Walking_Tree
     region:   se_250
-    level:    [48, 49]
+    level:    [47, 49]
   17113339:
     template: Gnoletrap
     region:   se_251
@@ -5791,22 +5792,22 @@ spawns:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_281
-    level:    [42, 43]
+    level:    [40, 43]
   17113370:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_282
-    level:    [42, 43]
+    level:    [40, 43]
   17113371:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_283
-    level:    [42, 43]
+    level:    [40, 43]
   17113372:
     template: Stag_Beetle_past
     script:   Stag_Beetle
     region:   se_284
-    level:    [42, 43]
+    level:    [40, 43]
   17113373:
     template: Snipper_Small
     script:   Snipper
@@ -6178,12 +6179,12 @@ spawns:
     template: Walking_Tree_past
     script:   Walking_Tree
     region:   w_364
-    level:    [48, 49]
+    level:    [47, 49]
   17113453:
     template: Walking_Tree_past
     script:   Walking_Tree
     region:   sw_339
-    level:    [48, 49]
+    level:    [47, 49]
   17113454:
     template: Sprite_Small
     script:   Sprite
@@ -6930,32 +6931,32 @@ spawns:
     template: War_Smilodon_Small
     script:   War_Smilodon
     at:       [46.853, -0.140, -31.656, 124]
-    level:    [59, 60]
+    level:    [57, 60]
   17113692:
     template: War_Smilodon_Small
     script:   War_Smilodon
     at:       [112.715, -1.652, -17.782, 249]
-    level:    [59, 60]
+    level:    [57, 60]
   17113693:
     template: War_Smilodon_Small
     script:   War_Smilodon
     at:       [104.090, -2.778, -28.820, 110]
-    level:    [59, 60]
+    level:    [57, 60]
   17113694:
     template: War_Smilodon_Small
     script:   War_Smilodon
     at:       [75.486, -0.474, -43.297, 243]
-    level:    [59, 60]
+    level:    [57, 60]
   17113695:
     template: War_Smilodon_Small
     script:   War_Smilodon
     at:       [78.984, 0.480, -27.130, 133]
-    level:    [59, 60]
+    level:    [57, 60]
   17113696:
     template: War_Smilodon_Small
     script:   War_Smilodon
     at:       [74.629, 0.249, -15.779, 242]
-    level:    [59, 60]
+    level:    [57, 60]
   17113697:
     template: Fiendish_Leechkeeper
     level:    [60, 60]

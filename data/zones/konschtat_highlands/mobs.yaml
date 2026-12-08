@@ -348,7 +348,7 @@ templates:
     id:            5544
     species:       sapling
     type:          [notorious]
-    skill_list_id: 437
+    skill_list_id: 60287
     attributes:
       combat:
         skill:    scythe
@@ -2178,7 +2178,7 @@ spawns:
   17219702:
     template: Mist_Lizard
     region:   ne_115
-    level:    [12, 12]
+    level:    [11, 12]
   17219703:
     template: Mist_Lizard
     region:   ne_115
@@ -2221,7 +2221,7 @@ spawns:
   17219712:
     template: Mist_Lizard
     region:   ne_127
-    level:    [11, 11]
+    level:    [11, 12]
   17219713:
     template: Mist_Lizard
     region:   ne_127
@@ -2333,7 +2333,7 @@ spawns:
   17219739:
     template: Mist_Lizard
     region:   s_155
-    level:    [11, 11]
+    level:    [11, 12]
   17219740:
     template: Mist_Lizard
     region:   s_155
@@ -2615,7 +2615,7 @@ spawns:
     template: Strolling_Sapling_LTP_KH
     script:   Strolling_Sapling
     region:   w_215
-    level:    [9, 9]
+    level:    [8, 9]
   17219808:
     template: Wolf_Zombie
     region:   w_215
@@ -2745,11 +2745,11 @@ spawns:
   17219839:
     template: Huge_Wasp
     region:   c_255
-    level:    [11, 12]
+    level:    [9, 12]
   17219840:
     template: Huge_Wasp
     region:   c_255
-    level:    [11, 12]
+    level:    [9, 12]
   17219841:
     template: Mad_Sheep
     region:   c_255
@@ -2795,15 +2795,15 @@ spawns:
   17219851:
     template: Huge_Wasp
     region:   c_267
-    level:    [11, 12]
+    level:    [9, 12]
   17219852:
     template: Huge_Wasp
     region:   c_267
-    level:    [11, 12]
+    level:    [9, 12]
   17219853:
     template: Huge_Wasp
     region:   c_267
-    level:    [11, 12]
+    level:    [9, 12]
   17219854:
     template: Mad_Sheep
     region:   c_267

@@ -1782,7 +1782,7 @@ templates:
     id:            1780
     species:       quadav_s
     spell_list_id: 3
-    skill_list_id: 202
+    skill_list_id: 60179
     attributes:
       combat:
         skill: great_sword
@@ -2020,10 +2020,11 @@ templates:
   Grauberg_Hippogryph:
     id:            1793
     species:       hippogryph
-    skill_list_id: 141
+    skill_list_id: 60104
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:
@@ -2056,12 +2057,12 @@ templates:
   Greater_Quadav_past:
     id:            6237
     species:       quadav_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 202
     attributes:
       combat:
         skill: dagger
-        delay: 265
+        delay: 250
       jobs: [drk, drk]
       render:
         look:
@@ -2090,12 +2091,12 @@ templates:
   Heliodor_Quadav:
     id:            1917
     species:       quadav_s
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 202
     attributes:
       combat:
         skill: axe
-        delay: 265
+        delay: 240
       jobs: [blm, blm]
       render:
         look:
@@ -3622,7 +3623,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 265
+        delay: 220
       jobs: [thf, thf]
       render:
         look:
@@ -4931,7 +4932,7 @@ spawns:
     template: Young_Quadav_past
     script:   Young_Quadav
     region:   e_183
-    level:    [61, 63]
+    level:    [61, 64]
   17141946:
     template: Wivre_past
     script:   Wivre
@@ -4945,7 +4946,7 @@ spawns:
   17141948:
     template: Amethyst_Quadav
     region:   ne_186
-    level:    [61, 63]
+    level:    [61, 64]
   17141949:
     template: Wivre_past
     script:   Wivre
@@ -5584,7 +5585,7 @@ spawns:
     template: Young_Quadav_past
     script:   Young_Quadav
     region:   ne_334
-    level:    [61, 63]
+    level:    [61, 64]
   17142098:
     template: Blood_Soul_past
     script:   Blood_Soul
@@ -5608,15 +5609,15 @@ spawns:
   17142102:
     template: Pixie
     at:       [-96.626, -17.674, -286.799, 66]
-    level:    [51, 56]
+    level:    [51, 59]
   17142103:
     template: Pixie
     at:       [472.868, 32.086, 572.470, 43]
-    level:    [51, 56]
+    level:    [51, 59]
   17142104:
     template: Goblin_Pioneer
     region:   sw_344
-    level:    [62, 64]
+    level:    [61, 64]
   17142105:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
@@ -5625,7 +5626,7 @@ spawns:
   17142106:
     template: Goblin_Pioneer
     region:   ne_346
-    level:    [62, 64]
+    level:    [61, 64]
   17142107:
     template: Goblin_Mine_Small
     script:   Goblin_Mine

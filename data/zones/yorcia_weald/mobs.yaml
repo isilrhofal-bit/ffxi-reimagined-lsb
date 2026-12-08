@@ -2357,7 +2357,7 @@ spawns:
   17854848:
     template: Yumcax
     region:   w_384
-    level:    [107, 115]
+    level:    [107, 116]
   17854849:
     script: Yumcaxs_Watchman
     region: w_385

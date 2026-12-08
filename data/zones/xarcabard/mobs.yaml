@@ -514,7 +514,7 @@ templates:
   Demon_Wizard:
     id:            997
     species:       kindred
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 169
     attributes:
       combat:
@@ -1439,7 +1439,7 @@ templates:
   Lost_Soul_blm:
     id:            2442
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -2370,7 +2370,7 @@ spawns:
   17236116:
     template: Demon_Pawn
     region:   ne_148
-    level:    [49, 50]
+    level:    [48, 50]
   17236117:
     template: Demon_Wizard
     region:   ne_148
@@ -2454,7 +2454,7 @@ spawns:
   17236137:
     template: Ice_Elemental
     region:   n_161
-    level:    [49, 50]
+    level:    [48, 50]
   17236138:
     template: Demon_Pawn
     region:   n_170
@@ -2510,7 +2510,7 @@ spawns:
   17236151:
     template: Demon_Knight
     region:   w_182
-    level:    [50, 52]
+    level:    [48, 52]
   17236152:
     template: Demon_Pawn
     region:   w_184
@@ -2522,7 +2522,7 @@ spawns:
   17236154:
     template: Demon_Knight
     region:   w_184
-    level:    [50, 52]
+    level:    [48, 52]
   17236155:
     template: Demon_Warlock
     region:   nw_189
@@ -2538,7 +2538,7 @@ spawns:
   17236158:
     template: Demon_Knight
     region:   nw_189
-    level:    [50, 52]
+    level:    [48, 52]
   17236159:
     template: Demon_Warlock
     region:   nw_189
@@ -2656,7 +2656,7 @@ spawns:
   17236185:
     template: Demon_Knight
     region:   w_216
-    level:    [50, 52]
+    level:    [48, 52]
   17236186:
     template: Demon_Pawn
     region:   nw_218

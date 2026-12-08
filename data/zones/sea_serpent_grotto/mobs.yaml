@@ -47,7 +47,7 @@ templates:
     id:            6887
     species:       sea_monk
     type:          [notorious]
-    skill_list_id: 218
+    skill_list_id: 60202
     attributes:
       combat:
         skill: scythe
@@ -133,7 +133,7 @@ templates:
     display_name:  Bigclaw
     species:       crab
     type:          [fished]
-    skill_list_id: 77
+    skill_list_id: 60049
     attributes:
       combat:
         skill: great_sword
@@ -242,7 +242,7 @@ templates:
   Brook_Sahagin:
     id:            541
     species:       blue_sahagin
-    skill_list_id: 712
+    skill_list_id: 60293
     attributes:
       combat:
         skill: polearm
@@ -320,7 +320,7 @@ templates:
   Coastal_Sahagin:
     id:            752
     species:       yellow_sahagin
-    spell_list_id: 6
+    spell_list_id: 4043
     skill_list_id: 213
     attributes:
       combat:
@@ -542,7 +542,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: very_common
@@ -595,7 +595,7 @@ templates:
   Ghast_blm:
     id:            1511
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -707,7 +707,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 960
+        respawn: 310
     loot:
       drops:
         - chance: common
@@ -807,7 +807,7 @@ templates:
   Lagoon_Sahagin:
     id:            2317
     species:       yellow_sahagin
-    spell_list_id: 20
+    spell_list_id: 4069
     skill_list_id: 213
     attributes:
       combat:
@@ -993,7 +993,7 @@ templates:
   Mindgazer_SSG:
     id:            6390
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4051
     skill_list_id: 139
     attributes:
       combat:
@@ -1010,7 +1010,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: common
@@ -1440,8 +1440,8 @@ templates:
   Rivulet_Sahagin:
     id:            3374
     species:       yellow_sahagin
-    spell_list_id: 20
-    skill_list_id: 213
+    spell_list_id: 4070
+    skill_list_id: 60196
     attributes:
       combat:
         skill: sword
@@ -1457,7 +1457,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: uncommon
@@ -1494,7 +1494,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 900
+        respawn: 300
     loot:
       drops:
         - chance: common
@@ -1769,7 +1769,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 960
+        respawn: 300
     loot:
       drops:
         - chance: uncommon
@@ -3022,7 +3022,7 @@ spawns:
   17498294:
     template: Rivulet_Sahagin
     region:   e_178
-    level:    [44, 44]
+    level:    [44, 46]
   17498295:
     template: Rivulet_Sahagin
     region:   e_183

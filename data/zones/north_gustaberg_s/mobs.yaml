@@ -4869,15 +4869,15 @@ spawns:
     template: Young_Quadav_past
     script:   Young_Quadav
     region:   c_140
-    level:    [59, 63]
+    level:    [59, 64]
   17137805:
     template: Amethyst_Quadav
     region:   c_140
-    level:    [59, 63]
+    level:    [59, 64]
   17137806:
     template: Amber_Quadav
     region:   c_140
-    level:    [59, 63]
+    level:    [59, 64]
   17137807:
     template: Coppercap
     region:   c_143
@@ -4886,12 +4886,12 @@ spawns:
     template: Enchanted_Bones_war
     script:   Enchanted_Bones
     region:   c_143
-    level:    [30, 30]
+    level:    [29, 30]
   17137809:
     template: Enchanted_Bones_blm_NGS
     script:   Enchanted_Bones
     region:   c_143
-    level:    [30, 30]
+    level:    [28, 30]
   17137810:
     template: Coppercap
     region:   c_146
@@ -5273,7 +5273,7 @@ spawns:
     template: Goblins_Bee_past
     script:   Goblins_Bee
     at:       [92.921, -20.470, 484.810, 15]
-    level:    [52, 53]
+    level:    [51, 54]
   17137899:
     template: Huge_Hornet
     region:   c_235
@@ -5366,7 +5366,7 @@ spawns:
     template: Goblins_Bee_past
     script:   Goblins_Bee
     at:       [174.913, -40.819, 506.804, 34]
-    level:    [52, 53]
+    level:    [51, 54]
   17137922:
     template: Huge_Hornet
     region:   c_258
@@ -5609,7 +5609,7 @@ spawns:
   17137976:
     template: Peaseblossom
     region:   sw_310
-    level:    [74, 74]
+    level:    [73, 74]
   17137977:
     template: Rock_Lizard
     region:   sw_313
@@ -5662,7 +5662,7 @@ spawns:
   17137989:
     template: Amethyst_Quadav
     region:   w_322
-    level:    [59, 63]
+    level:    [59, 64]
   17137990:
     template: Lesser_Wivre
     region:   w_326
@@ -5671,11 +5671,11 @@ spawns:
     template: Young_Quadav_past
     script:   Young_Quadav
     region:   w_326
-    level:    [59, 63]
+    level:    [59, 64]
   17137992:
     template: Amber_Quadav
     region:   w_326
-    level:    [59, 63]
+    level:    [59, 64]
   17137993:
     template: Drachenlizard
     region:   w_329
@@ -5748,12 +5748,12 @@ spawns:
     template: Enchanted_Bones_war
     script:   Enchanted_Bones
     region:   w_344
-    level:    [30, 30]
+    level:    [29, 30]
   17138011:
     template: Enchanted_Bones_blm_NGS
     script:   Enchanted_Bones
     region:   w_344
-    level:    [30, 30]
+    level:    [28, 30]
   17138012:
     template: Rock_Lizard
     region:   w_348
@@ -5853,7 +5853,7 @@ spawns:
   17138036:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
-    level:    [51, 51]
+    level:    [51, 53]
   17138037:
     template: Goblin_Skirmisher
     region:   sw_373
@@ -5862,7 +5862,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-366.864, 49.672, -44.388, 102]
-    level:    [51, 51]
+    level:    [51, 53]
   17138039:
     template: Goblin_Skirmisher
     region:   w_375
@@ -5871,7 +5871,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-387.187, 46.177, 450.220, 5]
-    level:    [51, 51]
+    level:    [51, 53]
   17138041:
     template: Sandworm
     at:       [-539.944, 42.598, 59.864, 77]

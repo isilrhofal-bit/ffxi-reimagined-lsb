@@ -722,7 +722,7 @@ templates:
   Count_Halphas:
     id:            815
     species:       kindred
-    skill_list_id: 358
+    skill_list_id: 60280
     attributes:
       combat:
         delay: 0
@@ -736,6 +736,8 @@ templates:
         hitbox:        17
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [gravity, bind, silence, paralyze, light_sleep, dark_sleep]
 
   Cyhiraeth:
     id:            882
@@ -802,7 +804,7 @@ templates:
     skill_list_id: 169
     attributes:
       combat:
-        delay: 0
+        delay: 360
       render:
         look:
           type:  standard
@@ -1351,7 +1353,7 @@ templates:
   Gawper:
     id:            1480
     species:       ahriman
-    spell_list_id: 11
+    spell_list_id: 4052
     skill_list_id: 4
     attributes:
       combat:
@@ -2379,7 +2381,7 @@ templates:
     id:            6859
     species:       orc_s
     type:          [notorious]
-    skill_list_id: 189
+    skill_list_id: 60159
     attributes:
       combat:
         skill: axe
@@ -2397,6 +2399,8 @@ templates:
         type: [scripted]
       stats:
         hp: 11500
+      resists:
+        immune_status: [gravity, bind, light_sleep, dark_sleep, petrify]
 
   Papako:
     id:            3096
@@ -3076,7 +3080,7 @@ templates:
   Shadowwing_Infuriator:
     id:            3574
     species:       gargouille
-    skill_list_id: 118
+    skill_list_id: 60075
     attributes:
       combat:
         skill: sword
@@ -4615,7 +4619,7 @@ spawns:
   17334523:
     template: Came-cruse
     region:   c_241
-    level:    [82, 82]
+    level:    [82, 83]
   17334524:
     template: Cyhiraeth
     region:   w_252

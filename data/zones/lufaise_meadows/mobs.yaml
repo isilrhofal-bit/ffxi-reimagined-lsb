@@ -57,7 +57,7 @@ templates:
     id:            4692
     species:       kindred
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 358
     attributes:
       combat:
@@ -278,7 +278,7 @@ templates:
     id:            375
     species:       flytrap
     type:          [notorious]
-    skill_list_id: 114
+    skill_list_id: 60073
     attributes:
       combat:
         skill: hand_to_hand
@@ -443,7 +443,7 @@ templates:
     id:            767
     species:       treant
     type:          [notorious]
-    skill_list_id: 245
+    skill_list_id: 60245
     attributes:
       combat:
         skill: scythe
@@ -1545,7 +1545,7 @@ templates:
   Leshachikha:
     id:            2392
     species:       sapling
-    skill_list_id: 216
+    skill_list_id: 60198
     attributes:
       combat:
         skill: scythe
@@ -1576,7 +1576,7 @@ templates:
   Leshy:
     id:            2394
     species:       treant
-    skill_list_id: 245
+    skill_list_id: 60244
     attributes:
       combat:
         skill: scythe
@@ -1977,7 +1977,7 @@ templates:
     id:            3083
     species:       sheep
     type:          [notorious]
-    skill_list_id: 226
+    skill_list_id: 60204
     attributes:
       combat:
         skill: scythe
@@ -2435,7 +2435,7 @@ spawns:
   16875544:
     template: Bugard
     region:   s_23
-    level:    [37, 37]
+    level:    [34, 37]
   16875545:
     template: Orcish_Brawler_LM
     script:   Orcish_Brawler
@@ -2512,7 +2512,7 @@ spawns:
   16875562:
     template: Air_Elemental
     region:   s_42
-    level:    [43, 48]
+    level:    [43, 51]
   16875563:
     template: Crimson_Knight_Crab
     region:   s_42
@@ -2599,7 +2599,7 @@ spawns:
   16875582:
     template: Bugard
     region:   s_62
-    level:    [37, 37]
+    level:    [34, 37]
   16875583:
     template: Orcish_Brawler_LM
     script:   Orcish_Brawler
@@ -2643,7 +2643,7 @@ spawns:
   16875592:
     template: Thunder_Elemental
     region:   c_72
-    level:    [43, 44]
+    level:    [43, 45]
   16875593:
     template: Cluster
     region:   s_74
@@ -2675,7 +2675,7 @@ spawns:
   16875600:
     template: Yal-un_Eke
     at:       [196.791, -0.502, -123.912, 176]
-    level:    [52, 52]
+    level:    [52, 53]
   16875601:
     template: Miner_Bee
     region:   se_81
@@ -2703,7 +2703,7 @@ spawns:
   16875607:
     template: Bugard
     region:   se_85
-    level:    [37, 37]
+    level:    [34, 37]
   16875608:
     template: Gigas_Fighter
     region:   se_85
@@ -2986,7 +2986,7 @@ spawns:
   16875674:
     template: Fomors_Elemental
     at:       [200.001, -23.393, 344.501, 192]
-    level:    [34, 35]
+    level:    [34, 36]
   16875675:
     template: Fomor_Beastmaster_LM
     script:   Fomor_Beastmaster
@@ -3055,11 +3055,11 @@ spawns:
   16875689:
     template: Air_Elemental
     region:   w_169
-    level:    [43, 48]
+    level:    [43, 51]
   16875690:
     template: Sengann
     region:   w_169
-    level:    [58, 58]
+    level:    [57, 58]
   16875691:
     template: Thunder_Elemental
     region:   w_171
@@ -3244,7 +3244,7 @@ spawns:
   16875734:
     template: Fomors_Elemental
     at:       [-129.147, -24.693, 2.151, 208]
-    level:    [34, 35]
+    level:    [34, 36]
   16875735:
     template: Fomor_Beastmaster_LM
     script:   Fomor_Beastmaster
@@ -3360,11 +3360,11 @@ spawns:
   16875762:
     template: Colorful_Leshy
     region:   nw_248
-    level:    [57, 58]
+    level:    [56, 58]
   16875763:
     template: Defoliate_Leshy
     region:   nw_248
-    level:    [57, 58]
+    level:    [56, 58]
   16875764:
     template: Fomor_Samurai
     at:       [-178.000, -16.122, 304.700, 64]

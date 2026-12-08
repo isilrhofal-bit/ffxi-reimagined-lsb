@@ -1,0 +1,69 @@
+# Mob spell lists from retail captures: see gen.py for the rules and thresholds.
+
+# Every spell gap row, as Mogsafe's /gaps lists it (LSB 8f07f3219e).
+[queries.spell_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, item, lsb_says, retail_says,
+       fights, casts, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'spell'
+ORDER BY gap_id
+"""
+page_size = 5000
+
+# Every spell each LSB subject was seen casting or beginning, matched as gap_spell matches
+# (kept bestiary fights, entity id and name, the fight or the idle time before it).
+[queries.subject_spells]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM scholar.lsb_load),
+sp AS (SELECT * FROM scholar.lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+f AS (SELECT * FROM (SELECT capture_id, idx, end_idx, mob_id, zone_id, mob_name, fight_key, level, kept,
+        lagInFrame(end_idx, 1, toInt64(-1)) OVER (PARTITION BY capture_id, mob_id ORDER BY idx ASC ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS since
+      FROM scholar.bestiary WHERE mob_id IS NOT NULL) WHERE kept),
+a AS (SELECT capture_id, idx, actor_id, action_id AS spell, category,
+        (category = 8) AND (message = 3) AND (((leadInFrame(tuple(category, message, action_id), 1, tuple(toInt32(0), toInt32(0), toInt64(0))) OVER (PARTITION BY capture_id, actor_id ORDER BY idx ASC ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING)).3) = action_id) AS ends
+      FROM scholar.actions
+      WHERE (category IN (4, 8)) AND actor_is_mob AND (NOT coalesce(resend, false)) AND (action_id > 0)
+        AND (capture_id IN (SELECT capture_id FROM f))),
+m AS (SELECT s.zone_id AS lsb_zone, s.subject AS subject, a.spell AS spell, b.fight_key AS fight_key,
+        b.capture_id AS capture_id, a.category AS category, b.level AS level
+      FROM f AS b
+      INNER JOIN a ON (a.capture_id = b.capture_id) AND (a.actor_id = b.mob_id)
+      INNER JOIN sp AS s ON s.spawn_id = b.mob_id
+      WHERE (a.idx > b.since) AND (a.idx <= b.end_idx) AND (NOT a.ends)
+        AND (lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')) != '')
+        AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))
+          OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))))
+SELECT lsb_zone AS zone_id, subject, spell,
+       count() AS casts, countIf(category = 4) AS finished,
+       uniqExact(fight_key) AS fights, uniqExactIf(fight_key, category = 4) AS finished_fights,
+       uniqExact(capture_id) AS captures, min(level) AS lo, max(level) AS hi,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM m
+GROUP BY lsb_zone, subject, spell
+ORDER BY zone_id, subject, spell
+"""
+page_size = 5000
+
+# Each LSB subject's kept fights, matched by entity id and name, and how many of them
+# held a spell it cast or began.
+[queries.subject_fights]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM scholar.lsb_load),
+sp AS (SELECT * FROM scholar.lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld))
+SELECT s.zone_id AS lsb_zone, s.subject AS subject,
+       uniqExact(b.fight_key) AS fights,
+       uniqExactIf(b.fight_key, length(b.spells) + length(b.idle_spells) > 0) AS casting_fights,
+       uniqExact(b.capture_id) AS captures,
+       arraySort(groupUniqArray(b.capture_id)) AS capture_ids
+FROM scholar.bestiary AS b
+INNER JOIN sp AS s ON s.spawn_id = b.mob_id
+WHERE b.kept
+  AND (lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')) != '')
+  AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', '')))
+    OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')), lower(replaceRegexpAll(coalesce(b.mob_name, ''), '[^A-Za-z0-9]', ''))))
+GROUP BY lsb_zone, subject
+ORDER BY lsb_zone, subject
+"""
+page_size = 5000

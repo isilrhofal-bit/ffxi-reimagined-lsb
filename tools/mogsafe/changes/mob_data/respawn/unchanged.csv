@@ -1,0 +1,1438 @@
+gap_id,category,reason
+respawn/1/Orcs_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 0:20 to 0:21 in 2 kills
+respawn/1/Snipper_fished,no_timer,no respawn timer: scripted; retail back in 0:23 to 7:57 in 3 kills
+respawn/10/Diremite_TSM,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:22 in 9 kills
+respawn/100/Ding_Bats,bound,"LSB states ['bound'] respawns [180] at_evening, hours 19 to 5; at_evening, hours 20 to 6"
+respawn/100/Orcish_Chasseur_G,no_timer,no respawn timer: scripted; retail back in 0:46 to 7:32 in 16 kills
+respawn/100/Orcish_Fighter_G,no_timer,no respawn timer: scripted; retail back in 0:31 to 3:43 in 25 kills
+respawn/100/Orcish_Serjeant,no_timer,no respawn timer: scripted; retail back in 0:47 to 4:49 in 8 kills
+respawn/100/Pyracmon,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:29 in 2 kills
+respawn/100/Wraith_Bat,no_timer,no respawn timer: scripted; retail back in 0:20 to 15:14 in 173 kills
+respawn/101/Ding_Bats,bound,"LSB states ['bound'] respawns [180] at_evening, hours 19 to 5; at_evening, hours 20 to 6; at_evening, hours 20 to 6, a slot of 2"
+respawn/101/Hugemaw_Harold,no_timer,no respawn timer: scripted; retail back in 0:37 to 1:04 in 6 kills
+respawn/101/Orcish_Mesmerizer,later,"retail only later: back in 5:59 to 17:31 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/101/Wraith_Bat,no_timer,no respawn timer: scripted; retail back in 0:20 to 2:48 in 14 kills
+respawn/103/Beach_Monk,no_timer,no respawn timer: scripted; retail back in 5:32 to 11:21 in 3 kills
+respawn/103/Goblin_Gambler_2,no_timer,no respawn timer: scripted; retail back in 2:08 to 3:32 in 2 kills
+respawn/103/Goblin_Gaoler,no_timer,no respawn timer: scripted; retail back in 0:59 to 2:31 in 8 kills
+respawn/103/Goblin_Leecher_2,no_timer,no respawn timer: scripted; retail back in 0:31 to 3:52 in 16 kills
+respawn/103/Goblin_Swordmaker,no_timer,no respawn timer: scripted; retail back in 0:31 to 3:25 in 22 kills
+respawn/103/Heike_Crab,no_timer,no respawn timer: scripted; retail back in 5:01 to 12:13 in 3 kills
+respawn/103/Houu_the_Shoalwader,no_timer,no respawn timer: scripted; retail back in 5:31 to 11:21 in 3 kills
+respawn/103/Metaquadav_Paladin,no_timer,no respawn timer: scripted; retail back in 13:44 in 1 kill
+respawn/103/Metaquadav_Thief,no_timer,no respawn timer: scripted; retail back in 11:24 in 1 kill
+respawn/103/Valkurm_Imperator,later,"retail only later: back in 1:11 to 1:21 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/104/Duessa,no_timer,no respawn timer: scripted; retail back in 1:31 in 1 kill
+respawn/104/Spring_Pugil,no_timer,no respawn timer: scripted; retail back in 0:55 to 13:57 in 2 kills
+respawn/104/Stag_Crab,no_timer,no respawn timer: scripted; retail back in 3:55 to 22:59 in 3 kills
+respawn/105/Ahtu,unknown,unknown: setRespawnTime; retail back in 34:26 in 1 kill
+respawn/105/Goblins_Dragonfly,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:14 to 10:34 in 16 kills
+respawn/106/Ding_Bats,bound,"LSB states ['bound'] respawns [180] at_evening, hours 18 to 4; at_evening, hours 20 to 6"
+respawn/106/Old_Quadav_G,no_timer,no respawn timer: scripted; retail back in 0:31 to 2:23 in 2 kills
+respawn/106/Pyracmon,no_timer,no respawn timer: scripted; retail back in 0:41 in 1 kill
+respawn/106/Wraith_Bat,no_timer,no respawn timer: scripted; retail back in 0:20 to 5:14 in 38 kills
+respawn/107/Bounding_Belinda,no_timer,no respawn timer: scripted; retail back in 0:38 to 0:40 in 2 kills
+respawn/107/Ding_Bats,bound,"LSB states ['bound'] respawns [180] at_evening, hours 18 to 4; at_evening, hours 19 to 5, a slot of 2; at_evening, hours 20 to 6; at_evening, hours 20 to 6, a slot of 2"
+respawn/107/Goblin_Digger_near,later,"retail only later: back in 6:21 to 31:42 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/107/Hizamaru_Armor,later,"retail only later: back in 1:03 to 2:14 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/107/Pyracmon,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:20 in 2 kills
+respawn/107/Wraith_Bat,no_timer,no respawn timer: scripted; retail back in 0:20 to 1:51 in 32 kills
+respawn/108/Rock_Eater,later,"retail only later: back in 5:36 to 9:15 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/109/Joyous_Green,no_timer,no respawn timer: scripted; retail back in 0:56 in 1 kill
+respawn/11/Bugbear_Porterman,no_timer,no respawn timer: scripted; retail back in 6:57 to 9:02 in 4 kills
+respawn/11/Dread_Dealing_Dredodak,no_timer,no respawn timer: scripted; retail back in 8:10 in 1 kill
+respawn/11/Goblin_Doorman,later,"retail only later: back in 15:52 to 33:06 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/11/Goblins_Bat_Tier1_Oldton_Movalpo,no_timer,no respawn timer: scripted; retail back in 13:14 in 1 kill
+respawn/11/Goblins_Bat_Tier2_Oldton_Movalpo,no_timer,no respawn timer: scripted; retail back in 14:20 to 38:32 in 5 kills
+respawn/11/Grimoire_Guru_Grimogek,no_timer,no respawn timer: scripted; retail back in 10:41 in 1 kill
+respawn/11/Moblin_Gasman,bound,spawns not on its one LSB timer: 16822404 bound 840 a slot of 2
+respawn/11/Moblin_Pikeman,bound,spawns not on its one LSB timer: 16822446 bound 840 a slot of 2
+respawn/11/Moblin_Repairman,later,"retail only later: back in 14:38 to 48:10 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/110/Goblins_Bee,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:14 to 7:29 in 26 kills
+respawn/110/Silk_Caterpillar,no_timer,no respawn timer: scripted; retail back in 12:32 in 1 kill
+respawn/110/Silver_Quadav,later,"retail only later: back in 19:58 to 30:17 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/111/Gigas_Beastmaster,no_timer,no respawn timer: scripted; retail back in 13:24 in 1 kill
+respawn/111/Gigas_Monk,no_timer,no respawn timer: scripted; retail back in 11:49 in 1 kill
+respawn/111/Gigas_Ranger,no_timer,no respawn timer: scripted; retail back in 13:00 in 1 kill
+respawn/111/Gigas_Warrior,no_timer,no respawn timer: scripted; retail back in 12:18 in 1 kill
+respawn/111/Gigass_Tiger,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 19:17 to 65:14 in 5 kills
+respawn/111/Goblin_Furrier,later,"retail only later: back in 6:00 to 54:47 in 11 kills, never as soon as LSB; a later return may be one seen late"
+respawn/111/Goblin_Robber,later,"retail only later: back in 6:01 to 9:11 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/111/Goblin_Smithy,later,"retail only later: back in 5:48 to 209:28 in 9 kills, never as soon as LSB; a later return may be one seen late"
+respawn/111/Goblins_Tiger,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:48 to 94:12 in 16 kills
+respawn/111/Humbaba,unknown,unknown: setRespawnTime; retail back in 32:28 in 1 kill
+respawn/112/Blizzard_Gigas,later,"retail only later: back in 14:20 to 157:19 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/112/Gigass_Tiger,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 14:58 to 27:01 in 2 kills
+respawn/113/Goblins_Rabbit,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:15 in 1 kill
+respawn/113/Hobgoblin_Beastmaster,no_timer,no respawn timer: scripted; retail back in 13:06 in 1 kill
+respawn/113/Hobgoblin_Warrior,no_timer,no respawn timer: scripted; retail back in 12:45 in 1 kill
+respawn/113/Hobgoblin_White_Mage,no_timer,no respawn timer: scripted; retail back in 12:30 in 1 kill
+respawn/113/Vedrfolnir,no_timer,no respawn timer: scripted; retail back in 0:36 to 29:40 in 11 kills
+respawn/115/Crawler_2,later,"retail only later: back in 5:55 to 31:24 in 6 kills, never as soon as LSB; a later return may be one seen late"
+respawn/115/Mandragora,bound,"spawns not on its one LSB timer: 17248467 bound 300 a slot of 2, 17248485 bound 300 a slot of 2"
+respawn/115/Pyracmon,no_timer,no respawn timer: scripted; retail back in 0:24 to 1:32 in 2 kills
+respawn/115/Wraith_Bat,no_timer,no respawn timer: scripted; retail back in 0:20 to 4:00 in 30 kills
+respawn/115/Yagudo_Follower,no_timer,no respawn timer: scripted; retail back in 4:28 to 5:28 in 2 kills
+respawn/115/Yagudo_Theologist_G,no_timer,no respawn timer: scripted; retail back in 1:07 to 6:43 in 6 kills
+respawn/115/Yagudo_Votary_G,no_timer,no respawn timer: scripted; retail back in 0:31 to 6:53 in 10 kills
+respawn/116/Prickly_Pitriv,no_timer,no respawn timer: scripted; retail back in 0:40 to 3:00 in 3 kills
+respawn/116/Pyracmon,no_timer,no respawn timer: scripted; retail back in 0:20 in 1 kill
+respawn/116/Rw_Nw_Prt_M_Hrw,no_timer,no respawn timer: scripted; retail back in 1:17 to 6:48 in 11 kills
+respawn/116/Wraith_Bat,no_timer,no respawn timer: scripted; retail back in 0:20 to 3:03 in 36 kills
+respawn/116/Yagudo_Acolyte,later,"retail only later: back in 6:42 to 12:35 in 7 kills, never as soon as LSB; a later return may be one seen late"
+respawn/117/Canyon_Crawler,bound,"LSB states ['bound', 'timer'] respawns [300] a slot of 2; a slot of 3"
+respawn/117/Goblin_Tinkerer,later,"retail only later: back in 5:54 to 9:56 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/118/Puffer_Pugil,no_timer,no respawn timer: scripted; retail back in 0:28 in 1 kill
+respawn/119/Axe_Beak,later,"retail only later: back in 7:10 to 12:55 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/119/Warblade_Beak,no_timer,no respawn timer: scripted; retail back in 0:43 to 5:36 in 5 kills
+respawn/119/Yagudos_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:08 to 2:32 in 2 kills
+respawn/12/Goblin_Collector,no_timer,no respawn timer: scripted; retail back in 15:19 to 16:30 in 3 kills
+respawn/12/Goblins_Bat_Tier1_Newton Movalpo,no_timer,no respawn timer: scripted; retail back in 17:06 to 34:13 in 5 kills
+respawn/12/Goblins_Bat_Tier2_Newton Movalpo,no_timer,no respawn timer: scripted; retail back in 16:11 to 26:58 in 2 kills
+respawn/12/Moblin_Aidman_2,no_timer,no respawn timer: scripted; retail back in 25:05 in 1 kill
+respawn/12/Moblin_Engineman_2,no_timer,no respawn timer: scripted; retail back in 25:59 in 1 kill
+respawn/120/Climbpix_Highrise,no_timer,no respawn timer: scripted; retail back in 1:08 in 1 kill
+respawn/120/Goblin_Mugger,later,"retail only later: back in 6:08 to 15:54 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/121/Holey_Horror,no_timer,no respawn timer: scripted; retail back in 1:52 in 1 kill
+respawn/122/Douma_Weapon,no_timer,no respawn timer: scripted; retail back in 0:39 to 7:01 in 12 kills
+respawn/122/Fired_Urn,no_timer,no respawn timer: scripted; retail back in 1:07 to 1:27 in 4 kills
+respawn/122/Katashiro_Weapon,no_timer,no respawn timer: scripted; retail back in 0:27 to 10:10 in 50 kills
+respawn/122/Killing_Weapon,later,"retail only later: back in 16:03 to 25:41 in 5 kills, never as soon as LSB; a later return may be one seen late"
+respawn/122/Lode_Golem,no_timer,no respawn timer: scripted; retail back in 1:08 to 1:57 in 3 kills
+respawn/122/Ominous_Weapon,later,"retail only later: back in 16:18 to 16:19 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/122/Steely_Weapon,no_timer,no respawn timer: scripted; retail back in 1:04 to 1:24 in 5 kills
+respawn/123/Ironshell_fished,no_timer,no respawn timer: scripted; retail back in 12:11 in 1 kill
+respawn/123/Sybaritic_Samantha,later,"retail only later: back in 0:52 to 1:50 in 17 kills, never as soon as LSB; a later return may be one seen late"
+respawn/124/Goblin_Bouncer,later,"retail only later: back in 6:56 to 12:48 in 6 kills, never as soon as LSB; a later return may be one seen late"
+respawn/124/Goblin_Hunter,later,"retail only later: back in 7:21 to 13:31 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/125/Antican_Lanista,later,"retail only later: back in 11:05 to 12:13 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/125/Eastern_Sphinx,no_timer,no respawn timer: scripted; retail back in 4:35 in 1 kill
+respawn/126/Awoken_Tanngrisnir,no_timer,no respawn timer: scripted; retail back in 3:31 to 249:17 in 8 kills
+respawn/126/Dazbog_Qufim,no_timer,no respawn timer: scripted; retail back in 0:30 in 1 kill
+respawn/126/Gigass_Leech,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:07 to 339:07 in 8 kills
+respawn/126/Greater_Pugil_fished,no_timer,no respawn timer: scripted; retail back in 2:51 to 24:41 in 2 kills
+respawn/126/Kaggen,no_timer,no respawn timer: scripted; retail back in 0:37 to 5:05 in 16 kills
+respawn/126/Kraken_fished_NM,no_timer,no respawn timer: scripted; retail back in 0:47 to 1:42 in 4 kills
+respawn/126/Ophiotaurus,no_timer,no respawn timer: scripted; retail back in 7:09 to 59:34 in 5 kills
+respawn/126/Qufim_Pugil,no_timer,no respawn timer: scripted; retail back in 1:53 to 26:50 in 4 kills
+respawn/126/Seed_Mandragora,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:25 in 148 kills
+respawn/126/Vepar,no_timer,no respawn timer: scripted; retail back in 30:45 in 1 kill
+respawn/127/King_Behemoth,no_timer,no respawn timer: scripted; retail back in 11:56 to 12:07 in 2 kills
+respawn/127/Sovereign_Behemoth,no_timer,no respawn timer: scripted; retail back in 2:11 to 7:57 in 9 kills
+respawn/128/Aspidochelone,no_timer,no respawn timer: scripted; retail back in 10:15 in 1 kill
+respawn/129/moved/17305647,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/17305648,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/17305649,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/17305650,moved,no spawn with this id; retail 7 respawns seen
+respawn/129/moved/17305651,moved,no spawn with this id; retail 11 respawns seen
+respawn/129/moved/17305652,moved,no spawn with this id; retail 7 respawns seen
+respawn/129/moved/17305653,moved,no spawn with this id; retail 11 respawns seen
+respawn/129/moved/17305654,moved,no spawn with this id; retail 7 respawns seen
+respawn/129/moved/17305655,moved,no spawn with this id; retail 11 respawns seen
+respawn/129/moved/17305656,moved,no spawn with this id; retail 6 respawns seen
+respawn/129/moved/17305657,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/17305658,moved,no spawn with this id; retail 3 respawns seen
+respawn/129/moved/17305659,moved,no spawn with this id; retail 8 respawns seen
+respawn/129/moved/17305660,moved,no spawn with this id; retail 7 respawns seen
+respawn/129/moved/17305661,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/17305702,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305703,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305704,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305705,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305706,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305714,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305717,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305729,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305736,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305743,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/17305757,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/17305761,moved,no spawn with this id; retail 3 respawns seen
+respawn/129/moved/17305763,moved,no spawn with this id; retail 3 respawns seen
+respawn/129/moved/17305806,moved,no spawn with this id; retail 53 respawns seen
+respawn/129/moved/17305807,moved,no spawn with this id; retail 57 respawns seen
+respawn/129/moved/17305808,moved,no spawn with this id; retail 50 respawns seen
+respawn/129/moved/17305809,moved,no spawn with this id; retail 50 respawns seen
+respawn/129/moved/17305810,moved,no spawn with this id; retail 63 respawns seen
+respawn/129/moved/17305811,moved,no spawn with this id; retail 65 respawns seen
+respawn/129/moved/17305812,moved,no spawn with this id; retail 58 respawns seen
+respawn/129/moved/17305813,moved,no spawn with this id; retail 61 respawns seen
+respawn/129/moved/17305814,moved,no spawn with this id; retail 62 respawns seen
+respawn/129/moved/17305815,moved,no spawn with this id; retail 64 respawns seen
+respawn/129/moved/17305816,moved,no spawn with this id; retail 53 respawns seen
+respawn/129/moved/17305817,moved,no spawn with this id; retail 46 respawns seen
+respawn/129/moved/17305818,moved,no spawn with this id; retail 46 respawns seen
+respawn/129/moved/17305819,moved,no spawn with this id; retail 45 respawns seen
+respawn/129/moved/17305820,moved,no spawn with this id; retail 54 respawns seen
+respawn/129/moved/17305821,moved,no spawn with this id; retail 46 respawns seen
+respawn/129/moved/17305822,moved,no spawn with this id; retail 40 respawns seen
+respawn/129/moved/17305823,moved,no spawn with this id; retail 48 respawns seen
+respawn/129/moved/20914228,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/20914229,moved,no spawn with this id; retail 3 respawns seen
+respawn/129/moved/20914230,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/20914231,moved,no spawn with this id; retail 2 respawns seen
+respawn/129/moved/20914232,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/20914233,moved,no spawn with this id; retail 2 respawns seen
+respawn/129/moved/20914234,moved,no spawn with this id; retail 2 respawns seen
+respawn/129/moved/20914235,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/20914236,moved,no spawn with this id; retail 3 respawns seen
+respawn/129/moved/20918283,moved,no spawn with this id; retail 2 respawns seen
+respawn/129/moved/20918284,moved,no spawn with this id; retail 2 respawns seen
+respawn/129/moved/20918285,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/20918286,moved,no spawn with this id; retail 2 respawns seen
+respawn/129/moved/20918287,moved,no spawn with this id; retail 1 respawn seen
+respawn/129/moved/20918288,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/20918289,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/20918290,moved,no spawn with this id; retail 4 respawns seen
+respawn/129/moved/20918291,moved,no spawn with this id; retail 5 respawns seen
+respawn/129/moved/20918292,moved,no spawn with this id; retail 7 respawns seen
+respawn/13/Fantoccini_Monster,no_timer,no respawn timer: scripted; retail back in 0:49 in 1 kill
+respawn/130/Aello,no_timer,no respawn timer: scripted; retail back in 0:58 to 2:24 in 18 kills
+respawn/130/Aellos_Handmaiden,no_timer,no respawn timer: scripted; retail back in 0:20 to 3:25 in 80 kills
+respawn/132/Bathyal_Gigas,later,"retail only later: back in 7:57 to 13:03 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/132/Ephemeral_Limule_Small,era,era content: retail values come from era bonuses and level scaling
+respawn/132/Meditator,no_timer,no respawn timer: scripted; retail back in 25:15 in 1 kill
+respawn/132/Megamaw_Mikey,era,era content: retail values come from era bonuses and level scaling
+respawn/132/Pantagruel,no_timer,no respawn timer: scripted; retail back in 1:45 in 1 kill
+respawn/132/Rock_Grinder,era,era content: retail values come from era bonuses and level scaling
+respawn/132/Veld_Clionid,era,era content: retail values come from era bonuses and level scaling
+respawn/133/moved/21000450,moved,no spawn with this id; retail 1 respawn seen
+respawn/134/Adamantking_Image,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 35:03 in 1 kill
+respawn/134/Ascetox_Ratgums,no_timer,no respawn timer: lottery; retail back in 21:33 in 1 kill
+respawn/134/Avatar_Icon,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 8:19 in 1 kill
+respawn/134/Avatar_Idol,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 7:13 to 29:40 in 3 kills
+respawn/134/Caa_Xaza_the_Madpiercer,no_timer,no respawn timer: lottery; retail back in 28:51 in 1 kill
+respawn/134/Fire_Pukis,no_timer,no respawn timer: scripted; retail back in 42:31 in 1 kill
+respawn/134/Goblin_Statue,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:04 to 7:52 in 8 kills
+respawn/134/Hydra_Thief_HI,later,"retail only later: back in 10:09 to 12:06 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/134/Hydras_Hound,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 5:58 to 6:34 in 2 kills
+respawn/134/Rearguard_Eye,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:14 in 1 kill
+respawn/134/Serjeant_Tombstone,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 8:57 to 36:19 in 2 kills
+respawn/134/Vanguard_Eye,no_timer,no respawn timer: scripted; retail back in 5:05 to 5:12 in 2 kills
+respawn/134/Vanguards_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:26 in 1 kill
+respawn/134/Vanguards_Slime,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:12 to 14:57 in 4 kills
+respawn/134/Warchief_Tombstone,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:01 to 48:52 in 5 kills
+respawn/135/Adamantking_Effigy,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:02 to 40:08 in 10 kills
+respawn/135/Arch_Dynamis_Lord,no_timer,no respawn timer: scripted; retail back in 3:49 in 1 kill
+respawn/135/Avatar_Icon,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:04 to 41:24 in 4 kills
+respawn/135/Haagentis_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:06 to 1:10 in 2 kills
+respawn/135/Icon_Prototype,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 2:56 in 1 kill
+respawn/135/Kindreds_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:05 to 67:45 in 19 kills
+respawn/135/Kindreds_Vouivre,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:04 to 37:00 in 19 kills
+respawn/135/Prototype_Eye,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:12 to 30:07 in 2 kills
+respawn/135/Serjeant_Tombstone,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:28 in 1 kill
+respawn/135/Vanguard_Eye,no_timer,no respawn timer: scripted; retail back in 5:06 to 54:21 in 16 kills
+respawn/135/Yang,no_timer,no respawn timer: scripted; retail back in 5:09 to 7:50 in 5 kills
+respawn/135/Ying,no_timer,no respawn timer: scripted; retail back in 5:28 to 6:27 in 5 kills
+respawn/136/Shadowfang_Void,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:31 in 16 kills
+respawn/136/Shadowhand_Cuirassier,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:23 in 8 kills
+respawn/136/Shadowwing_Infuriator,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:33 in 10 kills
+respawn/137/Cointeach,later,"retail only later: back in 7:02 to 14:08 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/137/Demons_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 5:42 in 1 kill
+respawn/137/Fiendish_Leechkeeper,no_timer,no respawn timer: scripted; retail back in 0:22 to 2:55 in 5 kills
+respawn/137/Shadoweye_Gnat,no_timer,no respawn timer: scripted; retail back in 0:23 in 1 kill
+respawn/137/Shadowfang_Void,no_timer,no respawn timer: scripted; retail back in 0:20 to 1:50 in 10 kills
+respawn/137/Shadowhorn_Stormer,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:32 in 6 kills
+respawn/137/Shadowsoul_Devourer,no_timer,no respawn timer: scripted; retail back in 0:22 to 6:40 in 41 kills
+respawn/138/Demons_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 17:40 in 1 kill
+respawn/138/Divine_Assassin,no_timer,no respawn timer: scripted; retail back in 0:23 to 1:02 in 5 kills
+respawn/138/Icefall,later,"retail only later: back in 54:41 to 56:15 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/138/Kyo,no_timer,no respawn timer: scripted; retail back in 2:22 in 1 kill
+respawn/138/Pya,no_timer,no respawn timer: scripted; retail back in 1:58 in 1 kill
+respawn/138/Shadowhand_Cuirassier,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:23 in 7 kills
+respawn/138/Shadowhorn_Stormer,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:23 in 6 kills
+respawn/138/Spinebeak_Neckchopper,no_timer,no respawn timer: scripted; retail back in 0:22 to 1:18 in 6 kills
+respawn/139/Spotter,no_timer,no respawn timer: scripted; retail back in 12:09 in 1 kill
+respawn/140/Ghelsba_Pugil,later,"retail only later: back in 8:23 to 19:12 in 25 kills, never as soon as LSB; a later return may be one seen late"
+respawn/140/Orcish_Barricader,unknown,unknown: setRespawnTime; retail back in 17:58 at the soonest; sooner than LSB in 2 of 2 kills
+respawn/140/Orcish_Wallbreacher,unknown,unknown: setRespawnTime; retail back in 17:49 at the soonest; sooner than LSB in 2 of 2 kills
+respawn/140/Toadstool,later,"retail only later: back in 8:02 to 25:41 in 23 kills, never as soon as LSB; a later return may be one seen late"
+respawn/140/Warchief_Vatgit,weak,2 kills from 2 captures
+respawn/140/Watch_Lizard,later,"retail only later: back in 8:00 to 17:59 in 39 kills, never as soon as LSB; a later return may be one seen late"
+respawn/141/Orcish_Fighter,unknown,unknown: DisallowRespawn; retail back in 11:13 to 34:41 in 6 kills
+respawn/143/Cave_Funguar,later,"retail only later: back in 16:57 to 17:54 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/143/Rabid_Rat,later,"retail only later: back in 10:32 to 53:31 in 10 kills, never as soon as LSB; a later return may be one seen late"
+respawn/144/BiFho_Jestergrin_2,no_timer,no respawn timer: scripted; retail back in 4:38 to 11:52 in 2 kills
+respawn/144/EaTho_Cruelheart_2,no_timer,no respawn timer: scripted; retail back in 5:53 to 10:47 in 2 kills
+respawn/144/Fee,no_timer,no respawn timer: scripted; retail back in 6:42 to 8:29 in 2 kills
+respawn/144/KaNha_Jabbertongue_2,no_timer,no respawn timer: scripted; retail back in 6:13 to 12:16 in 2 kills
+respawn/144/KuTya_Hotblood_2,no_timer,no respawn timer: scripted; retail back in 7:08 to 11:28 in 2 kills
+respawn/144/Osschaart,no_timer,no respawn timer: scripted; retail back in 9:18 in 1 kill
+respawn/144/Time_Bomb,no_timer,no respawn timer: scripted; retail back in 11:08 in 1 kill
+respawn/144/YoBhu_Hideousmask_2,no_timer,no respawn timer: scripted; retail back in 5:25 to 11:08 in 2 kills
+respawn/144/ZoDhu_Legslicer_2,no_timer,no respawn timer: scripted; retail back in 3:00 to 10:26 in 2 kills
+respawn/145/Quu_Xijo_the_Illusory,unknown,unknown: setRespawnTime; retail back in 16:12 at the soonest; sooner than LSB in 1 of 1 kill
+respawn/145/Yagudos_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 18:07 to 324:33 in 2 kills
+respawn/147/DeVyu_Headhunter,unknown,unknown: setRespawnTime; retail back in 4:26 at the soonest; sooner than LSB in 3 of 3 kills
+respawn/148/Adaman_Quadav,later,"retail only later: back in 22:11 to 24:21 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/15/Cryptonberry_Occultist,era,era content: retail values come from era bonuses and level scaling
+respawn/15/Cryptonberry_Occultist_Small,era,era content: retail values come from era bonuses and level scaling
+respawn/15/Pustule,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:47 in 2 kills
+respawn/150/Orcish_Hexspinner,unknown,unknown: setRespawnTime; retail back in 22:12 to 24:09 in 2 kills
+respawn/150/Orcish_Warlord,unknown,unknown: setRespawnTime; retail back in 22:12 to 24:15 in 3 kills
+respawn/151/Ooze,weak,6 kills from 1 captures
+respawn/151/Yagudo_Chanter,later,"retail only later: back in 84:26 to 89:43 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Conductor,later,"retail only later: back in 21:47 to 53:53 in 6 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Conquistador,later,"retail only later: back in 22:04 to 45:44 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Inquisitor,later,"retail only later: back in 93:44 to 99:45 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Lutenist,later,"retail only later: back in 25:03 to 44:53 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Oracle,bound,"spawns not on its one LSB timer: 17395759 bound 780 a slot of 2, 17395776 bound 780 a slot of 2, 17395831 bound 780 a slot of 2, 17395845 bound 780 a slot of 2, 17395868 bound 780 a slot of 3"
+respawn/151/Yagudo_Priest,bound,"spawns not on its one LSB timer: 17395736 bound 780 a slot of 2, 17395742 bound 780 a slot of 2, 17395756 bound 780 a slot of 2, 17395803 bound 780 a slot of 2, 17395814 bound 780 a slot of 2"
+respawn/151/Yagudo_Prior,later,"retail only later: back in 16:49 to 24:36 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Sentinel,later,"retail only later: back in 32:58 to 93:02 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/151/Yagudo_Theologist,bound,"spawns not on its one LSB timer: 17395741 bound 780 a slot of 2, 17395755 bound 780 a slot of 2, 17395802 bound 780 a slot of 2, 17395809 bound 780 a slot of 2, 17395813 bound 780 a slot of 2"
+respawn/153/Ayapec,no_timer,no respawn timer: scripted; retail back in 0:41 to 1:18 in 4 kills
+respawn/154/Nidhogg,no_timer,no respawn timer: scripted; retail back in 7:04 in 1 kill
+respawn/155/Cointeach,later,"retail only later: back in 54:26 to 73:56 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/155/Demon_Befouler,later,"retail only later: back in 25:50 to 28:50 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/155/Demon_Warrior,later,"retail only later: back in 16:59 to 29:01 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/155/Errand_Imp,later,"retail only later: back in 59:42 to 62:52 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/155/Ogler,later,"retail only later: back in 47:52 to 48:49 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/155/Yagudo_Conductor_past,later,"retail only later: back in 17:40 to 36:27 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/155/Yagudo_Hierogrammat,later,"retail only later: back in 19:04 to 30:58 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/158/Gigass_Bat,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:26 to 38:05 in 7 kills
+respawn/158/Gigass_Bat_2,no_timer,no respawn timer: scripted; retail back in 1:21 to 1:22 in 5 kills
+respawn/158/Gigass_Bats,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:06 to 33:07 in 10 kills
+respawn/158/Mimas,weak,3 kills from 2 captures
+respawn/158/Porphyrion,weak,9 kills from 2 captures
+respawn/159/Azure-toothed_Clawberry,no_timer,no respawn timer: scripted; retail back in 1:19 to 3:39 in 5 kills
+respawn/159/Branding_Iron,weak,2 kills from 1 captures
+respawn/159/Hover_Tank,weak,6 kills from 2 captures
+respawn/159/Iron_Maiden,weak,3 kills from 2 captures
+respawn/159/Rumble_Crawler,weak,3 kills from 1 captures
+respawn/159/Temple_Guardian,later,"retail only later: back in 8:18 to 10:23 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/159/Tonberry_Cutter,bound,spawns not on its one LSB timer: 17428551 bound 960 a slot of 2
+respawn/159/Tonberry_Dismayer,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/159/Tonberry_Harrier,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/159/Tonberry_Maledictor,bound,"spawns not on its one LSB timer: 17428764 bound 960 a slot of 2, 17428771 bound 960 a slot of 2"
+respawn/159/Tonberry_Pursuer,bound,"spawns not on its one LSB timer: 17428765 bound 960 a slot of 2, 17428770 bound 960 a slot of 2"
+respawn/159/Tonberry_Stabber,bound,"spawns not on its one LSB timer: 17428766 bound 960 a slot of 2, 17428772 bound 960 a slot of 2"
+respawn/159/Tonberrys_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:03 to 14:13 in 18 kills
+respawn/159/Uggalepih_Leech,no_timer,no respawn timer: scripted; retail back in 0:42 to 6:04 in 7 kills
+respawn/159/Wespe_TU,weak,6 kills from 2 captures
+respawn/16/Stray,no_timer,no respawn timer: scripted; retail back in 0:20 to 18:29 in 26 kills
+respawn/16/Wanderer_PV,later,"retail only later: back in 10:32 to 12:25 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/16/moved/16842860,moved,this id is Stray; retail 1 respawn seen
+respawn/160/Azrael,no_timer,no respawn timer: scripted; retail back in 0:33 in 1 kill
+respawn/160/Tonberrys_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:34 to 10:09 in 4 kills
+respawn/161/Dark_Spark,no_timer,no respawn timer: scripted; retail back in 21:40 to 56:44 in 2 kills
+respawn/161/Demons_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 19:04 to 21:26 in 2 kills
+respawn/161/Dread_Demon_CZB,later,"retail only later: back in 16:49 to 19:07 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/161/Elder_Quadav,bound,"spawns not on its one LSB timer: 17436783 bound 960 a slot of 2, 17436799 bound 960 a slot of 2"
+respawn/161/Emerald_Quadav,bound,"spawns not on its one LSB timer: 17436786 bound 960 a slot of 2, 17436802 bound 960 a slot of 2"
+respawn/161/Evil_Eye,weak,5 kills from 2 captures
+respawn/161/Iron_Quadav,bound,"spawns not on its one LSB timer: 17436784 bound 960 a slot of 2, 17436800 bound 960 a slot of 2"
+respawn/161/Orcish_Bowshooter,bound,"spawns not on its one LSB timer: 17436765 bound 960 a slot of 2, 17436779 bound 960 a slot of 2"
+respawn/161/Orcish_Footsoldier,bound,"spawns not on its one LSB timer: 17436766 bound 960 a slot of 2, 17436780 bound 960 a slot of 2"
+respawn/161/Orcish_Gladiator,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/161/Orcish_Trooper,bound,"spawns not on its one LSB timer: 17436768 bound 960 a slot of 2, 17436782 bound 960 a slot of 2"
+respawn/161/Spinel_Quadav,bound,"spawns not on its one LSB timer: 17436785 bound 960 a slot of 2, 17436801 bound 960 a slot of 2"
+respawn/162/Elder_Quadav,bound,"spawns not on its one LSB timer: 17440879 bound 960 a slot of 4, 17440887 bound 960 a slot of 4, 17440895 bound 960 a slot of 4"
+respawn/162/Emerald_Quadav,bound,"spawns not on its one LSB timer: 17440882 bound 960 a slot of 4, 17440890 bound 960 a slot of 4, 17440898 bound 960 a slot of 4"
+respawn/162/Goblin_Hunter,later,"retail only later: back in 43:01 to 53:45 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/162/Iron_Quadav,bound,"spawns not on its one LSB timer: 17440880 bound 960 a slot of 4, 17440888 bound 960 a slot of 4, 17440896 bound 960 a slot of 4"
+respawn/162/Orcish_Footsoldier,later,"retail only later: back in 16:36 to 50:39 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/162/Yagudo_Conquistador,bound,"spawns not on its one LSB timer: 17440916 bound 960 a slot of 4, 17440924 bound 960 a slot of 4, 17440932 bound 960 a slot of 4"
+respawn/162/Yagudo_Inquisitor,later,"retail only later: back in 23:39 to 36:58 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/162/Yagudo_Lutenist,bound,"spawns not on its one LSB timer: 17440917 bound 960 a slot of 4, 17440925 bound 960 a slot of 4, 17440933 bound 960 a slot of 4"
+respawn/162/Yagudo_Prior,bound,"spawns not on its one LSB timer: 17440918 bound 960 a slot of 4, 17440926 bound 960 a slot of 4, 17440934 bound 960 a slot of 4"
+respawn/162/Yagudo_Zealot,bound,"spawns not on its one LSB timer: 17440915 bound 960 a slot of 4, 17440923 bound 960 a slot of 4, 17440931 bound 960 a slot of 4"
+respawn/163/Hyohh_the_Conchblower_2,no_timer,no respawn timer: scripted; retail back in 1:55 to 3:45 in 4 kills
+respawn/163/Molybiton,no_timer,no respawn timer: scripted; retail back in 16:33 in 1 kill
+respawn/163/Pevv_the_Riverleaper_2,no_timer,no respawn timer: scripted; retail back in 3:05 to 4:26 in 4 kills
+respawn/163/Qull_the_Fallstopper_2,no_timer,no respawn timer: scripted; retail back in 2:44 to 3:59 in 4 kills
+respawn/163/Rauu_the_Whaleswooner_2,no_timer,no respawn timer: scripted; retail back in 1:24 to 2:21 in 4 kills
+respawn/163/Sahagins_Wyvern_2,no_timer,no respawn timer: scripted; retail back in 4:12 to 5:20 in 4 kills
+respawn/163/Shantotto,no_timer,no respawn timer: scripted; retail back in 0:21 in 1 kill
+respawn/163/Tungsiton,no_timer,no respawn timer: scripted; retail back in 15:28 in 1 kill
+respawn/164/Yagudo_Lutenist_past,later,"retail only later: back in 16:04 to 19:26 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/164/Yagudo_Missionary,later,"retail only later: back in 17:10 to 17:39 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/164/Yagudo_Transporter,no_timer,no respawn timer: scripted; retail back in 6:31 to 8:03 in 2 kills
+respawn/164/Yagudos_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 44:15 in 1 kill
+respawn/165/Count_Andromalius_2,no_timer,no respawn timer: scripted; retail back in 2:22 to 15:50 in 5 kills
+respawn/165/Demons_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:34 to 14:48 in 3 kills
+respawn/165/Duke_Amduscias_2,no_timer,no respawn timer: scripted; retail back in 2:42 to 16:11 in 5 kills
+respawn/165/Duke_Dantalian_2,no_timer,no respawn timer: scripted; retail back in 1:34 to 14:48 in 5 kills
+respawn/165/Grand_Marquis_Chomiel_2,no_timer,no respawn timer: scripted; retail back in 1:55 to 15:22 in 5 kills
+respawn/165/Henchman_Moogle,no_timer,no respawn timer: scripted; retail back in 0:23 to 11:36 in 32 kills
+respawn/165/Magh_Bihu,no_timer,no respawn timer: scripted; retail back in 1:23 in 1 kill
+respawn/165/Orcish_Warchief,no_timer,no respawn timer: scripted; retail back in 8:51 in 1 kill
+respawn/165/Shadow_of_Rage,no_timer,no respawn timer: scripted; retail back in 0:21 to 8:58 in 17 kills
+respawn/165/Yagudo_Inquisitor,no_timer,no respawn timer: scripted; retail back in 5:20 in 1 kill
+respawn/166/Goblins_Bats,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 4:38 to 19:03 in 16 kills
+respawn/166/Taisai,unknown,unknown: DisallowRespawn; retail back in 5:16 at the soonest; sooner than LSB in 1 of 1 kill
+respawn/167/Garbage_Gel,no_timer,no respawn timer: scripted; retail back in 0:38 to 1:52 in 20 kills
+respawn/167/Nachtmahr,later,"retail only later: back in 7:26 to 52:27 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/168/Centurio_V-III,no_timer,no respawn timer: scripted; retail back in 8:06 in 1 kill
+respawn/168/Centurio_XI-I_2,no_timer,no respawn timer: scripted; retail back in 2:51 to 4:26 in 3 kills
+respawn/168/Hoplomachus_XI-XXVI_2,no_timer,no respawn timer: scripted; retail back in 3:50 to 4:21 in 3 kills
+respawn/168/Princeps_V-XI,no_timer,no respawn timer: scripted; retail back in 17:15 in 1 kill
+respawn/168/Retiarius_XI-XIX_2,no_timer,no respawn timer: scripted; retail back in 4:17 to 5:30 in 3 kills
+respawn/168/Secutor_XI-XXXII_2,no_timer,no respawn timer: scripted; retail back in 3:29 to 4:45 in 3 kills
+respawn/169/Girtab,weak,3 kills from 3 captures
+respawn/171/Apex_Blazer_Elytra,battlefield,"template type [notorious, battlefield]: setup comes from Lua"
+respawn/171/Apex_Dragonfly,weak,2 kills from 1 captures
+respawn/171/Apex_Hornfly,weak,5 kills from 1 captures
+respawn/171/Apex_Mycelar,weak,2 kills from 1 captures
+respawn/171/Apex_Worker_Lugcrawler,weak,1 kills from 1 captures
+respawn/171/moved/17478119,moved,this id is Locus_Hornfly; retail 1 respawn seen
+respawn/171/moved/17478146,moved,this id is Locus_Dragonfly; retail 1 respawn seen
+respawn/171/moved/17478149,moved,this id is Locus_Dragonfly; retail 1 respawn seen
+respawn/171/moved/17478150,moved,this id is Locus_Blazer_Elytra; retail 2 respawns seen
+respawn/171/moved/17478156,moved,this id is Locus_Dragonfly; retail 1 respawn seen
+respawn/171/moved/17478158,moved,this id is Locus_Blazer_Elytra; retail 1 respawn seen
+respawn/173/Jammer_Leech,unknown,unknown: setRespawnTime; retail back in 9:28 at the soonest; sooner than LSB in 5 of 7 kills
+respawn/174/Dervos_Ghost,no_timer,no respawn timer: scripted; retail back in 3:43 in 1 kill
+respawn/174/Diplopod,bound,LSB states ['bound'] respawns [960] a slot of 2
+respawn/174/Gizerls_Ghost,no_timer,no respawn timer: scripted; retail back in 4:53 in 1 kill
+respawn/174/Haunt,bound,"LSB states ['bound', 'timer'] respawns [1200] a slot of 2"
+respawn/174/Robber_Crab,bound,"LSB states ['bound', 'timer'] respawns [300] a slot of 2"
+respawn/174/Sand_Lizard,bound,"spawns not on its one LSB timer: 17490002 bound 300 a slot of 3, 17490015 bound 300 a slot of 3"
+respawn/174/Scavenger_Crab_fished,no_timer,no respawn timer: scripted; retail back in 1:17 to 3:10 in 2 kills
+respawn/175/Steelhide_Protector,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:23 in 14 kills
+respawn/176/Bakunawa,no_timer,no respawn timer: scripted; retail back in 0:44 to 1:36 in 2 kills
+respawn/176/Big_Jaw_fished,no_timer,no respawn timer: scripted; retail back in 0:23 to 21:18 in 14 kills
+respawn/176/Bigclaw_aggro,weak,8 kills from 2 captures
+respawn/176/Bigclaw_fished,no_timer,no respawn timer: scripted; retail back in 2:10 to 15:42 in 12 kills
+respawn/176/Blubber_Eyes,weak,1 kills from 1 captures
+respawn/176/Bog_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 3"
+respawn/176/Brook_Sahagin,bound,"spawns not on its one LSB timer: 17498280 bound 900 a slot of 3, 17498283 bound 900 a slot of 3"
+respawn/176/Coastal_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/176/Coral_Sahagin,unknown,unknown: setRespawnTime; retail back in 23:19 in 1 kill
+respawn/176/Delta_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/176/Ghast_blm,bound,"spawns not on its one LSB timer: 17498178 bound 960 a slot of 3, 17498183 bound 960 a slot of 3"
+respawn/176/Ghast_war,weak,4 kills from 2 captures
+respawn/176/Grotto_Pugil,weak,4 kills from 2 captures
+respawn/176/Ironshell,weak,6 kills from 2 captures
+respawn/176/Lagoon_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/176/Lake_Sahagin,weak,3 kills from 2 captures
+respawn/176/Marsh_Sahagin,bound,"spawns not on its one LSB timer: 17498409 bound 960 a slot of 3, 17498410 bound 960 a slot of 2, 17498426 bound 960 a slot of 2"
+respawn/176/Mousse_SSG,weak,4 kills from 3 captures
+respawn/176/Nightmare_Bats_NM_SSG,weak,3 kills from 2 captures
+respawn/176/Ooze,weak,2 kills from 2 captures
+respawn/176/Pond_Sahagin,weak,4 kills from 2 captures
+respawn/176/Razorjaw_Pugil,bound,"spawns not on its one LSB timer: 17498418 bound 960 a slot of 3, 17498419 bound 960 a slot of 3"
+respawn/176/Riparian_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [780] a slot of 2"
+respawn/176/Rock_Crab,weak,4 kills from 2 captures
+respawn/176/Rock_Crab_fished,no_timer,no respawn timer: scripted; retail back in 1:42 to 1:43 in 4 kills
+respawn/176/Royal_Leech,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/176/Sahagin_Parasite,weak,4 kills from 2 captures
+respawn/176/Sea_Bonze,weak,1 kills from 1 captures
+respawn/176/Spring_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [780] a slot of 2"
+respawn/176/Swamp_Sahagin,bound,"LSB states ['bound', 'timer'] respawns [960] a slot of 2"
+respawn/176/Undead_Bats_SSG,weak,3 kills from 1 captures
+respawn/176/Vampire_Bat,weak,2 kills from 1 captures
+respawn/177/Mystic_Weapon,bound,"LSB states ['bound', 'timer'] respawns [1200] a slot of 2"
+respawn/178/Slave_Globe,no_timer,no respawn timer: scripted; retail back in 0:33 to 3:36 in 15 kills
+respawn/179/Esoteric_Scrivening,no_timer,no respawn timer: scripted; retail back in 2:13 in 1 kill
+respawn/179/Seed_Crystal,no_timer,no respawn timer: scripted; retail back in 4:02 to 15:35 in 4 kills
+respawn/179/Seed_Goblin,no_timer,no respawn timer: scripted; retail back in 13:05 in 1 kill
+respawn/179/Seed_Orc,no_timer,no respawn timer: scripted; retail back in 13:05 in 1 kill
+respawn/179/Seed_Thrall,no_timer,no respawn timer: scripted; retail back in 0:20 to 6:07 in 18 kills
+respawn/18/Apex_Idle_Drifter,weak,1 kills from 1 captures
+respawn/18/Apex_Livid_Rager,weak,1 kills from 1 captures
+respawn/18/Stray,no_timer,no respawn timer: scripted; retail back in 0:20 to 9:13 in 41 kills
+respawn/18/moved/16850971,moved,no spawn with this id; retail 1 respawn seen
+respawn/18/moved/16850972,moved,this id is Memory_Receptacle_PD; retail 7 respawns seen
+respawn/18/moved/16850997,moved,this id is Wanderer_PV; retail 1 respawn seen
+respawn/18/moved/16851248,moved,this id is Gorger_PD_2; retail 1 respawn seen
+respawn/18/moved/16851256,moved,this id is Apex_Idle_Drifter; retail 1 respawn seen
+respawn/180/Ark_Angel_EV,no_timer,no respawn timer: scripted; retail back in 1:54 in 1 kill
+respawn/180/Ark_Angel_TT,no_timer,no respawn timer: scripted; retail back in 14:05 in 1 kill
+respawn/180/Ark_Angels_Mandragora_2,no_timer,no respawn timer: scripted; retail back in 0:42 to 4:18 in 2 kills
+respawn/180/Ark_Angels_Tiger,no_timer,no respawn timer: scripted; retail back in 0:40 to 1:49 in 12 kills
+respawn/180/Ark_Angels_Tiger_2,no_timer,no respawn timer: scripted; retail back in 0:41 to 2:22 in 7 kills
+respawn/180/Ark_Angels_Wyvern,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:37 in 23 kills
+respawn/180/Ark_Angels_Wyvern_2,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:51 in 12 kills
+respawn/181/Orbital,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:29 in 12 kills
+respawn/182/Bedraggled_Bale,no_timer,no respawn timer: scripted; retail back in 7:33 to 24:55 in 16 kills
+respawn/182/Begrimed_Bale,no_timer,no respawn timer: scripted; retail back in 7:05 to 48:02 in 16 kills
+respawn/182/Jebutoise,no_timer,no respawn timer: scripted; retail back in 4:54 to 31:32 in 6 kills
+respawn/182/Pardus,no_timer,no respawn timer: scripted; retail back in 12:42 to 24:02 in 7 kills
+respawn/183/moved/17526785,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526786,moved,no spawn with this id; retail 2 respawns seen
+respawn/183/moved/17526788,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526791,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526826,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526827,moved,no spawn with this id; retail 2 respawns seen
+respawn/183/moved/17526828,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526830,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526831,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526832,moved,no spawn with this id; retail 2 respawns seen
+respawn/183/moved/17526833,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526834,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526835,moved,no spawn with this id; retail 2 respawns seen
+respawn/183/moved/17526837,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526838,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526839,moved,no spawn with this id; retail 2 respawns seen
+respawn/183/moved/17526873,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526879,moved,no spawn with this id; retail 1 respawn seen
+respawn/183/moved/17526891,moved,no spawn with this id; retail 1 respawn seen
+respawn/184/Gigass_Bat,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:23 to 5:46 in 3 kills
+respawn/185/Kratzvatzs_Hecteyes,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:08 in 1 kill
+respawn/185/Overlords_Tombstone,no_timer,no respawn timer: scripted; retail back in 15:32 in 1 kill
+respawn/185/Serjeant_Tombstone,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:08 to 31:56 in 2 kills
+respawn/185/Vanguard_Grappler_2,later,"retail only later: back in 7:08 to 43:24 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/185/Vanguard_Gutslasher_2,later,"retail only later: back in 11:46 to 16:05 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/185/Vanguards_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:04 to 16:06 in 5 kills
+respawn/185/Vanguards_Hecteyes,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:04 to 22:22 in 8 kills
+respawn/185/Vanguards_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 16:37 in 1 kill
+respawn/185/Warchief_Tombstone,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:00 to 33:22 in 11 kills
+respawn/185/Wyrmgnasher_Bjakdek,later,"retail only later: back in 16:22 to 20:13 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/186/Adamantking_Effigy,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:13 to 8:34 in 9 kills
+respawn/186/Adamantking_Image,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:00 to 30:20 in 16 kills
+respawn/186/GiPha_Manameister,later,"retail only later: back in 15:50 to 30:31 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/186/GuNhi_Noondozer,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+respawn/186/RaGhos_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:13 in 1 kill
+respawn/186/Vanguard_Beasttender,later,"retail only later: back in 14:52 to 35:57 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/186/Vanguard_Militant_Large,later,"retail only later: back in 9:35 to 23:39 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/186/Vanguard_Purloiner_Large,later,"retail only later: back in 18:47 to 26:14 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/186/Vanguard_Vindicator_Large,later,"retail only later: back in 10:12 to 25:37 in 5 kills, never as soon as LSB; a later return may be one seen late"
+respawn/186/Vanguards_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:06 to 20:18 in 6 kills
+respawn/186/Vanguards_Scorpion,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 3:24 to 36:33 in 6 kills
+respawn/186/ZeVho_Fallsplitter,later,"retail only later: back in 15:45 to 35:46 in 5 kills, never as soon as LSB; a later return may be one seen late"
+respawn/187/Avatar_Icon,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:19 in 1 kill
+respawn/187/Avatar_Idol,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:01 to 87:35 in 8 kills
+respawn/187/Vanguard_Exemplar_Large,later,"retail only later: back in 6:36 to 24:45 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/187/Vanguard_Liberator,later,"retail only later: back in 9:48 to 91:09 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/187/Vanguard_Ogresoother_Large,later,"retail only later: back in 12:01 to 33:03 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/187/Vanguard_Prelate_Large,later,"retail only later: back in 15:01 to 35:03 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/187/Vanguard_Sentinel,later,"retail only later: back in 5:38 to 92:01 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/187/Vanguards_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:04 to 65:34 in 6 kills
+respawn/187/Vanguards_Crow,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:06 to 57:55 in 3 kills
+respawn/187/Xuu_Bhoqas_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:06 to 1:09 in 3 kills
+respawn/188/Buffrix_Eargone,no_timer,no respawn timer: lottery; retail back in 57:38 in 1 kill
+respawn/188/Goblin_Golem,no_timer,no respawn timer: scripted; retail back in 1:06 in 1 kill
+respawn/188/Goblin_Replica,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 1:01 to 9:27 in 6 kills
+respawn/188/Goblin_Statue,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:03 to 10:31 in 30 kills
+respawn/188/Karashix_Swollenskull,no_timer,no respawn timer: lottery; retail back in 16:51 to 45:06 in 3 kills
+respawn/188/Kikklix_Longlegs,no_timer,no respawn timer: lottery; retail back in 36:59 in 1 kill
+respawn/188/Slystix_Megapeepers,no_timer,no respawn timer: lottery; retail back in 51:19 in 1 kill
+respawn/188/Snypestix_Eaglebeak,no_timer,no respawn timer: lottery; retail back in 15:12 to 26:33 in 3 kills
+respawn/188/Trailblix_Goatmug,no_timer,no respawn timer: lottery; retail back in 23:25 in 1 kill
+respawn/188/Vanguards_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:10 to 36:50 in 10 kills
+respawn/188/Vanguards_Slime,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:05 to 12:14 in 5 kills
+respawn/188/Vanguards_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 9:55 in 1 kill
+respawn/190/Airi,no_timer,no respawn timer: scripted; retail back in 1:19 to 8:57 in 4 kills
+respawn/190/Iruci,no_timer,no respawn timer: scripted; retail back in 2:23 to 15:34 in 3 kills
+respawn/190/Locus_Hati,later,"retail only later: back in 4:51 to 5:05 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/190/Pey,no_timer,no respawn timer: scripted; retail back in 1:14 to 3:07 in 5 kills
+respawn/190/moved/17555901,moved,this id is Locus_Dire_Bat; retail 37 respawns seen
+respawn/191/Wadi_Hare,later,"retail only later: back in 6:04 to 11:28 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/191/Wadi_Leech,no_timer,no respawn timer: scripted; retail back in 5:50 to 5:51 in 2 kills
+respawn/193/Goliath_Beetle_aggro,bound,LSB states ['bound'] respawns [720] a slot of 2
+respawn/193/Stink_Bats,bound,"spawns not on its one LSB timer: 17567756 bound 720 a slot of 2, 17567761 bound 720 a slot of 2, 17567779 bound 720 a slot of 2, 17567785 bound 720 a slot of 2, 17567803 bound 720 a slot of 2"
+respawn/195/Earth_Elemental,bound,LSB states ['bound'] respawns [960] weather
+respawn/197/Drone_Crawler,no_timer,no respawn timer: scripted; retail back in 0:32 to 0:33 in 2 kills
+respawn/197/Guardian_Crawler,no_timer,no respawn timer: scripted; retail back in 0:23 to 1:21 in 5 kills
+respawn/197/Queen_Crawler,no_timer,no respawn timer: scripted; retail back in 0:22 to 1:15 in 2 kills
+respawn/198/Goblins_Bat,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:31 in 1 kill
+respawn/198/Ichorous_Ire,no_timer,no respawn timer: scripted; retail back in 10:43 in 1 kill
+respawn/2/Cryptonberry_Assassin_4833,no_timer,no respawn timer: scripted; retail back in 6:11 to 401:46 in 4 kills
+respawn/2/Cryptonberry_Assassin_4834,no_timer,no respawn timer: scripted; retail back in 5:32 to 401:32 in 4 kills
+respawn/2/Cryptonberry_Assassin_847,no_timer,no respawn timer: scripted; retail back in 3:13 to 401:49 in 5 kills
+respawn/2/Cryptonberry_Executor,no_timer,no respawn timer: scripted; retail back in 6:18 to 402:24 in 4 kills
+respawn/20/Stray,no_timer,no respawn timer: scripted; retail back in 0:20 to 3:04 in 54 kills
+respawn/20/moved/16859155,moved,this id is Memory_Receptacle_PM; retail 1 respawn seen
+respawn/20/moved/16859299,moved,this id is Stray; retail 1 respawn seen
+respawn/20/moved/16859345,moved,this id is Weeper_PV_2; retail 1 respawn seen
+respawn/20/moved/16859400,moved,this id is Stray; retail 1 respawn seen
+respawn/20/moved/16859407,moved,this id is Apex_Idle_Drifter; retail 1 respawn seen
+respawn/200/Acid_Grease,later,"retail only later: back in 5:52 to 71:12 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/200/Bhuta,later,"retail only later: back in 28:32 to 56:28 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/200/Chamber_Beetle,later,"retail only later: back in 5:37 to 79:38 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/200/Clockwork_Pod_GC,later,"retail only later: back in 15:55 to 17:07 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/200/Fallen_Officer_war,later,"retail only later: back in 124:01 to 126:41 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/200/Fortalice_Bats,weak,"soonest reliable 306.6 s (soonest 295.9, median 314.1) over 11 kills from 2 captures: 300 s is within 5% of LSB's 300"
+respawn/200/Puroboros_EN_GC,later,"retail only later: back in 7:26 to 22:24 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/201/Air_Elemental_T,no_timer,no respawn timer: scripted; retail back in 0:57 in 1 kill
+respawn/204/Carousing_Celine,no_timer,no respawn timer: scripted; retail back in 0:48 to 3:14 in 18 kills
+respawn/205/Hraun_Dragon,no_timer,no respawn timer: scripted; retail back in 1:57 to 2:00 in 2 kills
+respawn/205/Ildebrann,no_timer,no respawn timer: scripted; retail back in 0:43 in 1 kill
+respawn/206/Ancient_Sorcerer,no_timer,no respawn timer: scripted; retail back in 11:44 to 18:26 in 4 kills
+respawn/206/Ancient_Warrior,no_timer,no respawn timer: scripted; retail back in 0:20 to 9:40 in 135 kills
+respawn/206/Death_Clan_Destroyer,no_timer,no respawn timer: scripted; retail back in 6:35 in 1 kill
+respawn/206/Disfaurit_B_DAurphe_2,no_timer,no respawn timer: scripted; retail back in 3:05 to 4:22 in 3 kills
+respawn/206/Jeumouque_B_DAurphe_2,no_timer,no respawn timer: scripted; retail back in 3:21 to 3:59 in 3 kills
+respawn/206/Maldaramet_B_DAurphe_2,no_timer,no respawn timer: scripted; retail back in 4:31 to 4:59 in 3 kills
+respawn/206/Rallbrog_of_Clan_Death,no_timer,no respawn timer: scripted; retail back in 3:21 to 5:41 in 3 kills
+respawn/206/Vaicoliaux_B_DAurphe_2,no_timer,no respawn timer: scripted; retail back in 4:05 to 4:37 in 3 kills
+respawn/206/Vangknok_of_Clan_Death,no_timer,no respawn timer: scripted; retail back in 3:06 to 6:06 in 3 kills
+respawn/206/Worgbut_of_Clan_Death,no_timer,no respawn timer: scripted; retail back in 3:44 to 6:14 in 3 kills
+respawn/206/Yukvok_of_Clan_Death,no_timer,no respawn timer: scripted; retail back in 6:25 in 1 kill
+respawn/208/Antican_Legatus,unknown,unknown: setRespawnTime; retail back in 21:05 to 23:26 in 4 kills
+respawn/208/Antican_Praetor,unknown,unknown: setRespawnTime; retail back in 22:03 to 24:23 in 4 kills
+respawn/208/Centurio_XX-I,no_timer,no respawn timer: scripted; retail back in 0:37 to 2:43 in 6 kills
+respawn/208/Oggbi_TVR,no_timer,no respawn timer: scripted; retail back in 1:08 in 1 kill
+respawn/212/Antares_GT,bound,"spawns not on its one LSB timer: 17645763 bound 960 a slot of 2, 17645767 bound 960 a slot of 2, 17645768 bound 960 a slot of 3, 17645772 bound 960 a slot of 3"
+respawn/212/Bompupu,no_timer,no respawn timer: scripted; retail back in 41:19 in 1 kill
+respawn/212/Demonic_Pugil,later,"retail only later: back in 6:33 to 7:37 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/212/Erlik,bound,LSB states ['bound'] respawns [1200] a slot of 2
+respawn/212/Gorattz,no_timer,no respawn timer: scripted; retail back in 38:15 in 1 kill
+respawn/212/Renfred,no_timer,no respawn timer: scripted; retail back in 40:16 in 1 kill
+respawn/213/Goblin_Mercenary,bound,LSB states ['bound'] respawns [900] a slot of 3
+respawn/215/Gieremund,era,era content: retail values come from era bonuses and level scaling
+respawn/215/Gullycampa,era,era content: retail values come from era bonuses and level scaling
+respawn/215/Inugami,era,era content: retail values come from era bonuses and level scaling
+respawn/215/Treacle_Slug,era,era content: retail values come from era bonuses and level scaling
+respawn/216/Atrociraptor,era,era content: retail values come from era bonuses and level scaling
+respawn/216/Overking_Apkallu,era,era content: retail values come from era bonuses and level scaling
+respawn/217/Blademaw_Pugil,later,"retail only later: back in 6:27 to 6:49 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/217/Clammy_Imp,era,era content: retail values come from era bonuses and level scaling
+respawn/217/Iku-Turso,no_timer,no respawn timer: scripted; retail back in 1:30 in 1 kill
+respawn/218/Sand_Sweeper,era,era content: retail values come from era bonuses and level scaling
+respawn/218/Surveyor,era,era content: retail values come from era bonuses and level scaling
+respawn/22/Offspring,no_timer,no respawn timer: scripted; retail back in 2:15 in 1 kill
+respawn/22/Stray_PV,no_timer,no respawn timer: scripted; retail back in 0:20 to 45:40 in 58 kills
+respawn/22/Stray_Seether_PV,no_timer,no respawn timer: scripted; retail back in 8:09 in 1 kill
+respawn/22/Stray_Weeper_PV,no_timer,no respawn timer: scripted; retail back in 2:29 to 3:39 in 3 kills
+respawn/22/moved/16867438,moved,no spawn with this id; retail 1 respawn seen
+respawn/220/Ocean_Pugil,no_timer,no respawn timer: scripted; retail back in 1:27 in 1 kill
+respawn/220/Sea_Pugil,no_timer,no respawn timer: scripted; retail back in 3:19 to 4:20 in 2 kills
+respawn/227/Crossbones_blm,unknown,unknown: setRespawnTime; retail back in 1:00 to 1:00 in 4 kills
+respawn/227/Crossbones_war,unknown,unknown: setRespawnTime; retail back in 1:00 to 1:00 in 5 kills
+respawn/227/Ocean_Crab,no_timer,no respawn timer: scripted; retail back in 0:41 in 1 kill
+respawn/227/Ship_Wight,unknown,unknown: setRespawnTime; retail back in 1:00 in 1 kill
+respawn/228/Crossbones_blm,unknown,unknown: setRespawnTime; retail back in 1:00 to 1:01 in 8 kills
+respawn/228/Crossbones_war,unknown,unknown: setRespawnTime; retail back in 1:00 to 1:01 in 8 kills
+respawn/228/Ocean_Crab,no_timer,no respawn timer: scripted; retail back in 9:36 in 1 kill
+respawn/228/Sea_Pugil_fished,no_timer,no respawn timer: scripted; retail back in 1:28 to 4:53 in 3 kills
+respawn/228/Ship_Wight,unknown,unknown: setRespawnTime; retail back in 1:00 to 1:01 in 10 kills
+respawn/23/Offspring,no_timer,no respawn timer: scripted; retail back in 0:22 to 1:12 in 14 kills
+respawn/23/Procreator,no_timer,no respawn timer: scripted; retail back in 26:36 in 1 kill
+respawn/24/Fomor_Dark_Knight_LM,unknown,unknown: DisallowRespawn; retail back in 1:24 at the soonest; sooner than LSB in 1 of 1 kill
+respawn/24/Fomor_Samurai,unknown,unknown: DisallowRespawn; retail back in 1:39 at the soonest; sooner than LSB in 1 of 1 kill
+respawn/24/Gloam_Servitor_mage,no_timer,no respawn timer: scripted; retail back in 6:55 in 1 kill
+respawn/24/Gloam_Servitor_melee,no_timer,no respawn timer: scripted; retail back in 5:54 in 1 kill
+respawn/24/Tavnazian_Sheep,later,"retail only later: back in 8:31 to 8:51 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/25/Bloodswiller_Fly,no_timer,no respawn timer: scripted; retail back in 0:26 to 1:03 in 4 kills
+respawn/25/Fomor_Dark_Knight,unknown,unknown: DisallowRespawn; retail back in 46:50 in 1 kill
+respawn/25/Fomor_Dragoon,unknown,unknown: DisallowRespawn; retail back in 8:49 in 1 kill
+respawn/25/Fomor_Paladin,unknown,unknown: DisallowRespawn; retail back in 46:56 in 1 kill
+respawn/25/Fomor_Ranger,unknown,unknown: DisallowRespawn; retail back in 47:03 in 1 kill
+respawn/25/Fomor_Thief,unknown,unknown: DisallowRespawn; retail back in 46:57 in 1 kill
+respawn/25/Gigas_Braver,later,"retail only later: back in 5:40 to 35:24 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/253/Adasaurus,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Apademak,no_timer,no respawn timer: scripted; retail back in 46:25 in 1 kill
+respawn/253/Awahondo,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Dhorme_Khimaira,no_timer,no respawn timer: scripted; retail back in 55:18 in 1 kill
+respawn/253/Hoarmite,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Mechanical_Menace,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Olyphant,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Sisyphus,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Snowflake,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Spectator,era,era content: retail values come from era bonuses and level scaling
+respawn/253/Sturdy_Pyxis,no_timer,no respawn timer: scripted; retail back in 13:44 to 45:57 in 2 kills
+respawn/253/Upas-Kamuy,no_timer,no respawn timer: scripted; retail back in 1:41 to 64:29 in 4 kills
+respawn/253/Verglas_Golem,era,era content: retail values come from era bonuses and level scaling
+respawn/254/Faunus_Wyvern,era,era content: retail values come from era bonuses and level scaling
+respawn/254/Glade_Wivre,later,"retail only later: back in 8:52 to 16:03 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/254/Jaculus,era,era content: retail values come from era bonuses and level scaling
+respawn/254/Minaruja,no_timer,no respawn timer: scripted; retail back in 1:35 to 8:34 in 2 kills
+respawn/254/Putrid_Peapuk,later,"retail only later: back in 6:21 to 11:43 in 7 kills, never as soon as LSB; a later return may be one seen late"
+respawn/254/Stygian_Djinn,era,era content: retail values come from era bonuses and level scaling
+respawn/258/Baleful_Tarichuk,later,"retail only later: back in 12:52 to 14:56 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/258/Barnacle_Crab,battlefield,template type [battlefield]: setup comes from Lua
+respawn/258/Chalybeous_Slime,weak,3 kills from 1 captures
+respawn/258/Depthswalker_Crab,weak,5 kills from 1 captures
+respawn/258/Duskbringer_Bat,weak,5 kills from 3 captures
+respawn/258/Flavescent_Slime,later,"retail only later: back in 14:34 to 22:22 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/258/Spoutdrenched_Toad,weak,4 kills from 1 captures
+respawn/258/Stillwater_Funguar,weak,5 kills from 1 captures
+respawn/258/Unrelenting_Eft,weak,6 kills from 2 captures
+respawn/258/Waterway_Pugil,weak,3 kills from 1 captures
+respawn/260/Broad_Scarlet,later,"retail only later: back in 38:04 to 38:26 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/260/Calfcleaving_Chapuli,weak,9 kills from 2 captures
+respawn/260/Cerise_Wasp,no_timer,no respawn timer: scripted; retail back in 40:02 in 1 kill
+respawn/260/Pinetorum,weak,2 kills from 1 captures
+respawn/260/Twitherym_Infestation,weak,4 kills from 1 captures
+respawn/260/Ulbukan_Sheep,weak,5 kills from 1 captures
+respawn/260/moved/17842270,moved,this id is Umbril; retail 4 respawns seen
+respawn/260/moved/17842271,moved,this id is Ulbukan_Sheep; retail 2 respawns seen
+respawn/260/moved/17842323,moved,this id is Nettled_Wasp; retail 1 respawn seen
+respawn/260/moved/17842468,moved,this id is Wooded_Ungeweder; retail 1 respawn seen
+respawn/260/moved/17842556,moved,this id is Cerise_Wasp; retail 1 respawn seen
+respawn/260/moved/17842558,moved,this id is Red_Dropwing; retail 1 respawn seen
+respawn/260/moved/17842559,moved,this id is Knotted_Root_YHG_CB; retail 1 respawn seen
+respawn/261/Appetent_Umbril,bound,LSB states ['bound'] respawns [300] at_night
+respawn/261/Bounding_Chapuli,no_timer,no respawn timer: scripted; retail back in 1:10 in 1 kill
+respawn/261/Colossal_Spider,weak,"soonest reliable 402.1 s (soonest 136.0, median 667.0) over 10 kills from 2 captures: 400 s is within 5% of LSB's 300"
+respawn/261/Fernfelling_Chapuli,weak,4 kills from 2 captures
+respawn/261/Frenzied_Mantis,weak,1 kills from 1 captures
+respawn/261/Longclaw_Raptor,weak,6 kills from 1 captures
+respawn/261/Molted_Mantis,no_timer,no respawn timer: scripted; retail back in 15:26 in 1 kill
+respawn/261/Sedge_Scorpion,weak,1 kills from 1 captures
+respawn/261/Waggling_Wasp,no_timer,no respawn timer: scripted; retail back in 1:10 to 1:11 in 8 kills
+respawn/261/Waggling_Wasp_Small,no_timer,no respawn timer: scripted; retail back in 1:10 to 15:22 in 5 kills
+respawn/261/Wasp_Nest,no_timer,no respawn timer: scripted; retail back in 15:00 to 16:11 in 2 kills
+respawn/261/moved/17846356,moved,this id is Careening_Twitherym; retail 1 respawn seen
+respawn/261/moved/17846442,moved,this id is Appetent_Umbril; retail 19 respawns seen
+respawn/261/moved/17846443,moved,this id is Fluffy_Sheep; retail 6 respawns seen
+respawn/261/moved/17846454,moved,this id is Fluffy_Sheep; retail 4 respawns seen
+respawn/261/moved/17846455,moved,this id is Undergrowth_Hornet; retail 2 respawns seen
+respawn/261/moved/17846456,moved,this id is Fluffy_Sheep; retail 1 respawn seen
+respawn/261/moved/17846458,moved,this id is Undergrowth_Hornet; retail 1 respawn seen
+respawn/261/moved/17846460,moved,this id is Fluffy_Sheep; retail 2 respawns seen
+respawn/261/moved/17846461,moved,this id is Undergrowth_Hornet; retail 2 respawns seen
+respawn/261/moved/17846462,moved,this id is Unbridled_Ungeweder; retail 1 respawn seen
+respawn/261/moved/17846465,moved,this id is Undergrowth_Hornet; retail 2 respawns seen
+respawn/261/moved/17846558,moved,this id is Appetent_Umbril; retail 1 respawn seen
+respawn/261/moved/17846563,moved,this id is Longclaw_Raptor; retail 1 respawn seen
+respawn/262/Craklaw_FdH,no_timer,no respawn timer: scripted; retail back in 1:30 in 1 kill
+respawn/262/Glutinous_Clot,weak,1 kills from 1 captures
+respawn/262/Treefrost_Gefyrst,weak,2 kills from 1 captures
+respawn/262/Velkk_Destructeur,weak,1 kills from 1 captures
+respawn/262/Velkk_Sage,weak,2 kills from 1 captures
+respawn/262/Vorst_Gnat,weak,1 kills from 1 captures
+respawn/262/Zoldeff_Jagil,weak,1 kills from 1 captures
+respawn/263/Corpse_Flower,weak,1 kills from 1 captures
+respawn/263/Twitherym,weak,1 kills from 1 captures
+respawn/263/Yumcaxs_Watchman,later,"retail only later: back in 1:10 to 1:11 in 6 kills, never as soon as LSB; a later return may be one seen late"
+respawn/264/moved/17858895,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858896,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858897,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858902,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858903,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858904,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858905,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858906,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858907,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858908,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858909,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858910,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858911,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858912,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858913,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858914,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17858915,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17858916,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858917,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858918,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858919,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858921,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858922,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858926,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858974,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858975,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17858976,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17858979,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17859036,moved,no spawn with this id; retail 5 respawns seen
+respawn/264/moved/17859037,moved,no spawn with this id; retail 5 respawns seen
+respawn/264/moved/17859038,moved,no spawn with this id; retail 4 respawns seen
+respawn/264/moved/17859039,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17859040,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17859049,moved,no spawn with this id; retail 4 respawns seen
+respawn/264/moved/17859050,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17859051,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17859052,moved,no spawn with this id; retail 7 respawns seen
+respawn/264/moved/17859055,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17859057,moved,no spawn with this id; retail 6 respawns seen
+respawn/264/moved/17859058,moved,no spawn with this id; retail 6 respawns seen
+respawn/264/moved/17859059,moved,no spawn with this id; retail 4 respawns seen
+respawn/264/moved/17859060,moved,no spawn with this id; retail 5 respawns seen
+respawn/264/moved/17859261,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17859262,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17859263,moved,no spawn with this id; retail 1 respawn seen
+respawn/264/moved/17859264,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17859265,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17859266,moved,no spawn with this id; retail 5 respawns seen
+respawn/264/moved/17859273,moved,no spawn with this id; retail 3 respawns seen
+respawn/264/moved/17859274,moved,no spawn with this id; retail 2 respawns seen
+respawn/264/moved/17859275,moved,no spawn with this id; retail 6 respawns seen
+respawn/265/Sinewy_Matamata,weak,23 kills from 1 captures
+respawn/265/Snaggletooth_Raptor,no_timer,no respawn timer: scripted; retail back in 1:10 in 1 kill
+respawn/265/moved/17863096,moved,this id is Anthousai; retail 5 respawns seen
+respawn/266/Cliffclinger_Toad,weak,1 kills from 1 captures
+respawn/266/Tulfaire,weak,5 kills from 2 captures
+respawn/266/Velkk_Defiler,weak,1 kills from 1 captures
+respawn/266/Velkk_Defiler_TVR,no_timer,no respawn timer: scripted; retail back in 1:23 in 1 kill
+respawn/266/Velkk_Inquisitor_TVR,no_timer,no respawn timer: scripted; retail back in 1:01 in 1 kill
+respawn/267/Cicatricose_Raaz,weak,5 kills from 3 captures
+respawn/267/Kumhaus_Fleshrender,later,"retail only later: back in 1:10 to 1:10 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/267/Shaggy_Ovim,weak,3 kills from 1 captures
+respawn/267/Snowpelt_Rabbit,weak,8 kills from 2 captures
+respawn/267/moved/17870927,moved,this id is Shaggy_Ovim; retail 5 respawns seen
+respawn/267/moved/17870930,moved,this id is Cicatricose_Raaz; retail 4 respawns seen
+respawn/269/Apex_Eft,weak,22 kills from 1 captures
+respawn/269/Apex_Eruca,weak,12 kills from 1 captures
+respawn/269/Apex_Matamata,weak,2 kills from 1 captures
+respawn/269/Apex_Raptor,weak,6 kills from 1 captures
+respawn/27/Fomor_Black_Mage,unknown,unknown: DisallowRespawn; retail back in 33:15 in 1 kill
+respawn/27/Fomor_Dark_Knight,unknown,unknown: DisallowRespawn; retail back in 28:44 in 1 kill
+respawn/27/Fomor_Samurai,unknown,unknown: DisallowRespawn; retail back in 23:45 in 1 kill
+respawn/27/Fomor_Warrior,unknown,unknown: DisallowRespawn; retail back in 46:04 in 1 kill
+respawn/27/Fomors_Bat,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 62:24 in 1 kill
+respawn/27/Fomors_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 57:42 in 1 kill
+respawn/270/Acuex,no_timer,no respawn timer: scripted; retail back in 5:10 in 1 kill
+respawn/271/moved/17887367,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887370,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887371,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887373,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887374,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887375,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887376,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887377,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887378,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887379,moved,no spawn with this id; retail 4 respawns seen
+respawn/271/moved/17887380,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887381,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887382,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887383,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887384,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887385,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887386,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887387,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887388,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887389,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887390,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887391,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887392,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887393,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887394,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887401,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887402,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887403,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887405,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887406,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887407,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887410,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887411,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887413,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887418,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887437,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887438,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887439,moved,no spawn with this id; retail 4 respawns seen
+respawn/271/moved/17887440,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887441,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887442,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887443,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887444,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887445,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887446,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887447,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887448,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887449,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887451,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887452,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887455,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887458,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887459,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887460,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887461,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887463,moved,no spawn with this id; retail 2 respawns seen
+respawn/271/moved/17887464,moved,no spawn with this id; retail 3 respawns seen
+respawn/271/moved/17887466,moved,no spawn with this id; retail 1 respawn seen
+respawn/271/moved/17887496,moved,no spawn with this id; retail 19 respawns seen
+respawn/271/moved/17887497,moved,no spawn with this id; retail 22 respawns seen
+respawn/271/moved/17887498,moved,no spawn with this id; retail 26 respawns seen
+respawn/271/moved/17887499,moved,no spawn with this id; retail 11 respawns seen
+respawn/271/moved/17887500,moved,no spawn with this id; retail 2 respawns seen
+respawn/272/Apex_Craklaw,weak,1 kills from 1 captures
+respawn/272/Apex_Jagil,weak,6 kills from 1 captures
+respawn/272/Blightdella,weak,2 kills from 1 captures
+respawn/272/Leafdancer_Twitherym,weak,5 kills from 1 captures
+respawn/272/Pungent_Fungus,weak,1 kills from 1 captures
+respawn/272/Septic_Acuex,weak,3 kills from 1 captures
+respawn/272/Spumous_Slug,weak,6 kills from 1 captures
+respawn/272/Unyielding_Tarichuk,weak,4 kills from 1 captures
+respawn/272/Velkk_Reaver,weak,3 kills from 1 captures
+respawn/272/Void_Worm,weak,3 kills from 2 captures
+respawn/273/Cowll_Hippogryph,no_timer,no respawn timer: scripted; retail back in 1:26 to 19:35 in 12 kills
+respawn/273/Drusy_Twitherym,weak,2 kills from 1 captures
+respawn/273/Metalcruncher_Worm,weak,11 kills from 1 captures
+respawn/273/Schorl_Umbril,weak,2 kills from 2 captures
+respawn/273/Serac_Rabbit,weak,6 kills from 1 captures
+respawn/273/Wheezing_Acuex,weak,8 kills from 1 captures
+respawn/273/moved/17895709,moved,this id is Dullahan_generic; retail 1 respawn seen
+respawn/273/moved/17895711,moved,this id is Dullahan_generic; retail 1 respawn seen
+respawn/274/Amaranth_Barrier,no_timer,no respawn timer: scripted; retail back in 20:02 to 21:10 in 3 kills
+respawn/274/Bristlehair_Bat,weak,3 kills from 1 captures
+respawn/274/Legionless_Draugar_drg,weak,2 kills from 1 captures
+respawn/274/Shunned_Elementalist,later,"retail only later: back in 20:30 to 20:54 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Breathless_Clansman,later,"retail only later: back in 6:13 to 29:09 in 9 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Dreary_Obdella,later,"retail only later: back in 14:49 to 16:41 in 12 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Effluvial_Acuex,later,"retail only later: back in 6:46 to 11:27 in 5 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Gangrenous_Leech,later,"retail only later: back in 15:01 to 16:03 in 36 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Jaundiced_Slime,later,"retail only later: back in 2:37 to 21:05 in 12 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Ravaging_Acuex,later,"retail only later: back in 5:32 to 16:27 in 45 kills, never as soon as LSB; a later return may be one seen late"
+respawn/275/Unabated_Mush,later,"retail only later: back in 2:55 to 21:26 in 36 kills, never as soon as LSB; a later return may be one seen late"
+respawn/276/Boilridden_Umbril,weak,3 kills from 1 captures
+respawn/276/Indomitable_Spurned_4842,no_timer,no respawn timer: scripted; retail back in 1:10 to 1:10 in 2 kills
+respawn/276/Spurned_Deeparrow,weak,1 kills from 1 captures
+respawn/276/Spurned_Engraver,weak,1 kills from 1 captures
+respawn/276/Spurned_Fluteslinger,weak,1 kills from 1 captures
+respawn/276/Spurned_Hexer,weak,2 kills from 1 captures
+respawn/276/Spurned_Nightstalker,weak,1 kills from 1 captures
+respawn/276/Spurned_Saboteur,weak,1 kills from 1 captures
+respawn/276/Spurned_Valiant,weak,1 kills from 1 captures
+respawn/276/moved/17907918,moved,this id is Dullahan_generic; retail 8 respawns seen
+respawn/276/moved/17907919,moved,this id is Dullahan_generic; retail 7 respawns seen
+respawn/276/moved/17907920,moved,this id is Dullahan_generic; retail 8 respawns seen
+respawn/276/moved/17907921,moved,this id is Dullahan_generic; retail 8 respawns seen
+respawn/28/Fomor_Bard,unknown,unknown: DisallowRespawn; retail back in 23:05 to 114:56 in 4 kills
+respawn/28/Fomor_Beastmaster,unknown,unknown: DisallowRespawn; retail back in 29:41 to 31:40 in 3 kills
+respawn/28/Fomor_Dragoon,unknown,unknown: DisallowRespawn; retail back in 28:06 to 104:58 in 2 kills
+respawn/28/Fomor_Ranger_Large,unknown,unknown: DisallowRespawn; retail back in 2:15 at the soonest; sooner than LSB in 1 of 2 kills
+respawn/28/Fomor_Red_Mage,unknown,unknown: DisallowRespawn; retail back in 2:43 at the soonest; sooner than LSB in 1 of 4 kills
+respawn/28/Fomor_Samurai,unknown,unknown: DisallowRespawn; retail back in 1:20 at the soonest; sooner than LSB in 2 of 6 kills
+respawn/28/Fomor_Summoner,unknown,unknown: DisallowRespawn; retail back in 30:46 to 78:04 in 2 kills
+respawn/28/Fomor_Thief,unknown,unknown: DisallowRespawn; retail back in 17:51 to 68:42 in 2 kills
+respawn/28/Fomor_Warrior,unknown,unknown: DisallowRespawn; retail back in 16:51 to 111:24 in 3 kills
+respawn/28/Fomors_Bats_Sacrarium,no_timer,no respawn timer: scripted; retail back in 28:19 to 30:55 in 3 kills
+respawn/28/Fomors_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 30:46 in 1 kill
+respawn/28/Fomors_Elemental_2,no_timer,no respawn timer: scripted; retail back in 0:25 to 0:25 in 2 kills
+respawn/28/Fomors_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:01 to 108:54 in 4 kills
+respawn/28/Mariselles_Pupil,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:24 in 3 kills
+respawn/287/moved/17952869,moved,no spawn with this id; retail 1 respawn seen
+respawn/287/moved/17952870,moved,no spawn with this id; retail 1 respawn seen
+respawn/287/moved/17952879,moved,no spawn with this id; retail 3 respawns seen
+respawn/288/Azi_Dahaka,no_timer,no respawn timer: scripted; retail back in 48:33 in 1 kill
+respawn/288/Azi_Dahakas_Dragon,no_timer,no respawn timer: scripted; retail back in 59:49 to 60:01 in 3 kills
+respawn/288/Beist,no_timer,no respawn timer: scripted; retail back in 2:19 to 17:33 in 6 kills
+respawn/288/Eschan_Coeurl,weak,86 kills from 1 captures
+respawn/288/Eschan_Crab,later,"retail only later: back in 1:46 to 7:51 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/288/Eschan_Pugil,later,"retail only later: back in 6:26 to 22:12 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/288/Eschan_Sorcerer,weak,3 kills from 2 captures
+respawn/288/Eschan_Vulture,weak,29 kills from 1 captures
+respawn/288/Fleetstalker,no_timer,no respawn timer: scripted; retail back in 0:38 to 11:44 in 43 kills
+respawn/288/Gestalt,no_timer,no respawn timer: scripted; retail back in 20:51 in 1 kill
+respawn/288/Kamohoalii,no_timer,no respawn timer: scripted; retail back in 3:16 to 6:37 in 3 kills
+respawn/288/Shockmaw,no_timer,no respawn timer: scripted; retail back in 1:52 to 11:54 in 42 kills
+respawn/288/Urmahlullu,no_timer,no respawn timer: scripted; retail back in 1:40 to 9:44 in 42 kills
+respawn/288/Wrathare,no_timer,no respawn timer: scripted; retail back in 1:21 to 18:47 in 8 kills
+respawn/289/Eschan_Clionid,weak,87 kills from 1 captures
+respawn/289/Eschan_Ghrah,weak,5 kills from 2 captures
+respawn/289/Eschan_Ilaerns_Spirit,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 2:15 to 5:53 in 2 kills
+respawn/289/Eschan_Ilaerns_Wynav,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 0:26 in 1 kill
+respawn/289/Eschan_Limule,weak,1 kills from 1 captures
+respawn/289/Eschan_Murex,weak,36 kills from 1 captures
+respawn/289/Eschan_Porxie,later,"retail only later: back in 24:53 to 68:16 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/289/Eschan_Xzomit,weak,1 kills from 1 captures
+respawn/289/Eschan_Yovra,weak,8 kills from 3 captures
+respawn/289/Pakecets_Pugil,no_timer,no respawn timer: scripted; retail back in 0:36 to 2:28 in 41 kills
+respawn/289/Palilas_Vulture,no_timer,no respawn timer: scripted; retail back in 1:11 to 1:50 in 2 kills
+respawn/289/Warder_of_Love,no_timer,no respawn timer: scripted; retail back in 3:51 in 1 kill
+respawn/289/Warder_of_Loyalty,no_timer,no respawn timer: scripted; retail back in 0:22 to 7:16 in 4 kills
+respawn/289/Warder_of_Mercy,no_timer,no respawn timer: scripted; retail back in 13:03 in 1 kill
+respawn/289/moved/17960998,moved,this id is Ilaern_war; retail 1 respawn seen
+respawn/289/moved/17960999,moved,this id is Ilaern_war; retail 1 respawn seen
+respawn/289/moved/17961000,moved,this id is Ilaern_drg; retail 1 respawn seen
+respawn/289/moved/17961002,moved,this id is Ilaern_blm; retail 2 respawns seen
+respawn/289/moved/17961003,moved,this id is Ilaern_blm; retail 2 respawns seen
+respawn/289/moved/17961004,moved,this id is Ilaern_war; retail 1 respawn seen
+respawn/289/moved/17961171,moved,this id is Ilaern_pld; retail 12 respawns seen
+respawn/289/moved/17961172,moved,this id is Ilaern_pld; retail 13 respawns seen
+respawn/289/moved/17961173,moved,this id is Ilaern_drk; retail 14 respawns seen
+respawn/289/moved/17961174,moved,this id is Ilaern_drk; retail 13 respawns seen
+respawn/289/moved/17961175,moved,this id is Ilaern_rng; retail 14 respawns seen
+respawn/289/moved/17961180,moved,this id is Ilaern_pld; retail 1 respawn seen
+respawn/289/moved/17961228,moved,this id is Ilaern_thf; retail 18 respawns seen
+respawn/289/moved/17961229,moved,this id is Ilaern_thf; retail 24 respawns seen
+respawn/289/moved/17961230,moved,this id is Ilaern_sam; retail 21 respawns seen
+respawn/289/moved/17961231,moved,this id is Ilaern_sam; retail 24 respawns seen
+respawn/289/moved/17961232,moved,this id is Ilaern_smn; retail 23 respawns seen
+respawn/289/moved/17961248,moved,this id is Ilaern_thf; retail 1 respawn seen
+respawn/29/Bahamut,no_timer,no respawn timer: scripted; retail back in 1:10 to 1:55 in 6 kills
+respawn/29/Book_Browser_Bokabraq,no_timer,no respawn timer: scripted; retail back in 17:54 in 1 kill
+respawn/29/Spell_Spitter_Spilospok,no_timer,no respawn timer: scripted; retail back in 9:55 in 1 kill
+respawn/291/Jeering_Pixie,weak,1 kills from 1 captures
+respawn/291/Lentic_Toad_fished,no_timer,no respawn timer: scripted; retail back in 0:53 to 7:02 in 2 kills
+respawn/291/Officious_Unseelie,weak,3 kills from 2 captures
+respawn/291/Perfervid_Naraka,bound,LSB states ['bound'] respawns [180] at_night
+respawn/291/Quarrelsome_Hippogryph,weak,1 kills from 1 captures
+respawn/291/Quetzalcoatl,no_timer,no respawn timer: scripted; retail back in 33:54 to 61:07 in 22 kills
+respawn/291/Quetzalcoatls_Sibilus,no_timer,no respawn timer: scripted; retail back in 33:48 to 61:21 in 242 kills
+respawn/291/Rampaging_Beetle,bound,LSB states ['bound'] respawns [180] at_night
+respawn/291/Schahs_Ashva,no_timer,no respawn timer: scripted; retail back in 0:47 to 18:14 in 4 kills
+respawn/291/Schahs_Bhata,no_timer,no respawn timer: scripted; retail back in 0:46 to 0:47 in 15 kills
+respawn/291/Schahs_Gaja,no_timer,no respawn timer: scripted; retail back in 1:17 to 1:17 in 3 kills
+respawn/291/Schahs_Ratha,no_timer,no respawn timer: scripted; retail back in 1:17 to 1:17 in 3 kills
+respawn/291/Wanton_Danaid,weak,3 kills from 1 captures
+respawn/291/Wretched_Poroggo,weak,4 kills from 2 captures
+respawn/292/moved/20983810,moved,no spawn with this id; retail 1 respawn seen
+respawn/292/moved/20983811,moved,no spawn with this id; retail 3 respawns seen
+respawn/292/moved/20983812,moved,no spawn with this id; retail 1 respawn seen
+respawn/292/moved/20983813,moved,no spawn with this id; retail 2 respawns seen
+respawn/292/moved/20983814,moved,no spawn with this id; retail 3 respawns seen
+respawn/292/moved/20983815,moved,no spawn with this id; retail 2 respawns seen
+respawn/292/moved/20983816,moved,no spawn with this id; retail 3 respawns seen
+respawn/292/moved/20983817,moved,no spawn with this id; retail 2 respawns seen
+respawn/292/moved/20983818,moved,no spawn with this id; retail 1 respawn seen
+respawn/292/moved/20983819,moved,no spawn with this id; retail 2 respawns seen
+respawn/292/moved/20983820,moved,no spawn with this id; retail 2 respawns seen
+respawn/292/moved/20983821,moved,no spawn with this id; retail 1 respawn seen
+respawn/293/Darkness,no_timer,no respawn timer: scripted; retail back in 0:33 to 2:04 in 2 kills
+respawn/293/moved/17977410,moved,this id is Darkness; retail 13 respawns seen
+respawn/3/Clot,no_timer,no respawn timer: scripted; retail back in 1:17 in 1 kill
+respawn/3/Ghost_Crab_fished,no_timer,no respawn timer: scripted; retail back in 0:30 to 1:15 in 3 kills
+respawn/30/Atomic_Cluster,later,"retail only later: back in 14:03 to 23:47 in 17 kills, never as soon as LSB; a later return may be one seen late"
+respawn/30/Earth_Elemental,no_timer,no respawn timer: scripted; retail back in 0:20 to 10:11 in 6 kills
+respawn/30/Water_Elemental,no_timer,no respawn timer: scripted; retail back in 0:20 to 1:34 in 15 kills
+respawn/30/Ziryu,no_timer,no respawn timer: scripted; retail back in 0:32 to 12:27 in 24 kills
+respawn/31/Earth_Elemental,no_timer,no respawn timer: scripted; retail back in 1:50 to 4:45 in 9 kills
+respawn/31/Mammet-19_Epsilon,no_timer,no respawn timer: scripted; retail back in 4:32 to 12:38 in 11 kills
+respawn/33/Aerns_Wynav,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 30:22 in 1 kill
+respawn/33/Aerns_Xzomit,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 32:12 in 1 kill
+respawn/33/Omaern_blm,weak,6 kills from 1 captures
+respawn/33/Omaern_bst,weak,3 kills from 1 captures
+respawn/33/Omaern_drg,weak,3 kills from 1 captures
+respawn/33/Omaern_drk,weak,5 kills from 3 captures
+respawn/33/Omaern_mnk,weak,4 kills from 1 captures
+respawn/33/Omaern_nin,weak,4 kills from 1 captures
+respawn/33/Omaern_pld,weak,5 kills from 1 captures
+respawn/33/Omaern_rdm,weak,7 kills from 1 captures
+respawn/33/Omaern_rng,weak,1 kills from 1 captures
+respawn/33/Omaern_sam,weak,3 kills from 1 captures
+respawn/33/Omaern_thf,weak,4 kills from 1 captures
+respawn/33/Omaern_whm,weak,5 kills from 2 captures
+respawn/33/Ulaern_rdm,weak,2 kills from 1 captures
+respawn/34/Ixghrah,no_timer,no respawn timer: scripted; retail back in 3:03 in 1 kill
+respawn/34/moved/16916563,moved,this id is Indoor_aern_war; retail 1 respawn seen
+respawn/34/moved/16916593,moved,this id is Indoor_aern_war; retail 2 respawns seen
+respawn/34/moved/16916594,moved,this id is Indoor_aern_pld; retail 1 respawn seen
+respawn/34/moved/16916595,moved,this id is Indoor_aern_brd; retail 2 respawns seen
+respawn/34/moved/16916596,moved,this id is Indoor_aern_nin; retail 1 respawn seen
+respawn/34/moved/16916602,moved,this id is Indoor_aern_whm; retail 1 respawn seen
+respawn/34/moved/16916603,moved,this id is Indoor_aern_blm; retail 1 respawn seen
+respawn/34/moved/16916604,moved,this id is Indoor_aern_blm; retail 2 respawns seen
+respawn/34/moved/16916605,moved,this id is Indoor_aern_drk; retail 1 respawn seen
+respawn/34/moved/16916606,moved,this id is Indoor_aern_rng; retail 3 respawns seen
+respawn/34/moved/16916645,moved,this id is Indoor_aern_sam; retail 1 respawn seen
+respawn/34/moved/16916646,moved,this id is Indoor_aern_nin; retail 1 respawn seen
+respawn/34/moved/16916733,moved,this id is Indoor_aern_mnk; retail 2 respawns seen
+respawn/34/moved/16916734,moved,this id is Indoor_aern_blm; retail 5 respawns seen
+respawn/34/moved/16916735,moved,this id is Indoor_aern_rdm; retail 4 respawns seen
+respawn/34/moved/16916736,moved,this id is Indoor_aern_smn; retail 2 respawns seen
+respawn/34/moved/16916789,moved,this id is Indoor_aern_war; retail 1 respawn seen
+respawn/34/moved/16916792,moved,this id is Indoor_aern_drk; retail 2 respawns seen
+respawn/34/moved/16916802,moved,this id is Indoor_aern_rdm; retail 1 respawn seen
+respawn/34/moved/16916803,moved,this id is Indoor_aern_brd; retail 1 respawn seen
+respawn/34/moved/16916804,moved,this id is Indoor_aern_rng; retail 2 respawns seen
+respawn/34/moved/16916805,moved,this id is Indoor_aern_drg; retail 1 respawn seen
+respawn/34/moved/16916809,moved,this id is Indoor_aern_bst; retail 1 respawn seen
+respawn/34/moved/16916810,moved,this id is Indoor_aern_sam; retail 1 respawn seen
+respawn/35/Qnzdei,weak,6 kills from 1 captures
+respawn/37/Temenos_Meeble,no_timer,no respawn timer: scripted; retail back in 0:59 to 1:19 in 5 kills
+respawn/37/Temenos_Orc,no_timer,no respawn timer: scripted; retail back in 1:11 to 1:18 in 2 kills
+respawn/37/Temenos_Quadav,no_timer,no respawn timer: scripted; retail back in 1:02 to 1:26 in 10 kills
+respawn/37/Temenos_Yagudo,no_timer,no respawn timer: scripted; retail back in 1:00 to 1:28 in 8 kills
+respawn/37/moved/16928820,moved,this id is Temenos_Yagudo; retail 1 respawn seen
+respawn/37/moved/16928824,moved,this id is Temenos_Doll; retail 1 respawn seen
+respawn/37/moved/16929058,moved,this id is Temenos_Yagudo; retail 2 respawns seen
+respawn/37/moved/16929061,moved,this id is Temenos_Yagudo; retail 1 respawn seen
+respawn/37/moved/16929062,moved,this id is Yagudos_Elemental; retail 2 respawns seen
+respawn/37/moved/16929065,moved,this id is Temenos_Yagudo; retail 1 respawn seen
+respawn/37/moved/16929066,moved,this id is Temenos_Yagudo; retail 1 respawn seen
+respawn/37/moved/16929073,moved,this id is Temenos_Magic_Pot; retail 1 respawn seen
+respawn/37/moved/16929077,moved,this id is Temenos_Sahagin; retail 1 respawn seen
+respawn/37/moved/16929083,moved,this id is Temenos_Snoll; retail 1 respawn seen
+respawn/37/moved/16929084,moved,this id is Temenos_Snoll; retail 1 respawn seen
+respawn/37/moved/16929085,moved,this id is Temenos_Cluster; retail 1 respawn seen
+respawn/37/moved/16929086,moved,this id is Temenos_Cluster; retail 1 respawn seen
+respawn/38/Apollyon_Ahriman,no_timer,no respawn timer: scripted; retail back in 1:00 to 7:06 in 6 kills
+respawn/38/Apollyon_Corse,no_timer,no respawn timer: scripted; retail back in 2:17 in 1 kill
+respawn/38/Apollyon_Cyhiraeth,no_timer,no respawn timer: scripted; retail back in 1:28 in 1 kill
+respawn/38/Apollyon_Demon,no_timer,no respawn timer: scripted; retail back in 1:02 to 5:09 in 26 kills
+respawn/38/Apollyon_Doomed,no_timer,no respawn timer: scripted; retail back in 1:07 to 3:59 in 2 kills
+respawn/38/Apollyon_Gargouille,no_timer,no respawn timer: scripted; retail back in 1:11 to 2:48 in 2 kills
+respawn/38/Apollyon_Ghost,no_timer,no respawn timer: scripted; retail back in 1:28 in 1 kill
+respawn/38/Apollyon_Hecteyes,no_timer,no respawn timer: scripted; retail back in 1:00 in 1 kill
+respawn/38/Apollyon_Imp,no_timer,no respawn timer: scripted; retail back in 0:59 to 1:37 in 3 kills
+respawn/38/Apollyon_Leech,no_timer,no respawn timer: scripted; retail back in 1:08 to 1:44 in 4 kills
+respawn/38/Apollyon_Shadow_Dragon,no_timer,no respawn timer: scripted; retail back in 1:32 in 1 kill
+respawn/38/Apollyon_Skeleton,no_timer,no respawn timer: scripted; retail back in 1:04 in 1 kill
+respawn/38/Apollyon_Taurus,no_timer,no respawn timer: scripted; retail back in 1:13 to 1:25 in 3 kills
+respawn/38/Apollyon_Wight,no_timer,no respawn timer: scripted; retail back in 1:15 to 2:52 in 5 kills
+respawn/38/moved/16933130,moved,this id is Apollyon_Cyhiraeth; retail 2 respawns seen
+respawn/38/moved/16933131,moved,this id is Apollyon_Cyhiraeth; retail 2 respawns seen
+respawn/38/moved/16933132,moved,this id is Apollyon_Cyhiraeth; retail 2 respawns seen
+respawn/38/moved/16933145,moved,this id is Apollyon_Demon; retail 5 respawns seen
+respawn/38/moved/16933147,moved,this id is Apollyon_Demon; retail 6 respawns seen
+respawn/38/moved/16933148,moved,this id is Apollyon_Demon; retail 6 respawns seen
+respawn/38/moved/16933149,moved,this id is Demons_Elemental; retail 6 respawns seen
+respawn/38/moved/16933150,moved,this id is Apollyon_Demon; retail 5 respawns seen
+respawn/38/moved/16933151,moved,this id is Apollyon_Demon; retail 5 respawns seen
+respawn/38/moved/16933152,moved,this id is Apollyon_Demon; retail 5 respawns seen
+respawn/39/Adamantking_Image,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 16:51 in 1 kill
+respawn/39/Avatar_Idol,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 11:50 in 1 kill
+respawn/39/Goblin_Statue,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 16:51 in 1 kill
+respawn/39/Vanguards_Hecteyes,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:18 in 1 kill
+respawn/39/Vanguards_Scorpion,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:04 to 1:05 in 3 kills
+respawn/39/Warchief_Tombstone,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 7:17 in 1 kill
+respawn/4/Bismarck,no_timer,no respawn timer: scripted; retail back in 0:35 to 1330:15 in 101 kills
+respawn/4/Greater_Pugil_fished,no_timer,no respawn timer: scripted; retail back in 57:03 in 1 kill
+respawn/4/Grindylow,no_timer,no respawn timer: scripted; retail back in 31:34 in 1 kill
+respawn/4/Lancet_Jagil,no_timer,no respawn timer: scripted; retail back in 0:27 to 2:40 in 5 kills
+respawn/4/Peerifool,no_timer,no respawn timer: scripted; retail back in 20:27 to 22:52 in 2 kills
+respawn/4/Primordial_Pugil,no_timer,no respawn timer: scripted; retail back in 1:01 to 102:33 in 55 kills
+respawn/4/Shankha,unknown,unknown: setRespawnTime; retail back in 91:35 to 339:23 in 2 kills
+respawn/4/Shens_Filtrate,no_timer,no respawn timer: scripted; retail back in 0:20 to 1:55 in 5 kills
+respawn/4/moved/16793860,moved,this id is Locus_Ghost_Crab; retail 7 respawns seen
+respawn/4/moved/16793861,moved,this id is Locus_Ghost_Crab; retail 6 respawns seen
+respawn/40/Adamantking_Image,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:13 to 4:49 in 2 kills
+respawn/40/Avatar_Idol,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:32 in 1 kill
+respawn/40/Vanguards_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:07 to 21:03 in 2 kills
+respawn/40/Vanguards_Avatar_2,no_timer,no respawn timer: scripted; retail back in 6:02 in 1 kill
+respawn/40/Vanguards_Crow,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:03 in 1 kill
+respawn/41/Nightmare_Raptor_HI,later,"retail only later: back in 13:13 to 15:07 in 7 kills, never as soon as LSB; a later return may be one seen late"
+respawn/42/Adamantking_Effigy,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 6:52 to 75:16 in 4 kills
+respawn/42/Effigy_Prototype,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:13 to 4:05 in 5 kills
+respawn/42/Hydra_Summoner,dynamis,Dynamis zone: Dynamis Lua spawns and sets up the mobs
+respawn/42/Hydras_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 5:19 to 7:10 in 4 kills
+respawn/42/Hydras_Hound,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:05 to 6:51 in 5 kills
+respawn/42/Hydras_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 5:44 to 11:38 in 4 kills
+respawn/42/Icon_Prototype,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 0:59 to 11:53 in 11 kills
+respawn/42/Kindreds_Avatar,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 5:28 in 1 kill
+respawn/42/Kindreds_Vouivre,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 8:38 in 1 kill
+respawn/42/Manifest_Icon,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:12 to 33:07 in 9 kills
+respawn/42/Prototype_Eye,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:02 to 5:02 in 5 kills
+respawn/42/Serjeant_Tombstone,unknown,unknown: xi.dynamis.refillStatueOnDeath; retail back in 5:08 to 39:45 in 5 kills
+respawn/42/Statue_Prototype,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:15 to 19:52 in 3 kills
+respawn/42/Tombstone_Prototype,unknown,unknown: xi.dynamis.timeExtensionOnDeath; retail back in 1:00 to 4:45 in 15 kills
+respawn/42/Vanguard_Eye,no_timer,no respawn timer: scripted; retail back in 5:06 to 9:14 in 22 kills
+respawn/45/Cluckatrice,era,era content: retail values come from era bonuses and level scaling
+respawn/46/Gugru_Crab,no_timer,no respawn timer: scripted; retail back in 2:31 in 1 kill
+respawn/46/Gugru_Orobon,no_timer,no respawn timer: scripted; retail back in 3:20 in 1 kill
+respawn/48/Eidolic_Qufeel_Ja,no_timer,no respawn timer: scripted; retail back in 0:32 to 1:49 in 9 kills
+respawn/48/Mamool_Jas_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 0:24 to 3:04 in 14 kills
+respawn/48/moved/16974140,moved,this id is Festering_Orobon; retail 1 respawn seen
+respawn/48/moved/16974141,moved,this id is Festering_Orobon; retail 1 respawn seen
+respawn/5/Geush_Urvan,no_timer,no respawn timer: scripted; retail back in 15:53 to 16:48 in 3 kills
+respawn/5/Little_Wingman,no_timer,no respawn timer: scripted; retail back in 8:41 to 22:56 in 4 kills
+respawn/51/Awoken_Hildesvini,no_timer,no respawn timer: scripted; retail back in 3:06 to 37:32 in 7 kills
+respawn/51/Chigoes_Nit,no_timer,no respawn timer: scripted; retail back in 0:20 to 0:22 in 21 kills
+respawn/51/moved/16986588,moved,this id is Wicked_Dahak; retail 1 respawn seen
+respawn/51/moved/16986591,moved,this id is Wicked_Dahak; retail 1 respawn seen
+respawn/52/Chigoe_Small,no_timer,no respawn timer: scripted; retail back in 0:20 to 34:49 in 108 kills
+respawn/52/Mamool_Ja_Lurker,later,"retail only later: back in 7:35 to 1543:23 in 10 kills, never as soon as LSB; a later return may be one seen late"
+respawn/52/Mamool_Jas_Raptor,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 2:08 to 1787:17 in 11 kills
+respawn/52/Mamool_Jas_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 28:59 to 1451:26 in 21 kills
+respawn/52/Trolls_Automaton,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 6:26 to 7:03 in 2 kills
+respawn/54/Assassins_Apprentice,no_timer,no respawn timer: scripted; retail back in 3:02 to 3:02 in 3 kills
+respawn/54/Chimera_Clot,no_timer,no respawn timer: scripted; retail back in 3:04 in 1 kill
+respawn/54/Dimgruzub,no_timer,no respawn timer: scripted; retail back in 0:57 in 1 kill
+respawn/54/Draugars_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 0:20 to 16:31 in 3 kills
+respawn/54/Jnun_AR,later,"retail only later: back in 16:35 to 19:39 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/54/Lamia_Exon,no_timer,no respawn timer: scripted; retail back in 0:48 to 0:48 in 3 kills
+respawn/54/Wootzshell_fished,no_timer,no respawn timer: scripted; retail back in 4:13 to 7:17 in 4 kills
+respawn/55/moved/17002551,moved,no spawn with this id; retail 1 respawn seen
+respawn/55/moved/17002552,moved,no spawn with this id; retail 1 respawn seen
+respawn/55/moved/17002553,moved,no spawn with this id; retail 1 respawn seen
+respawn/55/moved/17002561,moved,no spawn with this id; retail 1 respawn seen
+respawn/55/moved/17002562,moved,no spawn with this id; retail 1 respawn seen
+respawn/55/moved/17002563,moved,no spawn with this id; retail 1 respawn seen
+respawn/55/moved/17002615,moved,no spawn with this id; retail 2 respawns seen
+respawn/56/moved/17006679,moved,no spawn with this id; retail 1 respawn seen
+respawn/56/moved/17006680,moved,no spawn with this id; retail 1 respawn seen
+respawn/56/moved/17006681,moved,no spawn with this id; retail 1 respawn seen
+respawn/56/moved/17006732,moved,no spawn with this id; retail 2 respawns seen
+respawn/56/moved/17006733,moved,no spawn with this id; retail 2 respawns seen
+respawn/56/moved/17006734,moved,no spawn with this id; retail 1 respawn seen
+respawn/56/moved/17006735,moved,no spawn with this id; retail 1 respawn seen
+respawn/56/moved/17006736,moved,no spawn with this id; retail 2 respawns seen
+respawn/56/moved/17006737,moved,no spawn with this id; retail 2 respawns seen
+respawn/56/moved/17006738,moved,no spawn with this id; retail 2 respawns seen
+respawn/58/Apkallu,no_timer,no respawn timer: scripted; retail back in 0:39 in 1 kill
+respawn/58/Kulshedra,no_timer,no respawn timer: scripted; retail back in 1:57 in 1 kill
+respawn/60/moved/17022990,moved,no spawn with this id; retail 51 respawns seen
+respawn/60/moved/17022991,moved,no spawn with this id; retail 35 respawns seen
+respawn/60/moved/17022992,moved,no spawn with this id; retail 19 respawns seen
+respawn/60/moved/17022993,moved,no spawn with this id; retail 14 respawns seen
+respawn/60/moved/17022994,moved,no spawn with this id; retail 46 respawns seen
+respawn/60/moved/17022995,moved,no spawn with this id; retail 37 respawns seen
+respawn/60/moved/17022996,moved,no spawn with this id; retail 39 respawns seen
+respawn/60/moved/17022997,moved,no spawn with this id; retail 10 respawns seen
+respawn/60/moved/17022998,moved,no spawn with this id; retail 42 respawns seen
+respawn/60/moved/17022999,moved,no spawn with this id; retail 41 respawns seen
+respawn/60/moved/17023000,moved,no spawn with this id; retail 38 respawns seen
+respawn/60/moved/17023001,moved,no spawn with this id; retail 17 respawns seen
+respawn/60/moved/17023002,moved,no spawn with this id; retail 13 respawns seen
+respawn/60/moved/17023003,moved,no spawn with this id; retail 28 respawns seen
+respawn/60/moved/17023004,moved,no spawn with this id; retail 34 respawns seen
+respawn/60/moved/17023005,moved,no spawn with this id; retail 82 respawns seen
+respawn/60/moved/17023006,moved,no spawn with this id; retail 71 respawns seen
+respawn/60/moved/17023007,moved,no spawn with this id; retail 26 respawns seen
+respawn/61/Giant_Orobon,no_timer,no respawn timer: scripted; retail back in 1:25 to 2:15 in 3 kills
+respawn/61/Grand_Grenade,no_timer,no respawn timer: scripted; retail back in 0:39 to 1:00 in 6 kills
+respawn/61/King_Apkallu,later,"retail only later: back in 47:17 to 47:20 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/61/Troll_Artilleryman_MZ,no_timer,no respawn timer: scripted; retail back in 1:42 to 1:45 in 3 kills
+respawn/61/Troll_Cuirasser_MZ,no_timer,no respawn timer: scripted; retail back in 0:41 to 1:52 in 9 kills
+respawn/61/Troll_Grenadier_MZ,no_timer,no respawn timer: scripted; retail back in 1:41 to 1:49 in 3 kills
+respawn/61/Troll_Hammersmith,no_timer,no respawn timer: scripted; retail back in 1:16 to 1:42 in 5 kills
+respawn/61/Trolls_Automaton,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 1:22 to 1:27 in 5 kills
+respawn/62/Achamoth_Nympha,no_timer,no respawn timer: scripted; retail back in 1:06 to 4:36 in 10 kills
+respawn/62/Achamothcampa,no_timer,no respawn timer: scripted; retail back in 0:33 to 0:51 in 6 kills
+respawn/62/Hilltroll_Elite_Guard,no_timer,no respawn timer: scripted; retail back in 0:48 to 0:53 in 4 kills
+respawn/62/Trolls_Automaton,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 16:20 to 19:40 in 3 kills
+respawn/62/Woodtroll_Elite_Guard,no_timer,no respawn timer: scripted; retail back in 0:49 to 0:49 in 2 kills
+respawn/63/moved/17035328,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035330,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035331,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035335,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035396,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035397,moved,no spawn with this id; retail 4 respawns seen
+respawn/63/moved/17035398,moved,no spawn with this id; retail 3 respawns seen
+respawn/63/moved/17035399,moved,no spawn with this id; retail 4 respawns seen
+respawn/63/moved/17035400,moved,no spawn with this id; retail 4 respawns seen
+respawn/63/moved/17035401,moved,no spawn with this id; retail 4 respawns seen
+respawn/63/moved/17035403,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035404,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035406,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035407,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035408,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035409,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035410,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035411,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035412,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035413,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035414,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035415,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035416,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035422,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035423,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035424,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035425,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035426,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035427,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035428,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035429,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035430,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035431,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035432,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035433,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035434,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035435,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035436,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035442,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035443,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035444,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035445,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035446,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035447,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035448,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035449,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035450,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035451,moved,no spawn with this id; retail 2 respawns seen
+respawn/63/moved/17035452,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035453,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035454,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035455,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035456,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035462,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035463,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035464,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035465,moved,no spawn with this id; retail 1 respawn seen
+respawn/63/moved/17035466,moved,no spawn with this id; retail 1 respawn seen
+respawn/64/Valkeng,no_timer,no respawn timer: scripted; retail back in 11:39 in 1 kill
+respawn/65/Battle_Bugard,later,"retail only later: back in 26:39 to 28:32 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Bounder,later,"retail only later: back in 16:01 to 30:15 in 5 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Chamberlain,no_timer,no respawn timer: scripted; retail back in 0:47 to 0:48 in 6 kills
+respawn/65/Mamool_Ja_Lurker_Mamook,later,"retail only later: back in 16:47 to 23:34 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Mimicker,later,"retail only later: back in 18:40 to 22:43 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Palatine,no_timer,no respawn timer: scripted; retail back in 0:48 to 0:49 in 8 kills
+respawn/65/Mamool_Ja_Savant,later,"retail only later: back in 16:23 to 29:40 in 6 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Sophist,later,"retail only later: back in 17:10 to 23:15 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Spearman,later,"retail only later: back in 21:18 to 24:25 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Ja_Zenist,later,"retail only later: back in 18:17 to 30:58 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/65/Mamool_Jas_Lizard,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 25:02 in 1 kill
+respawn/65/Mamool_Jas_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 0:21 to 24:19 in 5 kills
+respawn/65/Suhur_Mas,later,"retail only later: back in 16:41 to 23:01 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/66/moved/17047663,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047664,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047665,moved,no spawn with this id; retail 3 respawns seen
+respawn/66/moved/17047666,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047667,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047668,moved,no spawn with this id; retail 2 respawns seen
+respawn/66/moved/17047670,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047671,moved,no spawn with this id; retail 2 respawns seen
+respawn/66/moved/17047672,moved,no spawn with this id; retail 2 respawns seen
+respawn/66/moved/17047673,moved,no spawn with this id; retail 2 respawns seen
+respawn/66/moved/17047681,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047682,moved,no spawn with this id; retail 1 respawn seen
+respawn/66/moved/17047690,moved,no spawn with this id; retail 8 respawns seen
+respawn/66/moved/17047691,moved,no spawn with this id; retail 6 respawns seen
+respawn/66/moved/17047692,moved,no spawn with this id; retail 9 respawns seen
+respawn/66/moved/17047693,moved,no spawn with this id; retail 6 respawns seen
+respawn/66/moved/17047694,moved,no spawn with this id; retail 6 respawns seen
+respawn/66/moved/17047695,moved,no spawn with this id; retail 14 respawns seen
+respawn/66/moved/17047696,moved,no spawn with this id; retail 14 respawns seen
+respawn/66/moved/17047697,moved,no spawn with this id; retail 13 respawns seen
+respawn/66/moved/17047698,moved,no spawn with this id; retail 12 respawns seen
+respawn/66/moved/17047699,moved,no spawn with this id; retail 13 respawns seen
+respawn/66/moved/17047700,moved,no spawn with this id; retail 11 respawns seen
+respawn/66/moved/17047701,moved,no spawn with this id; retail 11 respawns seen
+respawn/66/moved/17047702,moved,no spawn with this id; retail 13 respawns seen
+respawn/66/moved/17047703,moved,no spawn with this id; retail 12 respawns seen
+respawn/66/moved/17047704,moved,no spawn with this id; retail 10 respawns seen
+respawn/66/moved/17047705,moved,no spawn with this id; retail 7 respawns seen
+respawn/66/moved/17047706,moved,no spawn with this id; retail 6 respawns seen
+respawn/66/moved/17047707,moved,no spawn with this id; retail 6 respawns seen
+respawn/66/moved/17047708,moved,no spawn with this id; retail 6 respawns seen
+respawn/66/moved/17047709,moved,no spawn with this id; retail 5 respawns seen
+respawn/66/moved/17047710,moved,no spawn with this id; retail 17 respawns seen
+respawn/66/moved/17047711,moved,no spawn with this id; retail 19 respawns seen
+respawn/66/moved/17047712,moved,no spawn with this id; retail 16 respawns seen
+respawn/66/moved/17047713,moved,no spawn with this id; retail 17 respawns seen
+respawn/66/moved/17047714,moved,no spawn with this id; retail 17 respawns seen
+respawn/67/Blacktattoo_Vedool_Ja,no_timer,no respawn timer: scripted; retail back in 0:42 in 1 kill
+respawn/67/Jasweem,no_timer,no respawn timer: scripted; retail back in 1:46 in 1 kill
+respawn/67/Phantom_Puk,no_timer,no respawn timer: scripted; retail back in 0:40 to 1:17 in 6 kills
+respawn/67/Wabjahl,no_timer,no respawn timer: scripted; retail back in 1:38 in 1 kill
+respawn/67/Whitetattoo_Rahool_Ja,no_timer,no respawn timer: scripted; retail back in 2:20 in 1 kill
+respawn/7/Executioner_Antlion,no_timer,no respawn timer: scripted; retail back in 0:30 to 5:20 in 12 kills
+respawn/7/Xolotls_Hound_Warrior,no_timer,no respawn timer: scripted; retail back in 1:12 to 1:13 in 2 kills
+respawn/7/Xolotls_Sacrifice,no_timer,no respawn timer: scripted; retail back in 1:01 to 1:02 in 2 kills
+respawn/71/moved/17068036,moved,this id is Pit_Monster; retail 1 respawn seen
+respawn/71/moved/17068051,moved,this id is Pit_Monster; retail 1 respawn seen
+respawn/74/Draugars_Wyvern,unknown,None; retail back in 18:53 in 1 kill
+respawn/75/Gate_Widow,unknown,None; retail back in 0:49 to 1:03 in 2 kills
+respawn/75/Skirmish_Pephredo,unknown,None; retail back in 2:03 to 9:05 in 2 kills
+respawn/76/Doom_Mage_SSR,unknown,None; retail back in 0:41 to 1:38 in 2 kills
+respawn/76/Garm,unknown,None; retail back in 1:05 to 6:15 in 10 kills
+respawn/76/Guard_Skeleton_blm_SSR,unknown,None; retail back in 1:06 to 5:56 in 3 kills
+respawn/76/Guard_Skeleton_war_SSR,unknown,None; retail back in 1:06 to 2:56 in 3 kills
+respawn/76/Haunt_SSR,unknown,None; retail back in 1:06 to 6:10 in 3 kills
+respawn/77/Ameretat_NI,unknown,None; retail back in 8:12 in 1 kill
+respawn/77/Archaic_Rampart,unknown,None; retail back in 0:53 to 16:16 in 45 kills
+respawn/77/Black_Pudding,unknown,None; retail back in 14:43 in 1 kill
+respawn/77/Bouncing_Ball_NI,unknown,None; retail back in 2:03 to 11:48 in 6 kills
+respawn/77/Burned_Bergmann,unknown,None; retail back in 1:34 in 1 kill
+respawn/77/Carmine_Eruca_NI,unknown,None; retail back in 10:23 in 1 kill
+respawn/77/Draugar,unknown,None; retail back in 1:44 to 20:15 in 5 kills
+respawn/77/Friars_Lantern,unknown,None; retail back in 3:31 to 12:05 in 2 kills
+respawn/77/Imp,unknown,None; retail back in 3:54 in 1 kill
+respawn/77/Leshy,unknown,None; retail back in 6:08 to 18:32 in 2 kills
+respawn/77/Magic_Flagon_NI,unknown,None; retail back in 13:12 in 1 kill
+respawn/77/Mousse_NI,unknown,None; retail back in 0:45 to 3:27 in 3 kills
+respawn/77/Puk_WW,unknown,None; retail back in 19:30 in 1 kill
+respawn/77/Qiqirn_Treasure_Hunter,unknown,None; retail back in 1:14 to 1:14 in 2 kills
+respawn/77/Smothered_Schmidt,unknown,None; retail back in 1:03 in 1 kill
+respawn/77/Stygian_Pugil,unknown,None; retail back in 1:16 in 1 kill
+respawn/77/Sweeping_Cluster,unknown,None; retail back in 3:32 in 1 kill
+respawn/77/Thousand_Eyes_NI,unknown,None; retail back in 1:54 to 11:46 in 3 kills
+respawn/77/Tom_Tit_Tat,unknown,None; retail back in 5:14 in 1 kill
+respawn/77/Wild_Karakul,unknown,None; retail back in 2:48 in 1 kill
+respawn/77/moved/17093127,moved,no spawn with this id; retail 1 respawn seen
+respawn/78/Djigga_2,no_timer,no respawn timer: scripted; retail back in 0:31 to 1:29 in 12 kills
+respawn/78/Hrungnir,no_timer,no respawn timer: scripted; retail back in 1:01 to 1:01 in 3 kills
+respawn/78/Hrungnir_clone,no_timer,no respawn timer: scripted; retail back in 1:00 to 1:01 in 3 kills
+respawn/78/Odin_Image,later,"retail only later: back in 1:01 to 2:30 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/78/Vampyr_Bats,no_timer,no respawn timer: scripted; retail back in 6:11 to 6:53 in 3 kills
+respawn/78/Vampyr_Wolf,no_timer,no respawn timer: scripted; retail back in 5:33 to 5:55 in 3 kills
+respawn/79/Chigoe_Caedarva,no_timer,no respawn timer: scripted; retail back in 0:41 to 6:33 in 12 kills
+respawn/79/Draugar_Servant_drg,weak,3 kills from 1 captures
+respawn/79/Draugar_Servant_drk,weak,2 kills from 1 captures
+respawn/79/Draugars_Wyvern,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 5:16 to 6:28 in 2 kills
+respawn/79/Ephramadian_Shade_cor,weak,5 kills from 4 captures
+respawn/79/Ephramadian_Shade_mnk,weak,3 kills from 3 captures
+respawn/79/Ephramadian_Shade_rdm,weak,5 kills from 3 captures
+respawn/79/Ephramadian_Shade_rng,weak,2 kills from 2 captures
+respawn/79/Khimaira,unknown,unknown: setRespawnTime; retail back in 3000:17 in 1 kill
+respawn/79/Reserve_Draugar_CM_blm,weak,2 kills from 2 captures
+respawn/79/Reserve_Draugar_CM_thf,weak,1 kills from 1 captures
+respawn/79/Slough_Skua,weak,"soonest reliable 298.5 s (soonest 286.3, median 314.4) over 29 kills from 4 captures: 290 s is within 5% of LSB's 300"
+respawn/79/Uran-Mafran,no_timer,no respawn timer: scripted; retail back in 1:18 in 1 kill
+respawn/8/Cadaver_Warrior,no_timer,no respawn timer: scripted; retail back in 0:50 in 1 kill
+respawn/8/Cadaver_Witch,no_timer,no respawn timer: scripted; retail back in 0:20 in 1 kill
+respawn/8/Erdgeist,no_timer,no respawn timer: scripted; retail back in 0:23 to 1:59 in 2 kills
+respawn/8/Nepionic_Parata,no_timer,no respawn timer: scripted; retail back in 0:21 to 1:24 in 2 kills
+respawn/8/Shikaree_X,no_timer,no respawn timer: scripted; retail back in 2:42 to 17:40 in 2 kills
+respawn/8/Shikaree_Xs_Rabbit,no_timer,no respawn timer: scripted; retail back in 0:34 to 15:57 in 11 kills
+respawn/8/Shikaree_Xs_Rabbit_2,no_timer,no respawn timer: scripted; retail back in 0:34 in 1 kill
+respawn/8/Shikaree_Y,no_timer,no respawn timer: scripted; retail back in 3:27 to 15:00 in 3 kills
+respawn/8/Shikaree_Z,no_timer,no respawn timer: scripted; retail back in 11:52 to 22:20 in 3 kills
+respawn/8/Shikaree_Zs_Wyvern,no_timer,no respawn timer: scripted; retail back in 7:58 to 18:17 in 4 kills
+respawn/81/Anderss_Guard,no_timer,no respawn timer: scripted; retail back in 0:20 in 1 kill
+respawn/81/Aragoneu_Knight,no_timer,no respawn timer: scripted; retail back in 0:22 to 73:50 in 38 kills
+respawn/81/Dismemberment_Grappler,no_timer,no respawn timer: scripted; retail back in 90:40 to 113:41 in 47 kills
+respawn/81/Norvallen_Knight,no_timer,no respawn timer: scripted; retail back in 0:22 to 10:51 in 16 kills
+respawn/81/Orcish_Strongarm,no_timer,no respawn timer: scripted; retail back in 0:32 to 0:33 in 2 kills
+respawn/81/Poisonhand_Gnadgad_S,no_timer,no respawn timer: scripted; retail back in 89:10 to 104:43 in 6 kills
+respawn/81/Royal_Guard,no_timer,no respawn timer: scripted; retail back in 0:22 to 1:27 in 7 kills
+respawn/81/Royal_Knight,no_timer,no respawn timer: scripted; retail back in 0:27 in 1 kill
+respawn/81/Royal_Palliator,no_timer,no respawn timer: scripted; retail back in 0:26 to 145:21 in 34 kills
+respawn/81/Savage_Hound_Condottiere,no_timer,no respawn timer: scripted; retail back in 0:22 to 32:44 in 14 kills
+respawn/81/Scarlet_Boar_Esquire,no_timer,no respawn timer: scripted; retail back in 0:23 to 0:35 in 3 kills
+respawn/81/War_Smilodon_Small,no_timer,no respawn timer: scripted; retail back in 0:33 to 0:48 in 3 kills
+respawn/82/Forest_Leech_Small,later,"retail only later: back in 34:27 to 48:28 in 3 kills, never as soon as LSB; a later return may be one seen late"
+respawn/82/Jugner_Funguar_Small,later,"retail only later: back in 43:42 to 47:09 in 4 kills, never as soon as LSB; a later return may be one seen late"
+respawn/83/Gigas_Marine,later,"retail only later: back in 6:17 to 8:44 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/83/Pallass_Tiger,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 0:21 to 3:50 in 6 kills
+respawn/83/Royal_Palliator,no_timer,no respawn timer: scripted; retail back in 7:34 in 1 kill
+respawn/83/Submarine_Nipper,no_timer,no respawn timer: scripted; retail back in 2:54 to 25:36 in 4 kills
+respawn/84/Crimson_Wolf_Esquire,no_timer,no respawn timer: scripted; retail back in 0:22 to 99:17 in 12 kills
+respawn/84/Deathlord_Rojgnoj,no_timer,no respawn timer: scripted; retail back in 101:08 to 524:10 in 2 kills
+respawn/84/Gravemaker_Mesmerizer,no_timer,no respawn timer: scripted; retail back in 100:43 to 178:22 in 19 kills
+respawn/84/Moonfang_Warrior,no_timer,no respawn timer: scripted; retail back in 48:39 in 1 kill
+respawn/84/Royal_Palliator,no_timer,no respawn timer: scripted; retail back in 42:40 to 126:42 in 11 kills
+respawn/84/Savage_Hound_Condottiere,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:23 in 3 kills
+respawn/84/Spinebeak_Neckchopper,no_timer,no respawn timer: scripted; retail back in 517:46 to 522:04 in 4 kills
+respawn/86/moved/17129520,moved,no spawn with this id; retail 9 respawns seen
+respawn/86/moved/17129521,moved,no spawn with this id; retail 3 respawns seen
+respawn/86/moved/17129604,moved,no spawn with this id; retail 2 respawns seen
+respawn/86/moved/17129608,moved,no spawn with this id; retail 1 respawn seen
+respawn/86/moved/17129611,moved,no spawn with this id; retail 1 respawn seen
+respawn/88/Copper_Quadav_past,later,"retail only later: back in 6:12 to 6:13 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/88/Dadough_Vanguard,no_timer,no respawn timer: scripted; retail back in 0:23 to 0:24 in 5 kills
+respawn/88/Republic_Supplier,no_timer,no respawn timer: scripted; retail back in 6:53 in 1 kill
+respawn/89/GoBhus_Elite_Raider,no_timer,no respawn timer: scripted; retail back in 0:23 to 1:11 in 14 kills
+respawn/89/Paralyzing_Tube_GS,no_timer,no respawn timer: scripted; retail back in 1:42 in 1 kill
+respawn/9/Diremite,bound,"spawns not on its one LSB timer: 16814319 bound 900 a slot of 6, 16814330 bound 900 a slot of 6, 16814343 bound 900 a slot of 6"
+respawn/9/Diremite_Assaulter,later,"retail only later: back in 16:10 to 16:26 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/9/Golden-Tongued_Culberry,no_timer,no respawn timer: scripted; retail back in 15:43 in 1 kill
+respawn/9/Million_Eyes_PX,later,"retail only later: back in 27:37 to 28:34 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/9/Snowball,weak,1 kills from 1 captures
+respawn/9/Treasure_Chest,no_timer,no respawn timer: scripted; retail back in 16:47 in 1 kill
+respawn/90/GiGhis_Elite_Guard,no_timer,no respawn timer: scripted; retail back in 0:22 to 1:57 in 12 kills
+respawn/90/GiGhis_Peiste,no_timer,no respawn timer: scripted; retail back in 1:45 to 2:04 in 2 kills
+respawn/93/moved/17158221,moved,no spawn with this id; retail 15 respawns seen
+respawn/93/moved/17158222,moved,no spawn with this id; retail 12 respawns seen
+respawn/93/moved/17158223,moved,no spawn with this id; retail 15 respawns seen
+respawn/93/moved/17158224,moved,no spawn with this id; retail 7 respawns seen
+respawn/93/moved/17158225,moved,no spawn with this id; retail 5 respawns seen
+respawn/93/moved/17158226,moved,no spawn with this id; retail 6 respawns seen
+respawn/93/moved/17158227,moved,no spawn with this id; retail 5 respawns seen
+respawn/93/moved/17158228,moved,no spawn with this id; retail 2 respawns seen
+respawn/93/moved/17158229,moved,no spawn with this id; retail 3 respawns seen
+respawn/94/Aquarian_Caster,no_timer,no respawn timer: scripted; retail back in 0:24 to 0:24 in 2 kills
+respawn/94/Ariesian_Caster,no_timer,no respawn timer: scripted; retail back in 0:24 in 1 kill
+respawn/94/Scorpion_Caster,no_timer,no respawn timer: scripted; retail back in 0:24 to 0:29 in 2 kills
+respawn/94/Vee_Qiqas_Elemental,no_timer,no respawn timer: scripted; retail back in 2:52 in 1 kill
+respawn/94/War_Lynx,no_timer,no respawn timer: scripted; retail back in 1:08 in 1 kill
+respawn/95/Ace_of_Batons,no_timer,no respawn timer: scripted; retail back in 0:52 to 91:09 in 7 kills
+respawn/95/Ace_of_Coins,no_timer,no respawn timer: scripted; retail back in 90:02 to 133:17 in 2 kills
+respawn/95/Ace_of_Cups,no_timer,no respawn timer: scripted; retail back in 1:08 to 85:27 in 5 kills
+respawn/95/Ace_of_Swords,no_timer,no respawn timer: scripted; retail back in 1:46 to 88:56 in 4 kills
+respawn/95/Aquarian_Caster,no_timer,no respawn timer: scripted; retail back in 91:55 to 112:32 in 8 kills
+respawn/95/Capricornian_Caster,no_timer,no respawn timer: scripted; retail back in 0:22 to 111:31 in 57 kills
+respawn/95/Combat_Salvemixer,no_timer,no respawn timer: scripted; retail back in 24:57 to 111:20 in 11 kills
+respawn/95/Divine_Ascetic,no_timer,no respawn timer: scripted; retail back in 0:22 to 869:10 in 8 kills
+respawn/95/Divine_Assassin,no_timer,no respawn timer: scripted; retail back in 0:21 in 1 kill
+respawn/95/Divine_Inspirer,no_timer,no respawn timer: scripted; retail back in 0:22 to 103:45 in 53 kills
+respawn/95/Federation_Dispenser,no_timer,no respawn timer: scripted; retail back in 2:56 to 60:12 in 45 kills
+respawn/95/Fiendish_Leechkeeper,no_timer,no respawn timer: scripted; retail back in 1:21 to 96:02 in 9 kills
+respawn/95/Flame_Giant,no_timer,no respawn timer: scripted; retail back in 0:53 in 1 kill
+respawn/95/Giganotaur,no_timer,no respawn timer: scripted; retail back in 5:25 to 12:45 in 16 kills
+respawn/95/Kayeel-Payeel,no_timer,no respawn timer: scripted; retail back in 113:36 in 1 kill
+respawn/95/Kindred_Incantor,no_timer,no respawn timer: scripted; retail back in 7:26 to 12:52 in 6 kills
+respawn/95/Kyo,no_timer,no respawn timer: scripted; retail back in 1:59 to 2:19 in 2 kills
+respawn/95/Libran_Caster,no_timer,no respawn timer: scripted; retail back in 208:50 to 216:19 in 3 kills
+respawn/95/Pancimanci,no_timer,no respawn timer: scripted; retail back in 1:12 to 4:15 in 11 kills
+respawn/95/Vuu_Puqu_the_Beguiler_S,no_timer,no respawn timer: scripted; retail back in 88:46 to 91:08 in 3 kills
+respawn/95/Yagudo_Genja,no_timer,no respawn timer: scripted; retail back in 0:20 in 1 kill
+respawn/95/Yagudo_Parivir,no_timer,no respawn timer: scripted; retail back in 4:50 to 12:39 in 38 kills
+respawn/95/Zolku-Azolku,no_timer,no respawn timer: scripted; retail back in 218:41 in 1 kill
+respawn/95/Zonpa-Zippa,no_timer,no respawn timer: scripted; retail back in 80:31 to 114:37 in 5 kills
+respawn/96/Divine_Sentinel,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:26 in 39 kills
+respawn/96/Plenilune_Ronin,no_timer,no respawn timer: scripted; retail back in 0:22 to 0:34 in 11 kills
+respawn/96/War_Lynx_campaign,no_timer,no respawn timer: scripted; retail back in 2:37 to 3:52 in 4 kills
+respawn/96/Yuu_Mjuus_Elemental,no_timer,no respawn timer: scripted; retail back in 1:27 to 2:43 in 4 kills
+respawn/97/Akupara,no_timer,no respawn timer: scripted; retail back in 0:43 to 1:04 in 4 kills
+respawn/97/Divine_Inciter,no_timer,no respawn timer: scripted; retail back in 0:22 to 2:42 in 31 kills
+respawn/97/Federation_Dispenser,no_timer,no respawn timer: scripted; retail back in 8:30 in 1 kill
+respawn/97/Vaa_Oozus_Scolopendrid,no_timer,no respawn timer: scripted; retail back in 1:34 to 1:52 in 2 kills
+respawn/97/Yagudo_Prelate_past,later,"retail only later: back in 7:27 to 11:39 in 2 kills, never as soon as LSB; a later return may be one seen late"
+respawn/97/Yagudos_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 7:18 in 1 kill
+respawn/98/Goblins_Beetle,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 20:45 in 1 kill
+respawn/98/Gugalanna,no_timer,no respawn timer: scripted; retail back in 0:29 to 0:48 in 10 kills
+respawn/98/Scorpion_Caster,no_timer,no respawn timer: scripted; retail back in 0:22 in 1 kill
+respawn/98/Yagudos_Elemental,no_timer,no respawn timer: a mob's pet: spawned with its master; retail back in 8:46 in 1 kill

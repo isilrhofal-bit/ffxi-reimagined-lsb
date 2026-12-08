@@ -6,7 +6,7 @@ templates:
     id:            413
     display_name:  Bigclaw
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60051
     attributes:
       combat:
         skill: great_sword
@@ -225,7 +225,7 @@ templates:
   Canal_Bats_TC:
     id:            617
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60017
     attributes:
       combat:
         skill: club
@@ -404,7 +404,7 @@ templates:
   Doom_Mage_TC:
     id:            6539
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -628,7 +628,7 @@ templates:
   Hell_Bat_TC:
     id:            5130
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60015
     attributes:
       combat:
         skill: club
@@ -659,7 +659,7 @@ templates:
   Hinge_Oil:
     id:            1958
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60224
     attributes:
       combat:
         skill: scythe
@@ -801,7 +801,7 @@ templates:
   Makara:
     id:            2491
     species:       pugil
-    skill_list_id: 197
+    skill_list_id: 60171
     attributes:
       combat:
         skill: scythe
@@ -860,7 +860,7 @@ templates:
   Mindcraver:
     id:            2667
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -1848,7 +1848,7 @@ spawns:
   17469554:
     template: Makara
     region:   nw_114
-    level:    [50, 51]
+    level:    [49, 51]
   17469555:
     template: Makara
     region:   nw_114
@@ -1944,7 +1944,7 @@ spawns:
   17469578:
     template: Canal_Moocher
     region:   c_136
-    level:    [73, 74]
+    level:    [72, 74]
   17469579:
     template: Stygian_Pugil
     region:   w_139

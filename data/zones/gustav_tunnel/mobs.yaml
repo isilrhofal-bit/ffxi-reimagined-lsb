@@ -42,7 +42,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 280
+        delay: 240
       render:
         look:
           type:  standard
@@ -134,6 +134,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 300
       jobs: [nin, nin]
       render:
         look:
@@ -155,6 +156,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [light_sleep, dark_sleep]
 
   Boulder_Eater:
     id:            4580
@@ -270,7 +273,7 @@ templates:
     id:            1082
     species:       skeleton
     spell_list_id: 5
-    skill_list_id: 227
+    skill_list_id: 60211
     attributes:
       combat:
         skill: polearm
@@ -299,7 +302,7 @@ templates:
   Doom_Mage:
     id:            1083
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4102
     skill_list_id: 227
     attributes:
       combat:
@@ -363,8 +366,8 @@ templates:
   Doom_Warlock:
     id:            1087
     species:       skeleton
-    spell_list_id: 28
-    skill_list_id: 227
+    spell_list_id: 4103
+    skill_list_id: 60216
     attributes:
       combat:
         skill: great_katana
@@ -496,7 +499,7 @@ templates:
     id:            1550
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60219
     attributes:
       combat:
         skill: scythe
@@ -846,6 +849,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 350
       jobs: [nin, nin]
       render:
         look:
@@ -866,6 +870,10 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 9
+      resists:
+        immune_status: [light_sleep, dark_sleep, terror]
 
   Greater_Gaylas:
     id:            1804
@@ -1025,7 +1033,7 @@ templates:
     id:            2469
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60218
     attributes:
       combat:
         skill: scythe
@@ -1076,7 +1084,7 @@ templates:
     id:            2648
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60217
     attributes:
       combat:
         skill: scythe
@@ -1100,7 +1108,7 @@ templates:
     id:            2806
     species:       slime
     type:          [notorious]
-    skill_list_id: 229
+    skill_list_id: 60221
     attributes:
       combat:
         skill: scythe
@@ -1159,6 +1167,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 400
       jobs: [nin, nin]
       render:
         look:
@@ -1179,6 +1188,10 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      mods:
+        zanshin: 26
+      resists:
+        immune_status: [light_sleep, dark_sleep]
 
   Robber_Crab:
     id:            3375
@@ -1841,7 +1854,7 @@ spawns:
   17645680:
     template: Pygmytoise
     region:   n_111
-    level:    [102, 102]
+    level:    [102, 103]
   17645681:
     template: Pygmytoise
     region:   n_111

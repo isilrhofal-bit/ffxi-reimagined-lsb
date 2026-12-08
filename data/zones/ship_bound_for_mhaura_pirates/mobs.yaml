@@ -338,10 +338,11 @@ templates:
     species:       skeleton
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 227
+    skill_list_id: 60215
     attributes:
       combat:
         skill: great_axe
+        delay: 260
       jobs: [blm, war]
       render:
         look:
@@ -440,7 +441,7 @@ spawns:
   17711120:
     template: Ship_Wight
     region:   region_1
-    level:    [36, 39]
+    level:    [35, 39]
   17711121:
     template: Silverhook
     region:   region_1

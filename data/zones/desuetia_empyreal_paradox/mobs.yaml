@@ -25,6 +25,8 @@ templates:
         type: [scripted]
       stats:
         mp: 20000
+      resists:
+        immune_status: [terror, petrify]
 
 spawns:
   17965057:

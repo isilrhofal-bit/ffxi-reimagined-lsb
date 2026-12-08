@@ -537,7 +537,7 @@ templates:
     id:            7557
     display_name:  Apex Hornfly
     species:       apex_flys
-    skill_list_id: 113
+    skill_list_id: 60070
     attributes:
       combat:
         skill: polearm
@@ -3539,11 +3539,11 @@ spawns:
   17477637:
     template: Puroboros
     region:   c_5
-    level:    [69, 70]
+    level:    [68, 70]
   17477638:
     template: Puroboros
     region:   c_5
-    level:    [69, 70]
+    level:    [68, 70]
   17477639:
     template: Fire_Elemental
     at:       [63.771, -1.414, 27.473, 232]
@@ -3706,11 +3706,11 @@ spawns:
   17477672:
     template: Puroboros
     region:   n_40
-    level:    [69, 70]
+    level:    [68, 70]
   17477673:
     template: Puroboros
     region:   n_40
-    level:    [69, 70]
+    level:    [68, 70]
   17477674:
     template: Fire_Elemental
     at:       [51.092, -1.002, 260.946, 89]
@@ -3718,7 +3718,7 @@ spawns:
   17477675:
     template: Abatwa
     region:   n_40
-    level:    [78, 81]
+    level:    [77, 81]
   17477676:
     template: Bronze_Quadav_past
     script:   Bronze_Quadav
@@ -3794,11 +3794,11 @@ spawns:
   17477691:
     template: Puroboros
     region:   n_59
-    level:    [69, 70]
+    level:    [68, 70]
   17477692:
     template: Puroboros
     region:   n_59
-    level:    [69, 70]
+    level:    [68, 70]
   17477693:
     template: Fire_Elemental
     at:       [-133.063, -1.218, 209.014, 36]

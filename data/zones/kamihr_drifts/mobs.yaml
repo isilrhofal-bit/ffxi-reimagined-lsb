@@ -27,7 +27,7 @@ templates:
   Ashen_Tiger:
     id:            4809
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60236
     attributes:
       combat:
         skill: scythe
@@ -41,7 +41,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 960
+        respawn: 180
 
   Awoken_Nihhus:
     id:            6107
@@ -284,7 +284,9 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 960
+        respawn: 180
+      stats:
+        hp: 12505
 
   Hailstone:
     id:            4806
@@ -461,7 +463,7 @@ templates:
     id:            7283
     display_name:  Shaggy_Ovim
     species:       ovim
-    skill_list_id: 208
+    skill_list_id: 60191
     attributes:
       combat:
         skill: scythe
@@ -475,7 +477,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 960
+        respawn: 180
 
   Sharptusk_Raaz:
     id:            4791
@@ -557,7 +559,7 @@ templates:
   Snowpelt_Rabbit:
     id:            4800
     species:       rabbit
-    skill_list_id: 206
+    skill_list_id: 60185
     attributes:
       combat:
         skill: scythe
@@ -1635,7 +1637,7 @@ spawns:
   17871084:
     template: Kumhau
     region:   ne_236
-    level:    [117, 119]
+    level:    [116, 119]
   17871085:
     script: Kumhaus_Claw
     region: ne_237

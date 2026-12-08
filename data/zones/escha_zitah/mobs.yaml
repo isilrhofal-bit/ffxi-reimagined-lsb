@@ -74,8 +74,8 @@ templates:
     id:            5703
     species:       red_golems
     type:          [notorious]
-    spell_list_id: 20
-    skill_list_id: 135
+    spell_list_id: 4059
+    skill_list_id: 60095
     attributes:
       combat:
         skill: club
@@ -106,6 +106,7 @@ templates:
       combat:
         skill:    scythe
         dmg_mult: 125
+        delay:    60
       jobs: [war, blm]
       render:
         look:
@@ -131,7 +132,7 @@ templates:
     species:       dragon
     type:          [notorious]
     spell_list_id: 6
-    skill_list_id: 87
+    skill_list_id: 60062
     attributes:
       combat:
         skill: staff
@@ -147,6 +148,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 19
 
   Beist:
     id:            4857
@@ -216,7 +219,7 @@ templates:
     id:            5710
     species:       pixie
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     attributes:
       combat:
         skill: staff
@@ -265,7 +268,7 @@ templates:
   Eschan_Bugard:
     id:            5637
     species:       bugard
-    skill_list_id: 58
+    skill_list_id: 60035
     attributes:
       combat:
         skill: great_axe
@@ -280,12 +283,12 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Coeurl:
     id:            5349
     species:       coeurl
-    skill_list_id: 71
+    skill_list_id: 60043
     attributes:
       combat:
         skill: dagger
@@ -304,12 +307,12 @@ templates:
   Eschan_Corse:
     id:            6482
     species:       corse
-    spell_list_id: 28
-    skill_list_id: 74
+    spell_list_id: 4104
+    skill_list_id: 60046
     attributes:
       combat:
         skill: club
-        delay: 290
+        delay: 240
       jobs: [blm, blm]
       render:
         look:
@@ -320,14 +323,14 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         mp: 9999
 
   Eschan_Crawler:
     id:            6317
     species:       crawler
-    skill_list_id: 79
+    skill_list_id: 60053
     attributes:
       combat:
         skill: club
@@ -341,12 +344,12 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Dhalmel:
     id:            5350
     species:       dhalmel
-    skill_list_id: 80
+    skill_list_id: 60055
     attributes:
       combat:
         skill: staff
@@ -359,16 +362,16 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Goobbue:
     id:            5540
     species:       goobbue
-    skill_list_id: 136
+    skill_list_id: 60097
     attributes:
       combat:
         skill: staff
-        delay: 320
+        delay: 240
       render:
         look:
           type:  standard
@@ -378,7 +381,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Jewelweed:
     id:            5429
@@ -407,6 +410,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 200
       render:
         look:
           type:  standard
@@ -418,12 +422,14 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 60
+      stats:
+        hp: 13504
 
   Eschan_Obdella:
     id:            6406
     species:       leech
-    skill_list_id: 172
+    skill_list_id: 60116
     attributes:
       combat:
         skill: scythe
@@ -437,7 +443,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Opo-Opo:
     id:            4849
@@ -454,12 +460,12 @@ templates:
         model_size:     1
         hitbox:        18
       spawn:
-        respawn: 180
+        respawn: 60
 
   Eschan_Puk:
     id:            4848
     species:       puk
-    skill_list_id: 198
+    skill_list_id: 60174
     attributes:
       combat:
         skill: sword
@@ -473,12 +479,12 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Eschan_Shadow_Dragon:
     id:            5541
     species:       dragon
-    skill_list_id: 2071
+    skill_list_id: 60304
     attributes:
       combat:
         skill: staff
@@ -491,7 +497,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Snapweed:
     id:            4652
@@ -511,12 +517,14 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
+      mods:
+        double_attack: 17
 
   Eschan_Sorcerer:
     id:            6569
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -539,7 +547,7 @@ templates:
   Eschan_Tarichuk:
     id:            5542
     species:       eft
-    skill_list_id: 98
+    skill_list_id: 60064
     attributes:
       combat:
         skill: polearm
@@ -553,12 +561,12 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Vulture:
     id:            6446
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger
@@ -577,7 +585,7 @@ templates:
   Eschan_Warrior:
     id:            6553
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60210
     attributes:
       combat:
         skill: axe
@@ -591,12 +599,12 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Wasp:
     id:            5539
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: axe
@@ -610,12 +618,13 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Eschan_Weapon:
     id:            6591
     species:       evil_weapon
-    skill_list_id: 110
+    spell_list_id: 4015
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword
@@ -629,7 +638,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         mp: 9999
 
@@ -638,7 +647,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60253
     attributes:
       combat:
         skill: scythe
@@ -653,14 +662,14 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 300
+        respawn: 60
       stats:
         mp: 9999
 
   Eschan_Yztarg:
     id:            5365
     species:       yztarg
-    skill_list_id: 459
+    skill_list_id: 60288
     attributes:
       combat:
         skill: scythe
@@ -677,12 +686,12 @@ templates:
         links:          true
         true_detection: true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Ferrodon:
     id:            5706
     species:       wivre
-    skill_list_id: 257
+    skill_list_id: 60252
     attributes:
       combat:
         skill: axe
@@ -702,7 +711,7 @@ templates:
   Fleetstalker:
     id:            5720
     species:       red_yztarg
-    skill_list_id: 459
+    skill_list_id: 60289
     attributes:
       combat:
         skill: scythe
@@ -727,8 +736,8 @@ templates:
     id:            5702
     species:       hecteye
     type:          [notorious]
-    spell_list_id: 10
-    skill_list_id: 139
+    spell_list_id: 4050
+    skill_list_id: 60099
     attributes:
       combat:
         skill: staff
@@ -866,7 +875,7 @@ templates:
     id:            5718
     species:       orobon
     type:          [notorious]
-    skill_list_id: 191
+    skill_list_id: 60164
     attributes:
       combat:
         skill: great_axe
@@ -1111,7 +1120,7 @@ templates:
     species:       taurus
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 240
+    skill_list_id: 60232
     attributes:
       combat:
         skill: staff
@@ -1270,11 +1279,11 @@ templates:
     id:            5722
     species:       skormoth
     type:          [notorious]
-    skill_list_id: 51
+    skill_list_id: 60026
     attributes:
       combat:
         skill:    great_axe
-        delay:    380
+        delay:    250
         dmg_mult: 125
       render:
         look:
@@ -1396,7 +1405,7 @@ templates:
     id:            5713
     species:       rabbit
     type:          [notorious]
-    skill_list_id: 206
+    skill_list_id: 60187
     attributes:
       combat:
         skill: dagger
@@ -3526,46 +3535,46 @@ spawns:
   17957398:
     template: Azi_Dahakas_Dragon
     at:       [-6.980, 0.086, 29.790, 192]
-    level:    [117, 118]
+    level:    [115, 118]
   17957399:
     template: Azi_Dahakas_Dragon
     at:       [-2.765, -0.093, 30.124, 132]
-    level:    [117, 118]
+    level:    [115, 118]
   17957400:
     template: Azi_Dahakas_Dragon
     at:       [-5.808, -0.330, 37.524, 39]
-    level:    [117, 118]
+    level:    [115, 118]
   17957401:
     template: Azi_Dahakas_Dragon
     at:       [-2.438, -0.101, 33.127, 102]
-    level:    [117, 118]
+    level:    [115, 118]
   17957402:
     template: Azi_Dahakas_Dragon
     at:       [-4.644, -0.238, 26.974, 237]
-    level:    [117, 118]
+    level:    [115, 118]
   17957403:
     template: Azi_Dahakas_Dragon
     at:       [-5.605, -0.035, 29.940, 206]
-    level:    [117, 118]
+    level:    [115, 118]
   17957404:
     template: Azi_Dahakas_Dragon
     at:       [-7.826, -0.017, 36.201, 51]
-    level:    [117, 118]
+    level:    [115, 118]
   17957405:
     template: Azi_Dahakas_Dragon
     at:       [-9.286, -0.234, 42.110, 24]
-    level:    [117, 118]
+    level:    [115, 118]
   17957406:
     template: Azi_Dahakas_Dragon
     at:       [-9.739, -0.092, 34.623, 228]
-    level:    [117, 118]
+    level:    [115, 118]
   17957407:
     template: Azi_Dahakas_Dragon
     at:       [-4.143, -0.090, 34.072, 189]
-    level:    [117, 118]
+    level:    [115, 118]
   17957408:
     template: Azi_Dahakas_Dragon
     at:       [-8.680, 0.156, 32.968, 188]
-    level:    [117, 118]
+    level:    [115, 118]
   17957409:
     script: Mireu

@@ -488,7 +488,7 @@ spawns:
     template: Gorger_PD
     script:   Gorger
     region:   se_24
-    level:    [28, 29]
+    level:    [28, 30]
   16850969:
     template: Weeper_PV
     script:   Weeper

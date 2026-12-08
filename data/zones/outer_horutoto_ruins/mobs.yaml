@@ -202,7 +202,7 @@ templates:
     id:            870
     species:       batons
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4089
     skill_list_id: 61
     attributes:
       combat:
@@ -225,6 +225,7 @@ templates:
   Dancing_Weapon:
     id:            900
     species:       evil_weapon
+    spell_list_id: 4013
     skill_list_id: 110
     attributes:
       combat:
@@ -718,7 +719,7 @@ templates:
     id:            6413
     display_name:  Rotten_Jam
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60217
     attributes:
       combat:
         skill: scythe
@@ -1003,7 +1004,7 @@ templates:
     id:            2118
     species:       batons
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 2109
     attributes:
       combat:
@@ -1030,7 +1031,7 @@ templates:
     id:            2119
     species:       coins
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 2109
     attributes:
       combat:
@@ -1057,7 +1058,7 @@ templates:
     id:            2120
     species:       cups
     type:          [notorious]
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 2109
     attributes:
       combat:
@@ -1159,8 +1160,8 @@ templates:
   Nine_of_Batons:
     id:            2883
     species:       batons
-    spell_list_id: 21
-    skill_list_id: 61
+    spell_list_id: 4073
+    skill_list_id: 60037
     attributes:
       combat:
         skill: staff
@@ -1214,7 +1215,7 @@ templates:
     id:            2885
     species:       cups
     spell_list_id: 20
-    skill_list_id: 61
+    skill_list_id: 60038
     attributes:
       combat:
         skill: staff
@@ -1606,7 +1607,7 @@ templates:
   Ten_of_Batons:
     id:            3876
     species:       batons
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 61
     attributes:
       combat:
@@ -2282,7 +2283,7 @@ spawns:
   17571906:
     template: Thorn_Bat
     region:   nw_66
-    level:    [84, 84]
+    level:    [82, 84]
   17571907:
     template: Thorn_Bat
     region:   nw_66
@@ -2298,7 +2299,7 @@ spawns:
   17571910:
     template: Thorn_Bat
     region:   nw_66
-    level:    [84, 84]
+    level:    [82, 84]
   17571911:
     template: Thorn_Bat
     region:   nw_66
@@ -2314,7 +2315,7 @@ spawns:
   17571914:
     template: Thorn_Bat
     region:   nw_66
-    level:    [84, 84]
+    level:    [82, 84]
   17571915:
     template: Thorn_Bat
     region:   nw_66

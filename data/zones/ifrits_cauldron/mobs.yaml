@@ -6,7 +6,7 @@ templates:
     id:            265
     species:       dragon
     type:          [notorious]
-    skill_list_id: 2069
+    skill_list_id: 60303
     title:         dragon_asher
     attributes:
       combat:
@@ -297,7 +297,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 220
+        delay: 250
       render:
         look:
           type:  standard
@@ -721,7 +721,7 @@ templates:
     id:            2842
     display_name:  Nightmare_Bats
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60018
     attributes:
       combat:
         skill: axe
@@ -791,7 +791,7 @@ templates:
     id:            3444
     species:       ash_lizard
     type:          [notorious]
-    skill_list_id: 174
+    skill_list_id: 60121
     attributes:
       combat:
         skill: scythe
@@ -818,7 +818,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 280
+        delay: 250
       render:
         look:
           type:  standard
@@ -943,7 +943,7 @@ templates:
   Volcanic_Gas:
     id:            4246
     species:       bomb
-    skill_list_id: 56
+    skill_list_id: 60029
     attributes:
       combat:
         skill: club
@@ -977,7 +977,7 @@ templates:
   Volcano_Wasp:
     id:            4248
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: dagger
@@ -1190,11 +1190,11 @@ spawns:
   17616932:
     template: Old_Opo-opo
     region:   c_38
-    level:    [63, 65]
+    level:    [62, 65]
   17616933:
     template: Old_Opo-opo
     region:   s_34
-    level:    [63, 65]
+    level:    [62, 65]
   17616934:
     template: Volcanic_Gas
     region:   c_38
@@ -1206,11 +1206,11 @@ spawns:
   17616936:
     template: Old_Opo-opo
     region:   c_38
-    level:    [63, 65]
+    level:    [62, 65]
   17616937:
     template: Old_Opo-opo
     region:   c_38
-    level:    [63, 65]
+    level:    [62, 65]
   17616938:
     template: Volcanic_Gas
     region:   s_42
@@ -1222,11 +1222,11 @@ spawns:
   17616940:
     template: Old_Opo-opo
     region:   s_42
-    level:    [63, 65]
+    level:    [62, 65]
   17616941:
     template: Old_Opo-opo
     region:   s_42
-    level:    [63, 65]
+    level:    [62, 65]
   17616942:
     template: Volcanic_Gas
     region:   c_46
@@ -1238,7 +1238,7 @@ spawns:
   17616944:
     template: Old_Opo-opo
     region:   c_46
-    level:    [63, 65]
+    level:    [62, 65]
   17616945:
     template: Volcanic_Gas
     region:   c_49
@@ -1266,11 +1266,11 @@ spawns:
   17616951:
     template: Volcanic_Gas
     region:   region_91
-    level:    [63, 65]
+    level:    [62, 65]
   17616952:
     template: Volcanic_Gas
     region:   se_58
-    level:    [62, 64]
+    level:    [62, 65]
   17616953:
     template: Volcano_Wasp
     region:   se_57
@@ -1278,7 +1278,7 @@ spawns:
   17616954:
     template: Volcanic_Gas
     region:   se_58
-    level:    [62, 64]
+    level:    [62, 65]
   17616955:
     template: Volcano_Wasp
     region:   se_58
@@ -1290,7 +1290,7 @@ spawns:
   17616957:
     template: Volcanic_Gas
     region:   e_61
-    level:    [63, 65]
+    level:    [62, 65]
   17616958:
     template: Volcano_Wasp
     region:   e_61
@@ -1306,7 +1306,7 @@ spawns:
   17616961:
     template: Volcanic_Gas
     region:   e_65
-    level:    [63, 65]
+    level:    [62, 65]
   17616962:
     template: Volcano_Wasp
     region:   e_66
@@ -1326,7 +1326,7 @@ spawns:
   17616966:
     template: Volcanic_Gas
     region:   e_70
-    level:    [63, 65]
+    level:    [62, 65]
   17616967:
     template: Dire_Bat
     region:   e_70
@@ -1334,27 +1334,27 @@ spawns:
   17616968:
     template: Volcanic_Gas
     region:   e_72
-    level:    [63, 65]
+    level:    [62, 65]
   17616969:
     template: Volcanic_Gas
     region:   e_73
-    level:    [63, 65]
+    level:    [62, 65]
   17616970:
     template: Volcanic_Gas
     region:   e_72
-    level:    [64, 66]
+    level:    [64, 67]
   17616971:
     template: Volcanic_Gas
     region:   c_75
-    level:    [64, 66]
+    level:    [64, 67]
   17616972:
     template: Volcanic_Gas
     region:   c_76
-    level:    [64, 66]
+    level:    [64, 67]
   17616973:
     template: Volcanic_Gas
     region:   c_77
-    level:    [64, 66]
+    level:    [64, 67]
   17616974:
     template: Goblin_Bandit
     region:   s_78
@@ -1386,7 +1386,7 @@ spawns:
   17616981:
     template: Volcanic_Gas
     region:   s_83
-    level:    [64, 66]
+    level:    [64, 67]
   17616982:
     template: Sulfur_Scorpion
     region:   s_86
@@ -1398,11 +1398,11 @@ spawns:
   17616984:
     template: Volcanic_Gas
     region:   s_86
-    level:    [64, 66]
+    level:    [64, 67]
   17616985:
     template: Volcanic_Gas
     region:   region_99
-    level:    [64, 66]
+    level:    [64, 67]
   17616986:
     template: Sulfur_Scorpion
     region:   region_99
@@ -1414,7 +1414,7 @@ spawns:
   17616988:
     template: Volcanic_Gas
     region:   region_99
-    level:    [64, 66]
+    level:    [64, 67]
   17616989:
     template: Dodomeki
     region:   region_100
@@ -1422,23 +1422,23 @@ spawns:
   17616990:
     template: Volcanic_Gas
     region:   region_101
-    level:    [64, 66]
+    level:    [64, 67]
   17616991:
     template: Volcanic_Gas
     region:   region_101
-    level:    [64, 66]
+    level:    [64, 67]
   17616992:
     template: Volcanic_Gas
     region:   c_96
-    level:    [64, 66]
+    level:    [64, 67]
   17616993:
     template: Volcanic_Gas
     region:   c_98
-    level:    [64, 66]
+    level:    [64, 67]
   17616994:
     template: Volcanic_Gas
     region:   c_98
-    level:    [64, 66]
+    level:    [64, 67]
   17616995:
     template: Sulfur_Scorpion
     region:   c_99
@@ -1450,11 +1450,11 @@ spawns:
   17616997:
     template: Volcanic_Gas
     region:   c_99
-    level:    [67, 68]
+    level:    [65, 68]
   17616998:
     template: Volcanic_Gas
     region:   c_102
-    level:    [67, 68]
+    level:    [65, 68]
   17616999:
     template: Tyrannic_Tunnok
     region:   region_102
@@ -1470,19 +1470,19 @@ spawns:
   17617002:
     template: Volcanic_Gas
     region:   c_99
-    level:    [67, 68]
+    level:    [65, 68]
   17617003:
     template: Volcanic_Gas
     region:   s_108
-    level:    [67, 68]
+    level:    [65, 68]
   17617004:
     template: Volcanic_Gas
     region:   s_108
-    level:    [64, 66]
+    level:    [64, 67]
   17617005:
     template: Volcanic_Gas
     region:   sw_109
-    level:    [64, 66]
+    level:    [64, 67]
   17617006:
     template: Sulfur_Scorpion
     region:   sw_109
@@ -1498,7 +1498,7 @@ spawns:
   17617009:
     template: Volcanic_Gas
     region:   sw_113
-    level:    [67, 68]
+    level:    [65, 68]
   17617010:
     template: Sulfur_Scorpion
     region:   sw_113
@@ -1578,7 +1578,7 @@ spawns:
   17617029:
     template: Volcanic_Gas
     region:   w_133
-    level:    [64, 66]
+    level:    [64, 67]
   17617030:
     template: Sulfur_Scorpion
     region:   w_133
@@ -1594,19 +1594,19 @@ spawns:
   17617033:
     template: Volcanic_Gas
     region:   w_137
-    level:    [64, 66]
+    level:    [64, 67]
   17617034:
     template: Volcanic_Gas
     region:   w_138
-    level:    [66, 68]
+    level:    [65, 68]
   17617035:
     template: Volcanic_Gas
     region:   w_139
-    level:    [66, 68]
+    level:    [65, 68]
   17617036:
     template: Volcanic_Gas
     at:       [-179.198, 0.047, -76.405, 38]
-    level:    [66, 68]
+    level:    [65, 68]
   17617037:
     template: Eotyrannus
     region:   region_98
@@ -1614,35 +1614,35 @@ spawns:
   17617038:
     template: Volcanic_Gas
     region:   region_98
-    level:    [66, 68]
+    level:    [65, 68]
   17617039:
     template: Volcanic_Gas
     region:   region_92
-    level:    [66, 68]
+    level:    [65, 68]
   17617040:
     template: Volcanic_Gas
     region:   region_92
-    level:    [66, 68]
+    level:    [65, 68]
   17617041:
     template: Dodomeki
     region:   region_93
-    level:    [66, 68]
+    level:    [65, 68]
   17617042:
     template: Volcanic_Gas
     region:   region_93
-    level:    [66, 68]
+    level:    [65, 68]
   17617043:
     template: Volcanic_Gas
     region:   region_93
-    level:    [66, 68]
+    level:    [65, 68]
   17617044:
     template: Dodomeki
     region:   region_94
-    level:    [66, 68]
+    level:    [65, 68]
   17617045:
     template: Volcanic_Gas
     region:   region_94
-    level:    [64, 66]
+    level:    [64, 67]
   17617046:
     template: Eotyrannus
     region:   region_95
@@ -1654,7 +1654,7 @@ spawns:
   17617048:
     template: Volcanic_Gas
     region:   n_152
-    level:    [64, 66]
+    level:    [64, 67]
   17617049:
     template: Eotyrannus
     region:   n_152
@@ -1666,7 +1666,7 @@ spawns:
   17617051:
     template: Volcanic_Gas
     region:   n_155
-    level:    [64, 66]
+    level:    [64, 67]
   17617052:
     template: Eotyrannus
     region:   n_155
@@ -1742,15 +1742,15 @@ spawns:
   17617070:
     template: Volcanic_Gas
     region:   c_174
-    level:    [64, 66]
+    level:    [64, 67]
   17617071:
     template: Volcanic_Gas
     region:   n_176
-    level:    [64, 66]
+    level:    [64, 67]
   17617072:
     template: Volcanic_Gas
     region:   n_176
-    level:    [64, 66]
+    level:    [64, 67]
   17617073:
     template: Eotyrannus
     region:   n_176
@@ -1758,7 +1758,7 @@ spawns:
   17617074:
     template: Volcanic_Gas
     region:   c_179
-    level:    [64, 66]
+    level:    [64, 67]
   17617075:
     template: Volcanic_Bomb
     region:   c_179
@@ -2140,7 +2140,7 @@ spawns:
   17617166:
     template: Ildebrann
     at:       [-269.000, 3.141, -169.000]
-    level:    [98, 99]
+    level:    [98, 100]
   17617167:
     template: Hraun_Dragon
     at:       [-271.551, 3.275, -168.513, 136]
@@ -2152,7 +2152,7 @@ spawns:
   17617169:
     template: Ildebrann
     at:       [-135.182, 3.358, 168.949, 10]
-    level:    [98, 99]
+    level:    [98, 100]
   17617170:
     template: Hraun_Dragon
     at:       [-114.419, 2.620, 169.613, 191]
@@ -2164,7 +2164,7 @@ spawns:
   17617172:
     template: Ildebrann
     at:       [8.217, 3.526, 293.694, 254]
-    level:    [98, 99]
+    level:    [98, 100]
   17617173:
     template: Hraun_Dragon
     at:       [8.217, 3.526, 293.694, 254]

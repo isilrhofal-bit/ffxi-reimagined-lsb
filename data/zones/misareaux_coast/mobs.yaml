@@ -1946,7 +1946,7 @@ spawns:
   16879657:
     template: Thunder_Elemental
     region:   s_34
-    level:    [42, 44]
+    level:    [42, 45]
   16879658:
     template: Miner_Bee
     region:   se_42
@@ -1978,7 +1978,7 @@ spawns:
   16879665:
     template: Goaftrap
     region:   se_44
-    level:    [50, 51]
+    level:    [50, 52]
   16879666:
     template: Fomor_Monk
     at:       [747.299, -7.765, -490.100, 96]
@@ -2586,7 +2586,7 @@ spawns:
   16879808:
     template: Thunder_Elemental
     region:   w_184
-    level:    [54, 55]
+    level:    [54, 56]
   16879809:
     template: Dark_Elemental
     region:   region_60
@@ -2619,7 +2619,7 @@ spawns:
   16879816:
     template: Fomor_Ranger
     at:       [-297.600, -32.222, 173.800, 160]
-    level:    [49, 51]
+    level:    [48, 51]
   16879817:
     template: Fomor_Paladin
     at:       [-302.500, -32.145, 175.850]
@@ -2631,11 +2631,11 @@ spawns:
   16879819:
     template: Fomor_Monk
     at:       [-300.799, -32.248, 173.000, 208]
-    level:    [49, 51]
+    level:    [48, 51]
   16879820:
     template: Fomors_Elemental
     at:       [-300.398, -32.125, 178.199, 56]
-    level:    [42, 43]
+    level:    [41, 43]
   16879821:
     template: Fomor_Paladin
     at:       [-302.500, -32.145, 175.850]
@@ -2937,7 +2937,7 @@ spawns:
   16879889:
     template: Fomor_Ranger
     region:   nw_267
-    level:    [49, 51]
+    level:    [48, 51]
   16879890:
     template: Mantrap
     region:   nw_274

@@ -230,7 +230,7 @@ templates:
   Duendes_Amoroso:
     id:            1128
     species:       fomor
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 359
     attributes:
       combat:
@@ -587,6 +587,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 210
       jobs: [rdm, rdm]
       render:
         look:
@@ -676,6 +677,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:
@@ -903,7 +905,7 @@ templates:
     id:            2488
     species:       taurus
     type:          [notorious]
-    skill_list_id: 240
+    skill_list_id: 60230
     attributes:
       combat:
         skill: scythe
@@ -1343,7 +1345,7 @@ spawns:
     template: Vampire_Bat_Phomiuna_Aqueducts
     script:   Vampire_Bat
     region:   se_17
-    level:    [37, 38]
+    level:    [36, 38]
   16887829:
     template: Vampire_Bat_Phomiuna_Aqueducts
     script:   Vampire_Bat
@@ -1353,7 +1355,7 @@ spawns:
     template: Vampire_Bat_Phomiuna_Aqueducts
     script:   Vampire_Bat
     region:   se_17
-    level:    [38, 38]
+    level:    [36, 38]
   16887831:
     template: Diremite
     region:   e_23
@@ -1680,7 +1682,7 @@ spawns:
   16887903:
     template: Fomor_Samurai
     at:       [-160.000, -0.250, 200.000, 64]
-    level:    [44, 45]
+    level:    [44, 46]
   16887904:
     template: Fomor_Ranger
     at:       [-166.000, -0.183, 196.000, 64]
@@ -1688,7 +1690,7 @@ spawns:
   16887905:
     template: Fomor_Dark_Knight
     at:       [-164.000, -0.250, 200.000, 64]
-    level:    [44, 45]
+    level:    [44, 46]
   16887906:
     template: Fomor_Ninja
     at:       [-156.000, -0.250, 200.000, 64]
@@ -1696,7 +1698,7 @@ spawns:
   16887907:
     template: Fomor_Black_Mage
     region:   nw_99
-    level:    [45, 46]
+    level:    [45, 47]
   16887908:
     template: Tres_Duendes
     region:   nw_99
@@ -1708,7 +1710,7 @@ spawns:
   16887910:
     template: Fomor_Monk
     region:   nw_102
-    level:    [44, 46]
+    level:    [44, 47]
   16887911:
     template: Diremite
     region:   region_62
@@ -1716,7 +1718,7 @@ spawns:
   16887912:
     template: Fomor_Monk
     region:   region_62
-    level:    [44, 46]
+    level:    [44, 47]
   16887913:
     template: Foul_Meat
     region:   nw_105

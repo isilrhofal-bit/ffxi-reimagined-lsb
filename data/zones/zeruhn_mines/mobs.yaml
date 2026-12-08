@@ -37,7 +37,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60255
     attributes:
       combat:
         skill: scythe
@@ -71,7 +71,7 @@ templates:
   Colliery_Bat:
     id:            6469
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -255,7 +255,7 @@ templates:
   Soot_Crab:
     id:            6365
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword
@@ -340,7 +340,7 @@ spawns:
   17481735:
     template: River_Crab
     region:   region_22
-    level:    [2, 3]
+    level:    [2, 4]
   17481736:
     template: Ding_Bats
     region:   nw_9
@@ -356,7 +356,7 @@ spawns:
   17481739:
     template: River_Crab
     region:   n_11
-    level:    [3, 4]
+    level:    [2, 4]
   17481740:
     template: Ding_Bats
     region:   n_12
@@ -364,7 +364,7 @@ spawns:
   17481741:
     template: River_Crab
     region:   n_12
-    level:    [3, 4]
+    level:    [2, 4]
   17481742:
     template: Colliery_Bat
     region:   nw_14
@@ -544,19 +544,19 @@ spawns:
   17481786:
     template: Veindigger_Leech
     region:   e_55
-    level:    [79, 80]
+    level:    [78, 80]
   17481787:
     template: Veindigger_Leech
     region:   e_55
-    level:    [79, 80]
+    level:    [78, 80]
   17481788:
     template: Veindigger_Leech
     region:   e_55
-    level:    [79, 80]
+    level:    [78, 80]
   17481789:
     template: Veindigger_Leech
     region:   e_55
-    level:    [79, 80]
+    level:    [78, 80]
   17481790:
     template: Gloom_Phantom_Zeruhn
     script:   Gloom_Phantom

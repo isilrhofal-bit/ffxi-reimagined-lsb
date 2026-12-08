@@ -37,7 +37,7 @@ templates:
     id:            4721
     species:       pixie
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4028
     skill_list_id: 195
     attributes:
       combat:
@@ -69,7 +69,7 @@ templates:
   Air_Elemental:
     id:            71
     species:       air_elemental
-    spell_list_id: 12
+    spell_list_id: 4054
     skill_list_id: 99
     attributes:
       combat:
@@ -103,7 +103,7 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 279
+    skill_list_id: 60277
     attributes:
       combat:
         skill:    scythe
@@ -281,7 +281,7 @@ templates:
   Fire_Elemental:
     id:            1341
     species:       fire_elemental
-    spell_list_id: 17
+    spell_list_id: 4057
     skill_list_id: 102
     attributes:
       combat:
@@ -313,7 +313,7 @@ templates:
   Flamingo:
     id:            1360
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger
@@ -410,7 +410,7 @@ templates:
     id:            1827
     display_name:  Groundskeeper
     species:       doll
-    skill_list_id: 85
+    skill_list_id: 60060
     attributes:
       combat:
         skill: staff
@@ -559,7 +559,7 @@ templates:
   Light_Elemental:
     id:            2413
     species:       light_elemental
-    spell_list_id: 19
+    spell_list_id: 4058
     skill_list_id: 104
     attributes:
       combat:
@@ -687,8 +687,8 @@ templates:
   Sprinkler:
     id:            3744
     species:       magic_pot
-    spell_list_id: 36
-    skill_list_id: 175
+    spell_list_id: 4107
+    skill_list_id: 60123
     attributes:
       combat:
         skill: scythe

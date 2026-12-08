@@ -36,7 +36,7 @@ templates:
     id:            639
     species:       crab
     type:          [notorious]
-    skill_list_id: 77
+    skill_list_id: 60048
     attributes:
       combat:
         skill: great_sword
@@ -569,7 +569,7 @@ templates:
     id:            2283
     species:       leech
     type:          [notorious]
-    skill_list_id: 172
+    skill_list_id: 60118
     attributes:
       combat:
         skill: scythe
@@ -1740,7 +1740,7 @@ spawns:
   17485980:
     template: Cargo_Crab_Colin
     region:   s_155
-    level:    [34, 37]
+    level:    [33, 37]
   17485981:
     template: Seeker_Bats_KT_RP_Qufim
     script:   Seeker_Bats
@@ -2276,7 +2276,7 @@ spawns:
   17486097:
     template: Lacerator
     region:   w_273
-    level:    [87, 88]
+    level:    [87, 89]
   17486098:
     template: Lacerator
     region:   w_273
@@ -2296,7 +2296,7 @@ spawns:
   17486102:
     template: Lacerator
     region:   nw_277
-    level:    [87, 88]
+    level:    [87, 89]
   17486103:
     template: Spool_Leech
     region:   nw_277
@@ -2424,7 +2424,7 @@ spawns:
   17486134:
     template: Lacerator
     region:   nw_310
-    level:    [87, 88]
+    level:    [87, 89]
   17486135:
     template: Lacerator
     region:   nw_310
@@ -2432,11 +2432,11 @@ spawns:
   17486136:
     template: Lacerator
     region:   nw_312
-    level:    [87, 88]
+    level:    [87, 89]
   17486137:
     template: Lacerator
     region:   nw_312
-    level:    [87, 88]
+    level:    [87, 89]
   17486138:
     template: Lacerator
     region:   nw_314

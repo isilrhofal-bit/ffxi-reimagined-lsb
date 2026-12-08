@@ -2104,7 +2104,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 280
+        delay: 240
       render:
         look:
           type:  standard
@@ -3000,7 +3000,7 @@ templates:
   Yagudos_Elemental:
     id:            4454
     species:       air_elemental
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 99
     attributes:
       combat:
@@ -3125,7 +3125,7 @@ spawns:
     level:    [71, 74]
   17448978:
     template: Yagudos_Elemental
-    level:    [68, 68]
+    level:    [67, 68]
   17448979:
     template: Dire_Bat_Garlaige Citadel_S
     script:   Dire_Bat
@@ -3250,7 +3250,7 @@ spawns:
   17449004:
     template: Yagudos_Elemental
     at:       [30.378, 0.000, -124.870, 255]
-    level:    [68, 68]
+    level:    [67, 68]
   17449005:
     template: Yagudo_Zealot_past
     script:   Yagudo_Zealot
@@ -3336,7 +3336,7 @@ spawns:
   17449024:
     template: Yagudos_Elemental
     at:       [220.359, -6.500, -130.026, 200]
-    level:    [68, 68]
+    level:    [67, 68]
   17449025:
     template: Yagudo_Abbot_outdoor_S
     script:   Yagudo_Abbot

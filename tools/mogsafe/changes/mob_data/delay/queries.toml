@@ -1,0 +1,27 @@
+# Attack delay rows of Mogsafe's gaps table (against upstream LSB 8f07f3219e).
+[queries.delay_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, item, lsb_says, retail_says,
+       fights, casts, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'delay'
+ORDER BY gap_id
+"""
+
+# Every spawn of the delay rows' subjects with its main job and family, as LSB's loader
+# reads them: mobutils.cpp SetupJob gives a NIN of family 172 (fomor) the dual_wield mob
+# mod, whose interval is then not its delay.
+[queries.delay_spawns]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+g AS (SELECT DISTINCT zone_id, subject FROM gaps WHERE check = 'delay' AND kind = 'delay')
+SELECT s.spawn_id AS spawn_id, s.zone_id AS zone_id, s.subject AS subject,
+       s.main_job AS main_job, s.sub_job AS sub_job, s.family AS family, s.species AS species
+FROM lsb_spawns AS s
+WHERE s.lsb_commit IN (SELECT lsb_commit FROM ld)
+  AND (s.zone_id, s.subject) IN (SELECT zone_id, subject FROM g)
+ORDER BY spawn_id
+"""
+page_size = 9000
+cite = false

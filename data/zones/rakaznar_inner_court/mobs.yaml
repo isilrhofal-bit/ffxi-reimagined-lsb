@@ -523,6 +523,8 @@ templates:
         hitbox:        12
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [elegy]
 
   Indomitable_Spurned_1:
     id:            5456
@@ -669,7 +671,7 @@ templates:
     display_name:  Indomitable_Spurned
     species:       fomor
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -692,7 +694,7 @@ templates:
     id:            5460
     species:       fomor
     type:          [notorious]
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -822,7 +824,7 @@ templates:
     id:            5445
     species:       gargouille
     spell_list_id: 5
-    skill_list_id: 118
+    skill_list_id: 60076
     attributes:
       combat:
         skill: scythe
@@ -840,9 +842,11 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 240
       stats:
         mp: 9000
+      mods:
+        double_attack: 16
 
   Slimeskin_Obdella:
     id:            5449
@@ -1010,7 +1014,7 @@ templates:
   Spurned_Saboteur:
     id:            5435
     species:       fomor
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -1034,7 +1038,7 @@ templates:
   Spurned_Valiant:
     id:            5441
     species:       fomor
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:

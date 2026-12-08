@@ -8,7 +8,7 @@ templates:
     species:       alexander
     type:          [notorious]
     spell_list_id: 214
-    skill_list_id: 784
+    skill_list_id: 60296
     attributes:
       combat:
         skill: club
@@ -562,7 +562,7 @@ spawns:
   17072133:
     template: Boompadu
     region:   n_2
-    level:    [82, 82]
+    level:    [82, 83]
   17072134:
     template: Qiqirn_Poulterer
     region:   c_6
@@ -783,19 +783,19 @@ spawns:
   17072187:
     template: Apex_Archaic_Cog
     region:   ne_59
-    level:    [143, 145]
+    level:    [142, 145]
   17072188:
     template: Apex_Archaic_Cog
     region:   ne_59
-    level:    [143, 145]
+    level:    [142, 145]
   17072189:
     template: Apex_Archaic_Cog
     region:   ne_59
-    level:    [143, 145]
+    level:    [142, 145]
   17072190:
     template: Apex_Archaic_Cog
     region:   ne_59
-    level:    [143, 145]
+    level:    [142, 145]
   17072191:
     template: Apex_Archaic_Cogs
     region:   ne_59
@@ -807,19 +807,19 @@ spawns:
   17072193:
     template: Apex_Archaic_Cog
     region:   ne_65
-    level:    [143, 145]
+    level:    [142, 145]
   17072194:
     template: Apex_Archaic_Cog
     region:   ne_65
-    level:    [143, 145]
+    level:    [142, 145]
   17072195:
     template: Apex_Archaic_Cog
     region:   ne_65
-    level:    [143, 145]
+    level:    [142, 145]
   17072196:
     template: Apex_Archaic_Cog
     region:   ne_65
-    level:    [143, 145]
+    level:    [142, 145]
   17072197:
     template: Apex_Archaic_Cogs
     region:   ne_65
@@ -831,19 +831,19 @@ spawns:
   17072199:
     template: Apex_Archaic_Cog
     region:   ne_71
-    level:    [143, 145]
+    level:    [142, 145]
   17072200:
     template: Apex_Archaic_Cog
     region:   ne_71
-    level:    [143, 145]
+    level:    [142, 145]
   17072201:
     template: Apex_Archaic_Cog
     region:   ne_71
-    level:    [143, 145]
+    level:    [142, 145]
   17072202:
     template: Apex_Archaic_Cog
     region:   ne_71
-    level:    [143, 145]
+    level:    [142, 145]
   17072203:
     template: Apex_Archaic_Cogs
     region:   ne_71
@@ -855,19 +855,19 @@ spawns:
   17072205:
     template: Apex_Archaic_Cog
     region:   nw_77
-    level:    [143, 145]
+    level:    [142, 145]
   17072206:
     template: Apex_Archaic_Cog
     region:   nw_77
-    level:    [143, 145]
+    level:    [142, 145]
   17072207:
     template: Apex_Archaic_Cog
     region:   nw_77
-    level:    [143, 145]
+    level:    [142, 145]
   17072208:
     template: Apex_Archaic_Cog
     region:   nw_77
-    level:    [143, 145]
+    level:    [142, 145]
   17072209:
     template: Apex_Archaic_Cogs
     region:   nw_77
@@ -879,19 +879,19 @@ spawns:
   17072211:
     template: Apex_Archaic_Cog
     region:   nw_83
-    level:    [143, 145]
+    level:    [142, 145]
   17072212:
     template: Apex_Archaic_Cog
     region:   nw_83
-    level:    [143, 145]
+    level:    [142, 145]
   17072213:
     template: Apex_Archaic_Cog
     region:   nw_83
-    level:    [143, 145]
+    level:    [142, 145]
   17072214:
     template: Apex_Archaic_Cog
     region:   nw_83
-    level:    [143, 145]
+    level:    [142, 145]
   17072215:
     template: Apex_Archaic_Cogs
     region:   nw_83
@@ -903,19 +903,19 @@ spawns:
   17072217:
     template: Apex_Archaic_Cog
     region:   w_89
-    level:    [143, 145]
+    level:    [142, 145]
   17072218:
     template: Apex_Archaic_Cog
     region:   w_89
-    level:    [143, 145]
+    level:    [142, 145]
   17072219:
     template: Apex_Archaic_Cog
     region:   w_89
-    level:    [143, 145]
+    level:    [142, 145]
   17072220:
     template: Apex_Archaic_Cog
     region:   w_89
-    level:    [143, 145]
+    level:    [142, 145]
   17072221:
     template: Apex_Archaic_Cogs
     region:   w_89
@@ -927,19 +927,19 @@ spawns:
   17072223:
     template: Apex_Archaic_Cog
     region:   w_95
-    level:    [143, 145]
+    level:    [142, 145]
   17072224:
     template: Apex_Archaic_Cog
     region:   w_95
-    level:    [143, 145]
+    level:    [142, 145]
   17072225:
     template: Apex_Archaic_Cog
     region:   w_95
-    level:    [143, 145]
+    level:    [142, 145]
   17072226:
     template: Apex_Archaic_Cog
     region:   w_95
-    level:    [143, 145]
+    level:    [142, 145]
   17072227:
     template: Apex_Archaic_Cogs
     region:   w_95
@@ -951,19 +951,19 @@ spawns:
   17072229:
     template: Apex_Archaic_Cog
     region:   w_101
-    level:    [143, 145]
+    level:    [142, 145]
   17072230:
     template: Apex_Archaic_Cog
     region:   w_101
-    level:    [143, 145]
+    level:    [142, 145]
   17072231:
     template: Apex_Archaic_Cog
     region:   w_101
-    level:    [143, 145]
+    level:    [142, 145]
   17072232:
     template: Apex_Archaic_Cog
     region:   w_101
-    level:    [143, 145]
+    level:    [142, 145]
   17072233:
     template: Apex_Archaic_Cogs
     region:   w_101
@@ -975,19 +975,19 @@ spawns:
   17072235:
     template: Apex_Archaic_Cog
     region:   sw_107
-    level:    [143, 145]
+    level:    [142, 145]
   17072236:
     template: Apex_Archaic_Cog
     region:   sw_107
-    level:    [143, 145]
+    level:    [142, 145]
   17072237:
     template: Apex_Archaic_Cog
     region:   sw_107
-    level:    [143, 145]
+    level:    [142, 145]
   17072238:
     template: Apex_Archaic_Cog
     region:   sw_107
-    level:    [143, 145]
+    level:    [142, 145]
   17072239:
     template: Apex_Archaic_Cogs
     region:   sw_107
@@ -999,19 +999,19 @@ spawns:
   17072241:
     template: Apex_Archaic_Cog
     region:   sw_113
-    level:    [143, 145]
+    level:    [142, 145]
   17072242:
     template: Apex_Archaic_Cog
     region:   sw_113
-    level:    [143, 145]
+    level:    [142, 145]
   17072243:
     template: Apex_Archaic_Cog
     region:   sw_113
-    level:    [143, 145]
+    level:    [142, 145]
   17072244:
     template: Apex_Archaic_Cog
     region:   sw_113
-    level:    [143, 145]
+    level:    [142, 145]
   17072245:
     template: Apex_Archaic_Cogs
     region:   sw_113
@@ -1023,19 +1023,19 @@ spawns:
   17072247:
     template: Apex_Archaic_Cog
     region:   sw_119
-    level:    [143, 145]
+    level:    [142, 145]
   17072248:
     template: Apex_Archaic_Cog
     region:   sw_119
-    level:    [143, 145]
+    level:    [142, 145]
   17072249:
     template: Apex_Archaic_Cog
     region:   sw_119
-    level:    [143, 145]
+    level:    [142, 145]
   17072250:
     template: Apex_Archaic_Cog
     region:   sw_119
-    level:    [143, 145]
+    level:    [142, 145]
   17072251:
     template: Apex_Archaic_Cogs
     region:   sw_119
@@ -1047,19 +1047,19 @@ spawns:
   17072253:
     template: Apex_Archaic_Cog
     region:   s_125
-    level:    [143, 145]
+    level:    [142, 145]
   17072254:
     template: Apex_Archaic_Cog
     region:   s_125
-    level:    [143, 145]
+    level:    [142, 145]
   17072255:
     template: Apex_Archaic_Cog
     region:   s_125
-    level:    [143, 145]
+    level:    [142, 145]
   17072256:
     template: Apex_Archaic_Cog
     region:   s_125
-    level:    [143, 145]
+    level:    [142, 145]
   17072257:
     template: Apex_Archaic_Cogs
     region:   s_125
@@ -1095,19 +1095,19 @@ spawns:
   17072265:
     template: Apex_Archaic_Cog
     region:   se_137
-    level:    [143, 145]
+    level:    [142, 145]
   17072266:
     template: Apex_Archaic_Cog
     region:   se_137
-    level:    [143, 145]
+    level:    [142, 145]
   17072267:
     template: Apex_Archaic_Cog
     region:   se_137
-    level:    [143, 145]
+    level:    [142, 145]
   17072268:
     template: Apex_Archaic_Cog
     region:   se_137
-    level:    [143, 145]
+    level:    [142, 145]
   17072269:
     template: Apex_Archaic_Cogs
     region:   se_137
@@ -1119,19 +1119,19 @@ spawns:
   17072271:
     template: Apex_Archaic_Cog
     region:   e_143
-    level:    [143, 145]
+    level:    [142, 145]
   17072272:
     template: Apex_Archaic_Cog
     region:   e_143
-    level:    [143, 145]
+    level:    [142, 145]
   17072273:
     template: Apex_Archaic_Cog
     region:   e_143
-    level:    [143, 145]
+    level:    [142, 145]
   17072274:
     template: Apex_Archaic_Cog
     region:   e_143
-    level:    [143, 145]
+    level:    [142, 145]
   17072275:
     template: Apex_Archaic_Cogs
     region:   e_143

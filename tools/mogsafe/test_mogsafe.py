@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 
 from tools.mogsafe import citations  # noqa: E402
-from tools.mogsafe.common import REPO_ROOT, MogsafeError, Raw  # noqa: E402
+from tools.mogsafe.common import REPO_ROOT, TOOLS_DIR, MogsafeError, Raw  # noqa: E402
 from tools.mogsafe.mobs_yaml import MobsYaml, align  # noqa: E402
 from tools.mogsafe.snapshot import (  # noqa: E402
     STATE_COLUMNS,
@@ -747,7 +747,9 @@ class MobsYamlRealFiles(unittest.TestCase):
         self.assertGreater(edited, 200)
 
     def test_bibiki_bay_edits(self):
-        path = REPO_ROOT / "data" / "zones" / "bibiki_bay" / "mobs.yaml"
+        # A copy of data/zones/bibiki_bay/mobs.yaml as upstream LSB had it, so the
+        # expected diff stays the same when mob data changes edit the real file.
+        path = TOOLS_DIR / "fixtures" / "bibiki_bay_mobs.yaml"
         text = path.read_text()
         doc = MobsYaml.from_file(path)
         doc.set(16793619, ["level"], [36, 39])  # research example: Coastal Opo-opo 36

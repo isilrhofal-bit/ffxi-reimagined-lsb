@@ -390,7 +390,7 @@ templates:
   Blurry_Eye:
     id:            6737
     species:       ahriman
-    spell_list_id: 11
+    spell_list_id: 4052
     skill_list_id: 4
     attributes:
       combat:
@@ -937,8 +937,8 @@ templates:
   Divine_Inspirer:
     id:            1059
     species:       yagudo_s
-    spell_list_id: 6
-    skill_list_id: 270
+    spell_list_id: 4040
+    skill_list_id: 60270
     attributes:
       combat:
         skill: axe
@@ -1891,7 +1891,7 @@ templates:
   Kindred_Incantor:
     id:            6736
     species:       kindred
-    spell_list_id: 21
+    spell_list_id: 4081
     skill_list_id: 358
     attributes:
       combat:
@@ -2410,7 +2410,7 @@ templates:
   Pancimanci:
     id:            4711
     species:       adenium
-    skill_list_id: 178
+    skill_list_id: 60143
     attributes:
       combat:
         skill: hand_to_hand
@@ -3803,10 +3803,11 @@ templates:
   Yagudo_Parivir:
     id:            6734
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60274
     attributes:
       combat:
         skill: great_katana
+        delay: 280
       jobs: [sam, sam]
       render:
         look:
@@ -4223,11 +4224,11 @@ spawns:
   17166342:
     template: Mad_Fox
     region:   n_6
-    level:    [48, 49]
+    level:    [47, 49]
   17166343:
     template: Mad_Fox
     region:   n_6
-    level:    [48, 49]
+    level:    [47, 49]
   17166344:
     template: Rafflesia
     region:   n_6
@@ -5547,7 +5548,7 @@ spawns:
   17166669:
     template: Tiffenotte
     region:   nw_332
-    level:    [72, 72]
+    level:    [71, 72]
   17166670:
     template: Rafflesia
     region:   nw_334
@@ -5604,7 +5605,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [299.674, -20.336, 352.726, 88]
-    level:    [52, 53]
+    level:    [51, 54]
   17166683:
     template: Goblin_Skirmisher
     region:   ne_345
@@ -5613,7 +5614,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [236.593, -20.846, 449.540, 32]
-    level:    [52, 53]
+    level:    [51, 54]
   17166685:
     template: Goblin_Skirmisher
     region:   s_349
@@ -5622,7 +5623,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [60.907, -0.665, -287.424, 65]
-    level:    [52, 53]
+    level:    [51, 54]
   17166687:
     template: Goblin_Skirmisher
     region:   s_349
@@ -5631,7 +5632,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-148.755, -5.702, -222.434, 228]
-    level:    [52, 53]
+    level:    [51, 54]
   17166689:
     template: Pixie
     at:       [-62.544, -17.107, 397.047, 140]
@@ -5989,87 +5990,87 @@ spawns:
   17166791:
     template: Gariri
     at:       [14.064, -15.135, 313.907]
-    level:    [70, 70]
+    level:    [69, 70]
   17166792:
     template: Flame_Giant
     at:       [-7.526, -13.573, 296.826, 228]
-    level:    [70, 70]
+    level:    [69, 70]
   17166793:
     template: Scorpion_Caster
     at:       [18.633, -15.220, 293.997, 193]
-    level:    [70, 70]
+    level:    [69, 70]
   17166794:
     template: Scorpion_Caster
     at:       [-19.314, -13.281, 318.760, 203]
-    level:    [70, 70]
+    level:    [69, 70]
   17166795:
     template: Scorpion_Caster
     at:       [-17.497, -13.403, 316.309, 99]
-    level:    [70, 70]
+    level:    [69, 70]
   17166796:
     template: Scorpion_Caster
     at:       [-3.865, -12.867, 329.917, 99]
-    level:    [70, 70]
+    level:    [69, 70]
   17166797:
     template: Scorpion_Caster
     at:       [7.445, -12.948, 285.282, 212]
-    level:    [70, 70]
+    level:    [69, 70]
   17166798:
     template: Scorpion_Caster
     at:       [-22.046, -12.082, 328.917]
-    level:    [70, 70]
+    level:    [69, 70]
   17166799:
     template: Scorpion_Caster
     at:       [12.894, -15.170, 327.029, 23]
-    level:    [70, 70]
+    level:    [69, 70]
   17166800:
     template: Scorpion_Caster
     at:       [-27.818, -12.373, 313.100, 25]
-    level:    [70, 70]
+    level:    [69, 70]
   17166801:
     template: Scorpion_Caster
     at:       [11.378, -14.600, 326.158, 148]
-    level:    [70, 70]
+    level:    [69, 70]
   17166802:
     template: Zolku-Azolku
     at:       [14.088, -14.773, 305.937]
-    level:    [70, 70]
+    level:    [69, 70]
   17166803:
     template: Libran_Caster
     at:       [-22.386, -12.905, 293.263, 180]
-    level:    [70, 70]
+    level:    [69, 70]
   17166804:
     template: Libran_Caster
     at:       [15.702, -14.616, 290.562, 143]
-    level:    [70, 70]
+    level:    [69, 70]
   17166805:
     template: Libran_Caster
     at:       [-9.144, -12.814, 315.974, 85]
-    level:    [70, 70]
+    level:    [69, 70]
   17166806:
     template: Libran_Caster
     at:       [-30.170, -12.741, 327.239, 13]
-    level:    [70, 70]
+    level:    [69, 70]
   17166807:
     template: Libran_Caster
     at:       [-30.931, -13.713, 301.975, 17]
-    level:    [70, 70]
+    level:    [69, 70]
   17166808:
     template: Libran_Caster
     at:       [-12.487, -13.166, 290.910, 255]
-    level:    [70, 70]
+    level:    [69, 70]
   17166809:
     template: Libran_Caster
     at:       [12.069, -15.163, 328.877, 126]
-    level:    [70, 70]
+    level:    [69, 70]
   17166810:
     template: Libran_Caster
     at:       [16.972, -15.673, 311.857, 52]
-    level:    [70, 70]
+    level:    [69, 70]
   17166811:
     template: Libran_Caster
     at:       [-15.815, -13.275, 327.252, 74]
-    level:    [70, 70]
+    level:    [69, 70]
   17166812:
     template: Lhu_Mhakaracca
     at:       [-26.190, -12.170, 314.638, 125]
@@ -6151,7 +6152,7 @@ spawns:
   17166834:
     template: Zonpa-Zippa
     at:       [23.874, -16.492, 309.466, 164]
-    level:    [70, 70]
+    level:    [69, 70]
   17166835:
     template: Ace_of_Cups
     at:       [-4.283, -13.547, 296.752, 204]
@@ -6171,39 +6172,39 @@ spawns:
   17166839:
     template: Capricornian_Caster
     at:       [7.470, -12.933, 317.144, 144]
-    level:    [70, 70]
+    level:    [65, 70]
   17166840:
     template: Capricornian_Caster
     at:       [6.004, -12.952, 286.180, 28]
-    level:    [70, 70]
+    level:    [65, 70]
   17166841:
     template: Capricornian_Caster
     at:       [8.369, -13.829, 296.269, 87]
-    level:    [70, 70]
+    level:    [65, 70]
   17166842:
     template: Capricornian_Caster
     at:       [-20.187, -12.802, 315.914, 33]
-    level:    [70, 70]
+    level:    [65, 70]
   17166843:
     template: Capricornian_Caster
     at:       [-18.051, -12.741, 318.784, 44]
-    level:    [70, 70]
+    level:    [65, 70]
   17166844:
     template: Capricornian_Caster
     at:       [-24.962, -12.502, 320.301, 102]
-    level:    [70, 70]
+    level:    [65, 70]
   17166845:
     template: Capricornian_Caster
     at:       [2.266, -13.066, 329.190, 155]
-    level:    [70, 70]
+    level:    [65, 70]
   17166846:
     template: Capricornian_Caster
     at:       [-15.631, -13.259, 299.696, 49]
-    level:    [70, 70]
+    level:    [65, 70]
   17166847:
     template: Capricornian_Caster
     at:       [-17.553, -12.851, 322.917, 143]
-    level:    [70, 70]
+    level:    [65, 70]
   17166848:
     template: Piscean_Caster
     level:    [70, 70]
@@ -6468,34 +6469,34 @@ spawns:
   17166923:
     template: Dee_Xalmo_the_Grim
     at:       [-45.723, -13.024, 329.609, 231]
-    level:    [70, 70]
+    level:    [69, 70]
   17166924:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166925:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166926:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166927:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166928:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166929:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166930:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166931:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166932:
     template: Divine_Ascetic
-    level:    [70, 70]
+    level:    [69, 70]
   17166933:
     template: Kazan_the_Peerless
     at:       [-16.610, -13.237, 314.204, 167]

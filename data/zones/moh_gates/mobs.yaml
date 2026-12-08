@@ -5,7 +5,7 @@ templates:
   Apex_Eft:
     id:            5397
     species:       eft
-    skill_list_id: 98
+    skill_list_id: 60064
     attributes:
       combat:
         skill: polearm
@@ -22,7 +22,7 @@ templates:
   Apex_Eruca:
     id:            5398
     species:       eruca
-    skill_list_id: 107
+    skill_list_id: 60066
     attributes:
       combat:
         skill: club
@@ -63,7 +63,7 @@ templates:
   Apex_Raptor:
     id:            5395
     species:       raptor
-    skill_list_id: 210
+    skill_list_id: 60192
     attributes:
       combat:
         skill: scythe
@@ -703,7 +703,7 @@ templates:
     id:            4817
     species:       gefyrst
     type:          [notorious]
-    spell_list_id: 14
+    spell_list_id: 4056
     skill_list_id: 103
     attributes:
       combat:
@@ -1370,7 +1370,7 @@ spawns:
   17879183:
     template: Staumarth
     at:       [396.500, 29.520, -167.240, 6]
-    level:    [103, 108]
+    level:    [103, 109]
   17879184:
     template: Liquidbone_Leech
     region:   nw_144

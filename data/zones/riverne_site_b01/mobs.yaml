@@ -338,7 +338,7 @@ templates:
     id:            2060
     species:       hippogryph
     type:          [notorious]
-    skill_list_id: 141
+    skill_list_id: 60103
     attributes:
       combat:
         skill: club
@@ -491,7 +491,7 @@ templates:
   Nimbus_Hippogryph:
     id:            2882
     species:       hippogryph
-    skill_list_id: 140
+    skill_list_id: 60101
     attributes:
       combat:
         skill: dagger

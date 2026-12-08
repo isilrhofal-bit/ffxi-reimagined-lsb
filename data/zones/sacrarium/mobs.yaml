@@ -141,7 +141,7 @@ templates:
     id:            476
     display_name:  Blubber_Eyes_PX
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4050
     skill_list_id: 139
     attributes:
       combat:
@@ -279,6 +279,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 210
       jobs: [brd, brd]
       render:
         look:
@@ -340,6 +341,7 @@ templates:
     attributes:
       combat:
         skill: club
+        delay: 210
       jobs: [blm, blm]
       render:
         look:
@@ -366,7 +368,7 @@ templates:
   Fomor_Dark_Knight:
     id:            1383
     species:       fomor
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 115
     attributes:
       combat:
@@ -458,7 +460,7 @@ templates:
   Fomor_Ninja:
     id:            1386
     species:       fomor
-    spell_list_id: 7
+    spell_list_id: 4044
     skill_list_id: 115
     attributes:
       combat:
@@ -690,6 +692,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:
@@ -837,7 +840,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 200
+        delay: 240
       render:
         look:
           type:  standard
@@ -1072,7 +1075,7 @@ templates:
     id:            2566
     species:       ghost
     type:          [notorious]
-    skill_list_id: 121
+    skill_list_id: 60079
     attributes:
       combat:
         skill: staff
@@ -1092,6 +1095,8 @@ templates:
         type: [scripted]
       stats:
         hp: 1000
+      mods:
+        double_attack: 9
 
   Mummy:
     id:            2770
@@ -1123,8 +1128,8 @@ templates:
     id:            2964
     species:       ghost
     type:          [notorious]
-    spell_list_id: 2
-    skill_list_id: 121
+    spell_list_id: 4024
+    skill_list_id: 60082
     attributes:
       combat:
         skill: staff
@@ -1146,6 +1151,8 @@ templates:
       stats:
         hp: 5000
         mp: 5000
+      mods:
+        double_attack: 15
 
   Stegotaur_S:
     id:            6638
@@ -1558,7 +1565,7 @@ spawns:
   16891970:
     template: Old_Professor_Mariselle
     at:       [57.135, -2.023, -123.622, 190]
-    level:    [55, 55]
+    level:    [55, 56]
   16891971:
     template: Mariselles_Pupil
     at:       [57.959, -2.500, -123.480, 166]
@@ -1789,7 +1796,7 @@ spawns:
   16892025:
     template: Fomor_Summoner
     region:   c_118
-    level:    [54, 55]
+    level:    [54, 56]
   16892026:
     template: Fomors_Elemental
     at:       [1.000, 1.000, 1.000, 193]
@@ -1837,7 +1844,7 @@ spawns:
   16892037:
     template: Fomor_Bard
     region:   e_130
-    level:    [56, 57]
+    level:    [56, 58]
   16892038:
     template: Fomor_Dark_Knight
     region:   e_130

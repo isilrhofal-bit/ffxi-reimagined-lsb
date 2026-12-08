@@ -373,7 +373,7 @@ templates:
     id:            6920
     species:       orobon
     type:          [notorious]
-    skill_list_id: 889
+    skill_list_id: 60297
     attributes:
       combat:
         skill: great_axe
@@ -390,6 +390,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        double_attack: 24
 
   Krabakarpo:
     id:            6919
@@ -627,6 +629,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 220
       render:
         look:
           type:  standard
@@ -740,7 +743,7 @@ templates:
   Treefrost_Gefyrst:
     id:            4972
     species:       gefyrst
-    spell_list_id: 14
+    spell_list_id: 4056
     skill_list_id: 103
     attributes:
       combat:
@@ -794,7 +797,7 @@ templates:
     attributes:
       combat:
         skill: katana
-        delay: 280
+        delay: 250
       render:
         look:
           type:  standard
@@ -2639,7 +2642,7 @@ spawns:
   17850783:
     template: Tchakka
     at:       [-121.000, 0.001, -525.000, 194]
-    level:    [117, 119]
+    level:    [116, 119]
   17850784:
     template: Craklaw_FdH
     script:   Craklaw

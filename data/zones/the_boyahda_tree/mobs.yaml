@@ -109,7 +109,7 @@ templates:
     id:            6876
     species:       crab
     type:          [notorious]
-    skill_list_id: 77
+    skill_list_id: 60052
     attributes:
       combat:
         skill: great_sword
@@ -160,7 +160,7 @@ templates:
   Bark_Tarantula:
     id:            344
     species:       spider
-    skill_list_id: 236
+    skill_list_id: 60229
     attributes:
       combat:
         skill: scythe
@@ -382,7 +382,7 @@ templates:
   Demonic_Rose:
     id:            978
     species:       morbol
-    skill_list_id: 186
+    skill_list_id: 60147
     attributes:
       combat:
         skill: scythe
@@ -452,7 +452,7 @@ templates:
     id:            1201
     species:       funguar
     type:          [notorious]
-    skill_list_id: 116
+    skill_list_id: 60074
     attributes:
       combat:
         skill: club
@@ -486,7 +486,7 @@ templates:
     display_name:  Fafnir
     species:       black_wyrm
     type:          [notorious]
-    skill_list_id: 260
+    skill_list_id: 60259
     attributes:
       combat:
         skill: scythe
@@ -989,7 +989,7 @@ templates:
   Skimmer:
     id:            3649
     species:       fly
-    skill_list_id: 113
+    skill_list_id: 60071
     attributes:
       combat:
         skill: polearm
@@ -1270,7 +1270,7 @@ templates:
     id:            4253
     species:       morbol
     type:          [notorious]
-    skill_list_id: 411
+    skill_list_id: 60285
     title:         the_vivisector
     attributes:
       combat:
@@ -1698,7 +1698,7 @@ spawns:
   17403992:
     template: Mourioche
     region:   c_87
-    level:    [63, 66]
+    level:    [62, 67]
   17403993:
     template: Robber_Crab
     region:   c_89
@@ -1773,19 +1773,19 @@ spawns:
   17404010:
     template: Mourioche
     region:   n_106
-    level:    [63, 66]
+    level:    [62, 67]
   17404011:
     template: Mourioche
     region:   n_106
-    level:    [63, 66]
+    level:    [62, 67]
   17404012:
     template: Mourioche
     region:   n_106
-    level:    [63, 66]
+    level:    [62, 67]
   17404013:
     template: Mourioche
     region:   n_106
-    level:    [63, 66]
+    level:    [62, 67]
   17404014:
     template: Moss_Eater
     region:   n_106
@@ -2023,7 +2023,7 @@ spawns:
   17404072:
     template: Mourioche
     region:   nw_168
-    level:    [65, 68]
+    level:    [64, 68]
   17404073:
     template: Thunder_Elemental
     region:   nw_168
@@ -2031,35 +2031,35 @@ spawns:
   17404074:
     template: Mourioche
     region:   nw_170
-    level:    [65, 68]
+    level:    [64, 68]
   17404075:
     template: Mourioche
     region:   nw_170
-    level:    [65, 68]
+    level:    [64, 68]
   17404076:
     template: Mourioche
     region:   nw_172
-    level:    [65, 68]
+    level:    [64, 68]
   17404077:
     template: Mourioche
     region:   nw_172
-    level:    [65, 68]
+    level:    [64, 68]
   17404078:
     template: Mourioche
     region:   nw_172
-    level:    [65, 68]
+    level:    [64, 68]
   17404079:
     template: Mourioche
     region:   nw_175
-    level:    [65, 68]
+    level:    [64, 68]
   17404080:
     template: Mourioche
     region:   nw_175
-    level:    [65, 68]
+    level:    [64, 68]
   17404081:
     template: Mourioche
     region:   nw_175
-    level:    [65, 68]
+    level:    [64, 68]
   17404082:
     template: Moss_Eater
     region:   nw_175
@@ -2075,19 +2075,19 @@ spawns:
   17404085:
     template: Mourioche
     region:   nw_181
-    level:    [65, 68]
+    level:    [64, 68]
   17404086:
     template: Mourioche
     region:   nw_181
-    level:    [65, 68]
+    level:    [64, 68]
   17404087:
     template: Mourioche
     region:   nw_181
-    level:    [65, 68]
+    level:    [64, 68]
   17404088:
     template: Mourioche
     region:   nw_181
-    level:    [65, 68]
+    level:    [64, 68]
   17404089:
     template: Morbol_Menace
     region:   nw_181
@@ -2099,15 +2099,15 @@ spawns:
   17404091:
     template: Mourioche
     region:   nw_187
-    level:    [65, 68]
+    level:    [64, 68]
   17404092:
     template: Mourioche
     region:   nw_187
-    level:    [65, 68]
+    level:    [64, 68]
   17404093:
     template: Mourioche
     region:   nw_187
-    level:    [65, 68]
+    level:    [64, 68]
   17404094:
     template: Moss_Eater
     region:   nw_187
@@ -2123,15 +2123,15 @@ spawns:
   17404097:
     template: Mourioche
     region:   nw_193
-    level:    [65, 68]
+    level:    [64, 68]
   17404098:
     template: Mourioche
     region:   nw_193
-    level:    [65, 68]
+    level:    [64, 68]
   17404099:
     template: Mourioche
     region:   nw_193
-    level:    [65, 68]
+    level:    [64, 68]
   17404100:
     template: Thunder_Elemental
     region:   n_102

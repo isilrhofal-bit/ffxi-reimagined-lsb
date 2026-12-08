@@ -136,7 +136,7 @@ templates:
     id:            5475
     species:       hippogryph
     type:          [notorious]
-    skill_list_id: 140
+    skill_list_id: 60102
     attributes:
       combat:
         skill: dagger
@@ -324,7 +324,7 @@ templates:
   Nesting_Hippogryph:
     id:            6479
     species:       hippogryph
-    skill_list_id: 140
+    skill_list_id: 60101
     attributes:
       combat:
         skill: dagger
@@ -339,7 +339,7 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 300
+        respawn: 240
 
   Pestiferous_Acuex:
     id:            6381
@@ -789,7 +789,7 @@ spawns:
   17895455:
     template: Bergschrund_Gefyrst
     region:   ne_29
-    level:    [124, 127]
+    level:    [124, 128]
   17895456:
     template: Wheezing_Acuex
     region:   ne_32
@@ -1085,11 +1085,11 @@ spawns:
   17895529:
     template: Bergschrund_Gefyrst
     region:   ne_103
-    level:    [124, 127]
+    level:    [124, 128]
   17895530:
     template: Bergschrund_Gefyrst
     region:   ne_103
-    level:    [124, 127]
+    level:    [124, 128]
   17895531:
     template: Serac_Rabbit
     region:   ne_107
@@ -1185,7 +1185,7 @@ spawns:
   17895554:
     template: Bergschrund_Gefyrst
     region:   n_125
-    level:    [124, 127]
+    level:    [124, 128]
   17895555:
     template: Powdery_Snoll
     at:       [128.750, 29.982, 420.173, 130]
@@ -1293,7 +1293,7 @@ spawns:
   17895581:
     template: Bergschrund_Gefyrst
     region:   n_157
-    level:    [124, 127]
+    level:    [124, 128]
   17895582:
     template: Metalcruncher_Worm
     region:   n_158

@@ -641,7 +641,7 @@ templates:
   Cointeach:
     id:            763
     species:       corpselight
-    spell_list_id: 21
+    spell_list_id: 4073
     attributes:
       combat:
         skill: club
@@ -1278,6 +1278,7 @@ templates:
   Fiendish_Leechkeeper:
     id:            1333
     species:       imp
+    spell_list_id: 4011
     skill_list_id: 165
     attributes:
       combat:
@@ -1296,6 +1297,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      stats:
+        hp: 6080
 
   Flame_Giant:
     id:            1358
@@ -1743,7 +1746,7 @@ templates:
     species:       amphiptere
     type:          [notorious]
     roam:          [stealth]
-    skill_list_id: 6
+    skill_list_id: 60004
     attributes:
       render:
         look:
@@ -2705,8 +2708,8 @@ templates:
   Ruly_Imp:
     id:            3414
     species:       imp
-    spell_list_id: 21
-    skill_list_id: 165
+    spell_list_id: 4084
+    skill_list_id: 60112
     attributes:
       combat:
         skill: axe
@@ -3165,6 +3168,8 @@ templates:
         hitbox:        28
       spawn:
         type: [scripted]
+      stats:
+        hp: 30176
 
   Siege_Turret:
     id:            3621
@@ -3326,7 +3331,7 @@ templates:
     id:            5556
     species:       taurus
     type:          [notorious]
-    skill_list_id: 240
+    skill_list_id: 60231
     attributes:
       combat:
         skill: hand_to_hand
@@ -3815,7 +3820,7 @@ spawns:
   17338386:
     template: Graoully                       # Needs captures
     at:       [284.000, 0.001, -253.000, 90]
-    level:    [90, 90]
+    level:    [88, 90]
   17338387:
     template: Gigas_Hurler
     region:   se_19
@@ -4125,7 +4130,7 @@ spawns:
   17338462:
     template: Prince_Orobas
     at:       [15.392, -23.847, -159.152, 13]
-    level:    [87, 87]
+    level:    [86, 87]
   17338463:
     template: Cointeach
     region:   c_89
@@ -4524,7 +4529,7 @@ spawns:
   17338559:
     template: Tikbalang
     region:   c_185
-    level:    [83, 83]
+    level:    [83, 84]
   17338560:
     template: Fusty_Gnole
     region:   e_192
@@ -4632,15 +4637,15 @@ spawns:
   17338586:
     template: Greater_Amphiptere
     at:       [320.742, 7.115, -192.033, 110]
-    level:    [83, 85]
+    level:    [82, 85]
   17338587:
     template: Greater_Amphiptere
     at:       [216.000, -21.000, -209.000, 231]
-    level:    [83, 85]
+    level:    [82, 85]
   17338588:
     template: Greater_Amphiptere
     at:       [-302.083, -25.826, -18.154, 223]
-    level:    [83, 85]
+    level:    [82, 85]
   17338589:
     template: Dark_Elemental
     region:   ne_221

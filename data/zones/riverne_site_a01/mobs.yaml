@@ -71,7 +71,7 @@ templates:
     id:            215
     species:       fomor
     type:          [notorious]
-    spell_list_id: 6
+    spell_list_id: 4038
     skill_list_id: 115
     attributes:
       combat:
@@ -249,7 +249,7 @@ templates:
   Firedrake:
     id:            1340
     species:       wyvern
-    skill_list_id: 266
+    skill_list_id: 60262
     attributes:
       combat:
         skill: scythe
@@ -1610,7 +1610,7 @@ spawns:
   16900312:
     template: Water_Elemental
     at:       [9.270, 75.830, -721.020]
-    level:    [72, 73]
+    level:    [72, 74]
   16900313:
     template: Earth_Elemental
     at:       [-0.280, 76.340, -737.490, 41]

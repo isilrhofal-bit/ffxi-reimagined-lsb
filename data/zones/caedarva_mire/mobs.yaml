@@ -888,8 +888,8 @@ templates:
   Heraldic_Imp_CM:
     id:            6636
     species:       imp
-    spell_list_id: 21
-    skill_list_id: 165
+    spell_list_id: 4079
+    skill_list_id: 60111
     attributes:
       combat:
         skill: axe
@@ -948,7 +948,7 @@ templates:
     attributes:
       combat:
         skill: sword
-        delay: 270
+        delay: 240
       render:
         look:
           type:  standard
@@ -1047,7 +1047,7 @@ templates:
   Lamia_Deathdancer:
     id:            2330
     species:       lamiae
-    skill_list_id: 171
+    skill_list_id: 60114
     attributes:
       combat:
         skill: axe
@@ -1065,6 +1065,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [light_sleep]
 
   Lamia_Fatedealer:
     id:            2332
@@ -1137,7 +1139,7 @@ templates:
     display_name:  Lamia_Idolater
     species:       qutrub
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list_id: 60183
     attributes:
       combat:
         skill: axe
@@ -1202,11 +1204,12 @@ templates:
     id:            2349
     species:       lamiae
     type:          [notorious]
-    spell_list_id: 28
-    skill_list_id: 171
+    spell_list_id: 4097
+    skill_list_id: 60115
     attributes:
       combat:
         skill: axe
+        delay: 270
       jobs: [blm, blm]
       render:
         look:
@@ -1223,6 +1226,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [silence]
 
   Lamia_Toxophilite_CM:
     id:            6674
@@ -1294,7 +1299,7 @@ templates:
     id:            7356
     species:       imp
     spell_list_id: 21
-    skill_list_id: 165
+    skill_list_id: 60110
     attributes:
       combat:
         skill: scythe
@@ -1340,7 +1345,7 @@ templates:
     species:       soulflayer
     type:          [notorious]
     spell_list_id: 28
-    skill_list_id: 234
+    skill_list_id: 60228
     attributes:
       combat:
         skill: axe
@@ -1528,7 +1533,7 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list_id: 60184
     attributes:
       combat:
         skill: axe
@@ -1550,6 +1555,8 @@ templates:
         type: [scripted]
       stats:
         hp: 8333
+      resists:
+        immune_status: [dark_sleep]
 
   Mosshorn:
     id:            2753
@@ -1558,7 +1565,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 320
+        delay: 250
       render:
         look:
           type:  standard
@@ -1624,7 +1631,7 @@ templates:
   Orderly_Imp:
     id:            3049
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4080
     skill_list_id: 165
     attributes:
       combat:
@@ -1685,7 +1692,7 @@ templates:
   Puktrap:
     id:            3224
     species:       flytrap
-    skill_list_id: 114
+    skill_list_id: 60072
     attributes:
       combat:
         skill: polearm
@@ -1815,7 +1822,7 @@ templates:
     id:            6575
     display_name:  Reserve_Draugar
     species:       draugar
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 89
     attributes:
       combat:
@@ -1909,7 +1916,7 @@ templates:
   Slough_Skua:
     id:            5336
     species:       bird
-    skill_list_id: 55
+    skill_list_id: 60028
     attributes:
       combat:
         skill: dagger
@@ -2259,7 +2266,7 @@ templates:
   Wild_Karakul:
     id:            4342
     species:       karakul
-    skill_list_id: 167
+    skill_list_id: 60113
     attributes:
       combat:
         skill: scythe
@@ -4103,7 +4110,7 @@ spawns:
   17101200:
     template: Mahjlaef_the_Paintorn
     at:       [695.369, -7.147, 527.646, 42]
-    level:    [83, 85]
+    level:    [83, 86]
   17101201:
     template: Experimental_Lamia
     at:       [-773.369, -11.824, 322.298, 15]

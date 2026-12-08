@@ -6,7 +6,7 @@ templates:
     id:            130
     species:       evil_weapon
     type:          [notorious]
-    skill_list_id: 110
+    skill_list_id: 60069
     attributes:
       combat:
         skill: sword
@@ -29,7 +29,7 @@ templates:
     id:            387
     species:       behemoth
     type:          [notorious]
-    skill_list_id: 51
+    skill_list_id: 60026
     title:         behemoths_bane
     attributes:
       combat:
@@ -199,7 +199,7 @@ templates:
     id:            2255
     species:       behemoth
     type:          [notorious]
-    skill_list_id: 479
+    skill_list_id: 60290
     title:         behemoth_dethroner
     attributes:
       combat:
@@ -263,8 +263,8 @@ templates:
     id:            2387
     species:       evil_weapon
     type:          [notorious]
-    spell_list_id: 1
-    skill_list_id: 110
+    spell_list_id: 4023
+    skill_list_id: 60067
     attributes:
       combat:
         skill: club
@@ -524,7 +524,7 @@ templates:
     species:       behemoth
     type:          [notorious]
     spell_list_id: 126
-    skill_list_id: 51
+    skill_list_id: 60025
     attributes:
       combat:
         skill:    great_axe
@@ -544,6 +544,10 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mods:
+        triple_attack: 6
+      resists:
+        immune_status: [silence, petrify]
 
   Thunder_Elemental:
     id:            3912
@@ -682,7 +686,7 @@ spawns:
   17297433:
     template: Bhuta
     region:   s_24
-    level:    [47, 48]
+    level:    [46, 48]
   17297434:
     template: Thunder_Elemental
     region:   s_24
@@ -698,7 +702,7 @@ spawns:
   17297437:
     template: Bhuta
     region:   c_28
-    level:    [47, 48]
+    level:    [46, 48]
   17297438:
     template: Thunder_Elemental
     region:   c_28

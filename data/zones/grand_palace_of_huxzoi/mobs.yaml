@@ -132,7 +132,7 @@ templates:
   Eoghrah:
     id:            1241
     species:       bird_ghrah
-    skill_list_id: 122
+    skill_list_id: 60085
     attributes:
       combat:
         skill: scythe
@@ -920,7 +920,7 @@ spawns:
   16916486:
     template: Eoghrah
     region:   nw_6
-    level:    [75, 75]
+    level:    [75, 77]
   16916487:
     template: Eozdei
     at:       [-380.000, -0.500, 660.000, 228]
@@ -938,19 +938,19 @@ spawns:
   16916490:
     template: Eoeuvhi
     at:       [-388.000, -0.500, 700.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916491:
     template: Eoeuvhi
     at:       [-394.000, -0.500, 700.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916492:
     template: Eoeuvhi
     at:       [-452.000, -0.500, 700.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916493:
     template: Eoeuvhi
     at:       [-446.000, -0.500, 700.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916494:
     template: Eoghrah
     region:   nw_14
@@ -1004,11 +1004,11 @@ spawns:
   16916506:
     template: Eoeuvhi
     at:       [-100.000, -0.500, 492.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916507:
     template: Eoeuvhi
     at:       [-100.000, -0.500, 486.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916508:
     template: Eozdei
     script:   Eozdei_Still
@@ -1017,11 +1017,11 @@ spawns:
   16916509:
     template: Eoeuvhi
     at:       [-100.000, -0.500, 428.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916510:
     template: Eoeuvhi
     at:       [-100.000, -0.500, 434.000, 64]
-    level:    [76, 76]
+    level:    [75, 76]
   16916511:
     template: Eoeuvhi_closed
     script:   Eoeuvhi
@@ -1076,11 +1076,11 @@ spawns:
   16916523:
     template: Eoeuvhi
     at:       [-228.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916524:
     template: Eoeuvhi
     at:       [-234.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916525:
     template: Eozdei
     script:   Eozdei_Still
@@ -1089,11 +1089,11 @@ spawns:
   16916526:
     template: Eoeuvhi
     at:       [-292.000, -0.500, 100.000, 128]
-    level:    [75, 76]
+    level:    [74, 76]
   16916527:
     template: Eoeuvhi
     at:       [-286.000, -0.500, 100.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916528:
     template: Eoghrah
     region:   s_48
@@ -1144,11 +1144,11 @@ spawns:
   16916539:
     template: Eoeuvhi
     at:       [-548.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916540:
     template: Eoeuvhi
     at:       [-554.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916541:
     template: Eozdei
     script:   Eozdei_Still
@@ -1157,11 +1157,11 @@ spawns:
   16916542:
     template: Eoeuvhi
     at:       [-612.000, -0.500, 100.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916543:
     template: Eoeuvhi
     at:       [-606.000, -0.500, 100.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916544:
     template: Eoghrah
     region:   sw_64
@@ -1178,7 +1178,7 @@ spawns:
   16916547:
     template: Eoghrah
     region:   w_67
-    level:    [75, 75]
+    level:    [75, 77]
   16916548:
     template: Eozdei
     at:       [-780.000, -0.500, 420.000, 102]
@@ -1186,7 +1186,7 @@ spawns:
   16916549:
     template: Eoghrah
     region:   w_69
-    level:    [75, 75]
+    level:    [75, 77]
   16916550:
     template: Eoghrah
     region:   w_69
@@ -1212,11 +1212,11 @@ spawns:
   16916555:
     template: Eoeuvhi
     at:       [-740.000, -0.500, 492.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916556:
     template: Eoeuvhi
     at:       [-740.000, -0.500, 486.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916557:
     template: Eoeuvhi_closed
     script:   Eoeuvhi
@@ -1225,11 +1225,11 @@ spawns:
   16916558:
     template: Eoeuvhi
     at:       [-740.000, -0.500, 428.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916559:
     template: Eoeuvhi
     at:       [-740.000, -0.500, 434.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916560:
     template: Eozdei
     script:   Eozdei_Still
@@ -1238,11 +1238,11 @@ spawns:
   16916561:
     template: Eoghrah
     region:   w_81
-    level:    [75, 75]
+    level:    [75, 77]
   16916562:
     template: Eoghrah
     region:   w_81
-    level:    [75, 75]
+    level:    [75, 77]
   16916563:
     template: Indoor_aern_war
     script:   Eoaern
@@ -1280,7 +1280,7 @@ spawns:
   16916570:
     template: Eoeuvhi
     region:   w_90
-    level:    [75, 77]
+    level:    [74, 77]
   16916571:
     template: Eoeuvhi
     region:   w_91
@@ -1699,11 +1699,11 @@ spawns:
   16916659:
     template: Eoeuvhi
     at:       [452.000, -0.500, 700.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916660:
     template: Eoeuvhi
     at:       [446.000, -0.500, 700.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916661:
     template: Eoeuvhi
     at:       [419.791, -0.567, 674.679, 1]
@@ -1711,7 +1711,7 @@ spawns:
   16916662:
     template: Eoeuvhi
     at:       [388.000, -0.500, 700.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916663:
     template: Eoeuvhi
     at:       [394.000, -0.500, 700.000, 128]
@@ -1768,11 +1768,11 @@ spawns:
   16916676:
     template: Eoeuvhi
     at:       [740.000, -0.500, 492.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916677:
     template: Eoeuvhi
     at:       [740.000, -0.500, 486.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916678:
     template: Eozdei
     script:   Eozdei_Still
@@ -1781,11 +1781,11 @@ spawns:
   16916679:
     template: Eoeuvhi
     at:       [740.000, -0.500, 428.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916680:
     template: Eoeuvhi
     at:       [740.000, -0.500, 434.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916681:
     template: Eoghrah
     region:   e_201
@@ -1830,15 +1830,15 @@ spawns:
   16916691:
     template: Eoeuvhi
     at:       [579.608, -0.500, 122.900, 63]
-    level:    [75, 77]
+    level:    [74, 77]
   16916692:
     template: Eoeuvhi
     at:       [612.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916693:
     template: Eoeuvhi
     at:       [606.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916694:
     template: Eozdei
     script:   Eozdei_Still
@@ -1847,11 +1847,11 @@ spawns:
   16916695:
     template: Eoeuvhi
     at:       [548.000, -0.500, 100.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916696:
     template: Eoeuvhi
     at:       [554.000, -0.500, 100.000, 128]
-    level:    [76, 76]
+    level:    [75, 76]
   16916697:
     template: Eoghrah
     at:       [579.892, -0.479, 178.813, 206]
@@ -1863,7 +1863,7 @@ spawns:
   16916699:
     template: Eoeuvhi
     at:       [581.940, -0.500, 259.208, 123]
-    level:    [75, 77]
+    level:    [74, 77]
   16916700:
     template: Eozdei_Left
     script:   Eozdei
@@ -1900,11 +1900,11 @@ spawns:
   16916708:
     template: Eoeuvhi
     at:       [292.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916709:
     template: Eoeuvhi
     at:       [286.000, -0.500, 100.000]
-    level:    [75, 77]
+    level:    [74, 77]
   16916710:
     template: Eozdei
     script:   Eozdei_Still
@@ -1913,11 +1913,11 @@ spawns:
   16916711:
     template: Eoeuvhi
     at:       [228.000, -0.500, 100.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916712:
     template: Eoeuvhi
     at:       [234.000, -0.500, 100.000, 128]
-    level:    [75, 77]
+    level:    [74, 77]
   16916713:
     template: Eoghrah
     region:   s_233
@@ -1967,19 +1967,19 @@ spawns:
   16916724:
     template: Eoeuvhi
     at:       [100.000, -0.500, 492.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916725:
     template: Eoeuvhi
     at:       [100.000, -0.500, 486.000, 192]
-    level:    [75, 77]
+    level:    [74, 77]
   16916726:
     template: Eoeuvhi
     at:       [100.000, -0.500, 428.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916727:
     template: Eoeuvhi
     at:       [100.000, -0.500, 434.000, 64]
-    level:    [75, 77]
+    level:    [74, 77]
   16916728:
     template: Eozdei
     script:   Eozdei_Still
@@ -2082,7 +2082,7 @@ spawns:
   16916749:
     template: Eoeuvhi
     region:   e_269
-    level:    [76, 76]
+    level:    [75, 76]
   16916750:
     template: Eoeuvhi
     region:   e_269
@@ -2094,7 +2094,7 @@ spawns:
   16916752:
     template: Eoeuvhi
     region:   e_272
-    level:    [75, 76]
+    level:    [74, 76]
   16916753:
     template: Eoeuvhi
     region:   e_272
@@ -2162,7 +2162,7 @@ spawns:
   16916767:
     template: Eoeuvhi
     region:   se_287
-    level:    [75, 76]
+    level:    [74, 76]
   16916768:
     template: Eoeuvhi
     at:       [432.652, -6.500, 194.580, 189]
@@ -2170,7 +2170,7 @@ spawns:
   16916769:
     template: Eoeuvhi
     at:       [405.800, -6.500, 192.439, 102]
-    level:    [76, 76]
+    level:    [75, 76]
   16916770:
     template: Eoeuvhi
     region:   se_290

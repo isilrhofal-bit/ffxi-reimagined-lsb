@@ -772,7 +772,7 @@ templates:
   Seeker_Bats_LDT:
     id:            6436
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60016
     attributes:
       combat:
         skill: club

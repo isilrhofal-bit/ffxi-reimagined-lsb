@@ -216,7 +216,7 @@ templates:
     id:            630
     species:       scarce_morbol
     type:          [notorious]
-    skill_list_id: 411
+    skill_list_id: 60286
     title:         cassienova
     attributes:
       combat:
@@ -263,7 +263,7 @@ templates:
     id:            6896
     species:       morbol
     type:          [notorious]
-    skill_list_id: 411
+    skill_list_id: 60284
     attributes:
       combat:
         skill: scythe
@@ -1535,7 +1535,7 @@ spawns:
   17612811:
     template: Sluagh
     region:   s_6
-    level:    [77, 77]
+    level:    [77, 78]
   17612812:
     template: Revenant_SoZ_ENS_FY
     script:   Revenant
@@ -1670,7 +1670,7 @@ spawns:
   17612840:
     template: Jenglot
     region:   c_37
-    level:    [73, 73]
+    level:    [72, 73]
   17612841:
     template: Revenant_SoZ_ENS_FY
     script:   Revenant
@@ -1759,7 +1759,7 @@ spawns:
   17612859:
     template: Mind_Hoarder
     region:   s_56
-    level:    [61, 62]
+    level:    [61, 63]
   17612860:
     template: Drone
     region:   region_94
@@ -1865,7 +1865,7 @@ spawns:
   17612882:
     template: Wekufe
     region:   se_82
-    level:    [97, 98]
+    level:    [97, 99]
   17612883:
     template: Wekufe
     region:   se_82
@@ -1873,11 +1873,11 @@ spawns:
   17612884:
     template: Wekufe
     region:   se_84
-    level:    [98, 99]
+    level:    [97, 99]
   17612885:
     template: Wekufe
     region:   se_84
-    level:    [98, 99]
+    level:    [97, 99]
   17612886:
     template: Wekufe
     region:   se_86
@@ -1885,11 +1885,11 @@ spawns:
   17612887:
     template: Wekufe
     region:   se_86
-    level:    [98, 98]
+    level:    [97, 99]
   17612888:
     template: Wekufe
     region:   se_88
-    level:    [98, 99]
+    level:    [97, 99]
   17612889:
     template: Wekufe
     region:   se_88
@@ -1969,7 +1969,7 @@ spawns:
   17612905:
     template: Wekufe
     region:   e_104
-    level:    [97, 97]
+    level:    [97, 99]
   17612906:
     template: Sentient_Carafe
     region:   e_106
@@ -2017,7 +2017,7 @@ spawns:
   17612917:
     template: Wekufe
     region:   e_116
-    level:    [99, 99]
+    level:    [97, 99]
   17612918:
     template: Balayang
     region:   e_118

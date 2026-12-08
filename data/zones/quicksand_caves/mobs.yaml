@@ -7,7 +7,7 @@ templates:
     species:       magic_pot
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 175
+    skill_list_id: 60122
     attributes:
       combat:
         skill: scythe
@@ -33,7 +33,7 @@ templates:
   Antican_Aedilis:
     id:            165
     species:       antica
-    skill_list_id: 25
+    skill_list_id: 60008
     attributes:
       combat:
         skill: dagger
@@ -399,12 +399,12 @@ templates:
   Antican_Quaestor:
     id:            184
     species:       antica
-    spell_list_id: 21
-    skill_list_id: 25
+    spell_list_id: 4090
+    skill_list_id: 60009
     attributes:
       combat:
         skill: staff
-        delay: 265
+        delay: 210
       jobs: [blm, blm]
       render:
         look:
@@ -479,7 +479,7 @@ templates:
   Antican_Triarius:
     id:            190
     species:       antica
-    skill_list_id: 25
+    skill_list_id: 60007
     attributes:
       combat:
         skill: axe
@@ -620,8 +620,8 @@ templates:
     id:            6902
     species:       antica
     type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 25
+    spell_list_id: 4073
+    skill_list_id: 60006
     attributes:
       combat:
         skill: staff
@@ -684,7 +684,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 280
+        delay: 240
       render:
         look:
           type:  standard
@@ -957,8 +957,8 @@ templates:
     id:            3193
     species:       antica
     type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 25
+    spell_list_id: 4029
+    skill_list_id: 60010
     attributes:
       combat:
         skill: sword
@@ -1118,6 +1118,8 @@ templates:
         respawn: 300
       stats:
         hp: 26500
+      resists:
+        immune_status: [silence, dark_sleep]
     loot:
       drops:
         - chance: always
@@ -1338,7 +1340,7 @@ templates:
   Sand_Tarantula:
     id:            3461
     species:       spider
-    skill_list_id: 236
+    skill_list_id: 60229
     attributes:
       combat:
         skill: scythe
@@ -3036,7 +3038,7 @@ spawns:
   17629541:
     template: Sand_Lizard
     region:   region_125
-    level:    [57, 59]
+    level:    [56, 59]
   17629542:
     template: Girtab
     region:   region_126

@@ -5,7 +5,7 @@ templates:
   Acrophies:
     id:            40
     species:       leech
-    skill_list_id: 172
+    skill_list_id: 60116
     attributes:
       combat:
         skill: scythe
@@ -97,7 +97,7 @@ templates:
     species:       dragon
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 2049
+    skill_list_id: 60302
     attributes:
       combat:
         skill: staff
@@ -117,8 +117,8 @@ templates:
   Banshee:
     id:            338
     species:       ghost
-    spell_list_id: 28
-    skill_list_id: 121
+    spell_list_id: 4098
+    skill_list_id: 60080
     attributes:
       combat:
         skill: staff
@@ -153,7 +153,7 @@ templates:
   Clipper:
     id:            743
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword
@@ -183,6 +183,7 @@ templates:
   Dancing_Weapon:
     id:            900
     species:       evil_weapon
+    spell_list_id: 4010
     skill_list_id: 110
     attributes:
       combat:
@@ -207,7 +208,7 @@ templates:
   Dark_Bats:
     id:            909
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60018
     attributes:
       combat:
         skill: club
@@ -597,7 +598,7 @@ templates:
   Glow_Bat:
     id:            1625
     species:       bat
-    skill_list_id: 46
+    skill_list_id: 60014
     attributes:
       combat:
         skill: club
@@ -627,7 +628,7 @@ templates:
     id:            1642
     species:       armored_goblin
     roam:          [scripted]
-    skill_list_id: 133
+    skill_list_id: 60091
     attributes:
       combat:
         skill: sword
@@ -680,7 +681,7 @@ templates:
     id:            1807
     display_name:  Greater_Pugil
     species:       pugil
-    skill_list_id: 197
+    skill_list_id: 60171
     attributes:
       combat:
         skill: scythe
@@ -989,7 +990,7 @@ templates:
     id:            4694
     species:       green_mantid
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 340
     attributes:
       combat:
@@ -1079,7 +1080,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60253
     attributes:
       combat:
         skill: scythe
@@ -1301,7 +1302,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 360
+        delay: 730
       jobs: [mnk, mnk]
       render:
         look:
@@ -1460,7 +1461,7 @@ templates:
     id:            6570
     species:       skeleton
     spell_list_id: 28
-    skill_list_id: 227
+    skill_list_id: 60208
     attributes:
       combat:
         skill: axe
@@ -1490,7 +1491,7 @@ templates:
   Wight_war:
     id:            4337
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60210
     attributes:
       combat:
         skill: axe
@@ -2342,7 +2343,7 @@ spawns:
   17293486:
     template: Kraken
     region:   region_45
-    level:    [37, 37]
+    level:    [37, 38]
   17293487:
     template: Clipper
     region:   c_175

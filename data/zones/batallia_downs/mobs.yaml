@@ -355,6 +355,7 @@ templates:
   Evil_Weapon:
     id:            1267
     species:       evil_weapon
+    spell_list_id: 4005
     skill_list_id: 110
     attributes:
       combat:
@@ -1342,7 +1343,7 @@ templates:
     id:            3424
     display_name:  Sabertooth_Tiger
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60235
     attributes:
       combat:
         skill: scythe
@@ -2424,7 +2425,7 @@ spawns:
   17207357:
     template: Stalking_Sapling
     region:   w_58
-    level:    [23, 23]
+    level:    [23, 24]
   17207358:
     template: Stalking_Sapling
     region:   w_58
@@ -2468,7 +2469,7 @@ spawns:
   17207367:
     template: Stalking_Sapling
     region:   w_69
-    level:    [24, 24]
+    level:    [23, 24]
   17207368:
     template: Stalking_Sapling
     region:   w_69

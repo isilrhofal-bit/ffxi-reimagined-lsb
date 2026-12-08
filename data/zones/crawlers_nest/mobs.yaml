@@ -184,7 +184,7 @@ templates:
   Dancing_Jewel:
     id:            6325
     species:       fly
-    skill_list_id: 113
+    skill_list_id: 60070
     attributes:
       combat:
         skill: polearm
@@ -208,7 +208,7 @@ templates:
   Death_Jacket_CN_RFS:
     id:            6305
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60021
     attributes:
       combat:
         skill: dagger
@@ -244,7 +244,7 @@ templates:
     species:       yellow_bee
     type:          [notorious]
     spell_list_id: 98
-    skill_list_id: 700
+    skill_list_id: 60291
     attributes:
       combat:
         skill: club
@@ -280,7 +280,7 @@ templates:
   Doom_Scorpion:
     id:            1084
     species:       scorpion
-    skill_list_id: 217
+    skill_list_id: 60200
     attributes:
       combat:
         skill: scythe
@@ -786,7 +786,7 @@ templates:
   Maze_Lizard:
     id:            2598
     species:       hill_lizard
-    skill_list_id: 174
+    skill_list_id: 60119
     attributes:
       combat:
         skill: scythe
@@ -918,7 +918,7 @@ templates:
   Nest_Beetle:
     id:            2835
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60024
     attributes:
       combat:
         skill: polearm
@@ -1074,7 +1074,7 @@ templates:
   Soldier_Crawler:
     id:            3697
     species:       crawler
-    skill_list_id: 79
+    skill_list_id: 60053
     attributes:
       combat:
         skill: club
@@ -1242,7 +1242,7 @@ templates:
   Wespe_CN:
     id:            4322
     species:       yellow_bee
-    skill_list_id: 48
+    skill_list_id: 60019
     attributes:
       combat:
         skill: dagger
@@ -1306,7 +1306,7 @@ templates:
   Worker_Crawler_CN:
     id:            6316
     species:       crawler
-    skill_list_id: 79
+    skill_list_id: 60053
     attributes:
       combat:
         skill: club
@@ -1488,7 +1488,7 @@ spawns:
   17584163:
     template: Killer_Mushroom
     region:   se_34
-    level:    [46, 47]
+    level:    [45, 47]
   17584164:
     template: Killer_Mushroom
     region:   se_34
@@ -1698,7 +1698,7 @@ spawns:
   17584214:
     template: King_Crawler
     region:   s_86
-    level:    [91, 92]
+    level:    [91, 93]
   17584215:
     template: King_Crawler
     region:   s_86
@@ -1738,7 +1738,7 @@ spawns:
   17584224:
     template: King_Crawler
     region:   s_96
-    level:    [91, 92]
+    level:    [91, 93]
   17584225:
     template: King_Crawler
     region:   s_96
@@ -1754,7 +1754,7 @@ spawns:
   17584228:
     template: King_Crawler
     region:   s_96
-    level:    [91, 92]
+    level:    [91, 93]
   17584229:
     template: Vespo
     region:   s_96
@@ -1786,7 +1786,7 @@ spawns:
   17584236:
     template: King_Crawler
     region:   s_106
-    level:    [91, 92]
+    level:    [91, 93]
   17584237:
     template: Vespo
     region:   s_106
@@ -1810,11 +1810,11 @@ spawns:
   17584242:
     template: Olid_Funguar
     region:   s_114
-    level:    [94, 95]
+    level:    [93, 95]
   17584243:
     template: Olid_Funguar
     region:   s_114
-    level:    [94, 95]
+    level:    [93, 95]
   17584244:
     template: King_Crawler
     region:   s_114
@@ -1846,15 +1846,15 @@ spawns:
   17584251:
     template: Olid_Funguar
     region:   s_114
-    level:    [94, 95]
+    level:    [93, 95]
   17584252:
     template: Olid_Funguar
     region:   s_114
-    level:    [93, 94]
+    level:    [93, 95]
   17584253:
     template: Olid_Funguar
     region:   s_114
-    level:    [93, 94]
+    level:    [93, 95]
   17584254:
     template: King_Crawler
     region:   s_126
@@ -1862,7 +1862,7 @@ spawns:
   17584255:
     template: King_Crawler
     region:   s_126
-    level:    [91, 92]
+    level:    [91, 93]
   17584256:
     template: King_Crawler
     region:   s_126
@@ -1890,11 +1890,11 @@ spawns:
   17584262:
     template: Olid_Funguar
     region:   s_126
-    level:    [94, 95]
+    level:    [93, 95]
   17584263:
     template: Olid_Funguar
     region:   s_126
-    level:    [93, 94]
+    level:    [93, 95]
   17584264:
     template: King_Crawler
     region:   s_136
@@ -1902,7 +1902,7 @@ spawns:
   17584265:
     template: King_Crawler
     region:   s_136
-    level:    [91, 92]
+    level:    [91, 93]
   17584266:
     template: Dancing_Jewel
     region:   s_136
@@ -1930,7 +1930,7 @@ spawns:
   17584272:
     template: Olid_Funguar
     region:   s_136
-    level:    [94, 95]
+    level:    [93, 95]
   17584273:
     template: Olid_Funguar
     region:   s_136
@@ -1962,11 +1962,11 @@ spawns:
   17584280:
     template: Olid_Funguar
     region:   s_146
-    level:    [94, 95]
+    level:    [93, 95]
   17584281:
     template: Olid_Funguar
     region:   s_146
-    level:    [93, 94]
+    level:    [93, 95]
   17584282:
     template: Olid_Funguar
     region:   s_146
@@ -2002,15 +2002,15 @@ spawns:
   17584290:
     template: Olid_Funguar
     region:   s_156
-    level:    [93, 94]
+    level:    [93, 95]
   17584291:
     template: Olid_Funguar
     region:   s_156
-    level:    [94, 95]
+    level:    [93, 95]
   17584292:
     template: Olid_Funguar
     region:   s_156
-    level:    [93, 94]
+    level:    [93, 95]
   17584293:
     template: Olid_Funguar
     region:   s_156
@@ -2090,7 +2090,7 @@ spawns:
   17584312:
     template: Dynast_Beetle
     region:   sw_179
-    level:    [56, 56]
+    level:    [56, 57]
   17584313:
     template: Fire_Elemental
     region:   sw_179

@@ -1148,7 +1148,7 @@ templates:
     species:       roc
     type:          [notorious]
     spell_list_id: 45
-    skill_list_id: 1004
+    skill_list_id: 60298
     title:         roc_star
     attributes:
       combat:
@@ -2274,7 +2274,7 @@ spawns:
   17268760:
     template: Midnight_Wings
     region:   e_20
-    level:    [24, 24]
+    level:    [23, 24]
     attributes:
       spawn:
         window:
@@ -2641,7 +2641,7 @@ spawns:
   17268830:
     template: Moon_Bat
     region:   ne_88
-    level:    [24, 25]
+    level:    [24, 26]
     attributes:
       spawn:
         window:
@@ -2658,7 +2658,7 @@ spawns:
   17268833:
     template: Yagudo_Herald
     region:   e_95
-    level:    [32, 32]
+    level:    [32, 33]
   17268834:
     template: Yagudo_Theologist
     region:   e_95
@@ -2708,7 +2708,7 @@ spawns:
   17268845:
     template: Yagudo_Oracle
     region:   e_95
-    level:    [33, 33]
+    level:    [32, 33]
   17268846:
     template: Yagudos_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2865,7 +2865,7 @@ spawns:
   17268875:
     template: Moon_Bat
     region:   se_131
-    level:    [24, 25]
+    level:    [24, 26]
     attributes:
       spawn:
         window:
@@ -2899,7 +2899,7 @@ spawns:
   17268881:
     template: Midnight_Wings
     region:   e_140
-    level:    [24, 24]
+    level:    [23, 24]
     attributes:
       spawn:
         window:
@@ -3319,7 +3319,7 @@ spawns:
   17268960:
     template: Midnight_Wings
     region:   w_219
-    level:    [24, 24]
+    level:    [23, 24]
     attributes:
       spawn:
         window:
@@ -3666,7 +3666,7 @@ spawns:
   17269025:
     template: Midnight_Wings
     region:   s_285
-    level:    [24, 24]
+    level:    [23, 24]
     attributes:
       spawn:
         window:

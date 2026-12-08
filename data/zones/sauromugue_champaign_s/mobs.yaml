@@ -1268,7 +1268,7 @@ templates:
   Goblin_Grenadier:
     id:            1669
     species:       goblin_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 133
     attributes:
       combat:
@@ -1484,7 +1484,7 @@ templates:
     id:            5150
     species:       taurus
     type:          [notorious]
-    skill_list_id: 240
+    skill_list_id: 60233
     attributes:
       combat:
         skill: staff
@@ -4227,12 +4227,12 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   c_55
-    level:    [49, 51]
+    level:    [49, 52]
   17178681:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   c_55
-    level:    [49, 51]
+    level:    [49, 52]
   17178682:
     template: Gnat
     region:   c_55
@@ -4251,7 +4251,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   n_59
-    level:    [49, 51]
+    level:    [49, 52]
   17178686:
     template: Tabar_Beak_past
     script:   Tabar_Beak
@@ -4270,7 +4270,7 @@ spawns:
   17178689:
     template: Coquecigrue
     region:   s_65
-    level:    [68, 68]
+    level:    [68, 69]
   17178690:
     template: Tabar_Beak_past
     script:   Tabar_Beak
@@ -4385,7 +4385,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   n_88
-    level:    [49, 51]
+    level:    [49, 52]
   17178715:
     template: Diving_Beetle_past
     script:   Diving_Beetle
@@ -4573,7 +4573,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   ne_132
-    level:    [49, 51]
+    level:    [49, 52]
   17178759:
     template: Goblin_Grenadier
     region:   ne_135
@@ -4600,7 +4600,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   ne_140
-    level:    [49, 51]
+    level:    [49, 52]
   17178765:
     template: Lynx_SCS
     script:   Lynx
@@ -4753,7 +4753,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   e_167
-    level:    [49, 49]
+    level:    [49, 50]
   17178796:
     template: Lynx_SCS
     script:   Lynx
@@ -4857,7 +4857,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   se_190
-    level:    [49, 49]
+    level:    [49, 50]
   17178817:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -4897,7 +4897,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   se_196
-    level:    [49, 51]
+    level:    [49, 52]
   17178825:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -5048,7 +5048,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   se_231
-    level:    [49, 51]
+    level:    [49, 52]
   17178857:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -5073,12 +5073,12 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   s_235
-    level:    [49, 51]
+    level:    [49, 52]
   17178862:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   s_235
-    level:    [49, 51]
+    level:    [49, 52]
   17178863:
     template: Diving_Beetle_past
     script:   Diving_Beetle
@@ -5228,7 +5228,7 @@ spawns:
     template: Moon_Bat_Sauromugue_Champaign_S
     script:   Moon_Bat
     region:   c_269
-    level:    [49, 51]
+    level:    [49, 52]
   17178895:
     template: Diving_Beetle_past
     script:   Diving_Beetle
@@ -5247,15 +5247,15 @@ spawns:
   17178898:
     template: Sprite
     region:   se_274
-    level:    [62, 64]
+    level:    [61, 64]
   17178899:
     template: Sprite
     region:   se_275
-    level:    [62, 64]
+    level:    [61, 64]
   17178900:
     template: Sprite
     region:   nw_276
-    level:    [62, 64]
+    level:    [61, 64]
   17178901:
     template: Sandworm
     at:       [-327.086, 7.386, 334.422, 242]

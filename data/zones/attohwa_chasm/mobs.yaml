@@ -387,7 +387,7 @@ templates:
   Corse:
     id:            801
     species:       corse
-    spell_list_id: 28
+    spell_list_id: 4096
     skill_list_id: 74
     attributes:
       combat:
@@ -425,11 +425,11 @@ templates:
   Cutlass_Scorpion_AC:
     id:            871
     species:       scorpion
-    skill_list_id: 217
+    skill_list_id: 60201
     attributes:
       combat:
         skill: scythe
-        delay: 280
+        delay: 240
       render:
         look:
           type:  standard
@@ -522,7 +522,7 @@ templates:
     species:       antlion
     type:          [notorious]
     roam:          [ambush]
-    skill_list_id: 26
+    skill_list_id: 60011
     attributes:
       combat:
         skill: sword
@@ -1764,7 +1764,7 @@ templates:
   Xolotls_Sacrifice:
     id:            4398
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60214
     attributes:
       combat:
         skill: axe
@@ -1805,7 +1805,7 @@ spawns:
   16805893:
     template: Goblin_Smithy
     region:   s_1
-    level:    [37, 39]
+    level:    [36, 39]
   16805894:
     template: Goblin_Shaman
     region:   s_1
@@ -1925,7 +1925,7 @@ spawns:
   16805921:
     template: Goblin_Smithy
     region:   ne_31
-    level:    [37, 39]
+    level:    [36, 39]
   16805922:
     template: Attohwa_Coeurl
     region:   e_34
@@ -1999,7 +1999,7 @@ spawns:
   16805939:
     template: Goblin_Smithy
     region:   e_50
-    level:    [37, 39]
+    level:    [36, 39]
   16805940:
     template: Chasm_Lizard
     region:   e_52
@@ -2021,7 +2021,7 @@ spawns:
   16805944:
     template: Goblin_Smithy
     region:   e_56
-    level:    [37, 39]
+    level:    [36, 39]
   16805945:
     template: Gallinipper_AC
     script:   Gallinipper
@@ -2133,7 +2133,7 @@ spawns:
   16805971:
     template: Goblin_Smithy
     region:   e_81
-    level:    [37, 39]
+    level:    [36, 39]
   16805972:
     template: Goblin_Shaman
     region:   e_81
@@ -2328,7 +2328,7 @@ spawns:
   16806019:
     template: Ogrefly
     region:   e_130
-    level:    [46, 47]
+    level:    [45, 47]
   16806020:
     template: Pit_Antlion
     at:       [464.744, 19.539, -97.982]
@@ -2368,7 +2368,7 @@ spawns:
   16806029:
     template: Ogrefly
     region:   e_140
-    level:    [46, 47]
+    level:    [45, 47]
   16806030:
     template: Master_Coeurl
     region:   e_142
@@ -2582,7 +2582,7 @@ spawns:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   region_137
-    level:    [35, 36]
+    level:    [34, 37]
   16806075:
     template: Hecteyes_AC
     script:   Hecteyes
@@ -2620,17 +2620,17 @@ spawns:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   region_138
-    level:    [35, 36]
+    level:    [34, 37]
   16806083:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   c_195
-    level:    [35, 36]
+    level:    [34, 37]
   16806084:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   c_195
-    level:    [35, 36]
+    level:    [34, 37]
   16806085:
     template: Hecteyes_AC
     script:   Hecteyes
@@ -2645,7 +2645,7 @@ spawns:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   n_199
-    level:    [35, 36]
+    level:    [34, 37]
   16806088:
     template: Will-o-the-Wykes
     region:   n_199
@@ -2717,22 +2717,22 @@ spawns:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   nw_213
-    level:    [35, 36]
+    level:    [34, 37]
   16806103:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   region_140
-    level:    [36, 37]
+    level:    [35, 37]
   16806104:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   region_141
-    level:    [36, 37]
+    level:    [35, 37]
   16806105:
     template: Flesh_Eater_AC
     script:   Flesh_Eater
     region:   region_141
-    level:    [36, 37]
+    level:    [35, 37]
   16806106:
     template: Air_Elemental
     region:   s_182
@@ -2902,7 +2902,7 @@ spawns:
   16806147:
     template: Tomb_Warrior
     region:   w_258
-    level:    [71, 73]
+    level:    [70, 73]
   16806148:
     template: Trench_Antlion
     at:       [-399.050, -3.465, -60.146]
@@ -2991,7 +2991,7 @@ spawns:
   16806167:
     template: Tomb_Warrior
     region:   w_278
-    level:    [71, 73]
+    level:    [70, 73]
   16806168:
     template: Tomb_Mage
     region:   w_278
@@ -3049,7 +3049,7 @@ spawns:
   16806181:
     template: Tracker_Antlion
     region:   nw_293
-    level:    [71, 72]
+    level:    [70, 73]
   16806182:
     template: Tracker_Antlion
     region:   nw_293
@@ -3135,11 +3135,11 @@ spawns:
   16806202:
     template: Tracker_Antlion
     region:   nw_314
-    level:    [71, 72]
+    level:    [70, 73]
   16806203:
     template: Tracker_Antlion
     region:   nw_314
-    level:    [70, 71]
+    level:    [70, 72]
   16806204:
     template: Sand_Lizard
     region:   nw_316
@@ -3195,11 +3195,11 @@ spawns:
   16806216:
     template: Xolotls_Hound_Warrior
     region:   nw_327
-    level:    [72, 72]
+    level:    [72, 75]
   16806217:
     template: Xolotls_Sacrifice
     region:   nw_327
-    level:    [72, 72]
+    level:    [72, 75]
   16806218:
     template: Sand_Lizard
     region:   nw_330
@@ -3224,7 +3224,7 @@ spawns:
   16806223:
     template: Tomb_Warrior
     region:   w_334
-    level:    [71, 73]
+    level:    [70, 73]
   16806224:
     template: Tomb_Mage
     region:   w_334
@@ -3257,12 +3257,12 @@ spawns:
     template: Bifrons_Attohwa_Chasm
     script:   Bifrons
     region:   w_340
-    level:    [75, 75]
+    level:    [75, 76]
   16806232:
     template: Bifrons_Attohwa_Chasm
     script:   Bifrons
     region:   w_340
-    level:    [75, 75]
+    level:    [75, 76]
   16806233:
     template: Air_Elemental
     region:   w_340

@@ -5,7 +5,7 @@ templates:
   Apex_Bats:
     id:            5389
     species:       flock_bat
-    skill_list_id: 47
+    skill_list_id: 60017
     attributes:
       combat:
         skill: club
@@ -20,12 +20,12 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 300
+        respawn: 60
 
   Apex_Crab:
     id:            5390
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60050
     attributes:
       combat:
         skill: great_sword
@@ -38,7 +38,7 @@ templates:
         model_size:     1
         hitbox:        13
       spawn:
-        respawn: 300
+        respawn: 60
 
   Apex_Craklaw:
     id:            6374
@@ -63,7 +63,7 @@ templates:
   Apex_Jagil:
     id:            5393
     species:       pugil
-    skill_list_id: 6
+    skill_list_id: 60003
     attributes:
       render:
         look:
@@ -562,7 +562,7 @@ templates:
   Unyielding_Tarichuk:
     id:            4980
     species:       eft
-    skill_list_id: 98
+    skill_list_id: 60065
     attributes:
       combat:
         skill: polearm
@@ -863,7 +863,7 @@ templates:
     species:       worm
     roam:          [worm]
     spell_list_id: 9
-    skill_list_id: 258
+    skill_list_id: 60256
     attributes:
       combat:
         skill: scythe

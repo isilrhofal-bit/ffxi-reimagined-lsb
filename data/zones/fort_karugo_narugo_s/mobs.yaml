@@ -572,7 +572,7 @@ templates:
     skill_list_id: 358
     attributes:
       combat:
-        delay: 0
+        delay: 240
       render:
         look:
           type:  standard
@@ -851,8 +851,8 @@ templates:
   Divine_Sentinel:
     id:            1063
     species:       yagudo_s
-    spell_list_id: 20
-    skill_list_id: 270
+    spell_list_id: 4065
+    skill_list_id: 60271
     attributes:
       combat:
         skill: sword
@@ -1443,6 +1443,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 13
     loot:
       drops:
         - chance: uncommon
@@ -2226,7 +2228,7 @@ templates:
   Rafflesia:
     id:            3304
     species:       rafflesia
-    skill_list_id: 207
+    skill_list_id: 60189
     attributes:
       combat:
         skill: scythe
@@ -2242,6 +2244,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 300
+      mods:
+        double_attack: 13
     loot:
       drops:
         - chance: rare
@@ -2603,7 +2607,7 @@ templates:
     id:            3846
     species:       ahriman
     type:          [notorious]
-    spell_list_id: 11
+    spell_list_id: 4052
     skill_list_id: 4
     attributes:
       combat:
@@ -2935,7 +2939,7 @@ templates:
   Yagudo_Drummer_past:
     id:            5490
     species:       yagudo_s
-    spell_list_id: 6
+    spell_list_id: 4041
     skill_list_id: 270
     attributes:
       combat:
@@ -3019,6 +3023,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 340
       jobs: [nin, nin]
       render:
         look:
@@ -3120,7 +3125,7 @@ templates:
   Yagudo_Theologist:
     id:            4456
     species:       yagudo_s
-    spell_list_id: 21
+    spell_list_id: 4082
     skill_list_id: 270
     attributes:
       combat:
@@ -3206,7 +3211,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 390
       jobs: [mnk, mnk]
       render:
         look:
@@ -3234,8 +3239,8 @@ templates:
     id:            4486
     species:       yagudo_s
     type:          [notorious]
-    spell_list_id: 20
-    skill_list_id: 360
+    spell_list_id: 4059
+    skill_list_id: 60282
     attributes:
       combat:
         skill: sword
@@ -3616,7 +3621,7 @@ spawns:
   17170499:
     template: Kirtimukha
     region:   c_53
-    level:    [65, 65]
+    level:    [64, 65]
   17170500:
     template: Death_Jacket_FKNS
     script:   Death_Jacket
@@ -4050,7 +4055,7 @@ spawns:
   17170594:
     template: Emela-ntouka
     region:   n_157
-    level:    [52, 52]
+    level:    [52, 53]
   17170595:
     template: Yagudo_Interrogator_past
     script:   Yagudo_Interrogator
@@ -4093,15 +4098,15 @@ spawns:
   17170603:
     template: Carrion_Crow
     region:   e_171
-    level:    [38, 40]
+    level:    [37, 40]
   17170604:
     template: Carrion_Crow
     region:   e_171
-    level:    [38, 40]
+    level:    [37, 40]
   17170605:
     template: Carrion_Crow
     region:   e_171
-    level:    [38, 40]
+    level:    [37, 40]
   17170606:
     template: Earth_Elemental
     region:   e_171
@@ -4109,15 +4114,15 @@ spawns:
   17170607:
     template: Carrion_Crow
     region:   e_175
-    level:    [38, 40]
+    level:    [37, 40]
   17170608:
     template: Carrion_Crow
     region:   e_175
-    level:    [38, 40]
+    level:    [37, 40]
   17170609:
     template: Carrion_Crow
     region:   e_175
-    level:    [38, 40]
+    level:    [37, 40]
   17170610:
     template: Yagudo_Herald_past
     script:   Yagudo_Herald
@@ -4255,7 +4260,7 @@ spawns:
   17170639:
     template: Goblin_Pioneer
     region:   c_207
-    level:    [62, 64]
+    level:    [61, 64]
   17170640:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
@@ -4264,7 +4269,7 @@ spawns:
   17170641:
     template: Goblin_Pioneer
     region:   nw_209
-    level:    [62, 64]
+    level:    [61, 64]
   17170642:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
@@ -4273,7 +4278,7 @@ spawns:
   17170643:
     template: Goblin_Pioneer
     region:   nw_211
-    level:    [62, 64]
+    level:    [61, 64]
   17170644:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
@@ -4877,37 +4882,37 @@ spawns:
   17170813:
     template: Divine_Ascetic
     at:       [-5.886, -68.262, -20.289, 128]
-    level:    [68, 68]
+    level:    [68, 70]
   17170814:
     template: Divine_Ascetic
-    level:    [68, 68]
+    level:    [68, 70]
   17170815:
     template: Divine_Ascetic
-    level:    [68, 68]
+    level:    [68, 70]
   17170816:
     template: Divine_Ascetic
     at:       [-46.361, -68.486, -18.816, 135]
-    level:    [68, 68]
+    level:    [68, 70]
   17170817:
     template: Divine_Ascetic
     at:       [-56.011, -68.499, -17.647, 142]
-    level:    [68, 68]
+    level:    [68, 70]
   17170818:
     template: Divine_Ascetic
     at:       [171.039, -42.554, -6.290, 124]
-    level:    [68, 68]
+    level:    [68, 70]
   17170819:
     template: Divine_Ascetic
     at:       [-64.259, -68.899, -20.274, 169]
-    level:    [68, 68]
+    level:    [68, 70]
   17170820:
     template: Divine_Ascetic
     at:       [-80.046, -73.171, 0.500, 122]
-    level:    [68, 68]
+    level:    [68, 70]
   17170821:
     template: Divine_Ascetic
     at:       [-26.862, -68.011, -19.070, 127]
-    level:    [68, 68]
+    level:    [68, 70]
   17170822:
     template: Kazan_the_Peerless
     at:       [-132.041, -80.427, 14.294, 134]
@@ -4943,7 +4948,7 @@ spawns:
   17170832:
     template: Yuu_Mjuu_the_Awakened
     at:       [-75.558, -68.462, 6.425, 74]
-    level:    [69, 69]
+    level:    [69, 70]
   17170833:
     template: Yuu_Mjuus_Elemental
     at:       [-77.962, -68.500, -6.766]
@@ -4955,39 +4960,39 @@ spawns:
   17170835:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170836:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170837:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170838:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170839:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170840:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170841:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170842:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170843:
     template: Divine_Sentinel
     region:   w_370
-    level:    [69, 69]
+    level:    [69, 70]
   17170844:
     template: Divine_Pilgrim
     at:       [-147.316, -76.768, 28.883, 37]

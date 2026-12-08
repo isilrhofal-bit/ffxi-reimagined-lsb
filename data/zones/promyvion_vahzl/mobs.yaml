@@ -246,7 +246,7 @@ templates:
     id:            3172
     species:       thinker
     type:          [notorious]
-    skill_list_id: 241
+    skill_list_id: 60234
     attributes:
       combat:
         skill: scythe
@@ -359,7 +359,7 @@ templates:
     id:            3699
     species:       craver
     type:          [notorious]
-    skill_list_id: 707
+    skill_list_id: 60292
     attributes:
       combat:
         skill: polearm
@@ -540,6 +540,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 200
       jobs: [war, rdm]
       render:
         look:
@@ -2259,7 +2260,7 @@ spawns:
   16867690:
     template: Apex_Livid_Rager
     region:   nw_358
-    level:    [140, 142]
+    level:    [139, 142]
   16867691:
     template: Thinker_PV
     script:   Thinker

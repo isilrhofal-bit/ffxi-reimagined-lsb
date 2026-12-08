@@ -2213,7 +2213,7 @@ spawns:
   17195059:
     template: Goblin_Thug
     region:   nw_43
-    level:    [8, 9]
+    level:    [8, 10]
   17195060:
     template: Goblin_Weaver
     region:   nw_43
@@ -2629,7 +2629,7 @@ spawns:
   17195146:
     template: Orcish_Fodder
     region:   c_136
-    level:    [8, 9]
+    level:    [8, 10]
   17195147:
     template: Orcish_Neckchopper
     region:   c_136
@@ -2910,7 +2910,7 @@ spawns:
   17195208:
     template: Gale_Bats
     region:   n_196
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -2956,7 +2956,7 @@ spawns:
   17195217:
     template: Gale_Bats
     region:   c_203
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -2965,7 +2965,7 @@ spawns:
   17195218:
     template: Gale_Bats
     region:   c_203
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -3437,7 +3437,7 @@ spawns:
   17195321:
     template: Orcish_Fodder
     region:   c_311
-    level:    [8, 9]
+    level:    [8, 10]
   17195322:
     template: Orcish_Neckchopper
     region:   c_311
@@ -3485,7 +3485,7 @@ spawns:
   17195333:
     template: Gale_Bats
     region:   s_322
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -3540,7 +3540,7 @@ spawns:
   17195343:
     template: Gale_Bats
     region:   s_332
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -3867,7 +3867,7 @@ spawns:
   17195415:
     template: Gale_Bats
     region:   e_402
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -3876,7 +3876,7 @@ spawns:
   17195416:
     template: Gale_Bats
     region:   e_402
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -3931,7 +3931,7 @@ spawns:
   17195426:
     template: Gale_Bats
     region:   se_413
-    level:    [9, 10]
+    level:    [8, 10]
     attributes:
       spawn:
         window:
@@ -3989,7 +3989,7 @@ spawns:
   17195438:
     template: Gale_Bats
     region:   region_65
-    level:    [10, 10]
+    level:    [9, 10]
     attributes:
       spawn:
         window:
@@ -4047,7 +4047,7 @@ spawns:
   17195450:
     template: Gale_Bats
     region:   se_436
-    level:    [10, 10]
+    level:    [9, 10]
     attributes:
       spawn:
         window:
@@ -4089,7 +4089,7 @@ spawns:
   17195458:
     template: Gale_Bats
     region:   s_444
-    level:    [10, 10]
+    level:    [9, 10]
     attributes:
       spawn:
         window:
@@ -4115,7 +4115,7 @@ spawns:
   17195462:
     template: Orcish_Fodder
     region:   se_452
-    level:    [8, 9]
+    level:    [8, 10]
   17195463:
     template: Orcish_Neckchopper
     region:   se_452

@@ -402,7 +402,7 @@ templates:
   Blooming_Rafflesia:
     id:            474
     species:       rafflesia
-    skill_list_id: 207
+    skill_list_id: 60188
     attributes:
       combat:
         skill: scythe
@@ -2379,7 +2379,7 @@ templates:
   Seneschal_Imp:
     id:            3541
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 165
     attributes:
       combat:
@@ -3134,7 +3134,7 @@ templates:
   Yagudo_Abbot_indoor_S:
     id:            5479
     species:       yagudo_s
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 360
     attributes:
       combat:
@@ -3203,7 +3203,7 @@ templates:
   Yagudo_Conductor_past:
     id:            5488
     species:       yagudo_s
-    spell_list_id: 6
+    spell_list_id: 4038
     skill_list_id: 270
     attributes:
       combat:
@@ -3238,7 +3238,7 @@ templates:
   Yagudo_Eradicator_past:
     id:            4417
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4046
     skill_list_id: 270
     attributes:
       combat:
@@ -3275,7 +3275,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 390
       jobs: [mnk, mnk]
       render:
         look:
@@ -3443,7 +3443,7 @@ templates:
   Yagudo_Nokizaru:
     id:            4436
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4046
     skill_list_id: 270
     attributes:
       combat:
@@ -4382,23 +4382,23 @@ spawns:
   17182833:
     template: Immolatory_Pugil
     region:   se_113
-    level:    [64, 64]
+    level:    [64, 65]
   17182834:
     template: Immolatory_Pugil
     region:   se_113
-    level:    [64, 64]
+    level:    [64, 65]
   17182835:
     template: Immolatory_Pugil
     region:   se_115
-    level:    [64, 64]
+    level:    [64, 65]
   17182836:
     template: Immolatory_Pugil
     region:   se_115
-    level:    [64, 64]
+    level:    [64, 65]
   17182837:
     template: Immolatory_Pugil
     region:   se_115
-    level:    [64, 64]
+    level:    [64, 65]
   17182838:
     template: Yagudo_Sentinel_past
     script:   Yagudo_Sentinel
@@ -4563,7 +4563,7 @@ spawns:
   17182873:
     template: Yagudo_Nokizaru
     region:   se_152
-    level:    [79, 82]
+    level:    [79, 83]
   17182874:
     template: Yagudo_Flagellant_past
     script:   Yagudo_Flagellant
@@ -4576,7 +4576,7 @@ spawns:
   17182876:
     template: Yagudo_Nokizaru
     region:   se_156
-    level:    [79, 82]
+    level:    [79, 83]
   17182877:
     template: Yagudo_Flagellant_past
     script:   Yagudo_Flagellant
@@ -4603,11 +4603,11 @@ spawns:
   17182882:
     template: Yagudo_Nokizaru
     region:   se_162
-    level:    [79, 82]
+    level:    [79, 83]
   17182883:
     template: Yagudo_Nokizaru
     region:   se_162
-    level:    [79, 82]
+    level:    [79, 83]
   17182884:
     template: Yagudo_Yojimbo
     region:   se_164
@@ -4615,7 +4615,7 @@ spawns:
   17182885:
     template: Yagudo_Nokizaru
     region:   se_164
-    level:    [79, 82]
+    level:    [79, 83]
   17182886:
     template: Seneschal_Imp
     at:       [130.287, -16.250, -141.007, 64]
@@ -4914,7 +4914,7 @@ spawns:
   17182951:
     template: Yagudo_Nokizaru
     at:       [-146.077, -16.055, -60.770, 172]
-    level:    [79, 82]
+    level:    [79, 83]
   17182952:
     template: Yagudo_Conductor_past
     script:   Yagudo_Conductor
@@ -4980,7 +4980,7 @@ spawns:
   17182966:
     template: Yagudo_Nokizaru
     region:   s_246
-    level:    [79, 82]
+    level:    [79, 83]
   17182967:
     template: Yagudo_Conductor_past
     script:   Yagudo_Conductor
@@ -5015,7 +5015,7 @@ spawns:
   17182974:
     template: Yagudo_Nokizaru
     region:   sw_254
-    level:    [79, 82]
+    level:    [79, 83]
   17182975:
     template: Yagudo_Abbot_indoor_S
     script:   Yagudo_Abbot
@@ -5051,7 +5051,7 @@ spawns:
   17182982:
     template: Yagudo_Nokizaru
     region:   s_260
-    level:    [79, 82]
+    level:    [79, 83]
   17182983:
     template: Yagudo_Flagellant_past
     script:   Yagudo_Flagellant
@@ -5078,7 +5078,7 @@ spawns:
   17182988:
     template: Yagudo_Nokizaru
     region:   s_266
-    level:    [79, 82]
+    level:    [79, 83]
   17182989:
     template: Yagudo_Superior
     region:   s_269
@@ -5125,7 +5125,7 @@ spawns:
   17182999:
     template: Yagudo_Nokizaru
     at:       [-18.227, -40.248, -161.858, 112]
-    level:    [79, 82]
+    level:    [79, 83]
   17183000:
     template: Yagudo_Hierogrammat
     at:       [-17.440, -40.249, -165.372, 75]
@@ -5150,7 +5150,7 @@ spawns:
   17183005:
     template: Yagudo_Nokizaru
     region:   s_285
-    level:    [79, 82]
+    level:    [79, 83]
   17183006:
     template: Yagudo_Abbot_indoor_S
     script:   Yagudo_Abbot
@@ -5186,7 +5186,7 @@ spawns:
   17183013:
     template: Yagudo_Nokizaru
     region:   s_293
-    level:    [79, 82]
+    level:    [79, 83]
   17183014:
     template: Yagudo_Hierogrammat
     region:   s_293
@@ -5203,7 +5203,7 @@ spawns:
   17183017:
     template: Yagudo_Nokizaru
     region:   s_297
-    level:    [79, 82]
+    level:    [79, 83]
   17183018:
     template: Yagudo_Abbot_indoor_S
     script:   Yagudo_Abbot

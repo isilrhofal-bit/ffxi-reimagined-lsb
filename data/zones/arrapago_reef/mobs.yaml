@@ -165,8 +165,8 @@ templates:
   Bhoot:
     id:            404
     species:       bhoot
-    spell_list_id: 28
-    skill_list_id: 52
+    spell_list_id: 4097
+    skill_list_id: 60027
     attributes:
       combat:
         skill: club
@@ -308,7 +308,7 @@ templates:
     species:       qutrub
     type:          [notorious]
     spell_list_id: 5
-    skill_list_id: 203
+    skill_list_id: 60182
     attributes:
       combat:
         skill: axe
@@ -591,7 +591,7 @@ templates:
     id:            5202
     display_name:  Ephramadian_Shade
     species:       fomor
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 115
     attributes:
       combat:
@@ -676,7 +676,7 @@ templates:
   Fallen_Imperial_Trooper:
     id:            1285
     species:       fallen
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 115
     attributes:
       combat:
@@ -697,7 +697,7 @@ templates:
   Fallen_Imperial_Wizard:
     id:            1286
     species:       fallen
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 115
     attributes:
       combat:
@@ -949,6 +949,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
+        delay: 290
       jobs: [smn, smn]
       render:
         look:
@@ -1076,6 +1077,7 @@ templates:
     attributes:
       combat:
         skill: axe
+        delay: 200
       jobs: [cor, cor]
       render:
         look:
@@ -1111,6 +1113,7 @@ templates:
     attributes:
       combat:
         skill: axe
+        delay: 280
       jobs: [blm, blm]
       render:
         look:
@@ -1144,7 +1147,7 @@ templates:
     id:            6748
     display_name:  Lamia_Idolater
     species:       qutrub
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 203
     attributes:
       combat:
@@ -1180,7 +1183,7 @@ templates:
     id:            2335
     display_name:  Lamia_Idolater
     species:       qutrub
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 203
     attributes:
       combat:
@@ -1814,7 +1817,7 @@ templates:
         dmg_mult: 125
       jobs: [rng, rng]
       resists:
-        immune_status: [gravity, poison, light_sleep, dark_sleep]
+        immune_status: [gravity, poison, light_sleep, dark_sleep, petrify]
         rank_element:
           fire:    -1
           ice:     -2
@@ -1895,11 +1898,12 @@ templates:
   Merrow_Chantress:
     id:            2619
     species:       merrow
-    spell_list_id: 6
+    spell_list_id: 4039
     skill_list_id: 182
     attributes:
       combat:
         skill: axe
+        delay: 200
       jobs: [brd, brd]
       render:
         look:
@@ -1936,6 +1940,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 210
       jobs: [cor, cor]
       render:
         look:
@@ -1973,6 +1978,7 @@ templates:
     attributes:
       combat:
         skill: axe
+        delay: 280
       jobs: [sam, sam]
       render:
         look:
@@ -2117,6 +2123,7 @@ templates:
     attributes:
       combat:
         skill: axe
+        delay: 200
       jobs: [brd, brd]
       render:
         look:
@@ -2381,11 +2388,12 @@ templates:
   Nix_Songstress:
     id:            2894
     species:       merrow
-    spell_list_id: 6
+    spell_list_id: 4038
     skill_list_id: 182
     attributes:
       combat:
         skill: axe
+        delay: 210
       jobs: [brd, brd]
       render:
         look:
@@ -2548,10 +2556,11 @@ templates:
   Ornery_Orobon:
     id:            3057
     species:       orobon
-    skill_list_id: 191
+    skill_list_id: 60165
     attributes:
       combat:
         skill: scythe
+        delay: 290
       render:
         look:
           type:  standard
@@ -2563,6 +2572,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [gravity, bind, stun, poison, dark_sleep]
 
   Phasma:
     id:            3130
@@ -2761,11 +2772,12 @@ templates:
     id:            6747
     display_name:  Qutrub
     species:       qutrub
-    spell_list_id: 21
+    spell_list_id: 4078
     skill_list_id: 203
     attributes:
       combat:
         skill: axe
+        delay: 210
       jobs: [blm, blm]
       render:
         look:
@@ -2778,6 +2790,8 @@ templates:
         aggressive: true
       spawn:
         respawn: 960
+      mods:
+        triple_attack: 4
     loot:
       drops:
         - chance: uncommon
@@ -2794,11 +2808,12 @@ templates:
     id:            3294
     display_name:  Qutrub
     species:       qutrub
-    spell_list_id: 5
+    spell_list_id: 4035
     skill_list_id: 203
     attributes:
       combat:
         skill: axe
+        delay: 270
       jobs: [drk, drk]
       render:
         look:
@@ -2827,7 +2842,7 @@ templates:
     id:            3355
     display_name:  Reserve_Draugar
     species:       draugar
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 89
     attributes:
       combat:
@@ -2957,7 +2972,7 @@ templates:
     id:            6749
     display_name:  Seneschal_Imp
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 165
     attributes:
       combat:
@@ -2989,7 +3004,7 @@ templates:
   Soulflayer:
     id:            3704
     species:       soulflayer
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 233
     attributes:
       combat:
@@ -4400,7 +4415,7 @@ spawns:
   16998696:
     template: Euryale
     region:   ne_294
-    level:    [87, 87]
+    level:    [87, 88]
   16998697:
     template: Lamia_Toxophilite_AR
     script:   Lamia_Toxophilite
@@ -4612,11 +4627,11 @@ spawns:
   16998744:
     template: Dweomershell
     region:   nw_344
-    level:    [88, 89]
+    level:    [88, 90]
   16998745:
     template: Dweomershell
     region:   nw_344
-    level:    [89, 90]
+    level:    [88, 90]
   16998746:
     template: Dweomershell
     region:   nw_344
@@ -4636,7 +4651,7 @@ spawns:
   16998750:
     template: Dweomershell
     region:   w_348
-    level:    [89, 90]
+    level:    [88, 90]
   16998751:
     template: Dweomershell
     region:   w_348
@@ -4652,7 +4667,7 @@ spawns:
   16998754:
     template: Dweomershell
     region:   nw_352
-    level:    [88, 89]
+    level:    [88, 90]
   16998755:
     template: Dweomershell
     region:   nw_352
@@ -4660,15 +4675,15 @@ spawns:
   16998756:
     template: Dweomershell
     region:   region_197
-    level:    [88, 89]
+    level:    [88, 90]
   16998757:
     template: Dweomershell
     region:   region_197
-    level:    [88, 89]
+    level:    [88, 90]
   16998758:
     template: Dweomershell
     region:   region_197
-    level:    [88, 89]
+    level:    [88, 90]
   16998759:
     template: Dweomershell
     region:   region_197
@@ -4680,11 +4695,11 @@ spawns:
   16998761:
     template: Dweomershell
     region:   nw_360
-    level:    [89, 90]
+    level:    [88, 90]
   16998762:
     template: Dweomershell
     region:   nw_360
-    level:    [88, 89]
+    level:    [88, 90]
   16998763:
     template: Dweomershell
     region:   nw_360

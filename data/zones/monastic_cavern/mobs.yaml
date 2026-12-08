@@ -939,11 +939,11 @@ spawns:
   17391626:
     template: Orcish_Footsoldier
     region:   sw_9
-    level:    [44, 47]
+    level:    [43, 47]
   17391627:
     template: Orcish_Gladiator
     region:   sw_9
-    level:    [47, 48]
+    level:    [44, 48]
   17391628:
     template: Orcish_Trooper
     region:   sw_9
@@ -971,7 +971,7 @@ spawns:
   17391634:
     template: Orcish_Footsoldier
     region:   s_17
-    level:    [44, 47]
+    level:    [43, 47]
   17391635:
     template: Orcish_Gladiator
     region:   s_17
@@ -1115,7 +1115,7 @@ spawns:
   17391670:
     template: Orcish_Dreadnought
     region:   w_50
-    level:    [63, 66]
+    level:    [63, 67]
   17391671:
     template: Orcish_Veteran
     region:   w_56
@@ -1203,7 +1203,7 @@ spawns:
   17391692:
     template: Orcish_Dreadnought
     region:   c_71
-    level:    [63, 66]
+    level:    [63, 67]
   17391693:
     template: Orcish_Veteran
     region:   w_77
@@ -1295,7 +1295,7 @@ spawns:
   17391715:
     template: Orcish_Dreadnought
     region:   c_98
-    level:    [63, 66]
+    level:    [63, 67]
   17391716:
     template: Orcish_Champion
     region:   c_98
@@ -1311,7 +1311,7 @@ spawns:
   17391719:
     template: Orcish_Dreadnought
     region:   c_103
-    level:    [63, 66]
+    level:    [63, 67]
   17391720:
     template: Orcish_Champion
     region:   c_103
@@ -1327,7 +1327,7 @@ spawns:
   17391723:
     template: Orcish_Dreadnought
     region:   c_103
-    level:    [63, 66]
+    level:    [63, 67]
   17391724:
     template: Orcish_Champion
     region:   c_103
@@ -1339,7 +1339,7 @@ spawns:
   17391726:
     template: Orcish_Dreadnought
     region:   c_110
-    level:    [63, 66]
+    level:    [63, 67]
   17391727:
     template: Orcish_Warlord
     region:   c_110
@@ -1351,7 +1351,7 @@ spawns:
   17391729:
     template: Orcish_Dreadnought
     region:   c_114
-    level:    [63, 66]
+    level:    [63, 67]
   17391730:
     template: Orcish_Champion
     region:   c_114
@@ -1367,7 +1367,7 @@ spawns:
   17391733:
     template: Orcish_Dreadnought
     region:   c_114
-    level:    [63, 66]
+    level:    [63, 67]
   17391734:
     template: Orcish_Champion
     region:   c_114
@@ -1383,7 +1383,7 @@ spawns:
   17391737:
     template: Orcish_Dreadnought
     region:   c_122
-    level:    [63, 66]
+    level:    [63, 67]
   17391738:
     template: Orcish_Champion
     region:   c_122
@@ -1399,7 +1399,7 @@ spawns:
   17391741:
     template: Orcish_Dreadnought
     region:   c_122
-    level:    [63, 66]
+    level:    [63, 67]
   17391742:
     template: Orcish_Champion
     region:   c_122
@@ -1495,7 +1495,7 @@ spawns:
   17391765:
     template: Orcish_Hexspinner
     region:   e_149
-    level:    [71, 73]
+    level:    [71, 74]
   17391766:
     template: Orcish_Warlord
     region:   e_149
@@ -1507,7 +1507,7 @@ spawns:
   17391768:
     template: Orcish_Farkiller
     region:   e_151
-    level:    [71, 72]
+    level:    [70, 72]
   17391769:
     template: Orcish_Dreadnought
     region:   e_151
@@ -1527,7 +1527,7 @@ spawns:
   17391773:
     template: Orcish_Farkiller
     region:   e_156
-    level:    [71, 72]
+    level:    [70, 72]
   17391774:
     template: Orcish_Dreadnought
     region:   e_156
@@ -1547,7 +1547,7 @@ spawns:
   17391778:
     template: Orcish_Farkiller
     region:   ne_161
-    level:    [71, 72]
+    level:    [70, 72]
   17391779:
     template: Orcish_Dreadnought
     region:   ne_161
@@ -1619,7 +1619,7 @@ spawns:
   17391796:
     template: Orcish_Gladiator
     region:   ne_181
-    level:    [47, 48]
+    level:    [44, 48]
   17391797:
     template: Orcish_Trooper
     region:   ne_181

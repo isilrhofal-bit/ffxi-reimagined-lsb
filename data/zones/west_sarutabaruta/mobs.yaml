@@ -1606,8 +1606,8 @@ templates:
     id:            6972
     display_name:  Yagudo_Theologist
     species:       yagudo
-    spell_list_id: 21
-    skill_list_id: 270
+    spell_list_id: 4073
+    skill_list_id: 60273
     attributes:
       combat:
         skill: axe
@@ -1633,7 +1633,7 @@ templates:
     id:            6971
     display_name:  Yagudo_Votary
     species:       yagudo
-    skill_list_id: 270
+    skill_list_id: 60268
     attributes:
       combat:
         skill: hand_to_hand
@@ -2872,7 +2872,7 @@ spawns:
   17248517:
     template: Nunyenunc
     region:   n_249
-    level:    [12, 12]
+    level:    [11, 12]
   17248518:
     template: Yagudo_Initiate
     region:   n_249

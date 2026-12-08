@@ -89,8 +89,8 @@ templates:
   Aura_Pot:
     id:            288
     species:       magic_pot
-    spell_list_id: 36
-    skill_list_id: 175
+    spell_list_id: 4107
+    skill_list_id: 60123
     attributes:
       combat:
         skill: scythe
@@ -201,8 +201,8 @@ templates:
   Aura_Weapon:
     id:            290
     species:       evil_weapon
-    spell_list_id: 42
-    skill_list_id: 110
+    spell_list_id: 4108
+    skill_list_id: 60068
     attributes:
       combat:
         skill: sword
@@ -550,7 +550,7 @@ templates:
   Ice_Elemental:
     id:            2043
     species:       ice_elemental
-    spell_list_id: 14
+    spell_list_id: 4056
     skill_list_id: 103
     attributes:
       combat:
@@ -1483,7 +1483,7 @@ spawns:
   17506396:
     template: Mother_Globe
     region:   se_92
-    level:    [83, 84]
+    level:    [83, 85]
   17506397:
     template: Slave_Globe
     region:   se_92

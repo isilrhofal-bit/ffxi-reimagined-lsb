@@ -486,7 +486,7 @@ templates:
   Baetyl_Quadav_CZKS:
     id:            6257
     species:       quadav_s
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 202
     attributes:
       combat:
@@ -697,7 +697,7 @@ templates:
   Chatoyant_Quadav_CZKS:
     id:            6258
     species:       quadav_s
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 202
     attributes:
       combat:
@@ -788,7 +788,7 @@ templates:
   Cointeach:
     id:            763
     species:       corpselight
-    spell_list_id: 21
+    spell_list_id: 4073
     attributes:
       combat:
         skill: club
@@ -1658,7 +1658,7 @@ templates:
   Errand_Imp:
     id:            5234
     species:       imp
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 165
     attributes:
       combat:
@@ -1811,12 +1811,12 @@ templates:
   Ferroalloy_Quadav_CZKS:
     id:            5228
     species:       quadav_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 202
     attributes:
       combat:
         skill: dagger
-        delay: 265
+        delay: 240
       jobs: [drk, drk]
       render:
         look:
@@ -2589,7 +2589,7 @@ templates:
   Meteor_Quadav_CZKS:
     id:            5229
     species:       quadav_s
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 202
     attributes:
       combat:
@@ -2772,7 +2772,7 @@ templates:
   Ogler:
     id:            2950
     species:       ahriman
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 4
     attributes:
       combat:
@@ -2897,7 +2897,7 @@ templates:
   Orcish_Imperial_Guard_CZ:
     id:            6297
     species:       orc_s
-    spell_list_id: 4
+    spell_list_id: 4029
     skill_list_id: 189
     attributes:
       combat:
@@ -2932,7 +2932,7 @@ templates:
   Orcish_Prophetess_CZKS:
     id:            6298
     species:       orc_s
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 189
     attributes:
       combat:
@@ -2962,7 +2962,7 @@ templates:
   Orcish_Strategist_CZKS:
     id:            6299
     species:       orc_s
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 189
     attributes:
       combat:
@@ -4118,7 +4118,7 @@ templates:
   Yagudo_Nokizaru:
     id:            4436
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4046
     skill_list_id: 270
     attributes:
       combat:
@@ -4258,7 +4258,7 @@ spawns:
   17412097:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412098:
     template: Ogler
     region:   s_2
@@ -4274,7 +4274,7 @@ spawns:
   17412101:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412102:
     template: Ogler
     region:   s_6
@@ -4282,7 +4282,7 @@ spawns:
   17412103:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412104:
     template: Ogler
     region:   s_8
@@ -4290,7 +4290,7 @@ spawns:
   17412105:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412106:
     template: Ogler
     region:   s_10
@@ -5058,11 +5058,11 @@ spawns:
   17412279:
     template: Titanotaur
     region:   w_183
-    level:    [83, 83]
+    level:    [82, 83]
   17412280:
     template: Titanotaur
     region:   sw_184
-    level:    [83, 83]
+    level:    [82, 83]
   17412281:
     template: Demon_Suppressor_Large
     script:   Demon_Suppressor

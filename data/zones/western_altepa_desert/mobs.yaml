@@ -117,7 +117,7 @@ templates:
     attributes:
       combat:
         skill: staff
-        delay: 265
+        delay: 200
       jobs: [blm, blm]
       render:
         look:
@@ -301,7 +301,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 360
+        delay: 240
       jobs: [mnk, mnk]
       render:
         look:
@@ -1204,7 +1204,7 @@ templates:
     id:            3430
     species:       sabotender
     type:          [notorious]
-    skill_list_id: 212
+    skill_list_id: 60194
     attributes:
       combat:
         skill: scythe
@@ -1456,7 +1456,7 @@ spawns:
   17289254:
     template: Cactuar
     region:   ne_33
-    level:    [48, 52]
+    level:    [48, 53]
   17289255:
     template: Desert_Worm
     region:   ne_33
@@ -1496,7 +1496,7 @@ spawns:
   17289264:
     template: Cactuar
     region:   ne_33
-    level:    [48, 52]
+    level:    [48, 53]
   17289265:
     template: Desert_Worm
     region:   ne_42
@@ -1524,7 +1524,7 @@ spawns:
   17289271:
     template: Cactuar
     region:   ne_57
-    level:    [48, 52]
+    level:    [48, 53]
   17289272:
     template: Desert_Worm
     region:   ne_51
@@ -1560,7 +1560,7 @@ spawns:
   17289280:
     template: Cactuar
     region:   ne_57
-    level:    [48, 52]
+    level:    [48, 53]
   17289281:
     template: Desert_Worm
     region:   ne_57
@@ -1600,11 +1600,11 @@ spawns:
   17289290:
     template: Cactuar
     region:   n_67
-    level:    [48, 52]
+    level:    [48, 53]
   17289291:
     template: Cactuar
     region:   n_67
-    level:    [48, 52]
+    level:    [48, 53]
   17289292:
     template: Desert_Beetle
     region:   n_76
@@ -1624,11 +1624,11 @@ spawns:
   17289296:
     template: Cactuar
     region:   n_76
-    level:    [48, 52]
+    level:    [48, 53]
   17289297:
     template: Cactuar
     region:   n_67
-    level:    [48, 52]
+    level:    [48, 53]
   17289298:
     template: Desert_Manticore
     region:   n_76
@@ -1644,11 +1644,11 @@ spawns:
   17289301:
     template: Cactuar
     region:   n_83
-    level:    [48, 52]
+    level:    [48, 53]
   17289302:
     template: Cactuar
     region:   n_83
-    level:    [48, 52]
+    level:    [48, 53]
   17289303:
     template: Desert_Manticore
     region:   n_83
@@ -1680,11 +1680,11 @@ spawns:
   17289310:
     template: Cactuar
     region:   n_90
-    level:    [49, 53]
+    level:    [48, 53]
   17289311:
     template: Cactuar
     region:   n_83
-    level:    [48, 52]
+    level:    [48, 53]
   17289312:
     template: Desert_Manticore
     region:   n_90
@@ -1716,11 +1716,11 @@ spawns:
   17289319:
     template: Cactuar
     region:   nw_99
-    level:    [49, 53]
+    level:    [48, 53]
   17289320:
     template: Cactuar
     region:   nw_99
-    level:    [49, 53]
+    level:    [48, 53]
   17289321:
     template: Desert_Manticore
     region:   nw_99
@@ -1776,7 +1776,7 @@ spawns:
   17289334:
     template: Cactuar
     region:   n_113
-    level:    [48, 52]
+    level:    [48, 53]
   17289335:
     template: Tulwar_Scorpion
     region:   n_113
@@ -1876,11 +1876,11 @@ spawns:
   17289359:
     template: Cactuar
     region:   nw_139
-    level:    [49, 53]
+    level:    [48, 53]
   17289360:
     template: Cactuar
     region:   nw_139
-    level:    [49, 53]
+    level:    [48, 53]
   17289361:
     template: Tulwar_Scorpion
     region:   nw_139
@@ -1916,7 +1916,7 @@ spawns:
   17289369:
     template: Cactuar
     region:   w_149
-    level:    [49, 53]
+    level:    [48, 53]
   17289370:
     template: Tulwar_Scorpion
     region:   w_149
@@ -1956,11 +1956,11 @@ spawns:
   17289379:
     template: Cactuar
     region:   c_159
-    level:    [48, 52]
+    level:    [48, 53]
   17289380:
     template: Cactuar
     region:   c_159
-    level:    [49, 53]
+    level:    [48, 53]
   17289381:
     template: Tulwar_Scorpion
     region:   c_159
@@ -2000,7 +2000,7 @@ spawns:
   17289390:
     template: Cactuar
     region:   c_169
-    level:    [48, 52]
+    level:    [48, 53]
   17289391:
     template: Desert_Worm
     region:   c_169
@@ -2348,7 +2348,7 @@ spawns:
   17289477:
     template: Cactuar
     region:   n_256
-    level:    [48, 52]
+    level:    [48, 53]
   17289478:
     template: Desert_Worm
     region:   n_256
@@ -2408,19 +2408,19 @@ spawns:
   17289492:
     template: Cactuar
     region:   n_276
-    level:    [48, 52]
+    level:    [48, 53]
   17289493:
     template: Cactuar
     region:   n_279
-    level:    [48, 52]
+    level:    [48, 53]
   17289494:
     template: Cactuar
     region:   n_113
-    level:    [48, 52]
+    level:    [48, 53]
   17289495:
     template: Cactuar
     region:   n_279
-    level:    [48, 52]
+    level:    [48, 53]
   17289496:
     template: Desert_Beetle
     region:   c_280
@@ -2596,11 +2596,11 @@ spawns:
   17289539:
     template: Cactuar
     region:   s_319
-    level:    [49, 53]
+    level:    [48, 53]
   17289540:
     template: Cactuar
     region:   s_319
-    level:    [49, 53]
+    level:    [48, 53]
   17289541:
     template: Fallen_Knight
     region:   s_319
@@ -2616,7 +2616,7 @@ spawns:
   17289544:
     template: Cactuar
     region:   w_326
-    level:    [49, 53]
+    level:    [48, 53]
   17289545:
     template: Tulwar_Scorpion
     region:   w_326
@@ -2648,7 +2648,7 @@ spawns:
   17289552:
     template: Cactuar
     region:   s_332
-    level:    [49, 53]
+    level:    [48, 53]
   17289553:
     template: Fallen_Knight
     region:   s_332
@@ -2672,11 +2672,11 @@ spawns:
   17289558:
     template: Cactuar
     region:   sw_339
-    level:    [48, 52]
+    level:    [48, 53]
   17289559:
     template: Cactuar
     region:   sw_339
-    level:    [48, 52]
+    level:    [48, 53]
   17289560:
     template: Cactuar_Cantautor
     region:   sw_362
@@ -2720,7 +2720,7 @@ spawns:
   17289570:
     template: Cactuar
     region:   s_351
-    level:    [49, 53]
+    level:    [48, 53]
   17289571:
     template: Fallen_Knight
     region:   s_351
@@ -2752,7 +2752,7 @@ spawns:
   17289578:
     template: Cactuar
     region:   sw_362
-    level:    [49, 53]
+    level:    [48, 53]
   17289579:
     template: Fallen_Knight
     region:   sw_362
@@ -2796,7 +2796,7 @@ spawns:
   17289589:
     template: Cactuar
     region:   sw_370
-    level:    [49, 53]
+    level:    [48, 53]
   17289590:
     template: Goblin_Welldigger
     region:   w_380
@@ -2952,7 +2952,7 @@ spawns:
   17289628:
     template: Cactuar
     region:   sw_416
-    level:    [49, 53]
+    level:    [48, 53]
   17289629:
     template: Tulwar_Scorpion
     region:   sw_413
@@ -2980,7 +2980,7 @@ spawns:
   17289635:
     template: Cactuar
     region:   sw_416
-    level:    [49, 53]
+    level:    [48, 53]
   17289636:
     template: Tulwar_Scorpion
     region:   sw_413

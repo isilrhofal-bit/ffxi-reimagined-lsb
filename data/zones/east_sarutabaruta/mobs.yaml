@@ -745,7 +745,7 @@ templates:
     id:            4851
     species:       crawler
     type:          [notorious]
-    skill_list_id: 79
+    skill_list_id: 60054
     attributes:
       combat:
         skill: club
@@ -873,6 +873,7 @@ templates:
     id:            4709
     species:       grimoire
     type:          [notorious]
+    spell_list_id: 4007
     skill_list_id: 149
     attributes:
       combat:
@@ -2319,7 +2320,7 @@ spawns:
   17252617:
     template: Pug_Pugil
     region:   w_260
-    level:    [5, 5]
+    level:    [5, 6]
   17252618:
     template: River_Crab
     region:   w_260

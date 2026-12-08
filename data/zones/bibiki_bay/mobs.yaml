@@ -156,6 +156,7 @@ templates:
     attributes:
       combat:
         skill: staff
+        delay: 280
       render:
         look:
           type:  standard
@@ -1072,7 +1073,7 @@ templates:
   Locus_Ghost_Crab:
     id:            7061
     species:       crab
-    skill_list_id: 77
+    skill_list_id: 60047
     attributes:
       combat:
         skill: great_sword
@@ -1176,7 +1177,7 @@ templates:
     id:            3111
     species:       korrigan
     type:          [notorious]
-    skill_list_id: 178
+    skill_list_id: 60142
     attributes:
       combat:
         skill: hand_to_hand
@@ -1204,7 +1205,7 @@ templates:
     id:            4733
     species:       pugil
     type:          [notorious]
-    skill_list_id: 197
+    skill_list_id: 60173
     attributes:
       combat:
         skill: scythe
@@ -1433,7 +1434,7 @@ templates:
   Tartarus_Eft:
     id:            3848
     species:       eft
-    skill_list_id: 98
+    skill_list_id: 60064
     attributes:
       combat:
         skill: polearm
@@ -1571,10 +1572,11 @@ templates:
   Viscous_Clot:
     id:            4240
     species:       clot
-    skill_list_id: 66
+    skill_list_id: 60039
     attributes:
       combat:
         skill: club
+        delay: 290
       render:
         look:
           type:  standard
@@ -1673,15 +1675,15 @@ spawns:
   16793619:
     template: Coastal_Opo-opo
     region:   sw_19
-    level:    [37, 39]
+    level:    [36, 39]
   16793620:
     template: Coastal_Opo-opo
     region:   sw_19
-    level:    [37, 39]
+    level:    [36, 39]
   16793621:
     template: Alraune
     region:   sw_21
-    level:    [38, 40]
+    level:    [37, 40]
   16793622:
     template: Toucan
     region:   sw_22
@@ -1689,23 +1691,23 @@ spawns:
   16793623:
     template: Alraune
     region:   sw_23
-    level:    [38, 40]
+    level:    [37, 40]
   16793624:
     template: Alraune
     region:   sw_24
-    level:    [38, 40]
+    level:    [37, 40]
   16793625:
     template: Coastal_Opo-opo
     region:   sw_25
-    level:    [37, 39]
+    level:    [36, 39]
   16793626:
     template: Coastal_Opo-opo
     region:   sw_26
-    level:    [37, 39]
+    level:    [36, 39]
   16793627:
     template: Coastal_Opo-opo
     region:   sw_27
-    level:    [37, 39]
+    level:    [36, 39]
   16793628:
     template: Toucan
     region:   sw_28
@@ -1713,11 +1715,11 @@ spawns:
   16793629:
     template: Coastal_Opo-opo
     region:   sw_29
-    level:    [37, 39]
+    level:    [36, 39]
   16793630:
     template: Coastal_Opo-opo
     region:   sw_29
-    level:    [37, 39]
+    level:    [36, 39]
   16793631:
     template: Toucan
     region:   sw_31
@@ -1730,15 +1732,15 @@ spawns:
   16793633:
     template: Alraune
     region:   sw_33
-    level:    [38, 40]
+    level:    [37, 40]
   16793634:
     template: Alraune
     region:   sw_34
-    level:    [38, 40]
+    level:    [37, 40]
   16793635:
     template: Alraune
     region:   sw_34
-    level:    [38, 40]
+    level:    [37, 40]
   16793636:
     template: Jagil
     region:   sw_36
@@ -1790,7 +1792,7 @@ spawns:
   16793648:
     template: Coastal_Opo-opo
     region:   sw_48
-    level:    [37, 39]
+    level:    [36, 39]
   16793649:
     template: Jagil
     region:   sw_48
@@ -1806,43 +1808,43 @@ spawns:
   16793652:
     template: Alraune
     region:   sw_52
-    level:    [38, 40]
+    level:    [37, 40]
   16793653:
     template: Coastal_Opo-opo
     region:   sw_53
-    level:    [37, 39]
+    level:    [36, 39]
   16793654:
     template: Coastal_Opo-opo
     region:   sw_53
-    level:    [37, 39]
+    level:    [36, 39]
   16793655:
     template: Alraune
     region:   sw_55
-    level:    [38, 40]
+    level:    [37, 40]
   16793656:
     template: Coastal_Opo-opo
     region:   sw_55
-    level:    [37, 39]
+    level:    [36, 39]
   16793657:
     template: Alraune
     region:   sw_57
-    level:    [38, 40]
+    level:    [37, 40]
   16793658:
     template: Alraune
     region:   sw_57
-    level:    [38, 40]
+    level:    [37, 40]
   16793659:
     template: Coastal_Opo-opo
     region:   sw_59
-    level:    [37, 39]
+    level:    [36, 39]
   16793660:
     template: Alraune
     region:   sw_60
-    level:    [38, 40]
+    level:    [37, 40]
   16793661:
     template: Alraune
     region:   sw_60
-    level:    [38, 40]
+    level:    [37, 40]
   16793662:
     template: Coralline_Uragnite
     region:   sw_62
@@ -1886,15 +1888,15 @@ spawns:
   16793672:
     template: Alraune
     region:   sw_72
-    level:    [38, 40]
+    level:    [37, 40]
   16793673:
     template: Coastal_Opo-opo
     region:   sw_73
-    level:    [37, 39]
+    level:    [36, 39]
   16793674:
     template: Coastal_Opo-opo
     region:   sw_73
-    level:    [37, 39]
+    level:    [36, 39]
   16793675:
     template: Toucan
     region:   sw_75
@@ -1918,27 +1920,27 @@ spawns:
   16793680:
     template: Alraune
     region:   sw_79
-    level:    [38, 40]
+    level:    [37, 40]
   16793681:
     template: Alraune
     region:   s_81
-    level:    [38, 40]
+    level:    [37, 40]
   16793682:
     template: Alraune
     region:   s_81
-    level:    [38, 40]
+    level:    [37, 40]
   16793683:
     template: Coastal_Opo-opo
     region:   sw_83
-    level:    [37, 39]
+    level:    [36, 39]
   16793684:
     template: Coastal_Opo-opo
     region:   s_84
-    level:    [37, 39]
+    level:    [36, 39]
   16793685:
     template: Coastal_Opo-opo
     region:   s_84
-    level:    [37, 39]
+    level:    [36, 39]
   16793686:
     template: Coralline_Uragnite
     region:   s_86
@@ -1970,7 +1972,7 @@ spawns:
   16793693:
     template: Alraune
     region:   s_93
-    level:    [38, 40]
+    level:    [37, 40]
   16793694:
     template: Ignis_Fatuus_Bibiki_Bay
     script:   Ignis_Fatuus
@@ -1983,11 +1985,11 @@ spawns:
   16793696:
     template: Coastal_Opo-opo
     region:   s_96
-    level:    [37, 39]
+    level:    [36, 39]
   16793697:
     template: Coastal_Opo-opo
     region:   s_96
-    level:    [37, 39]
+    level:    [36, 39]
   16793698:
     template: Shankha
     region:   s_96
@@ -2007,15 +2009,15 @@ spawns:
   16793702:
     template: Coastal_Opo-opo
     region:   s_102
-    level:    [37, 39]
+    level:    [36, 39]
   16793703:
     template: Alraune
     region:   s_103
-    level:    [38, 40]
+    level:    [37, 40]
   16793704:
     template: Alraune
     region:   s_103
-    level:    [38, 40]
+    level:    [37, 40]
   16793705:
     template: Toucan
     region:   sw_105
@@ -2027,15 +2029,15 @@ spawns:
   16793707:
     template: Alraune
     region:   sw_107
-    level:    [38, 40]
+    level:    [37, 40]
   16793708:
     template: Alraune
     region:   sw_107
-    level:    [38, 40]
+    level:    [37, 40]
   16793709:
     template: Coastal_Opo-opo
     region:   sw_109
-    level:    [37, 39]
+    level:    [36, 39]
   16793710:
     template: Ignis_Fatuus_Bibiki_Bay
     script:   Ignis_Fatuus

@@ -285,7 +285,7 @@ templates:
   Earth_Elemental:
     id:            1160
     species:       earth_elemental
-    spell_list_id: 13
+    spell_list_id: 4055
     skill_list_id: 101
     attributes:
       combat:
@@ -376,7 +376,7 @@ templates:
   Gazer:
     id:            1481
     species:       hecteye
-    spell_list_id: 10
+    spell_list_id: 4050
     skill_list_id: 139
     attributes:
       combat:
@@ -408,7 +408,7 @@ templates:
   Haunt_EN:
     id:            6508
     species:       ghost
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 121
     attributes:
       combat:
@@ -470,7 +470,7 @@ templates:
   Hellbound_Warlock:
     id:            6536
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -810,7 +810,7 @@ templates:
   Lost_Soul_war_EN:
     id:            6561
     species:       skeleton
-    skill_list_id: 227
+    skill_list_id: 60208
     attributes:
       combat:
         skill: axe
@@ -1569,7 +1569,7 @@ templates:
   Tomb_Mage:
     id:            3943
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4097
     skill_list_id: 227
     attributes:
       combat:
@@ -1629,7 +1629,7 @@ templates:
   Tomb_Wolf:
     id:            3945
     species:       hound
-    skill_list_id: 143
+    skill_list_id: 60105
     attributes:
       combat:
         skill: sword
@@ -1972,12 +1972,12 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   ne_52
-    level:    [45, 46]
+    level:    [44, 46]
   17575991:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   ne_52
-    level:    [45, 46]
+    level:    [44, 46]
   17575992:
     template: Hell_Hound
     region:   ne_56
@@ -2046,7 +2046,7 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   ne_69
-    level:    [45, 46]
+    level:    [44, 46]
   17576008:
     template: Anemone
     region:   c_72
@@ -2412,12 +2412,12 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_155
-    level:    [45, 46]
+    level:    [44, 46]
   17576094:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_155
-    level:    [45, 46]
+    level:    [44, 46]
   17576095:
     template: Hell_Hound
     region:   e_159
@@ -2819,12 +2819,12 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_245
-    level:    [45, 46]
+    level:    [44, 46]
   17576185:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_245
-    level:    [45, 46]
+    level:    [44, 46]
   17576186:
     template: Ka_war
     script:   Ka
@@ -3089,7 +3089,7 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   e_304
-    level:    [45, 46]
+    level:    [44, 46]
   17576242:
     template: Lost_Soul_war_EN
     script:   Lost_Soul
@@ -3099,7 +3099,7 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   e_306
-    level:    [45, 46]
+    level:    [44, 46]
   17576244:
     template: Spriggan_war
     script:   Spriggan

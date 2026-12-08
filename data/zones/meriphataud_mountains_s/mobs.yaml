@@ -48,7 +48,7 @@ templates:
     id:            4684
     species:       ferromantoise
     type:          [notorious]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 2
     attributes:
       combat:
@@ -844,7 +844,7 @@ templates:
   Divine_Disseminator:
     id:            1057
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60268
     attributes:
       combat:
         skill: great_katana
@@ -865,7 +865,7 @@ templates:
   Divine_Inciter:
     id:            1058
     species:       yagudo_s
-    skill_list_id: 270
+    skill_list_id: 60267
     attributes:
       combat:
         skill: great_katana
@@ -1156,6 +1156,7 @@ templates:
   Fiendish_Leechkeeper:
     id:            1333
     species:       imp
+    spell_list_id: 4004
     skill_list_id: 165
     attributes:
       combat:
@@ -1299,7 +1300,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 150
+        delay: 220
       jobs: [thf, thf]
       render:
         look:
@@ -1356,7 +1357,7 @@ templates:
   Goblin_Field_Doctor:
     id:            1657
     species:       goblin_s
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 133
     attributes:
       combat:
@@ -1666,7 +1667,7 @@ templates:
   Jumbo_Rafflesia:
     id:            2167
     species:       rafflesia
-    skill_list_id: 207
+    skill_list_id: 60189
     attributes:
       combat:
         skill: scythe
@@ -2153,7 +2154,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 280
+        delay: 250
       render:
         look:
           type:  standard
@@ -2736,7 +2737,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 220
+        delay: 240
       render:
         look:
           type:  standard
@@ -3285,7 +3286,7 @@ templates:
   Vaa_Oozu_the_Redolent:
     id:            4115
     species:       yagudo_s
-    skill_list_id: 360
+    skill_list_id: 60281
     attributes:
       combat:
         skill: katana
@@ -3308,7 +3309,7 @@ templates:
   Vaa_Oozus_Scolopendrid:
     id:            4114
     species:       scorpion
-    skill_list_id: 217
+    skill_list_id: 60199
     attributes:
       combat:
         skill: scythe
@@ -3327,6 +3328,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      resists:
+        immune_status: [dark_sleep]
 
   Vahi:
     id:            4118
@@ -3557,7 +3560,7 @@ templates:
   Yagudo_Eradicator_past:
     id:            4417
     species:       yagudo_s
-    spell_list_id: 7
+    spell_list_id: 4044
     skill_list_id: 270
     attributes:
       combat:
@@ -4088,7 +4091,7 @@ spawns:
   17174531:
     template: Yagudos_Elemental
     at:       [714.613, -32.003, -42.543, 152]
-    level:    [71, 73]
+    level:    [71, 74]
   17174532:
     template: Yagudo_Knight_Templar
     at:       [704.866, -29.840, 11.101, 243]
@@ -4120,7 +4123,7 @@ spawns:
   17174538:
     template: Yagudos_Elemental
     at:       [671.874, -24.546, 21.697, 126]
-    level:    [71, 73]
+    level:    [71, 74]
   17174539:
     template: Yagudo_Chanter_past
     script:   Yagudo_Chanter
@@ -4378,7 +4381,7 @@ spawns:
     template: Black_Bat_past
     script:   Black_Bat
     region:   e_63
-    level:    [55, 55]
+    level:    [55, 57]
   17174594:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -4393,7 +4396,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   nw_66
-    level:    [49, 49]
+    level:    [47, 49]
   17174597:
     template: Wandering_Sapling_past
     script:   Wandering_Sapling
@@ -4513,11 +4516,11 @@ spawns:
   17174621:
     template: Goblin_Paratrooper
     region:   n_93
-    level:    [71, 73]
+    level:    [71, 74]
   17174622:
     template: Goblin_Bombardier
     region:   n_93
-    level:    [71, 73]
+    level:    [71, 74]
   17174623:
     template: Lynx_MMS
     script:   Lynx
@@ -4601,7 +4604,7 @@ spawns:
   17174639:
     template: Goblin_Paratrooper
     region:   n_111
-    level:    [71, 73]
+    level:    [71, 74]
   17174640:
     template: Goblin_Field_Doctor
     region:   n_111
@@ -4844,7 +4847,7 @@ spawns:
     template: Black_Bat_past
     script:   Black_Bat
     region:   c_161
-    level:    [55, 55]
+    level:    [55, 57]
   17174692:
     template: Night_Bats_MMS
     script:   Night_Bats
@@ -5003,7 +5006,7 @@ spawns:
   17174730:
     template: Goblin_Paratrooper
     region:   se_202
-    level:    [71, 73]
+    level:    [71, 74]
   17174731:
     template: Goblin_Field_Doctor
     region:   se_202
@@ -5011,7 +5014,7 @@ spawns:
   17174732:
     template: Goblin_Bombardier
     region:   se_202
-    level:    [71, 73]
+    level:    [71, 74]
   17174733:
     template: Raptor
     region:   se_205
@@ -5085,11 +5088,11 @@ spawns:
   17174750:
     template: Mountain_Jubjub
     region:   se_222
-    level:    [61, 64]
+    level:    [60, 64]
   17174751:
     template: Mountain_Jubjub
     region:   se_222
-    level:    [61, 64]
+    level:    [60, 64]
   17174752:
     template: Raptor
     region:   s_224
@@ -5125,11 +5128,11 @@ spawns:
   17174759:
     template: Mountain_Jubjub
     region:   c_230
-    level:    [61, 64]
+    level:    [60, 64]
   17174760:
     template: Mountain_Jubjub
     region:   c_230
-    level:    [61, 64]
+    level:    [60, 64]
   17174761:
     template: Raptor
     region:   c_233
@@ -5143,7 +5146,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   c_234
-    level:    [49, 49]
+    level:    [47, 49]
   17174764:
     template: Jubjub_past
     script:   Jubjub
@@ -5153,7 +5156,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   c_236
-    level:    [49, 49]
+    level:    [47, 49]
   17174766:
     template: Jubjub_past
     script:   Jubjub
@@ -5268,7 +5271,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   w_261
-    level:    [49, 49]
+    level:    [47, 49]
   17174792:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -5286,11 +5289,11 @@ spawns:
   17174795:
     template: Goblin_Bombardier
     region:   w_266
-    level:    [71, 73]
+    level:    [71, 74]
   17174796:
     template: Goblin_Paratrooper
     region:   w_266
-    level:    [71, 73]
+    level:    [71, 74]
   17174797:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -5315,7 +5318,7 @@ spawns:
     template: Black_Bat_past
     script:   Black_Bat
     region:   sw_273
-    level:    [55, 55]
+    level:    [55, 57]
   17174802:
     template: Night_Bats_MMS
     script:   Night_Bats
@@ -5335,7 +5338,7 @@ spawns:
     template: Black_Bat_past
     script:   Black_Bat
     region:   sw_277
-    level:    [55, 55]
+    level:    [55, 57]
   17174806:
     template: Hill_Lizard_past
     script:   Hill_Lizard
@@ -5582,7 +5585,7 @@ spawns:
     template: Scavenging_Hound_past
     script:   Scavenging_Hound
     region:   s_330
-    level:    [49, 49]
+    level:    [47, 49]
   17174862:
     template: Raptor
     region:   s_334
@@ -5618,15 +5621,15 @@ spawns:
   17174870:
     template: Sprite
     region:   n_342
-    level:    [66, 67]
+    level:    [66, 69]
   17174871:
     template: Sprite
     region:   c_343
-    level:    [66, 67]
+    level:    [66, 69]
   17174872:
     template: Sprite
     region:   nw_344
-    level:    [66, 67]
+    level:    [66, 69]
   17174873:
     template: Goblin_Picket
     region:   s_345

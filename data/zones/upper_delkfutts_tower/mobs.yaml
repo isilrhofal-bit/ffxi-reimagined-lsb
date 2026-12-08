@@ -162,7 +162,7 @@ templates:
   Gigas_Bonecutter:
     id:            1552
     species:       gigas
-    skill_list_id: 126
+    skill_list_id: 60087
     attributes:
       combat:
         skill: axe
@@ -190,7 +190,7 @@ templates:
   Gigas_Spirekeeper:
     id:            1585
     species:       gigas
-    skill_list_id: 126
+    skill_list_id: 60087
     attributes:
       combat:
         skill: club
@@ -245,7 +245,7 @@ templates:
   Gigas_Torturer:
     id:            1595
     species:       gigas
-    skill_list_id: 127
+    skill_list_id: 60088
     attributes:
       combat:
         skill: hand_to_hand
@@ -373,8 +373,8 @@ templates:
     id:            2111
     species:       ghost
     type:          [notorious]
-    spell_list_id: 28
-    skill_list_id: 121
+    spell_list_id: 4097
+    skill_list_id: 60081
     attributes:
       combat:
         skill: great_axe
@@ -580,7 +580,7 @@ templates:
   Magic_Pot_UDT:
     id:            6600
     species:       magic_pot
-    spell_list_id: 3
+    spell_list_id: 4027
     skill_list_id: 175
     attributes:
       combat:

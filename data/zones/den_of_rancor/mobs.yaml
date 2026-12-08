@@ -322,7 +322,7 @@ templates:
   Demonic_Pugil:
     id:            976
     species:       pugil
-    skill_list_id: 197
+    skill_list_id: 60172
     attributes:
       combat:
         skill: scythe
@@ -546,8 +546,8 @@ templates:
   Million_Eyes_DR:
     id:            2662
     species:       hecteye
-    spell_list_id: 10
-    skill_list_id: 139
+    spell_list_id: 4050
+    skill_list_id: 60098
     attributes:
       combat:
         skill: staff
@@ -641,7 +641,7 @@ templates:
   Mousse_DoR_PMS:
     id:            6409
     species:       slime
-    skill_list_id: 229
+    skill_list_id: 60223
     attributes:
       combat:
         skill: scythe
@@ -1258,7 +1258,7 @@ templates:
     id:            3971
     species:       fire_elemental
     type:          [called]
-    spell_list_id: 21
+    spell_list_id: 4073
     skill_list_id: 102
     attributes:
       combat:
@@ -2744,7 +2744,7 @@ spawns:
   17432910:
     template: Demonic_Pugil
     region:   region_125
-    level:    [73, 75]
+    level:    [73, 76]
   17432911:
     template: Demonic_Pugil
     region:   region_126

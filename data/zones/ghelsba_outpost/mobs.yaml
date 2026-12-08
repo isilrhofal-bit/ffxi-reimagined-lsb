@@ -1242,7 +1242,7 @@ spawns:
   17350711:
     template: Orcish_Stonelauncher
     region:   region_59
-    level:    [9, 10]
+    level:    [8, 10]
   17350712:
     template: Orcish_Stonelauncher
     region:   region_60
@@ -1482,11 +1482,11 @@ spawns:
   17350765:
     template: Orcish_Stonelauncher
     region:   region_62
-    level:    [9, 10]
+    level:    [8, 10]
   17350766:
     template: Orcish_Stonelauncher
     region:   region_63
-    level:    [9, 10]
+    level:    [8, 10]
   17350767:
     template: Orcish_Fodder
     region:   nw_112

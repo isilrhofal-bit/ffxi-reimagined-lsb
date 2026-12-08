@@ -172,12 +172,14 @@ templates:
         type: [scripted]
       stats:
         hp: 13000
+      resists:
+        immune_status: [gravity, bind, silence, light_sleep, dark_sleep, petrify]
 
   Duessa:
     id:            1129
     species:       sapling
     type:          [called]
-    skill_list_id: 216
+    skill_list_id: 60197
     attributes:
       combat:
         skill: scythe
@@ -1986,7 +1988,7 @@ templates:
   Skeleton_Esquire:
     id:            3645
     species:       skeleton
-    spell_list_id: 5
+    spell_list_id: 4033
     skill_list_id: 227
     attributes:
       combat:
@@ -2883,7 +2885,7 @@ spawns:
   17203271:
     template: Orcish_Cursemaker
     region:   sw_65
-    level:    [22, 22]
+    level:    [21, 22]
   17203272:
     template: Orcish_Serjeant
     region:   sw_65
@@ -3461,7 +3463,7 @@ spawns:
   17203414:
     template: Meteormauler_Zhagtegg
     region:   s_207
-    level:    [37, 40]
+    level:    [35, 40]
   17203415:
     template: Orcish_Cursemaker_3
     script:   Orcish_Cursemaker
@@ -3597,7 +3599,7 @@ spawns:
   17203447:
     template: Fraelissa
     region:   s_245
-    level:    [34, 35]
+    level:    [33, 35]
   17203448:
     template: Fradubio
     region:   s_245
@@ -3797,7 +3799,7 @@ spawns:
   17203497:
     template: Orcish_Cursemaker
     region:   se_292
-    level:    [22, 22]
+    level:    [21, 22]
   17203498:
     template: Orcish_Serjeant
     region:   se_292

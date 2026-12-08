@@ -18,7 +18,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Albumen:
     id:            5605
@@ -696,7 +696,7 @@ templates:
     species:       amphiptere
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 6
+    skill_list_id: 60005
     attributes:
       combat:
         skill: staff
@@ -782,7 +782,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Erinys:
     id:            5611
@@ -938,7 +938,7 @@ templates:
         model_size:     1
         hitbox:        12
       spawn:
-        respawn: 180
+        respawn: 60
 
   Ironside:
     id:            5592
@@ -1026,7 +1026,7 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Lentic_Toad_fished:
     id:            6943
@@ -1079,7 +1079,7 @@ templates:
   Macabre_Skeleton:
     id:            5377
     species:       skeleton
-    spell_list_id: 28
+    spell_list_id: 4106
     skill_list_id: 227
     attributes:
       combat:
@@ -1125,8 +1125,8 @@ templates:
     id:            5581
     species:       tonberry
     type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 243
+    spell_list_id: 4073
+    skill_list_id: 60243
     attributes:
       combat:
         skill: dagger
@@ -1168,7 +1168,7 @@ templates:
   Obstreperous_Panopt:
     id:            5367
     species:       panopt
-    spell_list_id: 9
+    spell_list_id: 4049
     skill_list_id: 376
     attributes:
       combat:
@@ -1186,14 +1186,14 @@ templates:
         aggressive:     true
         true_detection: true
       spawn:
-        respawn: 180
+        respawn: 60
       stats:
         mp: 9999
 
   Officious_Unseelie:
     id:            5376
     species:       pixie
-    spell_list_id: 20
+    spell_list_id: 4071
     skill_list_id: 195
     attributes:
       combat:
@@ -1342,6 +1342,7 @@ templates:
     attributes:
       combat:
         skill: club
+        delay: 220
       render:
         look:
           type:  standard
@@ -1352,14 +1353,14 @@ templates:
       behaviors:
         links: true
       spawn:
-        respawn: 180
+        respawn: 70
       stats:
         mp: 9999
 
   Quarrelsome_Hippogryph:
     id:            5382
     species:       hippogryph
-    skill_list_id: 140
+    skill_list_id: 60100
     attributes:
       combat:
         skill: dagger
@@ -1381,11 +1382,12 @@ templates:
     id:            5613
     species:       black_wyrm
     type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 263
+    spell_list_id: 4092
+    skill_list_id: 60260
     attributes:
       combat:
         skill: staff
+        delay: 70
       jobs: [blm, rdm]
       resists:
         rank_element:
@@ -1405,7 +1407,7 @@ templates:
   Quetzalcoatls_Sibilus:
     id:            5614
     species:       peiste
-    skill_list_id: 192
+    skill_list_id: 60166
     attributes:
       combat:
         skill: scythe
@@ -1426,7 +1428,7 @@ templates:
   Rampaging_Beetle:
     id:            5372
     species:       beetle
-    skill_list_id: 49
+    skill_list_id: 60024
     attributes:
       combat:
         skill: polearm
@@ -1510,9 +1512,10 @@ templates:
         type: [scripted]
 
   Schah:
-    id:      6795
-    species: king
-    type:    [notorious]
+    id:            6795
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4016
     attributes:
       combat:
         skill: staff
@@ -1532,9 +1535,10 @@ templates:
         type: [scripted]
 
   Schahs_Ashva:
-    id:      6799
-    species: king
-    type:    [notorious]
+    id:            6799
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4017
     attributes:
       combat:
         skill: staff
@@ -1553,9 +1557,10 @@ templates:
         type: [scripted]
 
   Schahs_Bhata:
-    id:      6800
-    species: king
-    type:    [notorious]
+    id:            6800
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4018
     attributes:
       combat:
         skill: staff
@@ -1574,9 +1579,10 @@ templates:
         type: [scripted]
 
   Schahs_Gaja:
-    id:      6798
-    species: king
-    type:    [notorious]
+    id:            6798
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4019
     attributes:
       combat:
         skill: staff
@@ -1596,9 +1602,10 @@ templates:
         type: [scripted]
 
   Schahs_Mantri:
-    id:      6796
-    species: king
-    type:    [notorious]
+    id:            6796
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4020
     attributes:
       combat:
         skill: staff
@@ -1618,9 +1625,10 @@ templates:
         type: [scripted]
 
   Schahs_Ratha:
-    id:      6797
-    species: king
-    type:    [notorious]
+    id:            6797
+    species:       king
+    type:          [notorious]
+    spell_list_id: 4021
     attributes:
       combat:
         skill: staff
@@ -1663,7 +1671,7 @@ templates:
   Snaggletoothed_Tiger:
     id:            5366
     species:       tiger
-    skill_list_id: 242
+    skill_list_id: 60236
     attributes:
       combat:
         skill: scythe
@@ -1678,7 +1686,7 @@ templates:
         aggressive: true
         links:      true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Strophadia:
     id:            5590
@@ -1795,7 +1803,7 @@ templates:
       behaviors:
         aggressive: true
       spawn:
-        respawn: 180
+        respawn: 60
 
   Thunder_Elemental_R:
     id:            5381
@@ -1912,7 +1920,7 @@ templates:
   Wanton_Danaid:
     id:            5388
     species:       danaid
-    spell_list_id: 20
+    spell_list_id: 4059
     skill_list_id: 195
     attributes:
       combat:
@@ -1962,7 +1970,7 @@ templates:
     id:            5375
     species:       green_poroggo
     spell_list_id: 21
-    skill_list_id: 196
+    skill_list_id: 60170
     attributes:
       combat:
         skill: axe
@@ -5006,47 +5014,47 @@ spawns:
   17969869:
     template: Quetzalcoatls_Sibilus
     at:       [615.200, -371.900, -945.790, 225]
-    level:    [117, 117]
+    level:    [115, 117]
   17969870:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969871:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969872:
     template: Quetzalcoatls_Sibilus
     at:       [616.940, -371.300, -942.620, 120]
-    level:    [117, 117]
+    level:    [115, 117]
   17969873:
     template: Quetzalcoatls_Sibilus
     at:       [623.200, -371.900, -945.790, 225]
-    level:    [117, 117]
+    level:    [115, 117]
   17969874:
     template: Quetzalcoatls_Sibilus
     at:       [616.920, -371.400, -941.230, 102]
-    level:    [117, 117]
+    level:    [115, 117]
   17969875:
     template: Quetzalcoatls_Sibilus
     at:       [613.200, -371.900, -945.790, 225]
-    level:    [117, 117]
+    level:    [115, 117]
   17969876:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969877:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969878:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969879:
     template: Quetzalcoatls_Sibilus
     at:       [614.970, -371.800, -946.560, 199]
-    level:    [117, 117]
+    level:    [115, 117]
   17969880:
     script: Mireu
   17969881:
