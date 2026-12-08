@@ -22,7 +22,7 @@ entity.onTrigger = function(player, npc)
     }
 
     player:showText(npc, ID.text.CAPUCINE_SHOP_DIALOG)
-    xi.shop.general(player, stock)
+    xi.shop.general(player, stock, xi.fameArea.SANDORIA)
 end
 
 return entity
