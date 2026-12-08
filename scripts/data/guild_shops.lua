@@ -948,7 +948,7 @@ xi.data.guildShops =
             { id = xi.item.WAKIZASHI,       initial = 50, maxStock = 60, targetStock = 55, buyMax = 12000,   restockRate = 10 },
             { id = xi.item.SHINOBI_GATANA,  initial = 50, maxStock = 60, targetStock = 55, buyMax = 23321,   restockRate = 10 },
             { id = xi.item.KODACHI,         initial = 0,  maxStock = 60, targetStock = 55, buyMax = 67200,   restockRate = 0 }, -- targetStock assumed
-            { id = xi.item.SHINOGI,         initial = 0,  maxStock = 60, targetStock = 0,  buyMax = 5400,    restockRate = 0 }, -- retail buys it and never sells it
+            { id = xi.item.SHINOGI,         initial = 0,  maxStock = 60, targetStock = 0,  buyMax = 5400,    restockRate = 0 }, -- never sold in retail; bought at 5400, calcSellPrice's 1.5 times base 3600 at stock 0
             { id = xi.item.SAKURAFUBUKI,    initial = 0,  maxStock = 60, targetStock = 55, buyMax = 127050,  restockRate = 0 }, -- targetStock assumed
             { id = xi.item.HOCHO,           initial = 0,  maxStock = 60, targetStock = 55, buyMax = 273000,  restockRate = 0 }, -- targetStock assumed
             { id = xi.item.KABUTOWARI,      initial = 0,  maxStock = 60, targetStock = 55, buyMax = 322000,  restockRate = 0 },
@@ -1705,7 +1705,7 @@ xi.data.guildShops =
             { id = xi.item.WAKIZASHI,         initial = 0,  maxStock = 30, targetStock = 25, buyMax = 12000,   restockRate = 0 },                -- targetStock assumed
             { id = xi.item.SHINOBI_GATANA,    initial = 25, maxStock = 30, targetStock = 25, buyMax = 23325,   restockRate = 5 },
             { id = xi.item.KODACHI,           initial = 0,  maxStock = 30, targetStock = 25, buyMax = 67200,   restockRate = 0 },                -- targetStock assumed
-            { id = xi.item.SHINOGI,           initial = 0,  maxStock = 30, targetStock = 0,  buyMax = 5400,   restockRate = 0 }, -- retail buys it and never sells it
+            { id = xi.item.SHINOGI,           initial = 0,  maxStock = 30, targetStock = 0,  buyMax = 0,      restockRate = 0 }, -- never sold in retail; bought at 5400, calcSellPrice's 1.5 times base 3600 at stock 0
             { id = xi.item.SAKURAFUBUKI,      initial = 0,  maxStock = 30, targetStock = 25, buyMax = 127050,  restockRate = 0 },                -- targetStock assumed
             { id = xi.item.HOCHO,             initial = 0,  maxStock = 30, targetStock = 25, buyMax = 273000,  restockRate = 0 },                -- targetStock assumed
             { id = xi.item.KABUTOWARI,        initial = 0,  maxStock = 30, targetStock = 25, buyMax = 322000,  restockRate = 0 },                -- targetStock assumed
@@ -1910,7 +1910,7 @@ xi.data.guildShops =
             { id = xi.item.WAKIZASHI,               initial = 50,  maxStock = 60,  targetStock = 55,  buyMax = 12000,   restockRate = 10 },
             { id = xi.item.SHINOBI_GATANA,          initial = 50,  maxStock = 60,  targetStock = 55,  buyMax = 23321,   restockRate = 10 },
             { id = xi.item.KODACHI,                 initial = 0,   maxStock = 60,  targetStock = 45,  buyMax = 67200,   restockRate = 0 }, -- targetStock assumed
-            { id = xi.item.SHINOGI,                 initial = 0,  maxStock = 60,  targetStock = 0,   buyMax = 5400,    restockRate = 0 }, -- retail buys it and never sells it
+            { id = xi.item.SHINOGI,                 initial = 0,  maxStock = 60,  targetStock = 0,   buyMax = 0,       restockRate = 0 }, -- never sold in retail; bought at 5400, calcSellPrice's 1.5 times base 3600 at stock 0
             { id = xi.item.SAKURAFUBUKI,            initial = 0,   maxStock = 60,  targetStock = 45,  buyMax = 127050,  restockRate = 0 }, -- targetStock assumed
             { id = xi.item.HOCHO,                   initial = 0,   maxStock = 60,  targetStock = 45,  buyMax = 273000,  restockRate = 0 }, -- targetStock assumed
             { id = xi.item.KABUTOWARI,              initial = 0,   maxStock = 60,  targetStock = 45,  buyMax = 322000,  restockRate = 0 }, -- targetStock assumed

@@ -13,6 +13,7 @@ its evidence and makes minimal text edits to the Lua scripts. check.py checks th
 import collections
 import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,12 +37,23 @@ FAME = [
     ("Generoit", "scripts/zones/Rabao/npcs/Generoit.lua", 247, {17788984}, "SELBINA_RABAO"),
     ("Capucine", "scripts/zones/Southern_San_dOria/npcs/Capucine.lua", 230, {17719352}, "SANDORIA"),
     ("Tahn Posbei", "scripts/zones/Kazham/npcs/Tahn_Posbei.lua", 250, {17801254}, "WINDURST"),
+    ("Solby-Maholby", "scripts/zones/Norg/npcs/Solby-Maholby.lua", 252, {17809502}, "NORG"),
     # Not Kucha Malkobhi: both openings are at rank 19, which agrees with Windurst's rank but
     # shows no second rank, so it does not tell fame pricing from a flat price.
 ]
 
 # A reference this many hours away or less counts; fame changes slowly, but not never.
 FAME_MATCH_HOURS = 12
+
+# Shops whose LSB prices fit no rank, so the ranks come from solving ranks and bases together.
+FAME_JOINT = {"Solby-Maholby"}
+
+# Shops given an area without a reference of that area near any opening. Solby-Maholby: two
+# characters show every item at 0.92 and 1.05 of one base (ranks 19 and 6), so it prices by
+# fame. No Norg reference lies within 12 hours of either; wiki.ffo.jp/html/30558.html gives
+# Norg's shops the Norg formula. The Windurst ranks of both characters (19 eleven days
+# earlier, 6 eight hours earlier) also agree, so the captures alone do not single out Norg.
+FAME_UNCONFIRMED = {"Solby-Maholby"}
 
 
 def fame_evidence(name, path, zone, ids, area):
@@ -50,8 +62,12 @@ def fame_evidence(name, path, zone, ids, area):
     bases = {item: price for _, item, price, _ in rows}
     out = []
     agree = disagree = 0
-    for o in ev.npc_openings({zone}, ids, set(bases)):
-        rank = ev.opening_rank(o["items"], bases)
+    ops = ev.npc_openings({zone}, ids, set(bases))
+    if name in FAME_JOINT:
+        ranks = opening_ranks({"name": name, "method": "joint"}, ops, bases)
+    else:
+        ranks = [ev.opening_rank(o["items"], bases) for o in ops]
+    for o, rank in zip(ops, ranks):
         refs = ev.references_near(o)
         out.append((o, rank, refs))
         ref = refs.get(area)
@@ -74,7 +90,8 @@ def part_fame(dry):
                 shown = ", ".join(f"{a} {r[0]} ({r[1]}, {r[2]:+} h)" for a, r in sorted(refs.items()))
                 print(f"     {o['capture_id']} #{o['list_idx']}: rank {rank}; {shown}")
         raise_if(len(ranks) < 2, f"{name}: fewer than two ranks seen, no fame pricing shown")
-        raise_if(agree < 1 or disagree > 0, f"{name}: {area} is not shown by the references")
+        raise_if(disagree > 0 or (agree < 1 and name not in FAME_UNCONFIRMED),
+                 f"{name}: {area} is not shown by the references")
         if dry:
             continue
         file = REPO / path
@@ -103,6 +120,8 @@ STOCK = [
     # LSB's Valeriano bases are each 1.04 times retail's: its rank-7 prices.
     dict(name="Valeriano", file="scripts/globals/shop.lua", start=r"^xi\.shop\.handleValerianoShop", end=r"^end",
          zones={230, 236, 241}, ids={17719424, 17743966, 17764525}, method="joint"),
+    # LSB's Solby-Maholby prices were one character's rank-6 prices; see FAME_UNCONFIRMED.
+    dict(name="Solby-Maholby", file="scripts/zones/Norg/npcs/Solby-Maholby.lua", zones={252}, ids={17809502}, method="joint"),
     dict(name="Generoit", file="scripts/zones/Rabao/npcs/Generoit.lua", zones={247}, ids={17788984}, method="fame"),
     # Nation and other fame shops with an LSB base outside what retail shows.
     *[dict(name=n, file=f, zones={z}, ids={i}, method="fame") for n, f, z, i in [
@@ -137,7 +156,6 @@ STOCK = [
     ]],
     # No fame: retail's prices differ, or changed since LSB's.
     *[dict(name=n, file=f, zones={z}, ids={i}, method="latest") for n, f, z, i in [
-        ("Solby-Maholby", "scripts/zones/Norg/npcs/Solby-Maholby.lua", 252, 17809502),
         ("Dwago", "scripts/zones/Aht_Urhgan_Whitegate/npcs/Dwago.lua", 50, 16982093),
         ("Chichiroon", "scripts/zones/Nashmau/npcs/Chichiroon.lua", 53, 16994373),
         ("Mamaroon", "scripts/zones/Nashmau/npcs/Mamaroon.lua", 53, 16994346),
@@ -153,7 +171,8 @@ STOCK = [
          zones={234}, ids={17735715}, method="latest"),
     dict(name="Curio Vendor Moogle", file="scripts/globals/shop.lua", start=r"^xi\.shop\.curioVendorMoogleStock =", end=r"^}",
          zones={232, 236, 240}, ids={17727683, 17727684, 17727681, 17744216, 17744213, 17744215, 17760537, 17760533, 17760535},
-         method="latest", min_overlap=0.9),
+         # Its equipment openings list 28 items LSB lacks beside 36 it has.
+         method="latest", min_overlap=0.5),
     dict(name="Chomo Jinjahl", file="scripts/globals/shop.lua", start=r"^    \[xi\.skill\.COOKING\] =", end=r"^    },",
          zones={238}, ids={17752140}, method="latest",
          add=[  # item, insert after, the rank comes from guild_info
@@ -165,7 +184,9 @@ STOCK = [
              ("DAIKON", "KONJAK_TUBER"),
          ]),
     dict(name="Green Thumb Moogle", file="scripts/zones/Mog_Garden/npcs/Green_Thumb_Moogle.lua",
-         zones={280}, ids={17924124, 17924125}, method="latest",
+         # Openings by characters further in Mog Garden list up to 35 items, most conditional,
+         # so its own stock can be a third of a list; its second list (fish, 0 overlap) is out.
+         zones={280}, ids={17924124, 17924125}, method="latest", min_overlap=0.3,
          add=[
              ("LUGWORM", "BAG_OF_WILDGRASS_SEEDS"),
              ("LITTLE_WORM", "LUGWORM"),
@@ -173,12 +194,20 @@ STOCK = [
              ("CLUMP_OF_MOKO_GRASS", "FLASK_OF_DISTILLED_WATER"),
              ("CLUMP_OF_FLORID_LEAF_MOLD", "CLUMP_OF_MOKO_GRASS"),
              ("VIAL_OF_ROCKOIL", "CLUMP_OF_FLORID_LEAF_MOLD"),
-         ]),
+         ],
+         # 11th Anniversary Campaign items: listed in some openings only (campaign periods).
+         remove=["CHESTNUT_TREE_SAP", "MONARCH_BEETLE_SALIVA", "GOLDEN_SEED_POUCH"]),
 ]
 
-# Enum entries this part needs: name, id; the rename comes first so that new entries sort. SCROLL_OF_MIGAWARI_ICHI named 4968, which is
+# Enum entries this part needs: name, id. A renumbered entry moves to keep the ids in order. SCROLL_OF_MIGAWARI_ICHI named 4968, which is
 # Kakka: Ichi (sql/item_basic.sql); Solby-Maholby, its only user, sells Migawari: Ichi (4969).
 ENUM_FIXES = [
+    # Gekko: the two names were swapped (item_basic 188 is copy_of_acolytes_grief, 189
+    # copy_of_autumns_end_in_gustaberg).
+    ("COPY_OF_ACOLYTES_GRIEF", 188),
+    ("COPY_OF_AUTUMNS_END_IN_GUSTABERG", 189),
+    # Migran and Misseulieu: 14858 is Shade Mittens; retail's Migran lists 14848, Barone Manopolas.
+    ("BARONE_MANOPOLAS", 14848),
     ("SCROLL_OF_MIGAWARI_ICHI", 4969),
     ("SCROLL_OF_KAKKA_ICHI", 4968),
     ("DISH_OF_SPAGHETTI_CARBONARA", 5190),
@@ -228,6 +257,10 @@ def stock_targets(spec):
     known = set(bases) | set(adds)
     ops = ev.npc_openings(spec["zones"], spec["ids"], known, spec.get("min_overlap", 0.6))
     raise_if(not ops, f"{spec['name']}: no openings")
+    if spec["method"] == "latest":
+        flat = ev.constant_ratio_openings(ops)
+        raise_if(flat, f"{spec['name']}: every item at one ratio to its newest price in "
+                       f"{[(o['capture_id'], r) for o, r in flat][:5]}; that is fame pricing, not a price change")
     ranks = opening_ranks(spec, ops, bases)
     obs = collections.defaultdict(list)
     for o, r in zip(ops, ranks):
@@ -317,22 +350,21 @@ def chomo_ranks():
 
 
 def fix_enum(dry):
+    """Set each ENUM_FIXES name to its id, at the place in the enum that keeps ids in order."""
     path = ev.ITEM_ENUM_PATH
     lines = path.read_text().split("\n")
     for name, item in ENUM_FIXES:
         have = [i for i, ln in enumerate(lines) if re.match(rf"^\s+{name}\s*=", ln)]
         if have:
-            m = re.match(r"^(\s+\w+\s*=\s*)(\d+),", lines[have[0]])
-            if int(m.group(2)) != item:
-                lines[have[0]] = f"{m.group(1)}{item},"
-                print(f"   enum {name} = {item}")
-            continue
+            if int(re.match(r"^\s+\w+\s*=\s*(\d+),", lines[have[0]]).group(1)) == item:
+                continue
+            del lines[have[0]]
         # Insert before the first entry with a higher id, in the enum's own alignment.
         pos = next(i for i, ln in enumerate(lines)
                    if (mm := re.match(r"^\s+[A-Z0-9_]+\s*=\s*(\d+),", ln)) and int(mm.group(1)) > item)
         width = len(re.match(r"^(\s+[A-Z0-9_]+\s*)=", lines[pos]).group(1))
         lines.insert(pos, f"{('    ' + name).ljust(width)}= {item},")
-        print(f"   enum {name} = {item} (new)")
+        print(f"   enum {name} = {item}" + ("" if have else " (new)"))
     if not dry:
         path.write_text("\n".join(lines))
     # A dry run reads the enum as it would be.
@@ -359,12 +391,21 @@ def part_stock(dry):
             raise_if(seen != len(since) or seen < 2,
                      f"{spec['name']}: {name} is in {seen} of the {len(since)} openings since it first shows")
             print(f"   add {name} ({item}) at {targets[item][1]}: in all {seen} openings since it first shows")
+        removed = set()
+        for name in spec.get("remove", []):
+            item = ev.item_enum()[name]
+            seen = [o for o in ops if item in dict(o["items"])]
+            raise_if(len(seen) == len(ops), f"{spec['name']}: {name} is in every opening")
+            days = sorted({time.strftime("%Y-%m-%d", time.gmtime(o["ts_ms"] / 1000)) for o in seen})
+            print(f"   remove {name} ({item}): in {len(seen)} of {len(ops)} openings, on {', '.join(days)}")
+            removed.add(item)
         if dry:
             continue
         lines = path.read_text().split("\n")
         for idx, item, price, line in rows:
             if item in changes:
                 lines[idx] = set_number(line, price, changes[item][1])
+        lines = [ln for i, ln in enumerate(lines) if not any(i == idx and item in removed for idx, item, _, _ in rows)]
         path.write_text("\n".join(lines))
         add_rows(path, spec, targets, rows)
 
@@ -409,8 +450,9 @@ def keep_width(text, key, value):
 def shinogi(dry):
     """
     Each guild's commented-out Shinogi row becomes a row that never stocks it (targetStock 0):
-    retail lists it only in what the guild buys, at 5400 with none in stock. LSB's sell price
-    at stock 0 is 1.5 times the item's base, 3600 (sql/item_basic.sql), which is 5400.
+    retail lists it only in what the guild buys, at 5400 with none in stock. That is the price
+    LSB's calcSellPrice gives at stock 0: 1.5 times the item's base, 3600 (sql/item_basic.sql).
+    buyMax is what the guild would charge; it is never charged here and keeps its old value.
     """
     by_npc = collections.defaultdict(set)
     for r in ev.records("guild_shinogi"):
@@ -429,8 +471,7 @@ def shinogi(dry):
         raise_if(seen != {("guild_buys", 5400, 0, max_stock)}, f"{guild}: Shinogi rows {sorted(seen)}")
         print(f"   {guild}: buys Shinogi at 5400 with none in stock, max {max_stock}; never sells it")
         row = keep_width(row, "targetStock", 0)
-        row = keep_width(row, "buyMax", 5400)
-        row = re.sub(r"\},\s*--.*$", "}, -- retail buys it and never sells it", row)
+        row = re.sub(r"\},\s*--.*$", "}, -- never sold in retail; bought at 5400, calcSellPrice's 1.5 times base 3600 at stock 0", row)
         lines[idx] = row
     if not dry:
         path.write_text("\n".join(lines))

@@ -8,6 +8,7 @@ and recomputes each price retail showed: the base at the opening's price rank fo
 the base itself otherwise. Exits 1 on any mismatch.
 """
 
+import collections
 import re
 import sys
 from pathlib import Path
@@ -45,8 +46,12 @@ def check_fame():
             for item, price in o["items"]:
                 if item in bases and ev.price_at(bases[item], ref[0]) != price and item not in STOCK_PENDING.get(name, ()):
                     fail(f"{name} {o['capture_id']}: item {item} shows {ev.price_at(bases[item], ref[0])} at rank {ref[0]}, retail {price}")
-        if checked == 0:
+        if checked == 0 and name not in shops.FAME_UNCONFIRMED:
             fail(f"{name}: no opening with a {area} reference")
+        if name in shops.FAME_UNCONFIRMED:
+            # No reference to price it by; check_stock prices it at its solved ranks.
+            print(f"ok   {name}: xi.fameArea.{area}, no reference of that area near its openings")
+            continue
         if len(failures) == before:
             print(f"ok   {name}: {checked} openings priced at the {area} rank of the same character")
 
@@ -102,7 +107,7 @@ def check_carbonara():
         fail("Curio Vendor Moogle: Carbonara (5190) not a Rhapsody in Fuchsia foodstuff")
     spec = next(s for s in shops.STOCK if s["name"] == "Curio Vendor Moogle")
     n = 0
-    for o in ev.npc_openings(spec["zones"], spec["ids"], food, 0.9):
+    for o in ev.npc_openings(spec["zones"], spec["ids"], food, spec["min_overlap"]):
         items = {i for i, _ in o["items"]}
         n += 1
         if 5706 in items:
@@ -190,6 +195,78 @@ def check_new_shops():
             print(f"ok   {spec['name']}: {len(have)} items as in {len(ops)} openings")
 
 
+def check_constant_ratio():
+    """No shop priced as without fame shows all items at one ratio in an opening (fame pricing),
+    and the check does find it in Solby-Maholby, which LSB had priced without fame."""
+    before = len(failures)
+    enum = ev.item_enum()
+    for spec in shops.STOCK:
+        rows = ev.stock_rows(REPO / spec["file"], spec.get("start"), spec.get("end"))
+        known = {item for _, item, _, _ in rows}
+        ops = ev.npc_openings(spec["zones"], spec["ids"], known, spec.get("min_overlap", 0.6))
+        flat = ev.constant_ratio_openings(ops)
+        if spec["method"] == "latest" and flat:
+            fail(f"{spec['name']}: one ratio in {len(flat)} openings, e.g. {flat[0][1]} in {flat[0][0]['capture_id']}")
+        if spec["name"] == "Solby-Maholby" and not flat:
+            fail("Solby-Maholby: the constant-ratio check does not find its fame pricing")
+    if len(failures) == before:
+        print("ok   constant ratio: no shop without fame shows one, Solby-Maholby does")
+
+
+def check_enum_names():
+    """No xi.item name in an edited shop is item_basic's name of another item (a swapped enum)."""
+    files = {s["file"] for s in shops.STOCK} | {f[1] for f in shops.FAME} | {s["script"] for s in shops.NEW_SHOPS}
+    files |= {"scripts/data/guild_shops.lua", "scripts/zones/Tavnazian_Safehold/npcs/Migran.lua",
+              "scripts/zones/Tavnazian_Safehold/npcs/Misseulieu.lua"}
+    sql = (REPO / "sql/item_basic.sql").read_text()
+    names = {int(m.group(1)): m.group(2).upper() for m in re.finditer(r"VALUES \((\d+),\d+,'([a-z0-9_+\-]+)'", sql)}
+    owner = collections.defaultdict(set)
+    for item, n in names.items():
+        owner[n].add(item)
+    enum = ev.item_enum()
+    before = len(failures)
+    used = 0
+    for f in sorted(files):
+        for n in set(re.findall(r"xi\.item\.([A-Z0-9_]+)", (REPO / f).read_text())):
+            used += 1
+            if n in owner and enum.get(n) not in owner[n]:
+                fail(f"{f}: xi.item.{n} = {enum.get(n)}, which item_basic calls {names.get(enum.get(n))}")
+    if len(failures) == before:
+        print(f"ok   enum names: none of {used} names in {len(files)} shop files is another item's")
+
+
+def check_removed():
+    """Items removed from a stock: not in the script, and missing from some retail openings."""
+    enum = ev.item_enum()
+    for spec in shops.STOCK:
+        if not spec.get("remove"):
+            continue
+        rows = ev.stock_rows(REPO / spec["file"], spec.get("start"), spec.get("end"))
+        have = {item for _, item, _, _ in rows}
+        ops = ev.npc_openings(spec["zones"], spec["ids"], have, spec.get("min_overlap", 0.6))
+        for name in spec["remove"]:
+            item = enum[name]
+            seen = sum(1 for o in ops if item in dict(o["items"]))
+            if item in have or seen in (0, len(ops)):
+                fail(f"{spec['name']}: {name} in script {item in have}, in {seen} of {len(ops)} openings")
+            else:
+                print(f"ok   {spec['name']}: {name} removed; retail lists it in {seen} of {len(ops)} openings")
+
+
+def check_migran():
+    """Migran's retail items are all in its script (Barone Manopolas is 14848)."""
+    path = REPO / "scripts/zones/Tavnazian_Safehold/npcs/Migran.lua"
+    have = {item: price for _, item, price, _ in ev.stock_rows(path)}
+    n = 0
+    for o in ev.openings():
+        if o["zone_id"] == 26 and o["npc_name"] == "Migran":
+            n += 1
+            for item, price in o["items"]:
+                if have.get(item) != price:
+                    fail(f"Migran {o['capture_id']}: item {item} at {price}, script {have.get(item)}")
+    print(f"ok   Migran: every item of {n} openings in its script at its price" if n else "FAIL Migran: no openings")
+
+
 def main():
     check_fame()
     check_stock()
@@ -199,6 +276,10 @@ def main():
     check_shinogi()
     check_enum()
     check_new_shops()
+    check_constant_ratio()
+    check_enum_names()
+    check_removed()
+    check_migran()
     if failures:
         print(f"{len(failures)} failures")
         return 1

@@ -206,6 +206,27 @@ def latest_regime(observations):
     return price, run
 
 
+def constant_ratio_openings(ops, min_items=3, min_price=50, tolerance=0.01):
+    """
+    Openings of a shop without fame in which every item's price is one ratio, other than 1, of
+    its price in the newest opening that lists it: [(opening, ratio)]. A price change moves some
+    items; fame moves all of them by (111 - rank) / 100. Items under min_price are left out,
+    because rounding to whole gil hides the ratio.
+    """
+    newest = {}
+    for o in sorted(ops, key=lambda o: o["ts_ms"]):
+        for item, price in o["items"]:
+            newest[item] = price
+    out = []
+    for o in ops:
+        ratios = [p / newest[i] for i, p in o["items"] if newest[i] >= min_price]
+        if len(ratios) < min_items or any(abs(r - 1) < 1e-9 for r in ratios):
+            continue
+        if max(ratios) - min(ratios) <= tolerance:
+            out.append((o, round(sum(ratios) / len(ratios), 3)))
+    return out
+
+
 def fame_base(observations):
     """
     observations: [(ts_ms, price, rank)] of one item, newest first after sorting. Intersects the

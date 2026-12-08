@@ -45,9 +45,6 @@ entity.onEventFinish = function(player, csid, option, npc)
             { xi.item.CLUMP_OF_MOKO_GRASS,         20 },
             { xi.item.CLUMP_OF_FLORID_LEAF_MOLD, 5000 },
             { xi.item.VIAL_OF_ROCKOIL,           5000 },
-            { xi.item.CHESTNUT_TREE_SAP,         1111 }, -- (11th Anniversary Campaign)
-            { xi.item.MONARCH_BEETLE_SALIVA,     1111 }, -- (11th Anniversary Campaign)
-            { xi.item.GOLDEN_SEED_POUCH,         1111 }, -- (11th Anniversary Campaign)
         }
         xi.shop.general(player, stock)
 
