@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "query": "oldest_captures",
   "sql": "SELECT capture_id, release, start_ms, download_url\nFROM captures\nWHERE start_ms < 1516790000000\nORDER BY start_ms, capture_id",
   "sql_sha256": "1e51a0cf0bbe44f1d96c6f7caecb9d017f3ffaa03a1083064fdbf3d2b6fa73f2",
-  "queried_at": "2026-12-08T09:52:44Z",
+  "queried_at": "2026-12-08T10:15:38Z",
   "mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"},
   "page_size": 3,
-  "pages": [{"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T09:52:44Z", "rows": 3}, {"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T09:52:44Z", "rows": 2}],
+  "pages": [{"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T10:15:38Z", "rows": 3}, {"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T10:15:51Z", "rows": 2}],
   "complete": true,
   "columns": ["capture_id", "release", "start_ms", "download_url"],
   "rows": [

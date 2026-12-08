@@ -17,6 +17,7 @@ written as one multi-row INSERT is refused with MultiRowInsertError, as are stat
 that span lines. Column names come from the file's CREATE TABLE.
 """
 
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -62,10 +63,43 @@ def decode(raw):
     return Raw(raw)  # 0x literal, @variable, expression
 
 
+DECIMAL = re.compile(r"[+-]?\d+\.(\d+)")
+INTEGER = re.compile(r"[+-]?\d+")
+STRING_ESCAPES = {
+    "\\": "\\\\",
+    "'": "\\'",
+    "\0": "\\0",
+    "\n": "\\n",
+    "\r": "\\r",
+    "\x1a": "\\Z",
+}
+
+
+def _float(value, old):
+    """
+    A float literal that reads back as exactly `value`. It has at least the decimals of the
+    literal it replaces (172.250 stays three), and more when the value needs them
+    (0.25 over 0.5 is 0.25, not 0.2).
+    """
+    if not math.isfinite(value):
+        raise MogsafeError(f"SQL has no literal for {value!r}")
+    if old and INTEGER.fullmatch(old) and value.is_integer():
+        return str(int(value))
+    decimal = DECIMAL.fullmatch(old or "")
+    shortest = repr(value)
+    if not decimal and "e" not in shortest:
+        return shortest
+    for places in range(len(decimal[1]) if decimal else 1, 400):
+        text = f"{value:.{places}f}"
+        if float(text) == value:
+            return text
+    return shortest
+
+
 def encode(value, old=None):
     """
-    An SQL literal for a Python value. A float replacing a literal keeps that literal's
-    number of decimals (172.250 stays three).
+    An SQL literal for a Python value, which decode() reads back as the same value. `old`
+    is the literal it replaces, whose style a float follows where the value allows.
     """
     if isinstance(value, Raw):
         return str(value)
@@ -76,11 +110,9 @@ def encode(value, old=None):
     if isinstance(value, int):
         return str(value)
     if isinstance(value, float):
-        if old and "." in old and "e" not in old.lower():
-            return f"{value:.{len(old.split('.')[1])}f}"
-        return repr(value)
+        return _float(value, old)
     if isinstance(value, str):
-        return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+        return "'" + "".join(STRING_ESCAPES.get(ch, ch) for ch in value) + "'"
     raise MogsafeError(f"cannot write {value!r} as an SQL value; pass Raw('<sql>')")
 
 
@@ -154,16 +186,19 @@ def parse_insert(line, columns_by_table, lineno, path):
     )
     pos = match.end()
     where = f"{path}:{lineno}"
+    multi = MultiRowInsertError(
+        f"{where}: `{table}` is written as a multi-row or multi-line INSERT; edit it by hand"
+    )
     if line[pos : pos + 1] != "(":
-        raise MultiRowInsertError(
-            f"{where}: `{table}` is written as a multi-row or multi-line INSERT; edit it by hand"
-        )
+        raise multi
     parts = [line[: pos + 1]]
     pos += 1
     while True:
         start = pos
         while line[pos : pos + 1] in (" ", "\t"):
             pos += 1
+        if not line[pos:].strip():
+            raise multi  # the statement continues on the next line
         token = TOKEN.match(line, pos)
         end = (
             token.end()
@@ -178,6 +213,8 @@ def parse_insert(line, columns_by_table, lineno, path):
         sep_start = pos
         while line[pos : pos + 1] in (" ", "\t"):
             pos += 1
+        if not line[pos:].strip():
+            raise multi
         if line[pos : pos + 1] == ",":
             pos += 1
             parts.append(line[sep_start:pos])
@@ -188,9 +225,7 @@ def parse_insert(line, columns_by_table, lineno, path):
         raise MogsafeError(f"{where}: expected , or ) at column {pos + 1}")
     rest = line[pos:]
     if not rest.lstrip().startswith(";"):
-        raise MultiRowInsertError(
-            f"{where}: `{table}` is written as a multi-row or multi-line INSERT; edit it by hand"
-        )
+        raise multi
     parts.append(line[sep_start:pos] + rest)
     if columns is not None and len(columns) != len(parts) // 2:
         raise MogsafeError(
@@ -204,7 +239,8 @@ class SqlFile:
     path: str
     items: list  # str (a line kept as it is) or Row; each ends with its newline
     columns: dict = field(default_factory=dict)
-    refused: dict = field(default_factory=dict)  # table: MultiRowInsertError
+    # table: the error that refuses it (MultiRowInsertError, or a row it cannot read)
+    refused: dict = field(default_factory=dict)
 
     @classmethod
     def from_text(cls, text, path="file.sql"):
@@ -229,7 +265,8 @@ class SqlFile:
                 continue
             try:
                 sql.items.append(parse_insert(line, columns, lineno, path))
-            except MultiRowInsertError as exc:
+            except MogsafeError as exc:
+                # only this table is refused; the rest of the file stays editable
                 sql.refused.setdefault(match["table"], exc)
                 sql.items.append(line)
         return sql

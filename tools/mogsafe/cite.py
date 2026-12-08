@@ -44,8 +44,7 @@ def main(argv):
     elif args.command == "trailer":
         print(citations.trailer(change))
     else:
-        commit, date = citations.commit_and_date(args.commit)
-        text = citations.changes_line(change, commit, date, args.what)
+        text = citations.changes_line(change, args.commit, args.what)
         if args.write:
             path = REPO_ROOT / "MOGSAFE.md"
             path.write_text(citations.add_changes_line(path.read_text(), text))

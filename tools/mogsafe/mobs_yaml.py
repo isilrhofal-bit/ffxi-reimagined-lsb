@@ -179,9 +179,19 @@ class MobsYaml:
         return line
 
     def _find(self, mob, path, section):
-        """(line of the deepest key found, keys of the path not found)."""
+        """
+        (line of the deepest key found, keys of the path not found). A key on the way that
+        holds a value (`key: 300`, `key: {}`) has no mapping below it to go into, so it is
+        refused: adding children under it would make invalid YAML.
+        """
         line = self._mob_line(mob, section)
         for depth, key in enumerate(path):
+            parsed = _key(self.lines[line])
+            if parsed and parsed[1] is not None:
+                raise MogsafeError(
+                    f"{self.path}:{line + 1}: {parsed[0]} holds the value {parsed[1]}, "
+                    f"not a mapping, so it has no {'.'.join(map(str, path[depth:]))}"
+                )
             children, _ = self._children(line)
             if key not in children:
                 return line, list(path[depth:])

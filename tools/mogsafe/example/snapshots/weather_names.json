@@ -1,12 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "query": "weather_names",
   "sql": "SELECT id, name FROM weather_names ORDER BY id",
   "sql_sha256": "3f3b79c61ee387c71ab28027b41fb38dd3b9464741a2e8620bec2b4b170f44c7",
-  "queried_at": "2026-12-08T09:52:44Z",
+  "queried_at": "2026-12-08T10:15:39Z",
   "mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"},
   "page_size": null,
-  "pages": [{"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T09:52:44Z", "rows": 20}],
+  "pages": [{"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T10:15:39Z", "rows": 20}],
   "complete": true,
   "columns": ["id", "name"],
   "rows": [

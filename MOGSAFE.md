@@ -32,11 +32,15 @@ One list item per change, newest first:
 `<commit>` is the change's commit hash, abbreviated to 10 characters. The line is added in a
 follow-up commit, because a commit cannot contain its own hash.
 
-A change made from more than 20 captures gives the short form `<N> captures, listed in <path>`
-in place of the ids, both here and in its `Mogsafe-Captures:` trailer. `<path>` is the change's
-citation file, committed with the change: one capture id per line, each the capture at
-`https://mogsafe.sruon.dev/c/<id>`. A full list would make the trailer and this line thousands
-of characters long.
+A change made from more than 20 captures gives a short form in place of the ids. A full list
+would make the trailer and this line thousands of characters long.
+
+- In its `Mogsafe-Captures:` trailer: `<N> captures, listed in <path> in this commit`.
+- Here: `<N> captures, listed in <path> at <commit>`.
+
+`<path>` is the change's citation file, committed with the change. It has one capture id per
+line, each the capture at `https://mogsafe.sruon.dev/c/<id>`. A later refresh of the change
+rewrites that file, so a citation names the commit whose copy of the file it means.
 
 `tools/mogsafe/cite.py` writes the citation file, the trailer and this line (see
 [tools/mogsafe/README.md](tools/mogsafe/README.md)).

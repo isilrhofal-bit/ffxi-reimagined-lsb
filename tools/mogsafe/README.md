@@ -54,25 +54,54 @@ cite = true          # optional: false for lookup tables (names) with no capture
 
 The keys are `sql` (required), `page_size`, `max_age_days` and `cite`.
 
+## The SQL an agent runs
+
+refresh.py does not print the query as written. It prints it wrapped, so that every result
+also carries, in extra columns, the archive state it was read at and a hash of the SQL it
+came from:
+
+```sql
+SELECT __v.*, __q.*
+FROM (SELECT '<hash>' AS mogsafe_query, count() AS mogsafe_captures,
+             max(end_ms) AS mogsafe_last_capture_ms,
+             argMax(release, end_ms) AS mogsafe_latest_release FROM captures) AS __v
+LEFT JOIN (SELECT *, rowNumberInAllBlocks() + 1 AS mogsafe_row FROM (
+<the query, with the page's LIMIT/OFFSET>
+)) AS __q ON 1 = 1
+ORDER BY __q.mogsafe_row
+```
+
+- The state is read in the same query as the rows, so each page records the state that it
+  actually saw.
+- The LEFT JOIN keeps one row, with `mogsafe_row` NULL, when the query returns none, so an
+  empty page records its state too.
+- `mogsafe_row` keeps the query's own row order.
+- `save_snapshot.py` removes these columns. It refuses a result without them, or whose hash
+  is not the one of the next page of the current queries.toml. A result from different
+  SQL, from an older queries.toml, or from the wrong page is therefore refused, and the
+  hash tells which page a result is.
+- The state is: `captures`, the number of captures in the archive; `last_capture_ms`, the
+  newest capture's end; and `latest_release`, that capture's release.
+
 ## Result size and paging
 
 - Mogsafe returns at most 10,000 rows per query. Beyond that it sets `"truncated": true`, and
   `save_snapshot.py` refuses the result.
-- Set `page_size` for such a query. The SQL then needs an `ORDER BY` on a unique key. Each page
-  runs the SQL with `LIMIT <page_size> OFFSET <page * page_size>` appended, so the SQL itself
-  must not end in a `LIMIT`. The snapshot is complete when a page returns fewer rows than
-  `page_size`. A full last page is followed by one empty page.
+- Set `page_size` for such a query. The query then needs an outer `ORDER BY` on a unique key,
+  and it must not end in `LIMIT` or `OFFSET`. Each page appends
+  `LIMIT <page_size> OFFSET <page * page_size>`. The snapshot is complete when a page returns
+  fewer rows than `page_size`. A full last page is followed by one empty page.
 - Claude Code shows a small result inline in the conversation. A larger result is written to
-  a file instead; 60,078 characters already went to a file, and the exact limit is not
+  a file instead: 60,078 characters already went to a file, and the exact limit is not
   documented. The tool's message gives that file's path
   (`~/.claude/projects/<project>/tool-results/mcp-mogsafe-query-<n>.txt`), and
   `save_snapshot.py --input <path>` reads it as it is. Paging is therefore needed only for the
   10,000-row limit, not for size.
 - The archive grows while you page: new captures arrive every few minutes. Each page records
-  the archive state it saw. If the state changed between pages, `save_snapshot.py` warns and
-  the snapshot is marked. Rows at page boundaries can then be missing or repeated, so save
-  again from page 0 when that matters. A query split by a column (for example one query per
-  zone range) is not affected.
+  the state it was read at. If the state differs between pages, `save_snapshot.py` warns and
+  the snapshot's `pages` show it. Rows at page boundaries can then be missing or repeated, so
+  save again from page 0 when that matters. A query split by a column (for example one query
+  per zone range) is not affected.
 
 ## The agent workflow
 
@@ -83,47 +112,33 @@ The keys are `sql` (required), `page_size`, `max_age_days` and `cite`.
    python3 -I tools/mogsafe/refresh.py <change dir> --all    # every query
    ```
 
-   For each listed query it prints the exact SQL, with the page's `LIMIT`/`OFFSET` when the
-   query is paged, and the save command. It exits with 3 when something is listed and 0 when
-   all snapshots are fresh. A snapshot is stale when it is missing, when its query's SQL or
-   `page_size` changed, when it is incomplete, or when it is older than `max_age_days`. A
+   For each listed query it prints the wrapped SQL of the next page to save and the save
+   command, both with absolute paths. It exits with 3 when something is listed and 0 when all
+   snapshots are fresh. A snapshot is stale when it is missing, unreadable, or incomplete,
+   when its query's SQL or `page_size` changed, or when it is older than `max_age_days`. A
    generator's own `--refresh` flag prints `Change(<dir>).refresh_plan()`, the same text.
 
-2. **Record the archive state once.** Run this SQL through `mcp__mogsafe__query`. It is
-   `snapshot.VERSION_SQL`, and refresh.py prints it:
-
-   ```sql
-   SELECT count() AS captures, max(end_ms) AS last_capture_ms, argMax(release, end_ms) AS latest_release FROM captures
-   ```
-
-   Keep its output for `--version`. It reports the same figures as the `versions` tool (the
-   captures summed over client versions, the newest capture and its release) in one short
-   row. The output of the `versions` tool is accepted as well.
-
-3. **Run each query** through `mcp__mogsafe__query`, using the SQL exactly as printed, and save
-   the output:
+2. **Run each listed SQL** through `mcp__mogsafe__query` exactly as printed, and save the
+   output:
 
    ```sh
    # small result, shown inline: pass the tool output on stdin
-   python3 -I tools/mogsafe/save_snapshot.py <change dir> <query> --version '<version output>' <<'EOF'
+   python3 -I tools/mogsafe/save_snapshot.py <change dir> <query> <<'EOF'
    {"result":"{\"columns\": [...], \"rows\": [...], \"truncated\": false}"}
    EOF
 
    # large result, saved to a file by Claude Code
-   python3 -I tools/mogsafe/save_snapshot.py <change dir> <query> --input <tool-results file> --version '<version output>'
-
-   # a paged query: one call per page
-   python3 -I tools/mogsafe/save_snapshot.py <change dir> <query> --page 1 --input <file> --version '<version output>'
+   python3 -I tools/mogsafe/save_snapshot.py <change dir> <query> --input <tool-results file>
    ```
 
-   `--version` takes the JSON itself or a file holding it. A tool error (for example
-   `Error executing tool query: DB::Exception: ...`) is refused, and so are a truncated
-   result and a page with more rows than `page_size`. Nothing can check that the SQL run was
-   the SQL printed, so copy it exactly.
+   These are refused: a tool error (for example
+   `Error executing tool query: DB::Exception: ...`), a truncated result, a result whose hash
+   is not that of the next page, and a page with more rows than `page_size`.
 
-4. **Run refresh.py again** until it prints `every snapshot is fresh`.
+3. **Run refresh.py again** for the next page of a paged query, until it prints
+   `every snapshot is fresh`.
 
-5. **Regenerate** offline from the snapshots, then cite and commit:
+4. **Regenerate** offline from the snapshots, then cite and commit:
 
    ```sh
    python3 -I tools/mogsafe/cite.py citations <change dir>   # writes citations.list
@@ -137,18 +152,21 @@ The keys are `sql` (required), `page_size`, `max_age_days` and `cite`.
    python3 -I tools/mogsafe/cite.py changes-line <change dir> --commit <hash> --what "Mob levels from retail" --write
    ```
 
+   changes-line reads `citations.list` as that commit has it (`git show <commit>:<path>`), not
+   from the working tree. It refuses a commit without a `Mogsafe-Captures:` trailer.
+
 ## Snapshot format
 
 ```
 {
-  "format": 1,
+  "format": 2,
   "query": "<name>",
   "sql": "<the query's SQL, without the page LIMIT>",
   "sql_sha256": "<of sql>",
   "queried_at": "2026-12-08T09:52:44Z",
   "mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"},
   "page_size": null,
-  "pages": [{"queried_at": ..., "mogsafe_version": ..., "rows": 5}],
+  "pages": [{"queried_at": ..., "mogsafe_version": <the state this page was read at>, "rows": 5}],
   "complete": true,
   "columns": ["capture_id", ...],
   "rows": [
@@ -179,8 +197,12 @@ Every row of a cited query must carry at least one id. Otherwise `cite.py citati
 the query and says what to select. Set `cite = false` for lookup tables.
 
 The trailer and the MOGSAFE.md line list the ids when there are 20 or fewer. For more, they
-give the short form `<N> captures, listed in <change dir>/citations.list`, as MOGSAFE.md's
-Format section describes.
+give a short form that names the committed file, as MOGSAFE.md's Format section describes:
+
+- the trailer: `<N> captures, listed in <change dir>/citations.list in this commit`;
+- the MOGSAFE.md line: `<N> captures, listed in <change dir>/citations.list at <commit>`.
+
+A later refresh overwrites `citations.list`. The commit keeps the copy it cited.
 
 ## Python API for generators
 

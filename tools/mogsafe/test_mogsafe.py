@@ -3,8 +3,9 @@
 Offline tests for tools/mogsafe. Run: python3 -I tools/mogsafe/test_mogsafe.py
 
 No network and no database. The real-file tests read data/zones/*/mobs.yaml and sql/*.sql
-and write only to temporary directories. When ruamel.yaml and pyyaml are installed
-(tools/requirements.txt), edited mobs.yaml files are also run through
+and write only to temporary directories (the citation tests make a throwaway git
+repository there). When pyyaml is installed, edited mobs.yaml text is parsed and compared;
+when ruamel.yaml is installed too (tools/requirements.txt), it also goes through
 tools/yaml/format.py's own format_text, which is what `format.py --check` compares.
 """
 
@@ -26,19 +27,27 @@ sys.path.insert(0, str(HERE.parents[1]))
 from tools.mogsafe import citations  # noqa: E402
 from tools.mogsafe.common import REPO_ROOT, MogsafeError, Raw  # noqa: E402
 from tools.mogsafe.mobs_yaml import MobsYaml, align  # noqa: E402
-from tools.mogsafe.snapshot import (
+from tools.mogsafe.snapshot import (  # noqa: E402
+    STATE_COLUMNS,
+    ROW_COLUMN,
     Change,
     Snapshot,
     parse_tool_result,
-    parse_version,
-)  # noqa: E402
-from tools.mogsafe.sql_rows import MultiRowInsertError, SqlFile  # noqa: E402
+)
+from tools.mogsafe.sql_rows import (  # noqa: E402
+    MultiRowInsertError,
+    SqlFile,
+    decode,
+    encode,
+)
 
 FIXTURES = HERE / "fixtures"
 EXAMPLE = HERE / "example"
 
 try:
     import yaml as pyyaml
+
+    YamlLoader = getattr(pyyaml, "CSafeLoader", pyyaml.SafeLoader)
 except ImportError:
     pyyaml = None
 
@@ -70,7 +79,14 @@ def make_change(tmp, queries):
     return Change(tmp)
 
 
-SIMPLE = '[queries.lens]\nsql = "SELECT capture_id, lens_url FROM weather LIMIT 2"\n'
+# The queries the recorded fixtures wrapped_lens.json and wrapped_empty.json were run for.
+REAL = (
+    "[queries.lens]\n"
+    'sql = "SELECT capture_id, lens_url FROM weather ORDER BY capture_id LIMIT 2"\n'
+    "[queries.none]\n"
+    'sql = "SELECT capture_id, lens_url FROM weather WHERE 0"\n'
+)
+SIMPLE = '[queries.lens]\nsql = "SELECT capture_id FROM weather ORDER BY capture_id"\n'
 PAGED = '[queries.p]\nsql = "SELECT capture_id FROM captures ORDER BY capture_id"\npage_size = 2\n'
 VERSION = {
     "captures": 9174,
@@ -79,16 +95,50 @@ VERSION = {
 }
 
 
-def result(ids):
-    return {"columns": ["capture_id"], "rows": [[i] for i in ids], "truncated": False}
+def wrapped(change, name, page, ids, captures=9174, query_hash=None):
+    """A query tool result in the shape the wrapped SQL returns (see the recorded fixtures)."""
+    state = [
+        query_hash or change.query(name).page_hash(page),
+        captures,
+        VERSION["last_capture_ms"],
+        VERSION["latest_release"],
+    ]
+    rows = [state + [i, n + 1] for n, i in enumerate(ids)] or [state + [None, None]]
+    return {
+        "columns": STATE_COLUMNS + ["capture_id", ROW_COLUMN],
+        "rows": rows,
+        "truncated": False,
+    }
+
+
+def git(repo, *args):
+    return subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "-c",
+            "user.name=test",
+            "-c",
+            "user.email=test@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "core.hooksPath=/dev/null",
+            *args,
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
 
 
 class ToolOutput(unittest.TestCase):
     def test_wrapper_and_inner(self):
-        wrapped = parse_tool_result(fixture("lens_rows.json"))
-        self.assertEqual(wrapped["columns"], ["capture_id", "lens_url"])
-        self.assertEqual(len(wrapped["rows"]), 2)
-        self.assertEqual(parse_tool_result(json.dumps(wrapped)), wrapped)
+        outer = parse_tool_result(fixture("wrapped_lens.json"))
+        self.assertEqual(outer["columns"][:4], STATE_COLUMNS)
+        self.assertEqual(len(outer["rows"]), 2)
+        self.assertEqual(parse_tool_result(json.dumps(outer)), outer)
 
     def test_tool_error_is_refused(self):
         with self.assertRaisesRegex(
@@ -96,36 +146,26 @@ class ToolOutput(unittest.TestCase):
         ):
             parse_tool_result(fixture("error.out"))
 
-    def test_not_a_query_result(self):
-        with self.assertRaisesRegex(MogsafeError, "no columns and rows"):
-            parse_tool_result(fixture("versions.json"))
-
-    def test_version_from_versions_tool(self):
-        self.assertEqual(
-            parse_version(fixture("versions.json")),
-            {
-                "captures": 5763 + 52 + 264,
-                "last_capture_ms": 1796714209455,
-                "latest_release": "30261102_1",
-            },
-        )
-
-    def test_version_from_query(self):
-        self.assertEqual(parse_version(fixture("version_query.json")), VERSION)
-
-    def test_version_from_other_result_is_refused(self):
-        with self.assertRaises(MogsafeError):
-            parse_version(fixture("lens_rows.json"))
+    def test_malformed_outputs_are_refused(self):
+        for text in [
+            "[1, 2]",
+            '{"result": 5}',
+            '{"result": "{\\"columns\\": [\\"a\\"], \\"rows\\": [1]}"}',
+            '{"columns": ["a"], "rows": [[1, 2]]}',
+            "{",
+        ]:
+            with self.assertRaises(MogsafeError, msg=text):
+                parse_tool_result(text)
 
 
 class Snapshots(unittest.TestCase):
-    def test_save_load_round_trip(self):
+    def test_real_result_round_trip(self):
+        """Recorded output of the wrapped SQL: state columns removed, rows kept in order."""
         with tempfile.TemporaryDirectory() as tmp:
-            change = make_change(tmp, SIMPLE)
+            change = make_change(tmp, REAL)
             saved = change.save_result(
                 "lens",
-                parse_tool_result(fixture("lens_rows.json")),
-                VERSION,
+                parse_tool_result(fixture("wrapped_lens.json")),
                 now="2026-12-08T10:00:00Z",
             )
             text = change.snapshot_path("lens").read_text()
@@ -136,38 +176,55 @@ class Snapshots(unittest.TestCase):
             loaded = change.load("lens")
             self.assertEqual(loaded, saved)
             self.assertEqual(loaded.to_json(), text)
-            self.assertEqual(
-                loaded.sql, "SELECT capture_id, lens_url FROM weather LIMIT 2"
-            )
+            self.assertEqual(loaded.columns, ["capture_id", "lens_url"])
             self.assertEqual(loaded.mogsafe_version, VERSION)
-            self.assertEqual(loaded.queried_at, "2026-12-08T10:00:00Z")
+            self.assertEqual(loaded.pages[0]["mogsafe_version"], VERSION)
             self.assertEqual(loaded.records()[1]["capture_id"], "-04Yk5jYXQH1")
 
-    def test_empty_result(self):
+    def test_real_empty_result_keeps_its_state(self):
         with tempfile.TemporaryDirectory() as tmp:
-            change = make_change(tmp, SIMPLE)
-            change.save_result("lens", result([]), VERSION)
-            self.assertEqual(change.load("lens").rows, [])
+            change = make_change(tmp, REAL)
+            snapshot = change.save_result(
+                "none", parse_tool_result(fixture("wrapped_empty.json"))
+            )
+            self.assertEqual(snapshot.rows, [])
+            self.assertEqual(snapshot.mogsafe_version, VERSION)
 
-    def test_missing_and_changed_sql_are_stale(self):
+    def test_result_of_other_sql_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            change = make_change(tmp, REAL)
+            with self.assertRaisesRegex(MogsafeError, "not from the SQL refresh.py"):
+                change.save_result(
+                    "none", parse_tool_result(fixture("wrapped_lens.json"))
+                )
+            change = make_change(tmp, SIMPLE)
+            with self.assertRaisesRegex(MogsafeError, "no archive state columns"):
+                change.save_result("lens", {"columns": ["capture_id"], "rows": [["a"]]})
+            self.assertFalse(change.snapshot_path("lens").exists())
+
+    def test_missing_unreadable_and_changed_sql_are_stale(self):
         with tempfile.TemporaryDirectory() as tmp:
             change = make_change(tmp, SIMPLE)
             self.assertEqual(change.status()[0][1], "missing")
             with self.assertRaisesRegex(MogsafeError, "missing"):
                 change.load("lens")
-            change.save_result(
-                "lens", parse_tool_result(fixture("lens_rows.json")), VERSION
-            )
-            change = make_change(tmp, SIMPLE.replace("LIMIT 2", "LIMIT 3"))
+            change.save_result("lens", wrapped(change, "lens", 0, ["a"]))
+            change = make_change(tmp, SIMPLE.replace("ORDER BY", "WHERE 1 ORDER BY"))
             self.assertEqual(change.status()[0][1], "the SQL in queries.toml changed")
             with self.assertRaisesRegex(MogsafeError, "SQL in queries.toml changed"):
+                change.load("lens")
+            data = json.loads(change.snapshot_path("lens").read_text())
+            del data["rows"]
+            change.snapshot_path("lens").write_text(json.dumps(data))
+            self.assertIn("no 'rows' key", change.status()[0][1])
+            with self.assertRaisesRegex(MogsafeError, "no 'rows' key"):
                 change.load("lens")
 
     def test_age(self):
         with tempfile.TemporaryDirectory() as tmp:
             change = make_change(tmp, SIMPLE + "max_age_days = 30\n")
             change.save_result(
-                "lens", result(["aaaaaaaaaaaa"]), VERSION, now="2026-01-01T00:00:00Z"
+                "lens", wrapped(change, "lens", 0, ["a"]), now="2026-01-01T00:00:00Z"
             )
             later = datetime.datetime(2026, 1, 20, tzinfo=datetime.UTC)
             much_later = datetime.datetime(2026, 3, 1, tzinfo=datetime.UTC)
@@ -181,62 +238,115 @@ class Snapshots(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             change = make_change(tmp, SIMPLE)
             with self.assertRaisesRegex(MogsafeError, "set page_size"):
-                change.save_result(
-                    "lens", parse_tool_result(fixture("truncated.json")), VERSION
-                )
+                change.save_result("lens", parse_tool_result(fixture("truncated.json")))
             self.assertFalse(change.snapshot_path("lens").exists())
 
-    def test_paging(self):
+    def test_paging_records_each_pages_own_state(self):
         with tempfile.TemporaryDirectory() as tmp:
             change = make_change(tmp, PAGED)
             query = change.query("p")
             self.assertTrue(
                 query.page_sql(1).endswith("ORDER BY capture_id\nLIMIT 2 OFFSET 2")
             )
-            change.save_result("p", result(["a", "b"]), VERSION)
+            self.assertIn("LIMIT 2 OFFSET 2\n)) AS __q", query.run_sql(1))
+            change.save_result("p", wrapped(change, "p", 0, ["a", "b"]))
             self.assertEqual(change.status()[0][1:], ("incomplete, next page 1", 1))
-            self.assertIn("LIMIT 2 OFFSET 2", change.refresh_plan())
+            self.assertIn(query.page_hash(1), change.refresh_plan())
             with self.assertRaisesRegex(MogsafeError, "incomplete"):
                 change.load("p")
-            with self.assertRaisesRegex(MogsafeError, "next page to save is 1"):
-                change.save_result("p", result(["c"]), VERSION, page=2)
+            with self.assertRaisesRegex(MogsafeError, "for page 1"):
+                change.save_result("p", wrapped(change, "p", 2, ["c"]))
             with self.assertRaisesRegex(MogsafeError, "3 rows for a page of 2"):
-                change.save_result("p", result(["c", "d", "e"]), VERSION, page=1)
-            change.save_result("p", result(["c", "d"]), VERSION, page=1)
-            newer = dict(VERSION, captures=9175)
-            snapshot = change.save_result("p", result(["e"]), newer, page=2)
+                change.save_result("p", wrapped(change, "p", 1, ["c", "d", "e"]))
+            change.save_result("p", wrapped(change, "p", 1, ["c", "d"]))
+            self.assertFalse(change.read_snapshot("p").version_changed_between_pages)
+            # a capture arrives before the last page is read
+            snapshot = change.save_result(
+                "p", wrapped(change, "p", 2, ["e"], captures=9175)
+            )
             self.assertTrue(snapshot.complete)
             self.assertTrue(snapshot.version_changed_between_pages)
             loaded = change.load("p")
             self.assertEqual([r[0] for r in loaded.rows], ["a", "b", "c", "d", "e"])
             self.assertEqual([p["rows"] for p in loaded.pages], [2, 2, 1])
-            self.assertEqual(loaded.mogsafe_version, VERSION)
+            self.assertEqual(
+                [p["mogsafe_version"]["captures"] for p in loaded.pages],
+                [9174, 9174, 9175],
+            )
+            self.assertEqual(loaded.mogsafe_version["captures"], 9174)
+
+    def test_page_zero_restarts_paging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            change = make_change(tmp, PAGED)
+            change.save_result("p", wrapped(change, "p", 0, ["a", "b"]))
+            change.save_result("p", wrapped(change, "p", 1, ["c", "d"]))
+            snapshot = change.save_result("p", wrapped(change, "p", 0, ["x", "y"]))
+            self.assertEqual(snapshot.rows, [["x"], ["y"]])
+            self.assertEqual(len(snapshot.pages), 1)
 
     def test_full_last_page_needs_an_empty_page(self):
         with tempfile.TemporaryDirectory() as tmp:
             change = make_change(tmp, PAGED)
-            change.save_result("p", result(["a", "b"]), VERSION)
+            change.save_result("p", wrapped(change, "p", 0, ["a", "b"]))
             self.assertFalse(
-                change.save_result("p", result(["c", "d"]), VERSION, page=1).complete
+                change.save_result("p", wrapped(change, "p", 1, ["c", "d"])).complete
             )
-            self.assertTrue(
-                change.save_result("p", result([]), VERSION, page=2).complete
-            )
+            empty = change.save_result("p", wrapped(change, "p", 2, []))
+            self.assertTrue(empty.complete)
+            self.assertEqual(len(empty.rows), 4)
 
-    def test_paged_query_needs_order_by(self):
+    def test_paged_query_needs_an_outer_order_by_and_no_limit(self):
+        refused = {
+            "SELECT a FROM t": "ORDER BY",
+            "SELECT a FROM (SELECT a FROM t ORDER BY a)": "ORDER BY",
+            "SELECT a, 'ORDER BY' FROM t": "ORDER BY",
+            "SELECT a FROM t -- ORDER BY a": "ORDER BY",
+            "SELECT a FROM t ORDER BY a LIMIT 10": "LIMIT or OFFSET",
+            "SELECT a FROM t ORDER BY a LIMIT 5, 10;": "LIMIT or OFFSET",
+            "SELECT a FROM t ORDER BY a\nOFFSET 3 ROWS": "LIMIT or OFFSET",
+        }
+        accepted = [
+            "SELECT a FROM t order\n  by a",
+            "SELECT a FROM t ORDER BY a LIMIT 1 BY b",
+            "SELECT a FROM (SELECT a FROM t LIMIT 10) ORDER BY a",
+        ]
         with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaisesRegex(MogsafeError, "ORDER BY"):
-                make_change(tmp, PAGED.replace(" ORDER BY capture_id", ""))
+            for sql, message in refused.items():
+                with self.assertRaisesRegex(MogsafeError, message, msg=sql):
+                    make_change(
+                        tmp, f"[queries.p]\nsql = {json.dumps(sql)}\npage_size = 2\n"
+                    )
+            for sql in accepted:
+                make_change(
+                    tmp, f"[queries.p]\nsql = {json.dumps(sql)}\npage_size = 2\n"
+                )
+
+    def test_query_file_types_are_checked(self):
+        cases = {
+            'sql = "SELECT 1 ORDER BY 1"\npage_size = "5"': "page_size must be int",
+            'sql = "SELECT 1 ORDER BY 1"\npage_size = true': "page_size must be int",
+            'sql = "SELECT 1"\nmax_age_days = 1.5': "max_age_days must be int",
+            'sql = "SELECT 1"\ncite = "no"': "cite must be bool",
+            "sql = 5": "sql must be str",
+            'sql = "SELECT 1"\nextra = 1': "needs sql",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for body, message in cases.items():
+                with self.assertRaisesRegex(MogsafeError, message, msg=body):
+                    make_change(tmp, f"[queries.p]\n{body}\n")
+            with self.assertRaisesRegex(MogsafeError, "must be a table"):
+                make_change(tmp, "[queries]\np = 1\n")
+            with self.assertRaisesRegex(MogsafeError, "queries go under"):
+                make_change(tmp, "queries = 1\n")
 
     def test_save_snapshot_cli(self):
         """The CLI as an agent runs it: tool output on stdin, or from the file Claude Code saved."""
+        script = HERE / "save_snapshot.py"
         with tempfile.TemporaryDirectory() as tmp:
-            make_change(tmp, SIMPLE)
-            script = HERE / "save_snapshot.py"
-            version = fixture("version_query.json")
+            make_change(tmp, REAL)
             run = subprocess.run(
-                [sys.executable, "-I", str(script), tmp, "lens", "--version", version],
-                input=fixture("lens_rows.json"),
+                [sys.executable, "-I", str(script), tmp, "lens"],
+                input=fixture("wrapped_lens.json"),
                 capture_output=True,
                 text=True,
             )
@@ -248,45 +358,43 @@ class Snapshots(unittest.TestCase):
                     "-I",
                     str(script),
                     tmp,
-                    "lens",
+                    "none",
                     "--input",
-                    str(FIXTURES / "lens_rows.json"),
-                    "--version",
-                    str(FIXTURES / "versions.json"),
+                    str(FIXTURES / "wrapped_empty.json"),
                 ],
                 capture_output=True,
                 text=True,
             )
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertEqual(Change(tmp).load("lens").mogsafe_version["captures"], 6079)
-            run = subprocess.run(
-                [
-                    sys.executable,
-                    "-I",
-                    str(script),
-                    tmp,
-                    "lens",
-                    "--input",
-                    str(FIXTURES / "error.out"),
-                    "--version",
-                    version,
-                ],
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(run.returncode, 1)
-            self.assertIn("error: ", run.stderr)
+            for args in (
+                ["--input", str(FIXTURES / "error.out")],
+                ["--input", str(Path(tmp) / "no such file")],
+            ):
+                run = subprocess.run(
+                    [sys.executable, "-I", str(script), tmp, "lens", *args],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(run.returncode, 1, args)
+                self.assertTrue(run.stderr.startswith("error: "), run.stderr)
+                self.assertNotIn("Traceback", run.stderr)
 
-    def test_refresh_cli_exit_status(self):
+    def test_refresh_cli(self):
         script = HERE / "refresh.py"
         with tempfile.TemporaryDirectory() as tmp:
             make_change(tmp, SIMPLE)
             run = subprocess.run(
-                [sys.executable, "-I", str(script), tmp], capture_output=True, text=True
+                [sys.executable, "-I", str(script), tmp],
+                capture_output=True,
+                text=True,
+                cwd=REPO_ROOT / "data",
             )
             self.assertEqual(run.returncode, 3)
             self.assertIn("== lens: missing", run.stdout)
-            self.assertIn("SELECT count() AS captures", run.stdout)
+            self.assertIn("count() AS mogsafe_captures", run.stdout)
+            # both paths absolute, whatever the working directory
+            save = HERE / "save_snapshot.py"
+            self.assertIn(f"python3 -I {save} {Path(tmp).resolve()} lens", run.stdout)
 
 
 class Citations(unittest.TestCase):
@@ -334,8 +442,10 @@ class Citations(unittest.TestCase):
         change = Change(EXAMPLE)
         self.assertTrue(all(problem is None for _, problem, _ in change.status()))
         oldest = change.load("oldest_captures")
-        self.assertEqual(len(oldest.pages), 2)
         self.assertEqual([p["rows"] for p in oldest.pages], [3, 2])
+        self.assertEqual(
+            oldest.columns, ["capture_id", "release", "start_ms", "download_url"]
+        )
         expected = [
             "6A5dsBT_Ypl8",
             "l7ZLGh2uG6kc",
@@ -343,6 +453,9 @@ class Citations(unittest.TestCase):
             "v89ucP0rT0Vi",
             "y9dSbdTiueoi",
         ]
+        self.assertEqual(
+            [row[0] for row in oldest.rows], [expected[i] for i in (2, 1, 4, 3, 0)]
+        )
         self.assertEqual(
             citations.change_capture_ids(change), {"oldest_captures": set(expected)}
         )
@@ -359,30 +472,49 @@ class Citations(unittest.TestCase):
             change.load("weather_names").records()[6], {"id": 6, "name": "Rain"}
         )
 
-    def test_trailer_short_form_and_changes_line(self):
-        with tempfile.TemporaryDirectory(dir=HERE) as tmp:
-            change = make_change(tmp, SIMPLE)
+    def test_citation_is_pinned_to_its_commit(self):
+        """A refresh after the commit changes the working file, not what the commit cites."""
+        with tempfile.TemporaryDirectory() as repo:
+            git(repo, "init", "-q")
+            Path(repo, "levels").mkdir()
+            change = make_change(Path(repo, "levels"), SIMPLE)
             ids = [f"id{n:09d}x" for n in range(citations.INLINE_MAX + 1)]
-            change.save_result("lens", result(ids), VERSION)
+            change.save_result("lens", wrapped(change, "lens", 0, ids))
             with self.assertRaisesRegex(MogsafeError, "missing"):
-                citations.trailer(change)
+                citations.trailer(change, repo)
             self.assertEqual(len(citations.write_citations(change)), 21)
-            rel = Path(tmp).relative_to(REPO_ROOT).as_posix()
-            short = f"21 captures, listed in {rel}/citations.list"
-            self.assertEqual(citations.trailer(change), f"Mogsafe-Captures: {short}")
-            line = citations.changes_line(
-                change, "0123456789", "2026-12-08", "Mob levels from retail"
+            trailer = citations.trailer(change, repo)
+            self.assertEqual(
+                trailer,
+                "Mogsafe-Captures: 21 captures, listed in levels/citations.list in this commit",
+            )
+            git(repo, "add", "-A")
+            git(repo, "commit", "-q", "-m", f"Mob levels\n\n{trailer}")
+            head = git(repo, "rev-parse", "HEAD").strip()
+
+            # refreshed and re-cited after the commit, not committed
+            change.save_result("lens", wrapped(change, "lens", 0, ids[:3]))
+            citations.write_citations(change)
+            line = citations.changes_line(change, "HEAD", "Mob levels", repo)
+            date = git(repo, "log", "-1", "--format=%as").strip()
+            self.assertEqual(
+                line,
+                f"- {head[:10]} | {date} | 21 captures, listed in "
+                f"levels/citations.list at {head[:10]} | Mob levels",
             )
             self.assertEqual(
-                line, f"- 0123456789 | 2026-12-08 | {short} | Mob levels from retail"
+                citations.trailer(change, repo),
+                "Mogsafe-Captures: " + ", ".join(ids[:3]),
             )
+
+            git(repo, "commit", "-q", "--allow-empty", "-m", "no trailer")
+            with self.assertRaisesRegex(MogsafeError, "no Mogsafe-Captures: trailer"):
+                citations.changes_line(change, "HEAD", "x", repo)
+            for rev in ("--all", "-h", "nosuchrev"):
+                with self.assertRaises(MogsafeError, msg=rev):
+                    citations.changes_line(change, rev, "x", repo)
             with self.assertRaises(MogsafeError):
-                citations.changes_line(change, "0123456789", "2026-12-08", "a | b")
-            change.save_result(
-                "lens", result(ids[:3]), VERSION
-            )  # refreshed, not re-cited
-            with self.assertRaisesRegex(MogsafeError, "out of date"):
-                citations.trailer(change)
+                citations.changes_line(change, head, "a | b", repo)
 
     def test_add_changes_line_to_real_mogsafe_md(self):
         text = (REPO_ROOT / "MOGSAFE.md").read_text()
@@ -510,6 +642,32 @@ class MobsYamlEdits(unittest.TestCase):
         with self.assertRaisesRegex(MogsafeError, "Raw"):
             doc.set("Crab", ["species"], {"a": 1})
 
+    def test_paths_through_a_value_are_refused(self):
+        """species holds a value, so species.x has nowhere to go: no edit, no invalid YAML."""
+        doc = MobsYaml(MOBS)
+        for call in (
+            lambda: doc.set("Crab", ["species", "x"], 1),
+            lambda: doc.set("Crab", ["attributes", "combat", "delay", "x", "y"], 1),
+            lambda: doc.get("Crab", ["species", "x"]),
+            lambda: doc.delete("Crab", ["species", "x"]),
+            lambda: doc.set(100, ["level", "x"], 1),
+        ):
+            with self.assertRaisesRegex(MogsafeError, "holds the value"):
+                call()
+        self.assertEqual(doc.text(), MOBS)
+        # a key holding nothing (null) may still become a mapping
+        doc = MobsYaml(
+            MOBS.replace("      spawn:\n        respawn: 300\n", "      spawn:\n")
+        )
+        doc.set("Crab", ["attributes", "spawn", "respawn"], 60)
+        if pyyaml:
+            self.assertEqual(
+                pyyaml.safe_load(doc.text())["templates"]["Crab"]["attributes"][
+                    "spawn"
+                ],
+                {"respawn": 60},
+            )
+
     def test_value_rendering(self):
         doc = MobsYaml(MOBS)
         doc.set("Crab", ["species"], "yes")
@@ -528,25 +686,52 @@ class MobsYamlRealFiles(unittest.TestCase):
             self.assertEqual(align(text), text, path)
 
     def test_level_edit_in_every_file(self):
-        """Change the first and last spawn's level in every file: one line differs, the file stays formatted."""
+        """
+        Change the first and last spawn's level, and add a respawn to the last, in every
+        file: only those lines differ, the file stays formatted, and it parses to the
+        original data with exactly those values changed.
+        """
+        edited = 0
         for path in self.FILES:
             text = Path(path).read_text()
             doc = MobsYaml(text, path)
             spawns, _ = doc._children(doc._children(-1)[0]["spawns"])
             with_level = [mob for mob in spawns if doc.get(mob, ["level"]) is not None]
+            if not with_level:
+                continue  # every level set by Lua
+            edited += 1
+            before = pyyaml.load(text, YamlLoader) if pyyaml else None
+            last = with_level[-1]
+            doc.set(last, ["attributes", "spawn", "respawn"], 77)
+            if pyyaml:
+                after = pyyaml.load(doc.text(), YamlLoader)
+                spawn = after["spawns"][int(last)]
+                self.assertEqual(spawn["attributes"]["spawn"].pop("respawn"), 77, path)
+                for key in ("spawn", "attributes"):
+                    holder = spawn["attributes"] if key == "spawn" else spawn
+                    if not holder[key]:
+                        del holder[key]
+                self.assertEqual(after, before, path)
+            self.assertTrue(doc.delete(last, ["attributes", "spawn", "respawn"]))
+            self.assertEqual(doc.text(), text, f"{path}: respawn added and removed")
             for mob in with_level[:1] + with_level[-1:]:
                 old = doc.get(mob, ["level"])
-                doc.set(mob, ["level"], [1, 1] if old != "[1, 1]" else [2, 2])
+                new = [1, 1] if old != "[1, 1]" else [2, 2]
+                doc.set(mob, ["level"], new)
                 self.assertEqual(
                     len(changed_lines(text, doc.text())), 2, f"{path} {mob}"
                 )
                 self.assertEqual(align(doc.text()), doc.text(), path)
+                if pyyaml:
+                    after = pyyaml.load(doc.text(), YamlLoader)
+                    self.assertEqual(after["spawns"][int(mob)]["level"], new, path)
+                    after["spawns"][int(mob)]["level"] = before["spawns"][int(mob)][
+                        "level"
+                    ]
+                    self.assertEqual(after, before, path)
                 doc.set(mob, ["level"], Raw(old))
-                self.assertEqual(
-                    doc.text(),
-                    text,
-                    f"{path} {mob}: set and set back is not the original",
-                )
+                self.assertEqual(doc.text(), text, f"{path} {mob}: set and set back")
+        self.assertGreater(edited, 200)
 
     def test_bibiki_bay_edits(self):
         path = REPO_ROOT / "data" / "zones" / "bibiki_bay" / "mobs.yaml"
@@ -612,6 +797,10 @@ INSERT INTO `t` VALUES(2,'O\\'Brien, Jr. (x); y',-2.000,NULL);
 INSERT INTO `t` VALUE (3,'it''s',0.000,NULL); # hash comment
 INSERT INTO `t` VALUES (6,@NAME,1 + 2 * (3),@FLAG_A | @FLAG_B);
 INSERT INTO `m` VALUES (1,2),(3,4);
+INSERT INTO `c` VALUES (1,
+  2);
+INSERT INTO `c2` VALUES (1,'two'
+);
 """
 
 
@@ -684,6 +873,57 @@ class SqlEdits(unittest.TestCase):
             sql.rows("m")
         with self.assertRaises(MultiRowInsertError):
             sql.find("m", id=1)
+
+    def test_row_continued_on_next_line_refuses_only_its_table(self):
+        sql = SqlFile.from_text(SQL)
+        for table in ("c", "c2"):
+            with self.assertRaisesRegex(MultiRowInsertError, f"`{table}`"):
+                sql.rows(table)
+        row = sql.find_one("t", id=1)
+        sql.set(row, "id", 7)
+        self.assertEqual(len(changed_lines(SQL, sql.text())), 2)
+
+    def test_values_read_back_exactly(self):
+        cases = [
+            (0.25, "0.5", "0.25"),
+            (172.2504, "172.250", "172.2504"),
+            (12.25, "1.500", "12.250"),
+            (2.0, "5", "2"),
+            (3.0, "1.000", "3.000"),
+            (1e-7, "0.5", "0.0000001"),
+            (0.1, None, "0.1"),
+            (123456789012345678, "0", "123456789012345678"),
+            (-0.5, "1.00", "-0.50"),
+        ]
+        for value, old, expected in cases:
+            self.assertEqual(encode(value, old), expected, (value, old))
+            self.assertEqual(decode(encode(value, old)), value, (value, old))
+        for value in [
+            "it's",
+            "a\\b",
+            "line\nbreak",
+            "nul\0",
+            "cr\r",
+            "ctrl-z\x1a",
+            "tab\tq",
+            "''",
+            "NULL",
+        ]:
+            literal = encode(value)
+            self.assertNotIn("\n", literal)
+            self.assertEqual(decode(literal), value, repr(value))
+        self.assertEqual(encode(None), "NULL")
+        self.assertIsNone(decode(encode(None)))
+        for bad in (float("nan"), float("inf")):
+            with self.assertRaises(MogsafeError):
+                encode(bad, "1.0")
+
+    def test_set_float_that_needs_more_decimals(self):
+        sql = SqlFile.from_text(SQL)
+        row = sql.find_one("t", id=1)
+        self.assertTrue(sql.set(row, "x", 1.5004))
+        self.assertEqual(sql.find_one("t", id=1)["x"], 1.5004)
+        self.assertFalse(sql.set(row, "x", 1.5004))
 
 
 class SqlRealFiles(unittest.TestCase):

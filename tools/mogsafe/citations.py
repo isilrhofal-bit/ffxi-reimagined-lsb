@@ -13,6 +13,7 @@ A column such as `captures` that counts captures holds no ids and is ignored.
 
 import re
 import subprocess
+from pathlib import Path
 
 from .common import REPO_ROOT, MogsafeError
 
@@ -98,18 +99,19 @@ def write_citations(change, queries=None):
     return sorted(set().union(*per_query.values())) if per_query else []
 
 
+def _ids_in(text):
+    return [line for line in text.splitlines() if line and not line.startswith("#")]
+
+
 def read_citations(change):
-    """The ids in the committed citation file, after checking it still matches the snapshots."""
+    """The ids in the change's citation file, after checking it still matches the snapshots."""
     path = change.dir / CITATION_FILE
-    if not path.exists():
+    try:
+        listed = _ids_in(path.read_text())
+    except FileNotFoundError:
         raise MogsafeError(
             f"{path}: missing; run tools/mogsafe/cite.py citations {change.dir}"
-        )
-    listed = [
-        line
-        for line in path.read_text().splitlines()
-        if line and not line.startswith("#")
-    ]
+        ) from None
     current = change_capture_ids(change)
     if listed != sorted(set().union(*current.values())):
         raise MogsafeError(
@@ -118,53 +120,78 @@ def read_citations(change):
     return listed
 
 
-def cited_ids_text(change, ids):
-    """The ids as the trailer and MOGSAFE.md give them: listed, or the short form."""
-    if not ids:
-        raise MogsafeError(f"{change.name}: no capture ids to cite")
-    if len(ids) <= INLINE_MAX:
-        return ", ".join(ids)
+def _repo_path(change, repo):
     try:
-        path = (change.dir / CITATION_FILE).relative_to(REPO_ROOT)
+        return (change.dir / CITATION_FILE).relative_to(Path(repo).resolve()).as_posix()
     except ValueError:
         raise MogsafeError(
-            f"{change.dir}: a change cited by file must be inside the repository"
+            f"{change.dir}: a change must be inside the repository {repo} to be cited"
         ) from None
-    return f"{len(ids)} captures, listed in {path.as_posix()}"
 
 
-def trailer(change):
-    """The commit trailer line for the change, from its committed citation file."""
-    return f"Mogsafe-Captures: {cited_ids_text(change, read_citations(change))}"
+def _cited(ids, short):
+    if not ids:
+        raise MogsafeError("no capture ids to cite")
+    if len(ids) <= INLINE_MAX:
+        return ", ".join(ids)
+    return f"{len(ids)} captures, listed in {short}"
 
 
-def changes_line(change, commit, date, what):
-    if "|" in what or "\n" in what:
-        raise MogsafeError("the description may not hold | or a line break")
-    return f"- {commit} | {date} | {cited_ids_text(change, read_citations(change))} | {what}"
+def trailer(change, repo=REPO_ROOT):
+    """
+    The Mogsafe-Captures: trailer for the commit that adds the change, from the citation
+    file in the working tree, which that commit must include. The short form names the
+    file "in this commit": later refreshes overwrite it, but the commit keeps its copy.
+    """
+    path = _repo_path(change, repo)
+    return (
+        f"Mogsafe-Captures: {_cited(read_citations(change), f'{path} in this commit')}"
+    )
 
 
-def commit_and_date(rev, repo=REPO_ROOT):
-    """(10-character hash, author date YYYY-MM-DD) of a commit."""
+def _git(repo, *args):
     try:
-        out = subprocess.run(
-            [
-                "git",
-                "-C",
-                str(repo),
-                "log",
-                "-1",
-                "--format=%h %as",
-                "--abbrev=10",
-                rev,
-            ],
+        return subprocess.run(
+            ["git", "-C", str(repo), *args],
             check=True,
             capture_output=True,
             text=True,
-        ).stdout.split()
+        ).stdout
     except subprocess.CalledProcessError as exc:
-        raise MogsafeError(f"git: {exc.stderr.strip()}") from exc
-    return out[0], out[1]
+        raise MogsafeError(f"git {args[0]}: {exc.stderr.strip()}") from exc
+
+
+def commit_and_date(rev, repo=REPO_ROOT):
+    """(full hash, author date YYYY-MM-DD) of a commit."""
+    full = _git(
+        repo, "rev-parse", "--verify", "--end-of-options", f"{rev}^{{commit}}"
+    ).strip()
+    date = _git(repo, "log", "-1", "--format=%as", full).strip()
+    return full, date
+
+
+def changes_line(change, rev, what, repo=REPO_ROOT):
+    """
+    The MOGSAFE.md line for the commit `rev`, which added the change. The ids are read
+    from the citation file as that commit has it, and the short form names the file at
+    that commit, so a later refresh of the change does not alter what the line cites.
+    """
+    if "|" in what or "\n" in what:
+        raise MogsafeError("the description may not hold | or a line break")
+    full, date = commit_and_date(rev, repo)
+    short = full[:10]
+    trailers = _git(
+        repo,
+        "log",
+        "-1",
+        "--format=%(trailers:key=Mogsafe-Captures,valueonly)",
+        full,
+    ).strip()
+    if not trailers:
+        raise MogsafeError(f"commit {short} has no Mogsafe-Captures: trailer")
+    path = _repo_path(change, repo)
+    ids = _ids_in(_git(repo, "show", f"{full}:{path}"))
+    return f"- {short} | {date} | {_cited(ids, f'{path} at {short}')} | {what}"
 
 
 NONE_YET = "None yet. No change in this repository has used Mogsafe data."
