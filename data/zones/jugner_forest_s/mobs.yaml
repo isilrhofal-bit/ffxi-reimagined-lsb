@@ -857,7 +857,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 220
       jobs: [mnk, mnk]
       render:
         look:
@@ -1595,7 +1595,7 @@ templates:
     attributes:
       combat:
         skill: polearm
-        delay: 200
+        delay: 250
       render:
         look:
           type:  standard
@@ -2247,7 +2247,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 210
       jobs: [mnk, mnk]
       render:
         look:
@@ -2533,7 +2533,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 390
       jobs: [mnk, mnk]
       render:
         look:
@@ -4208,6 +4208,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 300
       render:
         look:
           type:  standard

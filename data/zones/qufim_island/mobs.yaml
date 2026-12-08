@@ -1301,7 +1301,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 360
+        delay: 730
       jobs: [mnk, mnk]
       render:
         look:

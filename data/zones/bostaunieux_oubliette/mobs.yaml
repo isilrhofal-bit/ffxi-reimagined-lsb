@@ -835,7 +835,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 290
+        delay: 240
       jobs: [smn, smn]
       render:
         look:

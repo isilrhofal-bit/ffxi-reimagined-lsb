@@ -802,7 +802,7 @@ templates:
     skill_list_id: 169
     attributes:
       combat:
-        delay: 0
+        delay: 360
       render:
         look:
           type:  standard

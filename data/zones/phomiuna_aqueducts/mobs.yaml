@@ -587,6 +587,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 210
       jobs: [rdm, rdm]
       render:
         look:
@@ -676,6 +677,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:

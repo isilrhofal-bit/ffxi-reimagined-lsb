@@ -343,6 +343,7 @@ templates:
     attributes:
       combat:
         skill: polearm
+        delay: 270
       jobs: [drg, drg]
       render:
         look:

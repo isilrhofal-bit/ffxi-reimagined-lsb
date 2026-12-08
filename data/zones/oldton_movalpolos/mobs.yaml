@@ -592,6 +592,7 @@ templates:
     attributes:
       combat:
         skill: club
+        delay: 200
       render:
         look:
           type:  standard
@@ -1255,6 +1256,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
+        delay: 220
       jobs: [rdm, rdm]
       render:
         look:
@@ -1327,6 +1329,7 @@ templates:
     attributes:
       combat:
         skill: katana
+        delay: 210
       jobs: [thf, thf]
       render:
         look:
@@ -1360,6 +1363,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:

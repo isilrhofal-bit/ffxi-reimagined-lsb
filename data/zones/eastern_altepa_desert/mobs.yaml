@@ -264,7 +264,7 @@ templates:
     attributes:
       combat:
         skill: staff
-        delay: 265
+        delay: 210
       jobs: [blm, blm]
       render:
         look:
@@ -1727,7 +1727,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 360
+        delay: 240
       jobs: [mnk, mnk]
       render:
         look:

@@ -1038,6 +1038,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
+        delay: 220
       jobs: [rdm, rdm]
       render:
         look:
@@ -1111,6 +1112,7 @@ templates:
     attributes:
       combat:
         skill: great_sword
+        delay: 220
       jobs: [rdm, rdm]
       render:
         look:

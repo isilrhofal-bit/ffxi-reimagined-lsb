@@ -1511,6 +1511,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 260
       render:
         look:
           type:  standard
@@ -1779,6 +1780,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 260
       render:
         look:
           type:  standard

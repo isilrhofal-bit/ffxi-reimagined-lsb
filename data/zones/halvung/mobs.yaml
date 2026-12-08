@@ -1138,7 +1138,7 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-        delay: 480
+        delay: 390
       jobs: [mnk, mnk]
       render:
         look:
@@ -1432,7 +1432,7 @@ templates:
     attributes:
       combat:
         skill: axe
-        delay: 280
+        delay: 300
       render:
         look:
           type:  automaton

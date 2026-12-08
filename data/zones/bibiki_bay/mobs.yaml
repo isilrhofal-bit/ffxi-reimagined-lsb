@@ -156,6 +156,7 @@ templates:
     attributes:
       combat:
         skill: staff
+        delay: 280
       render:
         look:
           type:  standard
@@ -1575,6 +1576,7 @@ templates:
     attributes:
       combat:
         skill: club
+        delay: 290
       render:
         look:
           type:  standard

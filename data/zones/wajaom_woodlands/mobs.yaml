@@ -1591,7 +1591,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 200
+        delay: 220
       jobs: [rdm, rdm]
       render:
         look:
@@ -1619,7 +1619,7 @@ templates:
     attributes:
       combat:
         skill: katana
-        delay: 280
+        delay: 220
       jobs: [thf, thf]
       render:
         look:
@@ -1852,7 +1852,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 280
+        delay: 220
       jobs: [blu, blu]
       render:
         look:
@@ -3485,7 +3485,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 220
+        delay: 240
       jobs: [thf, thf]
       render:
         look:

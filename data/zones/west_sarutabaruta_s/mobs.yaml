@@ -3807,6 +3807,7 @@ templates:
     attributes:
       combat:
         skill: great_katana
+        delay: 280
       jobs: [sam, sam]
       render:
         look:

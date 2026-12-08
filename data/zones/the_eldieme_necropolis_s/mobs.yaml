@@ -781,7 +781,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 360
+        delay: 250
       jobs: [drk, drk]
       render:
         look:
@@ -1879,7 +1879,7 @@ templates:
     attributes:
       combat:
         skill: polearm
-        delay: 360
+        delay: 250
       jobs: [drg, drg]
       render:
         look:

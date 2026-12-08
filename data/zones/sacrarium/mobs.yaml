@@ -279,6 +279,7 @@ templates:
     attributes:
       combat:
         skill: sword
+        delay: 210
       jobs: [brd, brd]
       render:
         look:
@@ -340,6 +341,7 @@ templates:
     attributes:
       combat:
         skill: club
+        delay: 210
       jobs: [blm, blm]
       render:
         look:
@@ -690,6 +692,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:
@@ -837,7 +840,7 @@ templates:
     attributes:
       combat:
         skill: scythe
-        delay: 200
+        delay: 240
       render:
         look:
           type:  standard

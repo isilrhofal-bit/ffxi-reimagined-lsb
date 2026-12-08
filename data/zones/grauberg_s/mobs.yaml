@@ -2024,6 +2024,7 @@ templates:
     attributes:
       combat:
         skill: dagger
+        delay: 210
       jobs: [thf, thf]
       render:
         look:
@@ -2061,7 +2062,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 265
+        delay: 250
       jobs: [drk, drk]
       render:
         look:
@@ -2095,7 +2096,7 @@ templates:
     attributes:
       combat:
         skill: axe
-        delay: 265
+        delay: 240
       jobs: [blm, blm]
       render:
         look:
@@ -3622,7 +3623,7 @@ templates:
     attributes:
       combat:
         skill: dagger
-        delay: 265
+        delay: 220
       jobs: [thf, thf]
       render:
         look:

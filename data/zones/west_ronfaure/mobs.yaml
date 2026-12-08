@@ -1258,6 +1258,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 360
       render:
         look:
           type:  standard

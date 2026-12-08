@@ -342,6 +342,7 @@ templates:
     attributes:
       combat:
         skill: great_axe
+        delay: 260
       jobs: [blm, war]
       render:
         look:

@@ -1306,7 +1306,7 @@ templates:
     attributes:
       combat:
         skill: sword
-        delay: 270
+        delay: 250
       render:
         look:
           type:  standard

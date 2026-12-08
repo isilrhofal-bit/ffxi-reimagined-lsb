@@ -905,7 +905,7 @@ templates:
     attributes:
       combat:
         skill: staff
-        delay: 360
+        delay: 230
       jobs: [pld, pld]
       render:
         look:
@@ -1085,6 +1085,7 @@ templates:
     attributes:
       combat:
         skill: scythe
+        delay: 210
       jobs: [blm, rdm]
       render:
         look:
