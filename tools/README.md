@@ -14,6 +14,12 @@ allows the user to backup or restore the database, import any `custom.sql`
 stored in `../sql/backups/`, and import the latest SQL files provided by LandSandBoat 
 Development. This tool also handles data migrations for character data.
 
+## Mogsafe Tool
+`python3 -I tools/mogsafe/refresh.py <change dir>`
+
+Query files, snapshots, citations and minimal mobs.yaml and SQL row editors for changes made from
+Mogsafe retail capture data. See [mogsafe/README.md](mogsafe/README.md).
+
 ## Price Checker
 `python price_checker.py`
 

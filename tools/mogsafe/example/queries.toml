@@ -1,0 +1,19 @@
+# The tool's own end-to-end example and test data: made through the Mogsafe MCP tool
+# like a real change's, and read by test_mogsafe.py. It changes nothing in LSB.
+
+# The five oldest captures in the archive, in pages of 3 to exercise paging.
+[queries.oldest_captures]
+sql = """
+SELECT capture_id, release, start_ms, download_url
+FROM captures
+WHERE start_ms < 1516790000000
+ORDER BY start_ms, capture_id
+"""
+page_size = 3
+
+# A lookup table: names only, no capture ids, so it is not cited.
+[queries.weather_names]
+sql = """
+SELECT id, name FROM weather_names ORDER BY id
+"""
+cite = false

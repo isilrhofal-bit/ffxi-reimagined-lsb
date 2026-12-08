@@ -25,9 +25,21 @@ authored more than 25 days ago.
 
 ## Format
 
-One line per change, newest first:
+One list item per change, newest first:
 
-    <commit> | <author date, YYYY-MM-DD> | <capture ids, comma-separated> | <what it changed>
+    - <commit> | <author date, YYYY-MM-DD> | <capture ids, comma-separated> | <what it changed>
+
+`<commit>` is the change's commit hash, abbreviated to 10 characters. The line is added in a
+follow-up commit, because a commit cannot contain its own hash.
+
+A change made from more than 20 captures gives the short form `<N> captures, listed in <path>`
+in place of the ids, both here and in its `Mogsafe-Captures:` trailer. `<path>` is the change's
+citation file, committed with the change: one capture id per line, each the capture at
+`https://mogsafe.sruon.dev/c/<id>`. A full list would make the trailer and this line thousands
+of characters long.
+
+`tools/mogsafe/cite.py` writes the citation file, the trailer and this line (see
+[tools/mogsafe/README.md](tools/mogsafe/README.md)).
 
 ## Changes
 

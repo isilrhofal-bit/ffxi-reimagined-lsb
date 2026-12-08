@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "query": "oldest_captures",
+  "sql": "SELECT capture_id, release, start_ms, download_url\nFROM captures\nWHERE start_ms < 1516790000000\nORDER BY start_ms, capture_id",
+  "sql_sha256": "1e51a0cf0bbe44f1d96c6f7caecb9d017f3ffaa03a1083064fdbf3d2b6fa73f2",
+  "queried_at": "2026-12-08T09:52:44Z",
+  "mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"},
+  "page_size": 3,
+  "pages": [{"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T09:52:44Z", "rows": 3}, {"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T09:52:44Z", "rows": 2}],
+  "complete": true,
+  "columns": ["capture_id", "release", "start_ms", "download_url"],
+  "rows": [
+    ["q15Q868JOZVU", "30260401_0", 1516680880000, "https://mogsafe.sruon.dev/c/q15Q868JOZVU"],
+    ["l7ZLGh2uG6kc", "30260401_0", 1516685447000, "https://mogsafe.sruon.dev/c/l7ZLGh2uG6kc"],
+    ["y9dSbdTiueoi", "30260401_0", 1516721172000, "https://mogsafe.sruon.dev/c/y9dSbdTiueoi"],
+    ["v89ucP0rT0Vi", "30260401_0", 1516751553000, "https://mogsafe.sruon.dev/c/v89ucP0rT0Vi"],
+    ["6A5dsBT_Ypl8", "30260401_0", 1516781616000, "https://mogsafe.sruon.dev/c/6A5dsBT_Ypl8"]
+  ]
+}

@@ -1,0 +1,1 @@
+Error executing tool query: DB::Exception: Unknown expression identifier `nonexistent_column`. In scope SELECT nonexistent_column FROM weather_names LIMIT 1. (UNKNOWN_IDENTIFIER)

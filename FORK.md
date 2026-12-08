@@ -24,6 +24,9 @@ commit message, with the ids of the captures it used:
 
     Mogsafe-Captures: <id>, <id>
 
+For more than 20 captures the trailer names the committed citation file instead, in the
+short form [MOGSAFE.md](MOGSAFE.md) describes.
+
 Each such change is also listed in [MOGSAFE.md](MOGSAFE.md), as Mogsafe's terms
 (https://mogsafe.sruon.dev/terms) require.
 
