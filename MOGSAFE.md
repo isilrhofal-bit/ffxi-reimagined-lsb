@@ -47,5 +47,6 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 4e826093c4 | 2026-12-08 | 790 captures, listed in tools/mogsafe/changes/shops/citations.list at 4e826093c4 | Shops for Bernegeois and Malgrom (Eastern Adoulin)
 - f01462c499 | 2026-12-08 | 790 captures, listed in tools/mogsafe/changes/shops/citations.list at f01462c499 | NPC shop base prices and stock (Valeriano, Tenshodo, nation shops, Chomo Jinjahl, Green Thumb Moogle, Curio Vendor Moogle, Shinogi in three guilds)
 - 5b8afb17cd | 2026-12-08 | 776 captures, listed in tools/mogsafe/changes/shops/citations.list at 5b8afb17cd | Fame price ranks for Amalasanda, Akamafula (Norg), Falgima, Generoit (Selbina/Rabao), Capucine (San d'Oria), Tahn Posbei (Windurst)
