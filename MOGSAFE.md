@@ -47,4 +47,4 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
-None yet. No change in this repository has used Mogsafe data.
+- 60a53a5218 | 2026-12-08 | 6582 captures, listed in tools/weather/citations.list at 60a53a5218 | zone weather: retail weathers added per zone (sql/zone_weather.sql) and fog rule per zone (sql/zone_weather_fog.sql), by tools/weather
