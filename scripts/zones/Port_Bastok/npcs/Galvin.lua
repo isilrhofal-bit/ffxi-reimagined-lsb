@@ -12,7 +12,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.ANTIDOTE,             316, 3 },
         { xi.item.FLASK_OF_ECHO_DROPS,  800, 2 },
         { xi.item.POTION,               910, 2 },
-        { xi.item.ETHER,               4786, 1 },
+        { xi.item.ETHER,               4832, 1 },
         { xi.item.WOODEN_ARROW,           4, 2 },
         { xi.item.IRON_ARROW,             8, 3 },
         { xi.item.CROSSBOW_BOLT,          6, 3 },

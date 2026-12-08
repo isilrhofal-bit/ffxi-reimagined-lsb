@@ -14,7 +14,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.LITTLE_WORM,           4, 2 },
         { xi.item.BAMBOO_FISHING_ROD,  535, 1 },
         { xi.item.YEW_FISHING_ROD,     236, 2 },
-        { xi.item.WILLOW_FISHING_ROD,   71, 3 },
+        { xi.item.WILLOW_FISHING_ROD,   72, 3 },
         { xi.item.ROBE,                240, 3 },
         { xi.item.CUFFS,               132, 3 },
         { xi.item.SLOPS,               192, 3 },

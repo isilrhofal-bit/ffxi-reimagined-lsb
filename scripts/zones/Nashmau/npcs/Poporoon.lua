@@ -11,7 +11,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.LEATHER_HIGHBOOTS,   336 },
         { xi.item.LIZARD_LEDELSENS,   3438 },
         { xi.item.STUDDED_BOOTS,     11172 },
-        { xi.item.CUIR_HIGHBOOTS,    20532 },
+        { xi.item.CUIR_HIGHBOOTS,    20832 },
     }
 
     player:showText(npc, zones[xi.zone.NASHMAU].text.POPOROON_SHOP_DIALOG)

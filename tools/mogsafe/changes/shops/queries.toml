@@ -1,0 +1,62 @@
+# Fame price ranks of NPC shops (0x03C lists), read by tools/mogsafe/changes/shops/shops.py.
+
+# Every NPC shop opening: one row per list the server sent, with its items in shop order.
+# npc_name is the name the capture's own client version gives the NPC: retail renumbers NPC
+# ids between versions, so an id alone can name another NPC in LSB.
+# character_key is an opaque hash of the character that opened it (its last status before the
+# list, else the capture's character), so openings by one character can be compared across
+# captures without naming it.
+[queries.openings]
+sql = """
+SELECT o.capture_id AS capture_id, o.list_idx AS list_idx, o.npc_id AS npc_id, o.zone_id AS zone_id,
+       n.npc_name AS npc_name, o.ts_ms AS ts_ms, o.nation AS nation, o.nation_rank AS nation_rank, o.conquest_rank AS conquest_rank,
+       cityHash64(coalesce(nullIf(c.character_id, 0), cap.character_id)) % 1000000007 AS character_key,
+       o.items AS items
+FROM (
+    SELECT capture_id, list_idx, any(npc_id) AS npc_id, any(zone_id) AS zone_id, min(ts_ms) AS ts_ms,
+           any(nation) AS nation, any(nation_rank) AS nation_rank, any(conquest_rank) AS conquest_rank,
+           arrayMap(x -> (x.2, x.3), arraySort(x -> x.1, groupArray((shop_index, item_id, price)))) AS items
+    FROM shop_items
+    WHERE kind = 'shop'
+    GROUP BY capture_id, list_idx
+) AS o
+ASOF LEFT JOIN (SELECT capture_id, ts_ms, character_id FROM character) AS c
+    ON c.capture_id = o.capture_id AND c.ts_ms <= o.ts_ms
+LEFT JOIN (SELECT capture_id, character_id FROM captures) AS cap ON cap.capture_id = o.capture_id
+LEFT JOIN (SELECT capture_id, npc_id, any(npc_name) AS npc_name FROM npc_shops GROUP BY capture_id, npc_id) AS n
+    ON n.capture_id = o.capture_id AND n.npc_id = o.npc_id
+ORDER BY capture_id, list_idx
+"""
+
+# LSB's NPC shops at Mogsafe's LSB load: each item, its base price in note, and how many
+# prices fame gives it. A lookup of LSB's own data, so not cited.
+[queries.lsb_shop]
+sql = """
+SELECT npc_id, zone_id, name, item, state, length(prices) AS n_prices, place, nation, note
+FROM lsb_shops
+WHERE list = 'shop' OR (item = 0 AND state != 'none')
+ORDER BY npc_id, item, file, line, note
+"""
+cite = false
+
+# Every list that showed Shinogi, by guild NPC, list, price and stock: which guilds buy or
+# sell it, at what price and stock.
+[queries.guild_shinogi]
+sql = """
+SELECT npc_id, kind, price, stock, max, count() AS lists, min(ts_ms) AS first_ms, max(ts_ms) AS last_ms,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM shop_items
+WHERE item_id = 16913
+GROUP BY npc_id, kind, price, stock, max
+ORDER BY npc_id, kind, price, stock, max
+"""
+
+# Chomo Jinjahl's (the cooking guild's 24/8 shop) items with the guild rank retail sends
+# for each (GuildInfo).
+[queries.chomo_guild_info]
+sql = """
+SELECT capture_id, list_idx, ts_ms, item_id, price, skill, guild_info
+FROM shop_items
+WHERE kind = 'shop' AND npc_id = 17752140
+ORDER BY capture_id, list_idx, item_id
+"""

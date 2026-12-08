@@ -33,15 +33,18 @@ entity.onEventFinish = function(player, csid, option, npc)
     elseif csid == 1016 and option == 0xFFE00FF then -- Buy/Sell Things
         local stock =
         {
-            { xi.item.BAG_OF_VEGETABLE_SEEDS,  280 },
-            { xi.item.BAG_OF_FRUIT_SEEDS,      320 },
-            { xi.item.BAG_OF_GRAIN_SEEDS,      280 },
-            { xi.item.BAG_OF_HERB_SEEDS,       280 },
-            { xi.item.BAG_OF_CACTUS_STEMS,    1685 },
-            { xi.item.BAG_OF_WILDGRASS_SEEDS,  320 },
-            { xi.item.CHESTNUT_TREE_SAP,      1111 }, -- (11th Anniversary Campaign)
-            { xi.item.MONARCH_BEETLE_SALIVA,  1111 }, -- (11th Anniversary Campaign)
-            { xi.item.GOLDEN_SEED_POUCH,      1111 }, -- (11th Anniversary Campaign)
+            { xi.item.BAG_OF_VEGETABLE_SEEDS,     280 },
+            { xi.item.BAG_OF_FRUIT_SEEDS,         320 },
+            { xi.item.BAG_OF_GRAIN_SEEDS,         280 },
+            { xi.item.BAG_OF_HERB_SEEDS,          280 },
+            { xi.item.BAG_OF_CACTUS_STEMS,       1685 },
+            { xi.item.BAG_OF_WILDGRASS_SEEDS,     320 },
+            { xi.item.LUGWORM,                     12 },
+            { xi.item.LITTLE_WORM,                  4 },
+            { xi.item.FLASK_OF_DISTILLED_WATER,    12 },
+            { xi.item.CLUMP_OF_MOKO_GRASS,         20 },
+            { xi.item.CLUMP_OF_FLORID_LEAF_MOLD, 5000 },
+            { xi.item.VIAL_OF_ROCKOIL,           5000 },
         }
         xi.shop.general(player, stock)
 

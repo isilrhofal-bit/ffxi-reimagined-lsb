@@ -68,10 +68,10 @@ entity.onTrigger = function(player, npc)
         { xi.item.SCROLL_OF_BANISHGA_II,    20000 },
         { xi.item.SCROLL_OF_PROTECTRA_V,   119240 },
         { xi.item.SCROLL_OF_SHELLRA_V,     124540 },
-        { xi.item.SCROLL_OF_DIA_III,       139135 },
-        { xi.item.SCROLL_OF_SLOW_II,       139135 },
-        { xi.item.SCROLL_OF_PARALYZE_II,   139135 },
-        { xi.item.SCROLL_OF_PHALANX_II,    139135 },
+        { xi.item.SCROLL_OF_DIA_III,       139125 },
+        { xi.item.SCROLL_OF_SLOW_II,       139125 },
+        { xi.item.SCROLL_OF_PARALYZE_II,   139125 },
+        { xi.item.SCROLL_OF_PHALANX_II,    139125 },
     }
 
     player:showText(npc, zones[xi.zone.LOWER_JEUNO].text.WAAG_DEEG_SHOP_DIALOG)

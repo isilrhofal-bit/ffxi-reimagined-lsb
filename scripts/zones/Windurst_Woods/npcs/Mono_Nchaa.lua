@@ -8,11 +8,11 @@ local entity = {}
 entity.onTrigger = function(player, npc)
     local stock =
     {
-        { xi.item.SHORTBOW,                    43, 2 },
+        { xi.item.SHORTBOW,                    44, 2 },
         { xi.item.SELF_BOW,                   536, 2 },
         { xi.item.WRAPPED_BOW,               7920, 1 },
         { xi.item.LIGHT_CROSSBOW,             180, 2 },
-        { xi.item.HAWKEYE,                     61, 2 },
+        { xi.item.HAWKEYE,                     60, 2 },
         { xi.item.BOOMERANG,                 1750, 2 },
         { xi.item.WOODEN_ARROW,                 4, 2 },
         { xi.item.BONE_ARROW,                   5, 3 },

@@ -28,7 +28,7 @@ entity.onTrigger = function(player, npc)
 
     -- Thief's tools.
     if GetNationRank(player:getNation()) >= 2 then -- Player nation rank 2 or 3.
-        table.insert(stock, { xi.item.SET_OF_THIEFS_TOOLS, 3999, 3 })
+        table.insert(stock, { xi.item.SET_OF_THIEFS_TOOLS, 3960, 3 })
     end
 
     -- Living Key.
@@ -39,7 +39,7 @@ entity.onTrigger = function(player, npc)
         (sandyNationRank == bastokNationRank and sandyNationRank == windyNationRank) or                       -- All 3 nations tied.
         (sandyNationRank ~= bastokNationRank and sandyNationRank ~= windyNationRank and sandyNationRank == 3) -- Nation not tied and nation last.
     then
-        table.insert(stock, { xi.item.LIVING_KEY, 5308, 3 })
+        table.insert(stock, { xi.item.LIVING_KEY, 6000, 3 })
     end
 
     player:showText(npc, ID.text.OSTALIE_SHOP_DIALOG)

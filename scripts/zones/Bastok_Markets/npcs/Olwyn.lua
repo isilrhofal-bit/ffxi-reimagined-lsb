@@ -17,7 +17,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.ANTIDOTE,             316, 3 },
         { xi.item.FLASK_OF_ECHO_DROPS,  800, 2 },
         { xi.item.POTION,               910, 2 },
-        { xi.item.ETHER,               4786, 1 },
+        { xi.item.ETHER,               4832, 1 },
     }
 
     player:showText(npc, zones[xi.zone.BASTOK_MARKETS].text.OLWYN_SHOP_DIALOG)

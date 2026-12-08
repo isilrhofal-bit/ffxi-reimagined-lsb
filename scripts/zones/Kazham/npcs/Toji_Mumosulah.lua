@@ -14,7 +14,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.BONE_EARRING,               1812 },
         { xi.item.SCROLL_OF_MONOMI_ICHI,      9590 },
         { xi.item.GEMSHORN,                   5160 },
-        { xi.item.PEELED_CRAYFISH,              71 },
+        { xi.item.PEELED_CRAYFISH,              70 },
         { xi.item.BALL_OF_INSECT_PASTE,         40 },
         { xi.item.JUG_OF_FISH_BROTH,            90 },
         { xi.item.JUG_OF_SEEDBED_SOIL,         476 },

@@ -13,7 +13,7 @@ entity.onTrigger = function(player, npc)
     local stock =
     {
         { xi.item.ACORN_COOKIE,               24, 3 },
-        { xi.item.CINNA_COOKIE,               15, 2 },
+        { xi.item.CINNA_COOKIE,               16, 2 },
         { xi.item.GINGER_COOKIE,              12, 1 },
         { xi.item.STRIP_OF_MEAT_JERKY,       120, 3 },
         { xi.item.CARP_SUSHI,                720, 1 },

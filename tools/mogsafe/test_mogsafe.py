@@ -517,7 +517,10 @@ class Citations(unittest.TestCase):
                 citations.changes_line(change, head, "a | b", repo)
 
     def test_add_changes_line_to_real_mogsafe_md(self):
-        text = (REPO_ROOT / "MOGSAFE.md").read_text()
+        # The real file's head, with its Changes list as it was before any change: the test
+        # must not depend on how many changes the repository has cited since.
+        head = (REPO_ROOT / "MOGSAFE.md").read_text().partition("\n## Changes\n")[0]
+        text = f"{head}\n## Changes\n\n{citations.NONE_YET}\n"
         first = citations.add_changes_line(
             text, "- aaaaaaaaaa | 2026-12-08 | X | first"
         )
@@ -536,6 +539,16 @@ class Citations(unittest.TestCase):
         self.assertEqual(second.split("## Changes")[0], text.split("## Changes")[0])
         with self.assertRaisesRegex(MogsafeError, "already lists"):
             citations.add_changes_line(second, "- aaaaaaaaaa | 2026-12-08 | X | again")
+
+        # The real file as it stands, with whatever changes it already lists, also takes a line:
+        # at the top of its list, keeping the head and every line it had.
+        real = (REPO_ROOT / "MOGSAFE.md").read_text()
+        added = citations.add_changes_line(real, "- cccccccccc | 2026-12-10 | Z | real")
+        self.assertIn("\n## Changes\n\n- cccccccccc | 2026-12-10 | Z | real\n", added)
+        self.assertEqual(added.split("## Changes")[0], real.split("## Changes")[0])
+        for line in real.split("## Changes")[1].splitlines():
+            if line.startswith("- "):
+                self.assertIn(line, added)
 
 
 MOBS = """\

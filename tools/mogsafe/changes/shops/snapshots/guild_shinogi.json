@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "query": "guild_shinogi",
+  "sql": "SELECT npc_id, kind, price, stock, max, count() AS lists, min(ts_ms) AS first_ms, max(ts_ms) AS last_ms,\n       arraySort(groupUniqArray(capture_id)) AS capture_ids\nFROM shop_items\nWHERE item_id = 16913\nGROUP BY npc_id, kind, price, stock, max\nORDER BY npc_id, kind, price, stock, max",
+  "sql_sha256": "fe37eda8831eec460d9f0cf734ae5f813e5f3b82d2937c7527257d2326a55192",
+  "queried_at": "2026-12-08T10:43:19Z",
+  "mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9174, "last_capture_ms": 1796723207925, "latest_release": "30261102_1"}, "queried_at": "2026-12-08T10:43:19Z", "rows": 3}],
+  "complete": true,
+  "columns": ["npc_id", "kind", "price", "stock", "max", "lists", "first_ms", "last_ms", "capture_ids"],
+  "rows": [
+    [16994370, "guild_buys", 5400, 0, 60, 43, 1763363759635, 1783789534363, ["0gnvzcM_cxyf", "1mzxEgOJgaA4", "3kGqv6jKgrLQ", "83SB5cqlZ0_z", "DNuPPJdnNiTh", "H9KNMNxWch90", "Hjdwk-1qoNAi", "KNxTP48PooRr", "W8stospZGgjk", "ZXKrChp6AK26", "gntU-Ce7iEXO", "nbOvd6MJEMPs", "uM_r55VtfgRY"]],
+    [17743883, "guild_buys", 5400, 0, 30, 73, 1763364131616, 1783844354717, ["-B80m0NnXHfc", "-_DqK_QuxTnf", "6CfmhJPu-zAU", "Cj16cZ3BVKK8", "DNuPPJdnNiTh", "H9KNMNxWch90", "Hjdwk-1qoNAi"]],
+    [17809446, "guild_buys", 5400, 0, 60, 132, 1763362565535, 1783807489742, ["-Dw0_Auv7sL9", "1euk5XTVwcHz", "66d-0i5DjrSR", "83SB5cqlZ0_z", "9EEasE_U3sge", "DNuPPJdnNiTh", "FHK6cSQ2UmC7", "GAomwlqUtay1", "H9KNMNxWch90", "LbIYhIjm08KO", "clHcxwuR3W47", "uM_r55VtfgRY"]]
+  ]
+}

@@ -15,7 +15,7 @@ entity.onTrigger = function(player, npc)
         { xi.item.SCROLL_OF_POISONA,     200, 3 },
         { xi.item.SCROLL_OF_PARALYNA,    360, 3 },
         { xi.item.SCROLL_OF_BLINDNA,    1100, 3 },
-        { xi.item.SCROLL_OF_DIA,          91, 3 },
+        { xi.item.SCROLL_OF_DIA,          92, 3 },
         { xi.item.SCROLL_OF_BANISH,      156, 2 },
         { xi.item.SCROLL_OF_DIAGA,      1295, 1 },
         { xi.item.SCROLL_OF_BANISHGA,   1295, 2 },
