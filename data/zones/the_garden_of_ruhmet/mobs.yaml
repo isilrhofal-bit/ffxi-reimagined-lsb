@@ -1544,7 +1544,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-527.902, 1.399, 58.578, 236]
-    level:    [80, 82]
+    level:    [78, 82]
   16920676:
     template: Awghrah
     at:       [-618.000, -0.596, 64.187, 64]
@@ -1557,7 +1557,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   w_102
-    level:    [80, 82]
+    level:    [78, 82]
   16920679:
     template: Awghrah
     region:   w_103
@@ -1570,7 +1570,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   w_105
-    level:    [80, 82]
+    level:    [78, 82]
   16920682:
     template: Awghrah
     region:   w_106
@@ -1790,7 +1790,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   n_156
-    level:    [80, 82]
+    level:    [78, 82]
   16920733:
     template: Awghrah
     region:   region_132
@@ -1803,7 +1803,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   n_159
-    level:    [80, 82]
+    level:    [78, 82]
   16920736:
     template: Awghrah
     region:   region_133
@@ -1859,7 +1859,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   c_172
-    level:    [80, 82]
+    level:    [78, 82]
   16920749:
     template: Awghrah
     region:   region_134
@@ -1872,7 +1872,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   c_175
-    level:    [80, 82]
+    level:    [78, 82]
   16920752:
     template: Awghrah
     region:   w_176
@@ -1885,7 +1885,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   w_178
-    level:    [80, 82]
+    level:    [78, 82]
   16920755:
     template: Awghrah
     region:   region_135
@@ -2217,12 +2217,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_251
-    level:    [80, 82]
+    level:    [78, 82]
   16920829:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-627.000, 1.500, -747.000, 224]
-    level:    [80, 82]
+    level:    [78, 82]
   16920830:
     template: Aweuvhi
     region:   sw_254
@@ -2236,7 +2236,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-627.000, 1.500, -653.000, 32]
-    level:    [80, 82]
+    level:    [78, 82]
   16920833:
     template: Aweuvhi
     region:   sw_257
@@ -2250,7 +2250,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-533.000, 1.500, -653.000, 96]
-    level:    [80, 82]
+    level:    [78, 82]
   16920836:
     template: Aweuvhi
     at:       [-540.554, 1.393, -746.447, 133]
@@ -2264,7 +2264,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-533.000, 1.500, -747.000, 160]
-    level:    [80, 82]
+    level:    [78, 82]
   16920839:
     template: Awghrah
     region:   region_139
@@ -2312,12 +2312,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_272
-    level:    [80, 82]
+    level:    [78, 82]
   16920850:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-787.000, 1.500, -293.000, 32]
-    level:    [80, 82]
+    level:    [78, 82]
   16920851:
     template: Aweuvhi
     region:   sw_275
@@ -2326,12 +2326,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_275
-    level:    [80, 82]
+    level:    [78, 82]
   16920853:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-693.000, 1.500, -293.000, 96]
-    level:    [80, 82]
+    level:    [78, 82]
   16920854:
     template: Aweuvhi
     region:   sw_278
@@ -2340,12 +2340,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_278
-    level:    [80, 82]
+    level:    [78, 82]
   16920856:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-693.000, 1.500, -387.000, 160]
-    level:    [80, 82]
+    level:    [78, 82]
   16920857:
     template: Aweuvhi
     region:   sw_281
@@ -2354,12 +2354,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_281
-    level:    [80, 82]
+    level:    [78, 82]
   16920859:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-787.000, 1.500, -387.000, 224]
-    level:    [80, 82]
+    level:    [78, 82]
   16920860:
     template: Awghrah
     region:   region_140
@@ -2412,7 +2412,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-373.000, 1.500, -53.000, 96]
-    level:    [80, 82]
+    level:    [78, 82]
   16920872:
     template: Aweuvhi
     at:       [-386.733, 0.188, -146.010, 255]
@@ -2426,7 +2426,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-373.000, 1.500, -147.000, 160]
-    level:    [80, 82]
+    level:    [78, 82]
   16920875:
     template: Aweuvhi
     region:   w_299
@@ -2440,7 +2440,7 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-467.000, 1.500, -147.000, 224]
-    level:    [80, 82]
+    level:    [78, 82]
   16920878:
     template: Aweuvhi
     region:   w_302
@@ -2449,12 +2449,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   w_302
-    level:    [80, 82]
+    level:    [78, 82]
   16920880:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-467.000, 1.500, -53.000, 32]
-    level:    [80, 82]
+    level:    [78, 82]
   16920881:
     template: Awghrah
     region:   region_142
@@ -2502,12 +2502,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   s_314
-    level:    [80, 82]
+    level:    [78, 82]
   16920892:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-53.000, 1.500, -387.000, 160]
-    level:    [80, 82]
+    level:    [78, 82]
   16920893:
     template: Aweuvhi
     region:   s_317
@@ -2516,12 +2516,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   s_317
-    level:    [80, 82]
+    level:    [78, 82]
   16920895:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-147.000, 1.500, -387.000, 224]
-    level:    [80, 82]
+    level:    [78, 82]
   16920896:
     template: Aweuvhi
     region:   s_320
@@ -2530,12 +2530,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   s_320
-    level:    [80, 82]
+    level:    [78, 82]
   16920898:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-147.000, 1.500, -293.000, 32]
-    level:    [80, 82]
+    level:    [78, 82]
   16920899:
     template: Aweuvhi
     region:   s_323
@@ -2544,12 +2544,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   s_323
-    level:    [80, 82]
+    level:    [78, 82]
   16920901:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-53.000, 1.500, -293.000, 96]
-    level:    [80, 82]
+    level:    [78, 82]
   16920902:
     template: Awghrah
     at:       [-101.891, -0.595, -386.618, 2]
@@ -2597,12 +2597,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_335
-    level:    [80, 82]
+    level:    [78, 82]
   16920913:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-307.000, 1.500, -747.000, 224]
-    level:    [80, 82]
+    level:    [78, 82]
   16920914:
     template: Aweuvhi
     region:   sw_338
@@ -2611,12 +2611,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   sw_338
-    level:    [80, 82]
+    level:    [78, 82]
   16920916:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-307.000, 1.500, -653.000, 32]
-    level:    [80, 82]
+    level:    [78, 82]
   16920917:
     template: Aweuvhi
     region:   s_341
@@ -2625,12 +2625,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   s_341
-    level:    [80, 82]
+    level:    [78, 82]
   16920919:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-213.000, 1.500, -653.000, 96]
-    level:    [80, 82]
+    level:    [78, 82]
   16920920:
     template: Aweuvhi
     region:   s_344
@@ -2639,12 +2639,12 @@ spawns:
     template: Aweuvhi_closed
     script:   Aweuvhi
     region:   s_344
-    level:    [80, 82]
+    level:    [78, 82]
   16920922:
     template: Aweuvhi_closed
     script:   Aweuvhi
     at:       [-213.000, 1.500, -747.000, 160]
-    level:    [80, 82]
+    level:    [78, 82]
   16920923:
     template: Awghrah
     region:   region_143

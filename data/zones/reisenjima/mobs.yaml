@@ -5006,47 +5006,47 @@ spawns:
   17969869:
     template: Quetzalcoatls_Sibilus
     at:       [615.200, -371.900, -945.790, 225]
-    level:    [117, 117]
+    level:    [115, 117]
   17969870:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969871:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969872:
     template: Quetzalcoatls_Sibilus
     at:       [616.940, -371.300, -942.620, 120]
-    level:    [117, 117]
+    level:    [115, 117]
   17969873:
     template: Quetzalcoatls_Sibilus
     at:       [623.200, -371.900, -945.790, 225]
-    level:    [117, 117]
+    level:    [115, 117]
   17969874:
     template: Quetzalcoatls_Sibilus
     at:       [616.920, -371.400, -941.230, 102]
-    level:    [117, 117]
+    level:    [115, 117]
   17969875:
     template: Quetzalcoatls_Sibilus
     at:       [613.200, -371.900, -945.790, 225]
-    level:    [117, 117]
+    level:    [115, 117]
   17969876:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969877:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969878:
     template: Quetzalcoatls_Sibilus
     region:   se_718
-    level:    [117, 117]
+    level:    [115, 117]
   17969879:
     template: Quetzalcoatls_Sibilus
     at:       [614.970, -371.800, -946.560, 199]
-    level:    [117, 117]
+    level:    [115, 117]
   17969880:
     script: Mireu
   17969881:

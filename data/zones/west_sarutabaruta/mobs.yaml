@@ -2872,7 +2872,7 @@ spawns:
   17248517:
     template: Nunyenunc
     region:   n_249
-    level:    [12, 12]
+    level:    [11, 12]
   17248518:
     template: Yagudo_Initiate
     region:   n_249

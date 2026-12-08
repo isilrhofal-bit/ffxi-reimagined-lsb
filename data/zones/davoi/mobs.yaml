@@ -1957,7 +1957,7 @@ spawns:
   17387584:
     template: War_Lizard
     region:   se_58
-    level:    [30, 32]
+    level:    [29, 32]
   17387585:
     template: Steelbiter_Gudrud
     region:   se_58
@@ -2148,7 +2148,7 @@ spawns:
   17387629:
     template: Orcish_Footsoldier
     region:   n_108
-    level:    [44, 47]
+    level:    [43, 47]
   17387630:
     template: Orcish_Gladiator
     region:   n_108
@@ -2156,7 +2156,7 @@ spawns:
   17387631:
     template: Orcish_Trooper
     region:   n_108
-    level:    [46, 49]
+    level:    [45, 49]
   17387632:
     template: Wolf_Bat
     region:   n_108
@@ -2261,7 +2261,7 @@ spawns:
   17387652:
     template: Orcish_Footsoldier
     region:   nw_131
-    level:    [44, 47]
+    level:    [43, 47]
   17387653:
     template: Orcish_Gladiator
     region:   nw_131
@@ -2269,7 +2269,7 @@ spawns:
   17387654:
     template: Orcish_Trooper
     region:   nw_131
-    level:    [46, 49]
+    level:    [45, 49]
   17387655:
     template: Orcish_Bowshooter
     region:   nw_131
@@ -2277,7 +2277,7 @@ spawns:
   17387656:
     template: Orcish_Footsoldier
     region:   nw_131
-    level:    [44, 47]
+    level:    [43, 47]
   17387657:
     template: Orcish_Gladiator
     region:   nw_131
@@ -2285,7 +2285,7 @@ spawns:
   17387658:
     template: Orcish_Trooper
     region:   nw_131
-    level:    [46, 49]
+    level:    [45, 49]
   17387659:
     template: Davoi_Wasp
     region:   nw_131
@@ -2305,7 +2305,7 @@ spawns:
   17387663:
     template: Orcish_Footsoldier
     region:   nw_142
-    level:    [44, 47]
+    level:    [43, 47]
   17387664:
     template: Orcish_Gladiator
     region:   nw_142
@@ -2313,7 +2313,7 @@ spawns:
   17387665:
     template: Orcish_Trooper
     region:   nw_142
-    level:    [46, 49]
+    level:    [45, 49]
   17387666:
     template: Orcish_Bowshooter
     region:   nw_142
@@ -2321,7 +2321,7 @@ spawns:
   17387667:
     template: Orcish_Footsoldier
     region:   nw_142
-    level:    [44, 47]
+    level:    [43, 47]
   17387668:
     template: Orcish_Gladiator
     region:   nw_142
@@ -2329,7 +2329,7 @@ spawns:
   17387669:
     template: Orcish_Trooper
     region:   nw_142
-    level:    [46, 49]
+    level:    [45, 49]
   17387670:
     template: Davoi_Wasp
     region:   nw_142
@@ -2349,7 +2349,7 @@ spawns:
   17387674:
     template: Orcish_Footsoldier
     region:   nw_154
-    level:    [44, 47]
+    level:    [43, 47]
   17387675:
     template: Orcish_Gladiator
     region:   nw_154
@@ -2357,7 +2357,7 @@ spawns:
   17387676:
     template: Orcish_Trooper
     region:   nw_154
-    level:    [46, 49]
+    level:    [45, 49]
   17387677:
     template: Orcish_Bowshooter
     region:   nw_154
@@ -2365,7 +2365,7 @@ spawns:
   17387678:
     template: Orcish_Footsoldier
     region:   nw_154
-    level:    [44, 47]
+    level:    [43, 47]
   17387679:
     template: Orcish_Gladiator
     region:   nw_154
@@ -2373,7 +2373,7 @@ spawns:
   17387680:
     template: Orcish_Trooper
     region:   nw_154
-    level:    [46, 49]
+    level:    [45, 49]
   17387681:
     template: Davoi_Wasp
     region:   nw_154
@@ -2389,7 +2389,7 @@ spawns:
   17387684:
     template: Orcish_Footsoldier
     region:   nw_163
-    level:    [44, 47]
+    level:    [43, 47]
   17387685:
     template: Orcish_Gladiator
     region:   nw_163
@@ -2397,7 +2397,7 @@ spawns:
   17387686:
     template: Orcish_Trooper
     region:   nw_163
-    level:    [46, 49]
+    level:    [45, 49]
   17387687:
     template: Orcish_Bowshooter
     region:   nw_163
@@ -2405,7 +2405,7 @@ spawns:
   17387688:
     template: Orcish_Footsoldier
     region:   nw_163
-    level:    [44, 47]
+    level:    [43, 47]
   17387689:
     template: Orcish_Gladiator
     region:   nw_163
@@ -2413,7 +2413,7 @@ spawns:
   17387690:
     template: Orcish_Trooper
     region:   nw_163
-    level:    [46, 49]
+    level:    [45, 49]
   17387691:
     template: Davoi_Wasp
     region:   nw_163
@@ -2429,7 +2429,7 @@ spawns:
   17387694:
     template: Orcish_Footsoldier
     region:   c_174
-    level:    [44, 47]
+    level:    [43, 47]
   17387695:
     template: Orcish_Gladiator
     region:   c_174
@@ -2437,7 +2437,7 @@ spawns:
   17387696:
     template: Orcish_Trooper
     region:   c_174
-    level:    [46, 49]
+    level:    [45, 49]
   17387697:
     template: Geezard
     region:   c_174
@@ -2453,7 +2453,7 @@ spawns:
   17387700:
     template: Geezard
     region:   c_180
-    level:    [35, 37]
+    level:    [34, 37]
   17387701:
     template: Geezard
     region:   c_180
@@ -2469,7 +2469,7 @@ spawns:
   17387704:
     template: Orcish_Footsoldier
     region:   nw_184
-    level:    [44, 47]
+    level:    [43, 47]
   17387705:
     template: Orcish_Gladiator
     region:   nw_184
@@ -2477,7 +2477,7 @@ spawns:
   17387706:
     template: Orcish_Trooper
     region:   nw_184
-    level:    [46, 49]
+    level:    [45, 49]
   17387707:
     template: Orcish_Bowshooter
     region:   nw_184
@@ -2485,7 +2485,7 @@ spawns:
   17387708:
     template: Orcish_Footsoldier
     region:   nw_184
-    level:    [44, 47]
+    level:    [43, 47]
   17387709:
     template: Orcish_Gladiator
     region:   nw_184
@@ -2493,7 +2493,7 @@ spawns:
   17387710:
     template: Orcish_Trooper
     region:   nw_184
-    level:    [46, 49]
+    level:    [45, 49]
   17387711:
     template: Davoi_Wasp
     region:   nw_184
@@ -2509,7 +2509,7 @@ spawns:
   17387714:
     template: Orcish_Footsoldier
     region:   nw_193
-    level:    [44, 47]
+    level:    [43, 47]
   17387715:
     template: Orcish_Gladiator
     region:   nw_193
@@ -2517,7 +2517,7 @@ spawns:
   17387716:
     template: Orcish_Trooper
     region:   nw_193
-    level:    [46, 49]
+    level:    [45, 49]
   17387717:
     template: Wolf_Bat
     region:   nw_193
@@ -2543,7 +2543,7 @@ spawns:
   17387720:
     template: Orcish_Footsoldier
     region:   w_200
-    level:    [44, 47]
+    level:    [43, 47]
   17387721:
     template: Orcish_Gladiator
     region:   w_200
@@ -2551,7 +2551,7 @@ spawns:
   17387722:
     template: Orcish_Trooper
     region:   w_200
-    level:    [46, 49]
+    level:    [45, 49]
   17387723:
     template: Wolf_Bat
     region:   w_200
@@ -2577,7 +2577,7 @@ spawns:
   17387726:
     template: Orcish_Footsoldier
     region:   w_205
-    level:    [44, 47]
+    level:    [43, 47]
   17387727:
     template: Orcish_Gladiator
     region:   w_205
@@ -2585,7 +2585,7 @@ spawns:
   17387728:
     template: Orcish_Trooper
     region:   w_205
-    level:    [46, 49]
+    level:    [45, 49]
   17387729:
     template: Wolf_Bat
     region:   w_205
@@ -2611,7 +2611,7 @@ spawns:
   17387732:
     template: Orcish_Footsoldier
     region:   w_211
-    level:    [44, 47]
+    level:    [43, 47]
   17387733:
     template: Orcish_Gladiator
     region:   w_211
@@ -2619,7 +2619,7 @@ spawns:
   17387734:
     template: Orcish_Trooper
     region:   w_211
-    level:    [46, 49]
+    level:    [45, 49]
   17387735:
     template: Davoi_Wasp
     region:   w_211
@@ -2631,7 +2631,7 @@ spawns:
   17387737:
     template: Orcish_Footsoldier
     region:   w_217
-    level:    [44, 47]
+    level:    [43, 47]
   17387738:
     template: Orcish_Gladiator
     region:   w_217
@@ -2639,7 +2639,7 @@ spawns:
   17387739:
     template: Orcish_Trooper
     region:   w_217
-    level:    [46, 49]
+    level:    [45, 49]
   17387740:
     template: Orcish_Bowshooter
     region:   w_217
@@ -2647,7 +2647,7 @@ spawns:
   17387741:
     template: Orcish_Footsoldier
     region:   w_217
-    level:    [44, 47]
+    level:    [43, 47]
   17387742:
     template: Orcish_Gladiator
     region:   w_217
@@ -2655,7 +2655,7 @@ spawns:
   17387743:
     template: Orcish_Trooper
     region:   w_217
-    level:    [46, 49]
+    level:    [45, 49]
   17387744:
     template: Davoi_Wasp
     region:   w_217
@@ -2671,7 +2671,7 @@ spawns:
   17387747:
     template: Orcish_Predator
     region:   w_227
-    level:    [54, 57]
+    level:    [53, 57]
   17387748:
     template: Orcish_Zerker
     region:   w_227
@@ -2687,7 +2687,7 @@ spawns:
   17387751:
     template: Orcish_Predator
     region:   w_227
-    level:    [54, 57]
+    level:    [53, 57]
   17387752:
     template: Orcish_Zerker
     region:   w_227
@@ -2703,7 +2703,7 @@ spawns:
   17387755:
     template: Orcish_Predator
     region:   sw_234
-    level:    [54, 57]
+    level:    [53, 57]
   17387756:
     template: Orcish_Zerker
     region:   sw_234
@@ -2719,7 +2719,7 @@ spawns:
   17387759:
     template: Orcish_Predator
     region:   sw_234
-    level:    [54, 57]
+    level:    [53, 57]
   17387760:
     template: Orcish_Zerker
     region:   sw_234
@@ -2751,7 +2751,7 @@ spawns:
   17387767:
     template: Orcish_Predator
     region:   c_246
-    level:    [54, 57]
+    level:    [53, 57]
   17387768:
     template: Orcish_Zerker
     region:   c_246
@@ -2767,7 +2767,7 @@ spawns:
   17387771:
     template: Orcish_Predator
     region:   c_246
-    level:    [54, 57]
+    level:    [53, 57]
   17387772:
     template: Orcish_Zerker
     region:   c_246
@@ -2779,7 +2779,7 @@ spawns:
   17387774:
     template: Geezard
     region:   c_246
-    level:    [35, 37]
+    level:    [34, 37]
   17387775:
     template: Geezard
     region:   c_246
@@ -2795,11 +2795,11 @@ spawns:
   17387778:
     template: Orcish_Predator
     region:   sw_257
-    level:    [54, 57]
+    level:    [53, 57]
   17387779:
     template: Orcish_Zerker
     region:   sw_257
-    level:    [56, 57]
+    level:    [54, 58]
   17387780:
     template: Orcish_Warchief
     region:   sw_257
@@ -2811,7 +2811,7 @@ spawns:
   17387782:
     template: Orcish_Predator
     region:   sw_257
-    level:    [54, 57]
+    level:    [53, 57]
   17387783:
     template: Orcish_Zerker
     region:   sw_257
@@ -2851,7 +2851,7 @@ spawns:
   17387792:
     template: Orcish_Predator
     region:   sw_271
-    level:    [54, 57]
+    level:    [53, 57]
   17387793:
     template: Orcish_Zerker
     region:   sw_271
@@ -2867,7 +2867,7 @@ spawns:
   17387796:
     template: Geezard
     region:   sw_271
-    level:    [35, 37]
+    level:    [34, 37]
   17387797:
     template: Geezard
     region:   sw_271
@@ -2879,7 +2879,7 @@ spawns:
   17387799:
     template: Orcish_Footsoldier
     region:   s_278
-    level:    [44, 47]
+    level:    [43, 47]
   17387800:
     template: Orcish_Gladiator
     region:   s_278
@@ -2887,7 +2887,7 @@ spawns:
   17387801:
     template: Orcish_Trooper
     region:   s_278
-    level:    [46, 49]
+    level:    [45, 49]
   17387802:
     template: Orcish_Bowshooter
     region:   s_278
@@ -2895,7 +2895,7 @@ spawns:
   17387803:
     template: Orcish_Footsoldier
     region:   s_278
-    level:    [44, 47]
+    level:    [43, 47]
   17387804:
     template: Orcish_Gladiator
     region:   s_278
@@ -2903,7 +2903,7 @@ spawns:
   17387805:
     template: Orcish_Trooper
     region:   s_278
-    level:    [46, 49]
+    level:    [45, 49]
   17387806:
     template: Wolf_Bat
     region:   s_278
@@ -2929,7 +2929,7 @@ spawns:
   17387809:
     template: Orcish_Footsoldier
     region:   s_288
-    level:    [44, 47]
+    level:    [43, 47]
   17387810:
     template: Orcish_Gladiator
     region:   s_288
@@ -2937,7 +2937,7 @@ spawns:
   17387811:
     template: Orcish_Trooper
     region:   s_288
-    level:    [46, 49]
+    level:    [45, 49]
   17387812:
     template: Wolf_Bat
     region:   s_288
@@ -2963,7 +2963,7 @@ spawns:
   17387815:
     template: Orcish_Footsoldier
     region:   s_295
-    level:    [44, 47]
+    level:    [43, 47]
   17387816:
     template: Orcish_Gladiator
     region:   s_295
@@ -2971,7 +2971,7 @@ spawns:
   17387817:
     template: Orcish_Trooper
     region:   s_295
-    level:    [46, 49]
+    level:    [45, 49]
   17387818:
     template: Orcish_Bowshooter
     region:   s_295
@@ -2979,7 +2979,7 @@ spawns:
   17387819:
     template: Orcish_Footsoldier
     region:   s_295
-    level:    [44, 47]
+    level:    [43, 47]
   17387820:
     template: Orcish_Gladiator
     region:   s_295
@@ -2987,7 +2987,7 @@ spawns:
   17387821:
     template: Orcish_Trooper
     region:   s_295
-    level:    [46, 49]
+    level:    [45, 49]
   17387822:
     template: Wolf_Bat
     region:   s_295
@@ -3013,7 +3013,7 @@ spawns:
   17387825:
     template: Orcish_Footsoldier
     region:   s_305
-    level:    [44, 47]
+    level:    [43, 47]
   17387826:
     template: Orcish_Gladiator
     region:   s_305
@@ -3021,7 +3021,7 @@ spawns:
   17387827:
     template: Orcish_Trooper
     region:   s_305
-    level:    [46, 49]
+    level:    [45, 49]
   17387828:
     template: Wolf_Bat
     region:   s_305
@@ -3047,7 +3047,7 @@ spawns:
   17387831:
     template: Orcish_Footsoldier
     region:   c_310
-    level:    [44, 47]
+    level:    [43, 47]
   17387832:
     template: Orcish_Gladiator
     region:   c_310
@@ -3055,7 +3055,7 @@ spawns:
   17387833:
     template: Orcish_Trooper
     region:   c_310
-    level:    [46, 49]
+    level:    [45, 49]
   17387834:
     template: Orcish_Bowshooter
     region:   c_310
@@ -3063,7 +3063,7 @@ spawns:
   17387835:
     template: Orcish_Footsoldier
     region:   c_310
-    level:    [44, 47]
+    level:    [43, 47]
   17387836:
     template: Orcish_Gladiator
     region:   c_310
@@ -3071,7 +3071,7 @@ spawns:
   17387837:
     template: Orcish_Trooper
     region:   c_310
-    level:    [46, 49]
+    level:    [45, 49]
   17387838:
     template: Orcish_Impaler
     region:   se_319
@@ -3151,7 +3151,7 @@ spawns:
   17387857:
     template: War_Lizard
     region:   se_328
-    level:    [30, 32]
+    level:    [29, 32]
   17387858:
     template: Davoi_Pugil
     region:   n_342
@@ -3277,7 +3277,7 @@ spawns:
   17387886:
     template: Davoi_Mush
     region:   region_76
-    level:    [33, 34]
+    level:    [33, 35]
   17387887:
     template: Davoi_Pugil
     region:   c_351
@@ -3409,7 +3409,7 @@ spawns:
   17387919:
     template: Davoi_Mush
     region:   region_78
-    level:    [35, 35]
+    level:    [34, 35]
   17387920:
     template: Blubbery_Bulge
     region:   region_78

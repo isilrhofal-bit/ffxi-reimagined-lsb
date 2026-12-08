@@ -1775,7 +1775,7 @@ spawns:
   17588296:
     template: Maze_Scorpion
     region:   c_69
-    level:    [25, 27]
+    level:    [25, 28]
   17588297:
     template: Goblin_Ambusher
     region:   c_73
@@ -1987,15 +1987,15 @@ spawns:
   17588341:
     template: Maze_Scorpion
     region:   n_109
-    level:    [25, 27]
+    level:    [25, 28]
   17588342:
     template: Maze_Scorpion
     region:   n_109
-    level:    [25, 27]
+    level:    [25, 28]
   17588343:
     template: Maze_Scorpion
     region:   n_109
-    level:    [25, 27]
+    level:    [25, 28]
   17588344:
     template: Carnivorous_Crawler_MS
     script:   Carnivorous_Crawler
@@ -3138,11 +3138,11 @@ spawns:
   17588607:
     template: Maze_Scorpion
     region:   s_372
-    level:    [25, 27]
+    level:    [25, 28]
   17588608:
     template: Maze_Scorpion
     region:   s_372
-    level:    [25, 27]
+    level:    [25, 28]
   17588609:
     template: Ghoul_war_GM_MoS
     script:   Ghoul
@@ -3211,11 +3211,11 @@ spawns:
   17588622:
     template: Poison_Leech
     region:   s_398
-    level:    [26, 27]
+    level:    [25, 27]
   17588623:
     template: Poison_Leech
     region:   s_398
-    level:    [26, 27]
+    level:    [25, 27]
   17588624:
     template: Ancient_Bat_LDT_MoS
     script:   Ancient_Bat

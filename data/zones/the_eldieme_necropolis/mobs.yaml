@@ -1972,12 +1972,12 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   ne_52
-    level:    [45, 46]
+    level:    [44, 46]
   17575991:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   ne_52
-    level:    [45, 46]
+    level:    [44, 46]
   17575992:
     template: Hell_Hound
     region:   ne_56
@@ -2046,7 +2046,7 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   ne_69
-    level:    [45, 46]
+    level:    [44, 46]
   17576008:
     template: Anemone
     region:   c_72
@@ -2412,12 +2412,12 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_155
-    level:    [45, 46]
+    level:    [44, 46]
   17576094:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_155
-    level:    [45, 46]
+    level:    [44, 46]
   17576095:
     template: Hell_Hound
     region:   e_159
@@ -2819,12 +2819,12 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_245
-    level:    [45, 46]
+    level:    [44, 46]
   17576185:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   se_245
-    level:    [45, 46]
+    level:    [44, 46]
   17576186:
     template: Ka_war
     script:   Ka
@@ -3089,7 +3089,7 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   e_304
-    level:    [45, 46]
+    level:    [44, 46]
   17576242:
     template: Lost_Soul_war_EN
     script:   Lost_Soul
@@ -3099,7 +3099,7 @@ spawns:
     template: Lost_Soul_blm_EN
     script:   Lost_Soul
     region:   e_306
-    level:    [45, 46]
+    level:    [44, 46]
   17576244:
     template: Spriggan_war
     script:   Spriggan

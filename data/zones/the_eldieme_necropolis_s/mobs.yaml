@@ -4811,39 +4811,39 @@ spawns:
   17494441:
     template: Clan_Longtooth_Pillager
     at:       [259.915, -32.500, 90.557, 63]
-    level:    [65, 65]
+    level:    [65, 66]
   17494442:
     template: Clan_Longtooth_Pillager
     at:       [261.818, -33.334, 100.021, 91]
-    level:    [65, 65]
+    level:    [65, 66]
   17494443:
     template: Clan_Longtooth_Pillager
     at:       [191.748, -28.250, -116.139, 74]
-    level:    [65, 65]
+    level:    [65, 66]
   17494444:
     template: Clan_Longtooth_Pillager
     at:       [266.509, -32.500, 99.990, 89]
-    level:    [65, 65]
+    level:    [65, 66]
   17494445:
     template: Clan_Longtooth_Pillager
     at:       [339.863, -32.500, 69.859, 186]
-    level:    [65, 65]
+    level:    [65, 66]
   17494446:
     template: Clan_Longtooth_Pillager
     at:       [256.484, -32.500, 93.489, 15]
-    level:    [65, 65]
+    level:    [65, 66]
   17494447:
     template: Clan_Longtooth_Pillager
     at:       [187.622, -28.250, -116.597, 24]
-    level:    [65, 65]
+    level:    [65, 66]
   17494448:
     template: Clan_Longtooth_Pillager
     at:       [299.992, -32.500, -33.035, 201]
-    level:    [65, 65]
+    level:    [65, 66]
   17494449:
     template: Clan_Longtooth_Pillager
     at:       [47.896, -28.282, 2.371, 53]
-    level:    [65, 65]
+    level:    [65, 66]
   17494450:
     template: Clan_Bear_Fighter
   17494451:

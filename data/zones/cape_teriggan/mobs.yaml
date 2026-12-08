@@ -1371,7 +1371,7 @@ spawns:
   17240084:
     template: Goblins_Rabbit
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 50]
+    level:    [48, 50]
   17240085:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
@@ -1477,7 +1477,7 @@ spawns:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
     region:   s_41
-    level:    [62, 65]
+    level:    [62, 66]
   17240110:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
@@ -1606,7 +1606,7 @@ spawns:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
     region:   s_69
-    level:    [62, 65]
+    level:    [62, 66]
   17240140:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
@@ -1702,7 +1702,7 @@ spawns:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
     region:   c_92
-    level:    [62, 65]
+    level:    [62, 66]
   17240162:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
@@ -1771,7 +1771,7 @@ spawns:
     template: Sand_Lizard_CT
     script:   Sand_Lizard
     region:   c_109
-    level:    [62, 65]
+    level:    [62, 66]
   17240177:
     template: Sand_Cockatrice
     region:   c_109
@@ -1787,7 +1787,7 @@ spawns:
   17240180:
     template: Killer_Jonny
     region:   c_252
-    level:    [85, 85]
+    level:    [84, 85]
   17240181:
     template: Velociraptor
     region:   s_117
@@ -2255,7 +2255,7 @@ spawns:
   17240297:
     template: Goblins_Rabbit
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 50]
+    level:    [48, 50]
   17240298:
     template: Goblin_Alchemist
     region:   c_232

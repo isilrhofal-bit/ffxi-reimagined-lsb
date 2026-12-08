@@ -1713,15 +1713,15 @@ spawns:
   17260558:
     template: Zu
     region:   w_6
-    level:    [20, 21]
+    level:    [20, 22]
   17260559:
     template: Zu
     region:   w_6
-    level:    [20, 21]
+    level:    [20, 22]
   17260560:
     template: Zu
     region:   w_6
-    level:    [20, 21]
+    level:    [20, 22]
   17260561:
     template: Goblin_Ambusher
     region:   w_6
@@ -1779,15 +1779,15 @@ spawns:
   17260574:
     template: Zu
     region:   w_22
-    level:    [20, 21]
+    level:    [20, 22]
   17260575:
     template: Zu
     region:   w_22
-    level:    [20, 21]
+    level:    [20, 22]
   17260576:
     template: Zu
     region:   w_22
-    level:    [20, 21]
+    level:    [20, 22]
   17260577:
     template: Goblin_Ambusher
     region:   w_22
@@ -1833,11 +1833,11 @@ spawns:
   17260587:
     template: Zu
     region:   w_38
-    level:    [20, 21]
+    level:    [20, 22]
   17260588:
     template: Goblin_Ambusher
     region:   w_38
-    level:    [18, 19]
+    level:    [18, 20]
   17260589:
     template: Goblin_Butcher
     region:   w_38
@@ -1898,19 +1898,19 @@ spawns:
   17260603:
     template: Zu
     region:   sw_47
-    level:    [20, 21]
+    level:    [20, 22]
   17260604:
     template: Zu
     region:   sw_47
-    level:    [20, 21]
+    level:    [20, 22]
   17260605:
     template: Zu
     region:   sw_47
-    level:    [20, 21]
+    level:    [20, 22]
   17260606:
     template: Goblin_Ambusher
     region:   sw_47
-    level:    [18, 19]
+    level:    [18, 20]
   17260607:
     template: Goblin_Tinkerer
     region:   sw_47
@@ -1958,7 +1958,7 @@ spawns:
   17260616:
     template: Goblin_Ambusher
     region:   w_72
-    level:    [18, 19]
+    level:    [18, 20]
   17260617:
     template: Goblin_Tinkerer
     region:   w_72
@@ -2016,11 +2016,11 @@ spawns:
   17260630:
     template: Zu
     region:   nw_78
-    level:    [20, 21]
+    level:    [20, 22]
   17260631:
     template: Zu
     region:   nw_78
-    level:    [20, 21]
+    level:    [20, 22]
   17260632:
     template: Goblin_Ambusher
     region:   nw_78
@@ -2099,19 +2099,19 @@ spawns:
   17260650:
     template: Zu
     region:   c_94
-    level:    [20, 21]
+    level:    [20, 22]
   17260651:
     template: Zu
     region:   c_94
-    level:    [20, 21]
+    level:    [20, 22]
   17260652:
     template: Zu
     region:   c_94
-    level:    [20, 21]
+    level:    [20, 22]
   17260653:
     template: Zu
     region:   c_94
-    level:    [20, 21]
+    level:    [20, 22]
   17260654:
     template: Goblin_Ambusher
     region:   c_94
@@ -2166,7 +2166,7 @@ spawns:
   17260666:
     template: Zu
     region:   n_117
-    level:    [20, 21]
+    level:    [20, 22]
   17260667:
     template: Goblin_Tinkerer
     region:   n_117
@@ -2207,11 +2207,11 @@ spawns:
   17260676:
     template: Zu
     region:   nw_126
-    level:    [20, 21]
+    level:    [20, 22]
   17260677:
     template: Zu
     region:   nw_126
-    level:    [20, 21]
+    level:    [20, 22]
   17260678:
     template: Goblin_Ambusher
     region:   nw_126
@@ -2261,11 +2261,11 @@ spawns:
   17260689:
     template: Zu
     region:   n_139
-    level:    [20, 21]
+    level:    [20, 22]
   17260690:
     template: Zu
     region:   n_139
-    level:    [20, 21]
+    level:    [20, 22]
   17260691:
     template: Goblin_Ambusher
     region:   n_139
@@ -2303,15 +2303,15 @@ spawns:
   17260699:
     template: Zu
     region:   s_152
-    level:    [20, 21]
+    level:    [20, 22]
   17260700:
     template: Zu
     region:   s_152
-    level:    [20, 21]
+    level:    [20, 22]
   17260701:
     template: Zu
     region:   s_152
-    level:    [20, 21]
+    level:    [20, 22]
   17260702:
     template: Bull_Dhalmel
     region:   s_152
@@ -2339,7 +2339,7 @@ spawns:
   17260708:
     template: Goblin_Ambusher
     region:   s_152
-    level:    [18, 19]
+    level:    [18, 20]
   17260709:
     template: Goblin_Leecher
     region:   s_152
@@ -2533,11 +2533,11 @@ spawns:
   17260754:
     template: Bogy
     at:       [-202.000, 16.000, -278.000, 9]
-    level:    [24, 25]
+    level:    [23, 25]
   17260755:
     template: Bogy
     region:   sw_211
-    level:    [24, 25]
+    level:    [23, 25]
   17260756:
     template: Water_Elemental
     region:   sw_211
@@ -3043,12 +3043,12 @@ spawns:
     template: Ghoul_blm
     script:   Ghoul
     region:   e_318
-    level:    [23, 24]
+    level:    [22, 24]
   17260879:
     template: Ghoul_blm
     script:   Ghoul
     region:   e_318
-    level:    [23, 24]
+    level:    [22, 24]
   17260880:
     template: Will-o-the-Wisp
     region:   e_318
@@ -3118,7 +3118,7 @@ spawns:
     template: Ghoul_blm
     script:   Ghoul
     region:   se_338
-    level:    [23, 24]
+    level:    [22, 24]
   17260897:
     template: Will-o-the-Wisp
     region:   se_338
@@ -3178,7 +3178,7 @@ spawns:
   17260911:
     template: Bogy
     region:   se_355
-    level:    [24, 25]
+    level:    [23, 25]
   17260912:
     template: Sylvestre
     region:   e_368
@@ -3244,7 +3244,7 @@ spawns:
     template: Ghoul_blm
     script:   Ghoul
     region:   e_368
-    level:    [23, 24]
+    level:    [22, 24]
   17260928:
     template: Will-o-the-Wisp
     region:   e_368
@@ -3296,7 +3296,7 @@ spawns:
   17260940:
     template: Bogy
     region:   e_391
-    level:    [24, 25]
+    level:    [23, 25]
   17260941:
     template: Sylvestre
     region:   e_397
@@ -3366,12 +3366,12 @@ spawns:
     template: Ghoul_blm
     script:   Ghoul
     region:   e_397
-    level:    [23, 24]
+    level:    [22, 24]
   17260958:
     template: Ghoul_blm
     script:   Ghoul
     region:   e_397
-    level:    [23, 24]
+    level:    [22, 24]
   17260959:
     template: Will-o-the-Wisp
     region:   e_397
@@ -3485,12 +3485,12 @@ spawns:
     template: Ghoul_blm
     script:   Ghoul
     region:   ne_432
-    level:    [23, 24]
+    level:    [22, 24]
   17260987:
     template: Ghoul_blm
     script:   Ghoul
     region:   ne_432
-    level:    [23, 24]
+    level:    [22, 24]
   17260988:
     template: Will-o-the-Wisp
     region:   ne_432
@@ -3562,11 +3562,11 @@ spawns:
   17261004:
     template: Bogy
     at:       [415.000, 17.000, 74.000, 101]
-    level:    [24, 25]
+    level:    [23, 25]
   17261005:
     template: Bogy
     region:   e_461
-    level:    [24, 25]
+    level:    [23, 25]
   17261006:
     template: Water_Elemental
     region:   e_461
@@ -3732,7 +3732,7 @@ spawns:
   17261085:
     template: Goblin_Bounty_Hunter
     at:       [356.496, 0.246, 327.947, 8]
-    level:    [18, 18]
+    level:    [18, 19]
   17261086:
     template: Goblin_Bounty_Hunter
     at:       [430.577, 1.498, 251.271, 233]
@@ -3752,7 +3752,7 @@ spawns:
   17261090:
     template: Goblin_Bounty_Hunter
     at:       [465.827, 2.375, 19.153, 253]
-    level:    [18, 19]
+    level:    [17, 19]
   17261091:
     template: Goblin_Bounty_Hunter
     at:       [507.286, 2.426, -53.338, 156]
@@ -3764,7 +3764,7 @@ spawns:
   17261093:
     template: Goblin_Bounty_Hunter
     at:       [410.488, 0.972, -154.104, 101]
-    level:    [17, 19]
+    level:    [17, 20]
   17261094:
     template: Goblin_Bounty_Hunter
     at:       [603.253, 0.728, -229.947, 121]
@@ -3796,7 +3796,7 @@ spawns:
   17261101:
     template: Goblin_Bounty_Hunter
     at:       [-353.921, 0.042, -327.332, 122]
-    level:    [17, 19]
+    level:    [17, 20]
 
 slots:
   - members:

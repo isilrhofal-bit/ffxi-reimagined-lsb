@@ -365,11 +365,11 @@ spawns:
   16789512:
     template: Fatty_Pugil
     region:   region_1
-    level:    [25, 34]
+    level:    [25, 35]
   16789513:
     template: Uragnite
     region:   region_1
-    level:    [31, 35]
+    level:    [30, 35]
   16789514:
     template: Uragnite
     region:   region_1
@@ -377,15 +377,15 @@ spawns:
   16789515:
     template: Clot
     region:   region_1
-    level:    [31, 35]
+    level:    [30, 35]
   16789516:
     template: Clot
     region:   region_1
-    level:    [36, 37]
+    level:    [35, 40]
   16789517:
     template: Colossal_Calamari
     region:   region_1
-    level:    [41, 42]
+    level:    [40, 42]
   16789518:
     template: Zoredonite
     at:       [-2.370, -3.492, -11.285, 32]

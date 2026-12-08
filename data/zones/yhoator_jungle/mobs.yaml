@@ -2223,7 +2223,7 @@ spawns:
     template: Goblins_Bee_jungle
     script:   Goblins_Bee
     at:       [1.000, 1.000, 1.000]
-    level:    [38, 39]
+    level:    [38, 40]
   17285211:
     template: Goblin_Trader
     region:   ne_94
@@ -3055,7 +3055,7 @@ spawns:
   17285417:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [38, 39]
+    level:    [38, 40]
   17285418:
     template: Young_Opo-opo
     region:   se_298
@@ -3099,7 +3099,7 @@ spawns:
   17285428:
     template: Tonberrys_Elemental
     at:       [361.693, 0.071, -501.147, 19]
-    level:    [38, 39]
+    level:    [38, 40]
   17285429:
     template: Young_Opo-opo
     region:   se_309

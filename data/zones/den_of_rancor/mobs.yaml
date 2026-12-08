@@ -2744,7 +2744,7 @@ spawns:
   17432910:
     template: Demonic_Pugil
     region:   region_125
-    level:    [73, 75]
+    level:    [73, 76]
   17432911:
     template: Demonic_Pugil
     region:   region_126

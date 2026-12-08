@@ -3526,46 +3526,46 @@ spawns:
   17957398:
     template: Azi_Dahakas_Dragon
     at:       [-6.980, 0.086, 29.790, 192]
-    level:    [117, 118]
+    level:    [115, 118]
   17957399:
     template: Azi_Dahakas_Dragon
     at:       [-2.765, -0.093, 30.124, 132]
-    level:    [117, 118]
+    level:    [115, 118]
   17957400:
     template: Azi_Dahakas_Dragon
     at:       [-5.808, -0.330, 37.524, 39]
-    level:    [117, 118]
+    level:    [115, 118]
   17957401:
     template: Azi_Dahakas_Dragon
     at:       [-2.438, -0.101, 33.127, 102]
-    level:    [117, 118]
+    level:    [115, 118]
   17957402:
     template: Azi_Dahakas_Dragon
     at:       [-4.644, -0.238, 26.974, 237]
-    level:    [117, 118]
+    level:    [115, 118]
   17957403:
     template: Azi_Dahakas_Dragon
     at:       [-5.605, -0.035, 29.940, 206]
-    level:    [117, 118]
+    level:    [115, 118]
   17957404:
     template: Azi_Dahakas_Dragon
     at:       [-7.826, -0.017, 36.201, 51]
-    level:    [117, 118]
+    level:    [115, 118]
   17957405:
     template: Azi_Dahakas_Dragon
     at:       [-9.286, -0.234, 42.110, 24]
-    level:    [117, 118]
+    level:    [115, 118]
   17957406:
     template: Azi_Dahakas_Dragon
     at:       [-9.739, -0.092, 34.623, 228]
-    level:    [117, 118]
+    level:    [115, 118]
   17957407:
     template: Azi_Dahakas_Dragon
     at:       [-4.143, -0.090, 34.072, 189]
-    level:    [117, 118]
+    level:    [115, 118]
   17957408:
     template: Azi_Dahakas_Dragon
     at:       [-8.680, 0.156, 32.968, 188]
-    level:    [117, 118]
+    level:    [115, 118]
   17957409:
     script: Mireu

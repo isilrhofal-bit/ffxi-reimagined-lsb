@@ -1736,19 +1736,19 @@ spawns:
   17866966:
     template: Soulwrenching_Umbril
     at:       [19.461, 19.218, 8.256, 181]
-    level:    [107, 108]
+    level:    [106, 108]
   17866967:
     template: Soulwrenching_Umbril
     at:       [-23.890, 20.802, 16.042, 240]
-    level:    [107, 108]
+    level:    [106, 108]
   17866968:
     template: Soulwrenching_Umbril
     at:       [-23.950, 20.752, 16.027, 109]
-    level:    [107, 108]
+    level:    [106, 108]
   17866969:
     template: Soulwrenching_Umbril
     at:       [-59.520, 19.749, 4.201, 193]
-    level:    [107, 108]
+    level:    [106, 108]
   17866970:
     template: Playful_Leafkin
     region:   w_218

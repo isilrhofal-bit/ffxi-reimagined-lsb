@@ -1461,7 +1461,7 @@ spawns:
   17580040:
     template: Crushed_Krause
     region:   region_91
-    level:    [37, 38]
+    level:    [36, 38]
   17580041:
     template: Pulverized_Pfeffer
     region:   region_88
@@ -1595,7 +1595,7 @@ spawns:
   17580069:
     template: Bandersnatch
     region:   sw_37
-    level:    [22, 24]
+    level:    [21, 24]
   17580070:
     template: Ore_Eater
     region:   sw_37
@@ -1622,7 +1622,7 @@ spawns:
     template: Ghoul_blm_GM
     script:   Ghoul
     region:   region_89
-    level:    [24, 27]
+    level:    [23, 27]
   17580076:
     template: Ghoul_war_GM_MoS
     script:   Ghoul
@@ -1642,7 +1642,7 @@ spawns:
     template: Ghoul_blm_GM
     script:   Ghoul
     region:   sw_45
-    level:    [24, 27]
+    level:    [23, 27]
   17580080:
     template: Bandersnatch
     region:   sw_45
@@ -1655,12 +1655,12 @@ spawns:
     template: Spunkie_GM
     script:   Spunkie
     region:   sw_45
-    level:    [29, 30]
+    level:    [28, 30]
   17580083:
     template: Spunkie_GM
     script:   Spunkie
     region:   sw_45
-    level:    [28, 29]
+    level:    [28, 30]
   17580084:
     template: Ghoul_war_GM_MoS
     script:   Ghoul
@@ -1698,7 +1698,7 @@ spawns:
     template: Spunkie_GM
     script:   Spunkie
     region:   sw_45
-    level:    [29, 30]
+    level:    [28, 30]
   17580092:
     template: Ghoul_war_GM_MoS
     script:   Ghoul
@@ -1745,7 +1745,7 @@ spawns:
   17580101:
     template: Bandersnatch
     region:   se_67
-    level:    [22, 24]
+    level:    [21, 24]
   17580102:
     template: Ghoul_war_GM_MoS
     script:   Ghoul
@@ -2046,7 +2046,7 @@ spawns:
   17580171:
     template: Madfly
     region:   e_139
-    level:    [87, 88]
+    level:    [87, 89]
   17580172:
     template: Madfly
     region:   e_139
@@ -2222,7 +2222,7 @@ spawns:
   17580215:
     template: Madfly
     region:   w_183
-    level:    [87, 88]
+    level:    [87, 89]
   17580216:
     template: Madfly
     region:   w_183
@@ -2242,7 +2242,7 @@ spawns:
   17580220:
     template: Madfly
     region:   nw_187
-    level:    [88, 88]
+    level:    [87, 88]
   17580221:
     template: Madfly
     region:   nw_187
@@ -2563,7 +2563,7 @@ spawns:
   17580292:
     template: Myconid
     region:   nw_256
-    level:    [31, 32]
+    level:    [30, 32]
   17580293:
     template: Myconid
     region:   nw_256

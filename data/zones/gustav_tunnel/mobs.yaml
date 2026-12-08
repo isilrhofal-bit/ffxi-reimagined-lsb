@@ -1841,7 +1841,7 @@ spawns:
   17645680:
     template: Pygmytoise
     region:   n_111
-    level:    [102, 102]
+    level:    [102, 103]
   17645681:
     template: Pygmytoise
     region:   n_111

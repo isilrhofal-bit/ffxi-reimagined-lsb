@@ -1707,7 +1707,7 @@ spawns:
   17420450:
     template: Goblin_Pathfinder
     region:   region_52
-    level:    [32, 34]
+    level:    [30, 34]
   17420451:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1715,7 +1715,7 @@ spawns:
   17420452:
     template: Goblin_Furrier
     region:   region_52
-    level:    [32, 34]
+    level:    [31, 34]
   17420453:
     template: Goblin_Smithy
     region:   region_52
@@ -1723,11 +1723,11 @@ spawns:
   17420454:
     template: Goblin_Shaman
     region:   region_52
-    level:    [32, 34]
+    level:    [30, 34]
   17420455:
     template: Goblin_Pathfinder
     region:   sw_174
-    level:    [32, 34]
+    level:    [30, 34]
   17420456:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1735,7 +1735,7 @@ spawns:
   17420457:
     template: Goblin_Furrier
     region:   sw_174
-    level:    [32, 34]
+    level:    [31, 34]
   17420458:
     template: Goblin_Smithy
     region:   sw_174
@@ -1743,11 +1743,11 @@ spawns:
   17420459:
     template: Goblin_Shaman
     region:   sw_174
-    level:    [32, 34]
+    level:    [30, 34]
   17420460:
     template: Goblin_Pathfinder
     region:   sw_174
-    level:    [32, 34]
+    level:    [30, 34]
   17420461:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1755,7 +1755,7 @@ spawns:
   17420462:
     template: Goblin_Furrier
     region:   sw_174
-    level:    [32, 34]
+    level:    [31, 34]
   17420463:
     template: Goblin_Smithy
     region:   sw_174
@@ -1763,11 +1763,11 @@ spawns:
   17420464:
     template: Goblin_Shaman
     region:   sw_174
-    level:    [32, 34]
+    level:    [30, 34]
   17420465:
     template: Goblin_Pathfinder
     region:   sw_174
-    level:    [32, 34]
+    level:    [30, 34]
   17420466:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1775,7 +1775,7 @@ spawns:
   17420467:
     template: Goblin_Furrier
     region:   sw_174
-    level:    [32, 34]
+    level:    [31, 34]
   17420468:
     template: Goblin_Smithy
     region:   sw_174
@@ -1783,7 +1783,7 @@ spawns:
   17420469:
     template: Goblin_Shaman
     region:   sw_174
-    level:    [32, 34]
+    level:    [30, 34]
   17420470:
     template: Tower_Bats
     region:   sw_174
@@ -1795,7 +1795,7 @@ spawns:
   17420472:
     template: Goblin_Pathfinder
     region:   w_184
-    level:    [32, 34]
+    level:    [30, 34]
   17420473:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1803,7 +1803,7 @@ spawns:
   17420474:
     template: Goblin_Furrier
     region:   w_184
-    level:    [32, 34]
+    level:    [31, 34]
   17420475:
     template: Goblin_Smithy
     region:   w_184
@@ -1811,11 +1811,11 @@ spawns:
   17420476:
     template: Goblin_Shaman
     region:   w_184
-    level:    [32, 34]
+    level:    [30, 34]
   17420477:
     template: Goblin_Pathfinder
     region:   w_184
-    level:    [32, 34]
+    level:    [30, 34]
   17420478:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1823,7 +1823,7 @@ spawns:
   17420479:
     template: Goblin_Furrier
     region:   w_184
-    level:    [32, 34]
+    level:    [31, 34]
   17420480:
     template: Goblin_Smithy
     region:   w_184
@@ -1831,7 +1831,7 @@ spawns:
   17420481:
     template: Goblin_Shaman
     region:   w_184
-    level:    [32, 34]
+    level:    [30, 34]
   17420482:
     template: Big_Bat
     region:   w_184
@@ -1855,7 +1855,7 @@ spawns:
   17420487:
     template: Goblin_Pathfinder
     region:   sw_199
-    level:    [32, 34]
+    level:    [30, 34]
   17420488:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1863,7 +1863,7 @@ spawns:
   17420489:
     template: Goblin_Furrier
     region:   sw_199
-    level:    [32, 34]
+    level:    [31, 34]
   17420490:
     template: Goblin_Smithy
     region:   sw_199
@@ -1871,11 +1871,11 @@ spawns:
   17420491:
     template: Goblin_Shaman
     region:   sw_199
-    level:    [32, 34]
+    level:    [30, 34]
   17420492:
     template: Goblin_Pathfinder
     region:   sw_199
-    level:    [32, 34]
+    level:    [30, 34]
   17420493:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1883,7 +1883,7 @@ spawns:
   17420494:
     template: Goblin_Furrier
     region:   sw_199
-    level:    [32, 34]
+    level:    [31, 34]
   17420495:
     template: Goblin_Smithy
     region:   sw_199
@@ -1891,7 +1891,7 @@ spawns:
   17420496:
     template: Goblin_Shaman
     region:   sw_199
-    level:    [32, 34]
+    level:    [30, 34]
   17420497:
     template: Tower_Bats
     region:   sw_199
@@ -1903,7 +1903,7 @@ spawns:
   17420499:
     template: Goblin_Pathfinder
     region:   w_211
-    level:    [32, 34]
+    level:    [30, 34]
   17420500:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1911,7 +1911,7 @@ spawns:
   17420501:
     template: Goblin_Furrier
     region:   w_211
-    level:    [32, 34]
+    level:    [31, 34]
   17420502:
     template: Goblin_Smithy
     region:   w_211
@@ -1919,11 +1919,11 @@ spawns:
   17420503:
     template: Goblin_Shaman
     region:   w_211
-    level:    [32, 34]
+    level:    [30, 34]
   17420504:
     template: Goblin_Pathfinder
     region:   nw_247
-    level:    [32, 34]
+    level:    [30, 34]
   17420505:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -1931,7 +1931,7 @@ spawns:
   17420506:
     template: Goblin_Furrier
     region:   nw_247
-    level:    [33, 33]
+    level:    [33, 34]
   17420507:
     template: Goblin_Smithy
     region:   nw_247
@@ -1939,7 +1939,7 @@ spawns:
   17420508:
     template: Goblin_Shaman
     region:   nw_247
-    level:    [32, 32]
+    level:    [32, 33]
   17420509:
     template: Big_Bat
     region:   w_211
@@ -2049,7 +2049,7 @@ spawns:
   17420535:
     template: Goblin_Pathfinder
     region:   nw_247
-    level:    [32, 34]
+    level:    [30, 34]
   17420536:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -2057,7 +2057,7 @@ spawns:
   17420537:
     template: Goblin_Furrier
     region:   nw_247
-    level:    [32, 34]
+    level:    [31, 34]
   17420538:
     template: Goblin_Smithy
     region:   nw_247
@@ -2065,11 +2065,11 @@ spawns:
   17420539:
     template: Goblin_Shaman
     region:   nw_247
-    level:    [32, 34]
+    level:    [30, 34]
   17420540:
     template: Goblin_Pathfinder
     region:   nw_247
-    level:    [32, 34]
+    level:    [30, 34]
   17420541:
     template: Goblins_Bat
     at:       [1.000, 1.000, 1.000]
@@ -2077,7 +2077,7 @@ spawns:
   17420542:
     template: Goblin_Furrier
     region:   nw_247
-    level:    [32, 34]
+    level:    [31, 34]
   17420543:
     template: Goblin_Smithy
     region:   nw_247
@@ -2085,7 +2085,7 @@ spawns:
   17420544:
     template: Goblin_Shaman
     region:   nw_247
-    level:    [32, 34]
+    level:    [30, 34]
   17420545:
     template: Gigas_Wallwatcher
     region:   w_257
@@ -2370,7 +2370,7 @@ spawns:
   17420615:
     template: Goblin_Pathfinder
     region:   nw_327
-    level:    [32, 34]
+    level:    [30, 34]
   17420616:
     template: Goblins_Bat
     at:       [-420.783, -127.705, 101.430, 134]
@@ -2378,7 +2378,7 @@ spawns:
   17420617:
     template: Goblin_Furrier
     region:   nw_327
-    level:    [32, 34]
+    level:    [31, 34]
   17420618:
     template: Goblin_Smithy
     region:   nw_327
@@ -2386,11 +2386,11 @@ spawns:
   17420619:
     template: Goblin_Shaman
     region:   nw_327
-    level:    [32, 34]
+    level:    [30, 34]
   17420620:
     template: Goblin_Pathfinder
     region:   nw_327
-    level:    [32, 34]
+    level:    [30, 34]
   17420621:
     template: Goblins_Bat
     at:       [-421.404, -127.948, 87.270, 29]
@@ -2398,7 +2398,7 @@ spawns:
   17420622:
     template: Goblin_Furrier
     region:   nw_327
-    level:    [32, 34]
+    level:    [31, 34]
   17420623:
     template: Goblin_Smithy
     region:   nw_327
@@ -2406,7 +2406,7 @@ spawns:
   17420624:
     template: Goblin_Shaman
     region:   nw_327
-    level:    [32, 34]
+    level:    [30, 34]
   17420625:
     template: Magic_Jar
     region:   region_54

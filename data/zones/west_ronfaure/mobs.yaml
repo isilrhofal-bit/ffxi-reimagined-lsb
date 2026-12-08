@@ -1899,7 +1899,7 @@ spawns:
   17186927:
     template: Amanita
     region:   c_94
-    level:    [5, 6]
+    level:    [4, 6]
   17186928:
     template: Forest_Hare
     region:   nw_112

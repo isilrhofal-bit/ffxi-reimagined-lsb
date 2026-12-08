@@ -2181,7 +2181,7 @@ spawns:
   17027163:
     template: Trolls_Automaton
     region:   c_90
-    level:    [77, 79]
+    level:    [77, 81]
   17027164:
     template: Hilltroll_Dark_Knight
     region:   c_92
@@ -2253,7 +2253,7 @@ spawns:
   17027181:
     template: Trolls_Automaton
     region:   c_108
-    level:    [77, 79]
+    level:    [77, 81]
   17027182:
     template: Fire_Elemental
     region:   c_108
@@ -2864,7 +2864,7 @@ spawns:
   17027332:
     template: Trolls_Automaton
     at:       [256.740, -24.400, 95.383, 11]
-    level:    [77, 79]
+    level:    [77, 81]
   17027333:
     template: Phasma
     region:   region_199
@@ -2950,7 +2950,7 @@ spawns:
   17027353:
     template: Hilltroll_Warrior
     region:   c_281
-    level:    [81, 83]
+    level:    [80, 83]
   17027354:
     template: Hilltroll_Ranger
     region:   region_229
@@ -2982,7 +2982,7 @@ spawns:
   17027361:
     template: Hilltroll_Warrior
     region:   region_208
-    level:    [81, 83]
+    level:    [80, 83]
   17027362:
     template: Troll_Speculator_MtZhayolm
     script:   Troll_Speculator
@@ -2991,7 +2991,7 @@ spawns:
   17027363:
     template: Trolls_Automaton
     at:       [840.928, -14.290, 248.188, 183]
-    level:    [77, 79]
+    level:    [77, 81]
   17027364:
     template: Wamoura_Prince
     region:   region_209
@@ -3411,7 +3411,7 @@ spawns:
   17027467:
     template: Garharlor_the_Unruly
     at:       [99.854, -13.485, -11.898, 108]
-    level:    [80, 80]
+    level:    [80, 82]
   17027468:
     template: Garfurlar_the_Rabid
     at:       [102.073, -14.899, -8.096, 122]
@@ -3426,7 +3426,7 @@ spawns:
   17027471:
     template: Brass_Borer
     at:       [399.386, -27.022, 120.479, 245]
-    level:    [83, 83]
+    level:    [82, 83]
   17027472:
     template: Claret
     at:       [497.000, -9.000, 52.000, 248]

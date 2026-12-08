@@ -1773,7 +1773,7 @@ spawns:
   17596481:
     template: Bhuta
     region:   region_103
-    level:    [47, 48]
+    level:    [47, 49]
   17596482:
     template: Citadel_Bats
     region:   n_66
@@ -1789,7 +1789,7 @@ spawns:
   17596485:
     template: Bhuta
     region:   c_69
-    level:    [49, 49]
+    level:    [47, 49]
   17596486:
     template: Demonic_Weapon
     region:   c_70
@@ -1873,7 +1873,7 @@ spawns:
   17596505:
     template: Bhuta
     region:   region_105
-    level:    [47, 48]
+    level:    [47, 49]
   17596506:
     template: Old_Two-Wings
     region:   c_90
@@ -1944,12 +1944,12 @@ spawns:
     template: Droma_GC
     script:   Droma
     region:   region_107
-    level:    [53, 54]
+    level:    [52, 54]
   17596522:
     template: Droma_GC
     script:   Droma
     region:   region_108
-    level:    [53, 54]
+    level:    [52, 54]
   17596523:
     template: Explosure
     region:   c_107
@@ -2049,7 +2049,7 @@ spawns:
     template: Droma_GC
     script:   Droma
     region:   n_127
-    level:    [53, 54]
+    level:    [52, 54]
   17596545:
     template: Fallen_Officer_war
     script:   Fallen_Officer
@@ -2072,7 +2072,7 @@ spawns:
     template: Fallen_Officer_war
     script:   Fallen_Officer
     region:   n_133
-    level:    [53, 54]
+    level:    [52, 54]
   17596550:
     template: Fallen_Officer_blm
     script:   Fallen_Officer
@@ -2087,7 +2087,7 @@ spawns:
     template: Droma_GC
     script:   Droma
     region:   nw_135
-    level:    [53, 54]
+    level:    [52, 54]
   17596553:
     template: Funnel_Bats_GC
     script:   Funnel_Bats
@@ -2169,7 +2169,7 @@ spawns:
     template: Droma_GC
     script:   Droma
     region:   s_152
-    level:    [53, 54]
+    level:    [52, 54]
   17596570:
     template: Explosure
     region:   s_154
@@ -2296,12 +2296,12 @@ spawns:
     template: Tainted_Flesh_GC
     script:   Tainted_Flesh
     region:   se_182
-    level:    [63, 64]
+    level:    [63, 65]
   17596598:
     template: Tainted_Flesh_GC
     script:   Tainted_Flesh
     region:   se_182
-    level:    [63, 64]
+    level:    [63, 65]
   17596599:
     template: Frogamander
     region:   se_182
@@ -2333,7 +2333,7 @@ spawns:
   17596606:
     template: Vault_Weapon
     region:   region_119
-    level:    [60, 62]
+    level:    [59, 62]
   17596607:
     template: Over_Weapon
     region:   region_120
@@ -2341,7 +2341,7 @@ spawns:
   17596608:
     template: Vault_Weapon
     region:   region_120
-    level:    [60, 62]
+    level:    [59, 62]
   17596609:
     template: Chamber_Beetle
     region:   se_193
@@ -2361,11 +2361,11 @@ spawns:
   17596613:
     template: Fallen_Major
     region:   se_197
-    level:    [60, 62]
+    level:    [59, 62]
   17596614:
     template: Fallen_Major
     region:   se_197
-    level:    [60, 62]
+    level:    [59, 62]
   17596615:
     template: Fallen_Mage
     region:   se_197
@@ -2381,11 +2381,11 @@ spawns:
   17596618:
     template: Over_Weapon
     region:   se_202
-    level:    [59, 60]
+    level:    [59, 61]
   17596619:
     template: Vault_Weapon
     region:   se_202
-    level:    [60, 62]
+    level:    [59, 62]
   17596620:
     template: Over_Weapon
     region:   se_204
@@ -2393,7 +2393,7 @@ spawns:
   17596621:
     template: Vault_Weapon
     region:   se_204
-    level:    [60, 62]
+    level:    [59, 62]
   17596622:
     template: Wraith
     region:   se_206
@@ -2401,11 +2401,11 @@ spawns:
   17596623:
     template: Fallen_Major
     region:   se_207
-    level:    [60, 62]
+    level:    [59, 62]
   17596624:
     template: Fallen_Major
     region:   se_207
-    level:    [60, 62]
+    level:    [59, 62]
   17596625:
     template: Fallen_Mage
     region:   se_207
@@ -2461,15 +2461,15 @@ spawns:
   17596638:
     template: Vault_Weapon
     region:   w_219
-    level:    [60, 62]
+    level:    [59, 62]
   17596639:
     template: Vault_Weapon
     region:   w_219
-    level:    [60, 62]
+    level:    [59, 62]
   17596640:
     template: Vault_Weapon
     region:   w_219
-    level:    [60, 62]
+    level:    [59, 62]
   17596641:
     template: Tainted_Flesh_GC
     script:   Tainted_Flesh
@@ -2479,7 +2479,7 @@ spawns:
     template: Tainted_Flesh_GC
     script:   Tainted_Flesh
     region:   w_226
-    level:    [63, 64]
+    level:    [63, 65]
   17596643:
     template: Guardian_Statue
     at:       [-168.000, 0.000, 230.000, 34]
@@ -2559,7 +2559,7 @@ spawns:
   17596662:
     template: Fortalice_Bats
     region:   nw_245
-    level:    [93, 94]
+    level:    [92, 94]
   17596663:
     template: Fortalice_Bats
     region:   nw_245
@@ -2567,7 +2567,7 @@ spawns:
   17596664:
     template: Fortalice_Bats
     region:   nw_245
-    level:    [93, 94]
+    level:    [92, 94]
   17596665:
     template: Warden_Beetle
     region:   nw_249
@@ -2739,7 +2739,7 @@ spawns:
   17596707:
     template: Kaboom
     region:   nw_290
-    level:    [95, 96]
+    level:    [94, 96]
   17596708:
     template: Fortalice_Bats
     region:   nw_228
@@ -2799,7 +2799,7 @@ spawns:
   17596722:
     template: Magic_Jug
     region:   region_114
-    level:    [63, 64]
+    level:    [62, 64]
   17596723:
     template: Magic_Jug
     region:   c_307

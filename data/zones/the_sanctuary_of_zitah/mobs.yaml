@@ -2142,7 +2142,7 @@ spawns:
   17272905:
     template: Goblin_Furrier
     region:   e_71
-    level:    [31, 33]
+    level:    [31, 34]
   17272906:
     template: Ancient_Bat
     region:   e_71
@@ -2334,7 +2334,7 @@ spawns:
     template: Revenant_SoZ_ENS_FY
     script:   Revenant
     region:   se_416
-    level:    [46, 47]
+    level:    [45, 47]
     attributes:
       spawn:
         window:
@@ -2643,7 +2643,7 @@ spawns:
     template: Revenant_SoZ_ENS_FY
     script:   Revenant
     region:   e_130
-    level:    [46, 47]
+    level:    [45, 47]
     attributes:
       spawn:
         window:
@@ -3586,7 +3586,7 @@ spawns:
     template: Revenant_SoZ_ENS_FY
     script:   Revenant
     region:   w_332
-    level:    [46, 47]
+    level:    [45, 47]
     attributes:
       spawn:
         window:
@@ -3758,7 +3758,7 @@ spawns:
     template: Revenant_SoZ_ENS_FY
     script:   Revenant
     region:   nw_351
-    level:    [46, 47]
+    level:    [45, 47]
     attributes:
       spawn:
         window:
@@ -3767,7 +3767,7 @@ spawns:
   17273190:
     template: Bastet
     region:   w_323
-    level:    [62, 62]
+    level:    [62, 63]
   17273191:
     template: Rock_Golem
     region:   region_114

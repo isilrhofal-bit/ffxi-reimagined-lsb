@@ -1847,7 +1847,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   nw_46
-    level:    [34, 37]
+    level:    [33, 37]
   17281071:
     template: Young_Opo-opo
     region:   nw_46
@@ -1860,7 +1860,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   nw_49
-    level:    [34, 37]
+    level:    [33, 37]
   17281074:
     template: Young_Opo-opo
     region:   nw_49
@@ -1873,12 +1873,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   nw_52
-    level:    [34, 37]
+    level:    [33, 37]
   17281077:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   nw_52
-    level:    [34, 37]
+    level:    [33, 37]
   17281078:
     template: Young_Opo-opo
     region:   nw_52
@@ -1887,7 +1887,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   nw_55
-    level:    [34, 37]
+    level:    [33, 37]
   17281080:
     template: Soldier_Crawler
     region:   w_56
@@ -2088,12 +2088,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_105
-    level:    [34, 37]
+    level:    [33, 37]
   17281130:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_105
-    level:    [34, 37]
+    level:    [33, 37]
   17281131:
     template: Goblin_Smithy
     region:   c_105
@@ -2106,7 +2106,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_109
-    level:    [34, 37]
+    level:    [33, 37]
   17281134:
     template: Young_Opo-opo
     region:   w_109
@@ -2119,17 +2119,17 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_112
-    level:    [34, 37]
+    level:    [33, 37]
   17281137:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_112
-    level:    [34, 37]
+    level:    [33, 37]
   17281138:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_112
-    level:    [34, 37]
+    level:    [33, 37]
   17281139:
     template: Young_Opo-opo
     region:   w_112
@@ -2194,12 +2194,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_130
-    level:    [34, 37]
+    level:    [33, 37]
   17281155:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_130
-    level:    [34, 37]
+    level:    [33, 37]
   17281156:
     template: Young_Opo-opo
     region:   w_130
@@ -2212,27 +2212,27 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_134
-    level:    [34, 37]
+    level:    [33, 37]
   17281159:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_134
-    level:    [34, 37]
+    level:    [33, 37]
   17281160:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   w_134
-    level:    [34, 37]
+    level:    [33, 37]
   17281161:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_137
-    level:    [34, 37]
+    level:    [33, 37]
   17281162:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_137
-    level:    [34, 37]
+    level:    [33, 37]
   17281163:
     template: Young_Opo-opo
     region:   c_137
@@ -2261,7 +2261,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_145
-    level:    [34, 37]
+    level:    [33, 37]
   17281170:
     template: Young_Opo-opo
     region:   c_145
@@ -2286,12 +2286,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   s_151
-    level:    [34, 37]
+    level:    [33, 37]
   17281176:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   s_151
-    level:    [34, 37]
+    level:    [33, 37]
   17281177:
     template: Young_Opo-opo
     region:   s_151
@@ -2352,7 +2352,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_167
-    level:    [34, 37]
+    level:    [33, 37]
   17281192:
     template: Young_Opo-opo
     region:   c_167
@@ -2365,12 +2365,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_170
-    level:    [34, 37]
+    level:    [33, 37]
   17281195:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_170
-    level:    [34, 37]
+    level:    [33, 37]
   17281196:
     template: Young_Opo-opo
     region:   c_170
@@ -2383,7 +2383,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_174
-    level:    [34, 37]
+    level:    [33, 37]
   17281199:
     template: Young_Opo-opo
     region:   c_174
@@ -2396,12 +2396,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_177
-    level:    [34, 37]
+    level:    [33, 37]
   17281202:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_177
-    level:    [34, 37]
+    level:    [33, 37]
   17281203:
     template: Goblin_Furrier
     region:   c_177
@@ -2418,7 +2418,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_182
-    level:    [34, 37]
+    level:    [33, 37]
   17281207:
     template: Young_Opo-opo
     region:   c_182
@@ -2427,7 +2427,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_184
-    level:    [34, 37]
+    level:    [33, 37]
   17281209:
     template: Young_Opo-opo
     region:   c_184
@@ -2436,12 +2436,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_186
-    level:    [34, 37]
+    level:    [33, 37]
   17281211:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_186
-    level:    [34, 37]
+    level:    [33, 37]
   17281212:
     template: Goblin_Furrier
     region:   c_186
@@ -2458,7 +2458,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_191
-    level:    [34, 37]
+    level:    [33, 37]
   17281216:
     template: Young_Opo-opo
     region:   c_191
@@ -2523,12 +2523,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_207
-    level:    [34, 37]
+    level:    [33, 37]
   17281232:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_207
-    level:    [34, 37]
+    level:    [33, 37]
   17281233:
     template: Young_Opo-opo
     region:   c_207
@@ -2704,7 +2704,7 @@ spawns:
   17281276:
     template: Water_Elemental
     region:   sw_283
-    level:    [48, 49]
+    level:    [48, 50]
   17281277:
     template: Young_Opo-opo
     region:   sw_253
@@ -2843,7 +2843,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   s_286
-    level:    [34, 37]
+    level:    [33, 37]
   17281311:
     template: Soldier_Crawler
     region:   s_286
@@ -2860,7 +2860,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   s_290
-    level:    [34, 37]
+    level:    [33, 37]
   17281315:
     template: Soldier_Crawler
     region:   s_290
@@ -2893,7 +2893,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   s_298
-    level:    [34, 37]
+    level:    [33, 37]
   17281323:
     template: Soldier_Crawler
     region:   s_298
@@ -2938,12 +2938,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_307
-    level:    [34, 37]
+    level:    [33, 37]
   17281334:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_307
-    level:    [34, 37]
+    level:    [33, 37]
   17281335:
     template: Goblin_Smithy
     region:   c_307
@@ -2960,7 +2960,7 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   c_312
-    level:    [34, 37]
+    level:    [33, 37]
   17281339:
     template: Goblin_Smithy
     region:   c_312
@@ -3009,32 +3009,32 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   n_326
-    level:    [34, 37]
+    level:    [33, 37]
   17281351:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   n_326
-    level:    [34, 37]
+    level:    [33, 37]
   17281352:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   n_326
-    level:    [34, 37]
+    level:    [33, 37]
   17281353:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   n_326
-    level:    [34, 37]
+    level:    [33, 37]
   17281354:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   n_326
-    level:    [34, 37]
+    level:    [33, 37]
   17281355:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   n_326
-    level:    [34, 37]
+    level:    [33, 37]
   17281356:
     template: Overgrown_Rose
     region:   n_326
@@ -3303,12 +3303,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   ne_395
-    level:    [34, 37]
+    level:    [33, 37]
   17281423:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   ne_395
-    level:    [34, 37]
+    level:    [33, 37]
   17281424:
     template: Water_Elemental
     region:   ne_395
@@ -3329,12 +3329,12 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   ne_401
-    level:    [34, 37]
+    level:    [33, 37]
   17281429:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   ne_401
-    level:    [34, 37]
+    level:    [33, 37]
   17281430:
     template: Water_Elemental
     region:   e_407
@@ -3359,17 +3359,17 @@ spawns:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   e_407
-    level:    [34, 37]
+    level:    [33, 37]
   17281436:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   e_407
-    level:    [34, 37]
+    level:    [33, 37]
   17281437:
     template: Death_Jacket_jungle
     script:   Death_Jacket
     region:   e_407
-    level:    [34, 37]
+    level:    [33, 37]
   17281438:
     template: Young_Opo-opo
     region:   ne_414
@@ -3490,7 +3490,7 @@ spawns:
     template: Goblin_Digger_jungle
     script:   Goblin_Digger
     at:       [-459.990, 2.040, -69.201, 127]
-    level:    [36, 38]
+    level:    [35, 38]
   17281468:
     template: Hobgoblin_Warrior
     at:       [1.000, 1.000, 1.000]

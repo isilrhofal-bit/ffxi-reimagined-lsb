@@ -1890,7 +1890,7 @@ spawns:
   17555499:
     template: Goblin_Thug
     region:   w_44
-    level:    [3, 6]
+    level:    [3, 8]
   17555500:
     template: Goblin_Weaver
     region:   w_44
@@ -2241,11 +2241,11 @@ spawns:
   17555565:
     template: Goblin_Thug
     region:   c_109
-    level:    [6, 8]
+    level:    [5, 8]
   17555566:
     template: Goblin_Weaver
     region:   c_109
-    level:    [5, 8]
+    level:    [4, 8]
   17555567:
     template: Ding_Bats
     region:   c_109
@@ -2778,7 +2778,7 @@ spawns:
     template: Nachzehrer_blm
     script:   Nachzehrer
     region:   c_218
-    level:    [15, 17]
+    level:    [15, 18]
   17555676:
     template: Nachzehrer_war
     script:   Nachzehrer
@@ -2824,7 +2824,7 @@ spawns:
   17555686:
     template: Grave_Bat
     region:   region_97
-    level:    [11, 12]
+    level:    [11, 13]
   17555687:
     template: Grave_Bat
     region:   region_96
@@ -2856,11 +2856,11 @@ spawns:
   17555694:
     template: Grave_Bat
     region:   ne_232
-    level:    [11, 12]
+    level:    [11, 13]
   17555695:
     template: Grave_Bat
     region:   ne_232
-    level:    [11, 12]
+    level:    [11, 13]
   17555696:
     template: Goblin_Ambusher
     region:   ne_241
@@ -3202,7 +3202,7 @@ spawns:
   17555759:
     template: Spartoi_Sorcerer
     region:   se_301
-    level:    [80, 81]
+    level:    [80, 82]
   17555760:
     template: Hati
     region:   se_304
@@ -3214,7 +3214,7 @@ spawns:
   17555762:
     template: Spartoi_Sorcerer
     region:   se_304
-    level:    [80, 81]
+    level:    [80, 82]
   17555763:
     template: Vrtra
     region:   region_102
@@ -3277,7 +3277,7 @@ spawns:
   17555778:
     template: Locus_Dire_Bat
     region:   sw_322
-    level:    [133, 134]
+    level:    [133, 135]
   17555779:
     template: Locus_Dire_Bat
     region:   sw_322
@@ -3417,19 +3417,19 @@ spawns:
   17555813:
     template: Locus_Hati
     region:   sw_357
-    level:    [136, 137]
+    level:    [135, 137]
   17555814:
     template: Locus_Hati
     region:   sw_357
-    level:    [136, 137]
+    level:    [135, 137]
   17555815:
     template: Locus_Hati
     region:   sw_357
-    level:    [136, 137]
+    level:    [135, 137]
   17555816:
     template: Locus_Hati
     region:   sw_357
-    level:    [136, 137]
+    level:    [135, 137]
   17555817:
     template: Locus_Dire_Bat
     region:   sw_361
@@ -3465,7 +3465,7 @@ spawns:
   17555825:
     template: Locus_Hati
     region:   region_104
-    level:    [136, 137]
+    level:    [135, 137]
   17555826:
     template: Locus_Spartoi_Warrior
     region:   sw_372
@@ -3485,7 +3485,7 @@ spawns:
   17555830:
     template: Locus_Hati
     region:   sw_372
-    level:    [136, 137]
+    level:    [135, 137]
   17555831:
     template: Locus_Spartoi_Warrior
     region:   sw_375
@@ -3505,7 +3505,7 @@ spawns:
   17555835:
     template: Locus_Hati
     region:   sw_375
-    level:    [136, 137]
+    level:    [135, 137]
   17555836:
     template: Locus_Spartoi_Warrior
     region:   sw_380
@@ -3525,7 +3525,7 @@ spawns:
   17555840:
     template: Locus_Hati
     region:   sw_380
-    level:    [136, 137]
+    level:    [135, 137]
   17555841:
     template: Locus_Spartoi_Warrior
     region:   sw_385
@@ -3545,7 +3545,7 @@ spawns:
   17555845:
     template: Locus_Hati
     region:   sw_385
-    level:    [136, 137]
+    level:    [135, 137]
   17555846:
     template: Locus_Dire_Bat
     region:   sw_390

@@ -2639,7 +2639,7 @@ spawns:
   17850783:
     template: Tchakka
     at:       [-121.000, 0.001, -525.000, 194]
-    level:    [117, 119]
+    level:    [116, 119]
   17850784:
     template: Craklaw_FdH
     script:   Craklaw

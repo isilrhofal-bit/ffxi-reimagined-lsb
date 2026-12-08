@@ -1610,7 +1610,7 @@ spawns:
   16900312:
     template: Water_Elemental
     at:       [9.270, 75.830, -721.020]
-    level:    [72, 73]
+    level:    [72, 74]
   16900313:
     template: Earth_Elemental
     at:       [-0.280, 76.340, -737.490, 41]

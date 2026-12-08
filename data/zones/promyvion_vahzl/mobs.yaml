@@ -2259,7 +2259,7 @@ spawns:
   16867690:
     template: Apex_Livid_Rager
     region:   nw_358
-    level:    [140, 142]
+    level:    [139, 142]
   16867691:
     template: Thinker_PV
     script:   Thinker

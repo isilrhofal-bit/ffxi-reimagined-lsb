@@ -1411,7 +1411,7 @@ spawns:
   16826375:
     template: Bugbear_Trashman
     region:   sw_5
-    level:    [66, 66]
+    level:    [65, 66]
   16826376:
     template: Goblin_Fireman
     region:   sw_8
@@ -1444,7 +1444,7 @@ spawns:
   16826383:
     template: Bugbear_Trashman
     region:   nw_15
-    level:    [66, 66]
+    level:    [65, 66]
   16826384:
     template: Moblin_Workman
     region:   nw_16
@@ -1480,7 +1480,7 @@ spawns:
   16826392:
     template: Bugbear_Trashman
     region:   nw_23
-    level:    [66, 66]
+    level:    [65, 66]
   16826393:
     template: Dire_Bat_Newton_Movalpolos
     script:   Dire_Bat
@@ -1494,7 +1494,7 @@ spawns:
   16826395:
     template: Bugbear_Trashman
     region:   nw_27
-    level:    [65, 65]
+    level:    [65, 66]
   16826396:
     template: Goblin_Foreman
     region:   nw_28
@@ -1822,7 +1822,7 @@ spawns:
   16826474:
     template: Sword_Sorcerer_Solisoq
     region:   s_104
-    level:    [83, 83]
+    level:    [82, 83]
   16826475:
     template: Goblin_Foreman
     region:   s_107
@@ -1857,7 +1857,7 @@ spawns:
     template: Nightmare_Bats_Newton_Movalpolos
     script:   Nightmare_Bats
     region:   s_112
-    level:    [72, 73]
+    level:    [72, 74]
   16826483:
     template: Goblin_Junkman
     region:   s_115
@@ -1870,7 +1870,7 @@ spawns:
     template: Purgatory_Bat_Newton_Movapolos
     script:   Purgatory_Bat
     region:   s_115
-    level:    [73, 74]
+    level:    [72, 74]
   16826486:
     template: Goblin_Junkman
     region:   s_118
@@ -1945,7 +1945,7 @@ spawns:
     template: Purgatory_Bat_Newton_Movapolos
     script:   Purgatory_Bat
     region:   region_83
-    level:    [73, 74]
+    level:    [72, 74]
   16826504:
     template: Moblin_Engineman
     region:   c_136
@@ -2122,7 +2122,7 @@ spawns:
   16826544:
     template: Moblin_Roadman
     region:   e_176
-    level:    [78, 79]
+    level:    [77, 79]
   16826545:
     template: Goblin_Marksman
     region:   c_166
@@ -2139,7 +2139,7 @@ spawns:
     template: Moblin_Aidman_2
     script:   Moblin_Aidman
     region:   e_179
-    level:    [78, 79]
+    level:    [77, 79]
   16826549:
     template: Moblin_Topsman_2
     script:   Moblin_Topsman
@@ -2152,11 +2152,11 @@ spawns:
   16826551:
     template: Moblin_Roadman
     region:   e_182
-    level:    [78, 79]
+    level:    [77, 79]
   16826552:
     template: Moblin_Roadman
     region:   e_182
-    level:    [78, 79]
+    level:    [77, 79]
   16826553:
     template: Moblin_Topsman
     region:   e_182
@@ -2164,11 +2164,11 @@ spawns:
   16826554:
     template: Moblin_Roadman
     region:   e_186
-    level:    [78, 79]
+    level:    [77, 79]
   16826555:
     template: Moblin_Roadman
     region:   e_186
-    level:    [78, 79]
+    level:    [77, 79]
   16826556:
     template: Moblin_Topsman
     region:   region_81

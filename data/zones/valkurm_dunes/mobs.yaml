@@ -4144,29 +4144,29 @@ spawns:
   17199593:
     template: Goblin_Swordmaker
     at:       [153.000, -7.870, 99.000, 87]
-    level:    [30, 35]
+    level:    [29, 35]
   17199594:
     template: Goblin_Swordmaker
     at:       [150.000, -7.953, 93.000, 205]
-    level:    [30, 35]
+    level:    [29, 35]
   17199595:
     template: Goblin_Leecher_2
     script:   Goblin_Leecher
     at:       [139.212, -7.499, 84.984, 196]
-    level:    [30, 35]
+    level:    [29, 35]
   17199596:
     template: Goblin_Leecher_2
     script:   Goblin_Leecher
     at:       [137.000, -7.613, 86.000]
-    level:    [30, 35]
+    level:    [29, 35]
   17199597:
     template: Goblin_Gaoler
     at:       [154.000, -8.250, 106.000]
-    level:    [30, 35]
+    level:    [29, 35]
   17199598:
     template: Goblin_Gaoler
     at:       [175.000, -7.990, 104.000]
-    level:    [30, 35]
+    level:    [29, 35]
   17199599:
     template: Goblin_Gambler_2
     script:   Goblin_Gambler

@@ -4172,7 +4172,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-48.402, -0.235, 152.445, 16]
-    level:    [58, 58]
+    level:    [58, 59]
   17121308:
     template: Goblin_Freesword
     region:   c_28
@@ -4308,7 +4308,7 @@ spawns:
   17121338:
     template: Evil_Spirit
     at:       [341.351, 2.751, 59.661, 143]
-    level:    [41, 41]
+    level:    [41, 42]
   17121339:
     template: Lycopodium
     region:   e_59
@@ -4510,7 +4510,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-196.033, 0.472, 260.549, 170]
-    level:    [58, 58]
+    level:    [58, 59]
   17121386:
     template: Goblin_Freesword
     region:   n_100
@@ -4543,7 +4543,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-93.140, -2.189, 88.667, 41]
-    level:    [58, 58]
+    level:    [58, 59]
   17121394:
     template: Goblin_Freesword
     region:   n_110
@@ -4588,7 +4588,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-224.208, -6.091, 374.092, 139]
-    level:    [58, 58]
+    level:    [58, 59]
   17121405:
     template: Goblin_Freesword
     region:   n_125
@@ -4671,7 +4671,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [-236.847, -8.873, 371.881, 56]
-    level:    [58, 58]
+    level:    [58, 59]
   17121423:
     template: Goblin_Freesword
     region:   n_143
@@ -4789,7 +4789,7 @@ spawns:
   17121447:
     template: Evil_Spirit
     region:   ne_166
-    level:    [41, 41]
+    level:    [41, 42]
   17121448:
     template: Ice_Elemental_Small
     script:   Ice_Elemental
@@ -5800,35 +5800,35 @@ spawns:
   17121685:
     template: Pixie
     at:       [296.633, 5.168, -258.014, 108]
-    level:    [57, 58]
+    level:    [57, 59]
   17121686:
     template: Pixie
     at:       [344.727, 7.844, -87.338, 98]
-    level:    [57, 58]
+    level:    [57, 59]
   17121687:
     template: Pixie
     at:       [-228.283, -6.713, 285.002, 107]
-    level:    [57, 58]
+    level:    [57, 59]
   17121688:
     template: Pixie
     at:       [-197.167, -25.834, -9.873, 35]
-    level:    [57, 58]
+    level:    [57, 59]
   17121689:
     template: Pixie
     at:       [-372.721, -17.256, -85.458, 97]
-    level:    [57, 58]
+    level:    [57, 59]
   17121690:
     template: Pixie
     at:       [-312.813, -16.995, 145.661, 226]
-    level:    [57, 58]
+    level:    [57, 59]
   17121691:
     template: Pixie
     at:       [-566.500, -8.810, 26.022, 61]
-    level:    [57, 58]
+    level:    [57, 59]
   17121692:
     template: Pixie
     at:       [-480.403, -24.557, 278.781, 81]
-    level:    [57, 58]
+    level:    [57, 59]
   17121693:
     template: Sandworm
     at:       [-185.386, -8.375, 191.105, 81]
@@ -6386,39 +6386,39 @@ spawns:
   17121878:
     template: Gravemaker_Mesmerizer
     at:       [211.576, 7.876, 48.854, 34]
-    level:    [70, 70]
+    level:    [69, 70]
   17121879:
     template: Gravemaker_Mesmerizer
     at:       [221.095, 7.990, 57.018, 239]
-    level:    [70, 70]
+    level:    [69, 70]
   17121880:
     template: Gravemaker_Mesmerizer
     at:       [182.540, 6.801, 14.159, 38]
-    level:    [70, 70]
+    level:    [69, 70]
   17121881:
     template: Gravemaker_Mesmerizer
     at:       [205.122, 7.668, 165.429, 53]
-    level:    [70, 70]
+    level:    [69, 70]
   17121882:
     template: Gravemaker_Mesmerizer
     at:       [242.056, 8.053, 101.732, 23]
-    level:    [70, 70]
+    level:    [69, 70]
   17121883:
     template: Gravemaker_Mesmerizer
     at:       [200.089, 7.426, -0.584, 92]
-    level:    [70, 70]
+    level:    [69, 70]
   17121884:
     template: Gravemaker_Mesmerizer
     at:       [215.595, 7.984, 44.342, 1]
-    level:    [70, 70]
+    level:    [69, 70]
   17121885:
     template: Gravemaker_Mesmerizer
     at:       [214.982, 7.982, 153.174, 58]
-    level:    [70, 70]
+    level:    [69, 70]
   17121886:
     template: Gravemaker_Mesmerizer
     at:       [247.591, 8.023, 99.971, 23]
-    level:    [70, 70]
+    level:    [69, 70]
   17121887:
     template: Clan_Bear_Fighter
   17121888:

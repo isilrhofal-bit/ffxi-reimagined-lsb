@@ -1573,7 +1573,7 @@ spawns:
   17489959:
     template: Fire_Elemental
     region:   sw_37
-    level:    [67, 68]
+    level:    [67, 70]
   17489960:
     template: Air_Elemental
     region:   sw_37
@@ -1607,7 +1607,7 @@ spawns:
   17489967:
     template: Fire_Elemental
     region:   sw_45
-    level:    [67, 68]
+    level:    [67, 70]
   17489968:
     template: Air_Elemental
     region:   sw_45
@@ -1647,7 +1647,7 @@ spawns:
   17489977:
     template: Sabotender_Sediendo
     region:   w_56
-    level:    [65, 67]
+    level:    [64, 67]
   17489978:
     template: Sabotender_Sediendo
     region:   w_56
@@ -1705,7 +1705,7 @@ spawns:
   17489991:
     template: Fire_Elemental
     region:   w_69
-    level:    [67, 68]
+    level:    [67, 70]
   17489992:
     template: Air_Elemental
     region:   w_69
@@ -1735,7 +1735,7 @@ spawns:
   17489998:
     template: Fire_Elemental
     region:   c_76
-    level:    [67, 68]
+    level:    [67, 70]
   17489999:
     template: Air_Elemental
     region:   c_76
@@ -1821,7 +1821,7 @@ spawns:
   17490019:
     template: Fire_Elemental
     region:   s_97
-    level:    [67, 68]
+    level:    [67, 70]
   17490020:
     template: Air_Elemental
     region:   s_97
@@ -1851,7 +1851,7 @@ spawns:
   17490026:
     template: Fire_Elemental
     region:   c_104
-    level:    [67, 68]
+    level:    [67, 70]
   17490027:
     template: Air_Elemental
     region:   c_104
@@ -1930,7 +1930,7 @@ spawns:
   17490045:
     template: Fire_Elemental
     region:   n_122
-    level:    [67, 68]
+    level:    [67, 70]
   17490046:
     template: Air_Elemental
     region:   n_122
@@ -2001,7 +2001,7 @@ spawns:
   17490062:
     template: Fire_Elemental
     region:   c_139
-    level:    [67, 68]
+    level:    [67, 70]
   17490063:
     template: Air_Elemental
     region:   c_139
@@ -2019,7 +2019,7 @@ spawns:
   17490066:
     template: Fire_Elemental
     region:   n_144
-    level:    [67, 68]
+    level:    [67, 70]
   17490067:
     template: Air_Elemental
     region:   n_144

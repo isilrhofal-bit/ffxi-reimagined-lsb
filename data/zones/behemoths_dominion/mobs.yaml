@@ -682,7 +682,7 @@ spawns:
   17297433:
     template: Bhuta
     region:   s_24
-    level:    [47, 48]
+    level:    [46, 48]
   17297434:
     template: Thunder_Elemental
     region:   s_24
@@ -698,7 +698,7 @@ spawns:
   17297437:
     template: Bhuta
     region:   c_28
-    level:    [47, 48]
+    level:    [46, 48]
   17297438:
     template: Thunder_Elemental
     region:   c_28

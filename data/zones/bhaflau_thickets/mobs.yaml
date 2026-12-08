@@ -2766,7 +2766,7 @@ spawns:
     template: Fomor_Beastmaster_WW_BT
     script:   Fomor_Beastmaster
     region:   e_13
-    level:    [63, 64]
+    level:    [63, 65]
   16990224:
     template: Fomors_Bats_Bhaflau_Thickets
     script:   Fomors_Bats
@@ -2806,7 +2806,7 @@ spawns:
     template: Fomor_Beastmaster_WW_BT
     script:   Fomor_Beastmaster
     region:   e_21
-    level:    [63, 64]
+    level:    [63, 65]
   16990233:
     template: Fomors_Bats_Bhaflau_Thickets
     script:   Fomors_Bats
@@ -2868,7 +2868,7 @@ spawns:
     template: Fomor_Beastmaster_WW_BT
     script:   Fomor_Beastmaster
     region:   e_36
-    level:    [63, 64]
+    level:    [63, 65]
   16990248:
     template: Fomors_Bats_Bhaflau_Thickets
     script:   Fomors_Bats
@@ -3532,7 +3532,7 @@ spawns:
   16990403:
     template: Nis_Puk
     region:   s_190
-    level:    [77, 77]
+    level:    [77, 78]
   16990404:
     template: Skoffin
     region:   s_196

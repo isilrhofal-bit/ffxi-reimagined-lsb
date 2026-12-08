@@ -2885,11 +2885,11 @@ spawns:
   17883620:
     template: Umbril_Shadewarrior
     at:       [451.500, 15.892, 136.011, 155]
-    level:    [102, 103]
+    level:    [102, 104]
   17883621:
     template: Umbril_Shadewarrior
     at:       [447.700, 16.871, 136.789, 125]
-    level:    [102, 103]
+    level:    [102, 104]
   17883622:
     template: Knotted_Root_CC
     script:   Knotted_Root

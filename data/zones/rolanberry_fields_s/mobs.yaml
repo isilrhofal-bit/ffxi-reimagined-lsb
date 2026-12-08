@@ -5943,23 +5943,23 @@ spawns:
   17150304:
     template: Sprite
     region:   ne_352
-    level:    [61, 63]
+    level:    [61, 64]
   17150305:
     template: Sprite
     region:   ne_353
-    level:    [61, 63]
+    level:    [61, 64]
   17150306:
     template: Sprite
     region:   c_354
-    level:    [61, 63]
+    level:    [61, 64]
   17150307:
     template: Sprite
     region:   n_355
-    level:    [61, 63]
+    level:    [61, 64]
   17150308:
     template: Sprite
     at:       [-69.470, -5.669, -454.530, 169]
-    level:    [61, 63]
+    level:    [61, 64]
   17150309:
     template: Goblin_Skirmisher
     region:   n_355

@@ -2628,7 +2628,7 @@ spawns:
   17264714:
     template: Hill_Lizard
     region:   sw_71
-    level:    [22, 22]
+    level:    [21, 22]
   17264715:
     template: Hill_Lizard
     region:   sw_71

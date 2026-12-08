@@ -3022,7 +3022,7 @@ spawns:
   17498294:
     template: Rivulet_Sahagin
     region:   e_178
-    level:    [44, 44]
+    level:    [44, 46]
   17498295:
     template: Rivulet_Sahagin
     region:   e_183

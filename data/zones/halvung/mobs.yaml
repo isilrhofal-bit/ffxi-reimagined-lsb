@@ -2498,7 +2498,7 @@ spawns:
   17031349:
     template: Moblin_Billionaire
     region:   w_181
-    level:    [74, 75]
+    level:    [74, 76]
   17031350:
     template: Troll_Gemologist
     region:   w_182
@@ -2526,7 +2526,7 @@ spawns:
   17031356:
     template: Moblin_Billionaire
     region:   w_188
-    level:    [74, 75]
+    level:    [74, 76]
   17031357:
     template: Troll_Ironworker
     region:   n_189
@@ -3554,7 +3554,7 @@ spawns:
   17031600:
     template: Achamoth
     at:       [-13.170, 9.699, 339.540, 229]
-    level:    [86, 88]
+    level:    [85, 88]
   17031601:
     template: Achamothcampa
     at:       [-23.190, 9.474, 338.281, 251]

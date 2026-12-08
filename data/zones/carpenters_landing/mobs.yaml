@@ -1750,7 +1750,7 @@ spawns:
   16785471:
     template: Battrap
     region:   c_58
-    level:    [23, 26]
+    level:    [23, 27]
   16785472:
     template: Orcish_Fighter
     region:   c_58
@@ -1775,7 +1775,7 @@ spawns:
   16785477:
     template: Battrap
     region:   c_67
-    level:    [24, 27]
+    level:    [23, 27]
   16785478:
     template: Battrap
     region:   c_67
@@ -1832,11 +1832,11 @@ spawns:
   16785491:
     template: Battrap
     region:   c_83
-    level:    [23, 26]
+    level:    [23, 27]
   16785492:
     template: Battrap
     region:   c_83
-    level:    [23, 26]
+    level:    [23, 27]
   16785493:
     template: Stag_Beetle
     region:   c_85
@@ -1892,11 +1892,11 @@ spawns:
   16785505:
     template: Battrap
     region:   w_93
-    level:    [23, 26]
+    level:    [23, 27]
   16785506:
     template: Battrap
     region:   w_93
-    level:    [24, 27]
+    level:    [23, 27]
   16785507:
     template: Orcish_Fighter
     region:   w_93
@@ -1941,7 +1941,7 @@ spawns:
   16785517:
     template: Battrap
     region:   c_108
-    level:    [24, 27]
+    level:    [23, 27]
   16785518:
     template: Battrap
     region:   c_108
@@ -2287,7 +2287,7 @@ spawns:
   16785603:
     template: Battrap
     region:   s_192
-    level:    [24, 27]
+    level:    [23, 27]
   16785604:
     template: Battrap
     region:   s_192
@@ -2295,7 +2295,7 @@ spawns:
   16785605:
     template: Battrap
     region:   s_192
-    level:    [24, 26]
+    level:    [23, 27]
   16785606:
     template: Thunder_Elemental
     region:   s_192
@@ -2329,15 +2329,15 @@ spawns:
   16785613:
     template: Battrap
     region:   s_199
-    level:    [24, 27]
+    level:    [23, 27]
   16785614:
     template: Battrap
     region:   s_199
-    level:    [25, 26]
+    level:    [23, 26]
   16785615:
     template: Battrap
     region:   s_199
-    level:    [25, 26]
+    level:    [23, 26]
   16785616:
     template: Battrap
     region:   s_199
@@ -2345,15 +2345,15 @@ spawns:
   16785617:
     template: Battrap
     region:   s_199
-    level:    [23, 26]
+    level:    [23, 27]
   16785618:
     template: Battrap
     region:   s_199
-    level:    [24, 27]
+    level:    [23, 27]
   16785619:
     template: Battrap
     region:   s_199
-    level:    [23, 26]
+    level:    [23, 27]
   16785620:
     template: Ghoul_war
     script:   Ghoul
@@ -2374,11 +2374,11 @@ spawns:
   16785624:
     template: Battrap
     region:   s_215
-    level:    [24, 26]
+    level:    [23, 27]
   16785625:
     template: Battrap
     region:   s_215
-    level:    [24, 27]
+    level:    [23, 27]
   16785626:
     template: Stag_Beetle
     region:   s_218
@@ -2473,7 +2473,7 @@ spawns:
     template: Wight_blm
     script:   Wight
     region:   se_240
-    level:    [29, 33]
+    level:    [28, 33]
   16785649:
     template: Spunkie_Carpenters_Landing
     script:   Spunkie

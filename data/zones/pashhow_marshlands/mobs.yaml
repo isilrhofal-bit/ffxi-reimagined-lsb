@@ -2885,7 +2885,7 @@ spawns:
   17223751:
     template: Bog_Bunny
     region:   sw_68
-    level:    [15, 15]
+    level:    [15, 16]
   17223752:
     template: Bog_Bunny
     region:   sw_68
@@ -2975,7 +2975,7 @@ spawns:
   17223765:
     template: Bog_Bunny
     region:   s_81
-    level:    [15, 15]
+    level:    [15, 16]
   17223766:
     template: Night_Bats_MM_PM
     script:   Night_Bats
@@ -3958,11 +3958,11 @@ spawns:
   17223940:
     template: Bog_Bunny
     region:   nw_257
-    level:    [15, 15]
+    level:    [15, 16]
   17223941:
     template: Bog_Bunny
     region:   nw_257
-    level:    [15, 15]
+    level:    [15, 16]
   17223942:
     template: Night_Bats_MM_PM
     script:   Night_Bats

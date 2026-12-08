@@ -1039,7 +1039,7 @@ spawns:
   17461289:
     template: Dark_Aspic
     region:   n_40
-    level:    [52, 53]
+    level:    [52, 54]
   17461290:
     template: Dark_Aspic
     region:   n_40
@@ -1238,11 +1238,11 @@ spawns:
   17461332:
     template: Dark_Aspic
     region:   sw_80
-    level:    [52, 53]
+    level:    [52, 54]
   17461333:
     template: Dark_Aspic
     region:   sw_80
-    level:    [52, 53]
+    level:    [52, 54]
   17461334:
     template: Garm_BO
     script:   Garm
@@ -1526,7 +1526,7 @@ spawns:
   17461403:
     template: Dabilla
     region:   ne_155
-    level:    [94, 95]
+    level:    [94, 96]
   17461404:
     template: Wurdalak
     region:   ne_155
@@ -1534,7 +1534,7 @@ spawns:
   17461405:
     template: Dabilla
     region:   ne_157
-    level:    [95, 96]
+    level:    [94, 96]
   17461406:
     template: Dabilla
     region:   ne_157
@@ -1874,7 +1874,7 @@ spawns:
   17461478:
     template: Bloodsucker_NM
     region:   region_92
-    level:    [70, 73]
+    level:    [69, 73]
   17461479:
     template: Bodach
     at:       [19.728, 16.841, -139.080, 130]

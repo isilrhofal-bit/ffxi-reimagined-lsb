@@ -2752,7 +2752,7 @@ spawns:
   17961001:
     template: Eschan_Ilaerns_Wynav
     at:       [54.000, -41.130, -202.210, 246]
-    level:    [116, 116]
+    level:    [110, 116]
   17961002:
     template: Ilaern_blm
     script:   Eschan_Ilaern
@@ -2781,7 +2781,7 @@ spawns:
   17961007:
     template: Eschan_Ilaerns_Wynav
     at:       [70.686, -41.500, -215.210, 40]
-    level:    [116, 116]
+    level:    [110, 116]
   17961008:
     template: Ilaern_drg
     script:   Eschan_Ilaern
@@ -2790,7 +2790,7 @@ spawns:
   17961009:
     template: Eschan_Ilaerns_Wynav
     at:       [71.925, -41.500, -218.170, 15]
-    level:    [116, 116]
+    level:    [110, 116]
   17961010:
     template: Ilaern_drg
     script:   Eschan_Ilaern
@@ -2799,7 +2799,7 @@ spawns:
   17961011:
     template: Eschan_Ilaerns_Wynav
     at:       [74.509, -41.100, -218.600, 72]
-    level:    [116, 116]
+    level:    [110, 116]
   17961012:
     template: Eschan_Phuabo
     region:   s_50
@@ -2848,7 +2848,7 @@ spawns:
   17961022:
     template: Eschan_Ilaerns_Wynav
     at:       [73.969, -41.310, -216.800, 88]
-    level:    [116, 116]
+    level:    [110, 116]
   17961023:
     template: Eschan_Phuabo
     region:   s_59
@@ -2889,7 +2889,7 @@ spawns:
   17961031:
     template: Eschan_Ilaerns_Wynav
     at:       [1.000, 1.000, 1.000, 1]
-    level:    [116, 116]
+    level:    [110, 116]
   17961032:
     template: Ilaern_drg
     script:   Eschan_Ilaern
@@ -2898,7 +2898,7 @@ spawns:
   17961033:
     template: Eschan_Ilaerns_Wynav
     at:       [-59.650, -40.080, -201.970, 171]
-    level:    [116, 116]
+    level:    [110, 116]
   17961034:
     template: Eschan_Phuabo
     region:   s_72
@@ -2947,7 +2947,7 @@ spawns:
   17961044:
     template: Eschan_Ilaerns_Wynav
     at:       [-119.900, -40.550, -152.130, 115]
-    level:    [116, 116]
+    level:    [110, 116]
   17961045:
     template: Eschan_Phuabo
     region:   s_81
@@ -4217,7 +4217,7 @@ spawns:
   17961330:
     template: Warder_of_Temperance
     at:       [2.605, -34.605, -472.606, 99]
-    level:    [124, 124]
+    level:    [124, 125]
   17961331:
     template: Warder_of_Fortitude
     at:       [-445.176, -40.534, 10.822, 10]

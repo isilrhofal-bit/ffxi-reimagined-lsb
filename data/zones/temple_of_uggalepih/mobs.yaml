@@ -1928,7 +1928,7 @@ spawns:
   17428550:
     template: Tonberry_Stalker
     region:   s_68
-    level:    [53, 55]
+    level:    [52, 55]
   17428551:
     template: Tonberry_Cutter
     region:   s_68
@@ -2427,7 +2427,7 @@ spawns:
   17428671:
     template: Tonberry_Pursuer
     region:   w_190
-    level:    [64, 67]
+    level:    [62, 67]
   17428672:
     template: Tonberry_Stabber
     region:   w_190
@@ -2435,7 +2435,7 @@ spawns:
   17428673:
     template: Tonberry_Dismayer
     region:   w_190
-    level:    [64, 67]
+    level:    [63, 67]
   17428674:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2443,7 +2443,7 @@ spawns:
   17428675:
     template: Tonberry_Dismayer
     region:   w_195
-    level:    [64, 67]
+    level:    [63, 67]
   17428676:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2499,7 +2499,7 @@ spawns:
   17428689:
     template: Tonberry_Pursuer
     region:   s_206
-    level:    [64, 67]
+    level:    [62, 67]
   17428690:
     template: Tonberry_Stabber
     region:   s_206
@@ -2507,7 +2507,7 @@ spawns:
   17428691:
     template: Tonberry_Dismayer
     region:   s_206
-    level:    [64, 67]
+    level:    [63, 67]
   17428692:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2527,7 +2527,7 @@ spawns:
   17428696:
     template: Tonberry_Pursuer
     region:   sw_215
-    level:    [64, 67]
+    level:    [62, 67]
   17428697:
     template: Tonberry_Stabber
     region:   sw_215
@@ -2535,7 +2535,7 @@ spawns:
   17428698:
     template: Tonberry_Dismayer
     region:   sw_215
-    level:    [64, 67]
+    level:    [63, 67]
   17428699:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2563,7 +2563,7 @@ spawns:
   17428705:
     template: Tonberry_Pursuer
     region:   sw_222
-    level:    [64, 67]
+    level:    [62, 67]
   17428706:
     template: Tonberry_Stabber
     region:   sw_222
@@ -2731,7 +2731,7 @@ spawns:
   17428747:
     template: Tonberry_Pursuer
     region:   ne_267
-    level:    [61, 64]
+    level:    [61, 65]
   17428748:
     template: Tonberry_Stabber
     region:   ne_267
@@ -2763,7 +2763,7 @@ spawns:
   17428755:
     template: Tonberry_Maledictor
     region:   ne_275
-    level:    [61, 64]
+    level:    [61, 65]
   17428756:
     template: Hover_Tank
     region:   ne_275
@@ -2779,7 +2779,7 @@ spawns:
   17428759:
     template: Tonberry_Pursuer
     region:   ne_279
-    level:    [61, 64]
+    level:    [61, 65]
   17428760:
     template: Hover_Tank
     region:   ne_279
@@ -2799,11 +2799,11 @@ spawns:
   17428764:
     template: Tonberry_Maledictor
     at:       [286.679, -0.040, 229.838, 127]
-    level:    [61, 64]
+    level:    [61, 65]
   17428765:
     template: Tonberry_Pursuer
     region:   region_99
-    level:    [61, 64]
+    level:    [61, 65]
   17428766:
     template: Tonberry_Stabber
     region:   ne_267
@@ -2811,7 +2811,7 @@ spawns:
   17428767:
     template: Tonberry_Dismayer
     at:       [310.930, 0.000, 229.744, 127]
-    level:    [61, 64]
+    level:    [61, 65]
   17428768:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2823,7 +2823,7 @@ spawns:
   17428770:
     template: Tonberry_Pursuer
     region:   ne_292
-    level:    [64, 67]
+    level:    [62, 67]
   17428771:
     template: Tonberry_Maledictor
     region:   ne_292
@@ -2835,7 +2835,7 @@ spawns:
   17428773:
     template: Tonberry_Dismayer
     region:   ne_292
-    level:    [64, 67]
+    level:    [63, 67]
   17428774:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2843,11 +2843,11 @@ spawns:
   17428775:
     template: Tonberry_Pursuer
     region:   ne_295
-    level:    [61, 64]
+    level:    [61, 65]
   17428776:
     template: Tonberry_Maledictor
     region:   ne_295
-    level:    [61, 64]
+    level:    [61, 65]
   17428777:
     template: Tonberry_Stabber
     region:   ne_295
@@ -2855,7 +2855,7 @@ spawns:
   17428778:
     template: Tonberry_Dismayer
     region:   ne_295
-    level:    [61, 64]
+    level:    [61, 65]
   17428779:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2891,7 +2891,7 @@ spawns:
   17428787:
     template: Tonberry_Pursuer
     region:   ne_307
-    level:    [61, 64]
+    level:    [61, 65]
   17428788:
     template: Temple_Bee
     region:   ne_307
@@ -2907,11 +2907,11 @@ spawns:
   17428791:
     template: Tonberry_Maledictor
     region:   ne_310
-    level:    [61, 64]
+    level:    [61, 65]
   17428792:
     template: Tonberry_Dismayer
     region:   ne_310
-    level:    [61, 64]
+    level:    [61, 65]
   17428793:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2919,11 +2919,11 @@ spawns:
   17428794:
     template: Tonberry_Pursuer
     region:   ne_314
-    level:    [61, 64]
+    level:    [61, 65]
   17428795:
     template: Tonberry_Maledictor
     region:   ne_314
-    level:    [61, 64]
+    level:    [61, 65]
   17428796:
     template: Iron_Maiden
     region:   ne_314
@@ -2935,11 +2935,11 @@ spawns:
   17428798:
     template: Tonberry_Pursuer
     region:   region_100
-    level:    [61, 64]
+    level:    [61, 65]
   17428799:
     template: Tonberry_Maledictor
     region:   region_101
-    level:    [61, 64]
+    level:    [61, 65]
   17428800:
     template: Tonberry_Stabber
     region:   region_102
@@ -2947,7 +2947,7 @@ spawns:
   17428801:
     template: Tonberry_Dismayer
     region:   region_103
-    level:    [61, 64]
+    level:    [61, 65]
   17428802:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000]
@@ -2955,11 +2955,11 @@ spawns:
   17428803:
     template: Tonberry_Pursuer
     region:   ne_323
-    level:    [61, 64]
+    level:    [61, 65]
   17428804:
     template: Tonberry_Maledictor
     region:   ne_323
-    level:    [61, 64]
+    level:    [61, 65]
   17428805:
     template: Iron_Maiden
     region:   ne_323

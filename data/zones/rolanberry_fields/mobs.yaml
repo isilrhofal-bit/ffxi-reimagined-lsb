@@ -2604,7 +2604,7 @@ spawns:
   17227889:
     template: Goblin_Shaman
     region:   sw_106
-    level:    [31, 31]
+    level:    [31, 32]
   17227890:
     template: Wight_war
     script:   Wight

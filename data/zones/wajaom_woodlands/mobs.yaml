@@ -4206,7 +4206,7 @@ spawns:
   16986216:
     template: Soldier_Pephredo
     region:   c_104
-    level:    [65, 65]
+    level:    [64, 65]
   16986217:
     template: Worker_Pephredo
     region:   c_105

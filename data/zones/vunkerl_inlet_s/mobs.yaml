@@ -4782,7 +4782,7 @@ spawns:
   17117422:
     template: Judgmental_Julika
     region:   s_237
-    level:    [82, 82]
+    level:    [82, 83]
   17117423:
     template: Demonic_Rose_past
     script:   Demonic_Rose

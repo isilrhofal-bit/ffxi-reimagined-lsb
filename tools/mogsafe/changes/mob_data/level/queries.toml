@@ -1,0 +1,84 @@
+# Mob levels: the gaps table's level rows, and per spawn and level the retail reports
+# behind them, built as the gap_level view builds them (no Flagged capture, one report
+# per mob, level and 10-minute window, matched to lsb_spawns by entity id and name).
+
+[queries.level_gaps]
+sql = """
+SELECT gap_id, kind, zone_id, subject, mob_ids, mob_name, nm, lsb_says, retail_says,
+       fights, lsb_file, lsb_line,
+       arrayDistinct(arrayMap(e -> e.capture_id, evidence)) AS capture_ids
+FROM gaps
+WHERE check = 'level' AND kind IN ('retail_level', 'no_level', 'unknown')
+ORDER BY gap_id
+"""
+page_size = 5000
+
+[queries.level_reports]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+sp AS (SELECT * FROM lsb_spawns WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+lv AS (SELECT * FROM lsb_levels WHERE lsb_commit IN (SELECT lsb_commit FROM ld)),
+gm AS (SELECT DISTINCT arrayJoin(mob_ids) AS mob_id FROM gaps
+       WHERE check = 'level' AND kind IN ('retail_level', 'no_level', 'unknown')),
+r0 AS (SELECT capture_id, idx, ts_ms AS ms, entity_id AS mob_id, zone_id, level, source,
+              coalesce(name, '') AS name
+       FROM levels
+       WHERE entity_id IS NOT NULL AND level IS NOT NULL AND zone_id IS NOT NULL
+         AND entity_id IN (SELECT mob_id FROM gm)
+         AND capture_id NOT IN (SELECT capture_id FROM capture_trust FINAL WHERE trust = 'flagged')),
+ck AS (SELECT * FROM r0 WHERE source = 'check'),
+wn AS (SELECT capture_id, mob_id, any(name) AS name FROM r0
+       WHERE source = 'widescan' AND name != '' AND (capture_id, mob_id) IN (SELECT capture_id, mob_id FROM ck)
+       GROUP BY capture_id, mob_id),
+r AS (SELECT * FROM r0 WHERE source != 'check'
+      UNION ALL
+      SELECT ck.capture_id, ck.idx, ck.ms, ck.mob_id, ck.zone_id, ck.level, ck.source,
+             coalesce(w.name, e.name, '') AS name
+      FROM ck
+      LEFT JOIN wn AS w ON w.capture_id = ck.capture_id AND w.mob_id = ck.mob_id
+      LEFT JOIN (SELECT capture_id, any(release) AS release FROM captures
+                 WHERE capture_id IN (SELECT capture_id FROM ck) GROUP BY capture_id) AS c
+             ON c.capture_id = ck.capture_id
+      LEFT JOIN entity_names AS e ON e.release = c.release AND e.id = ck.mob_id),
+rp AS (SELECT zone_id, mob_id, level, argMax(name, name != '') AS mob_name,
+              argMin(capture_id, ms) AS capture_id
+       FROM r GROUP BY zone_id, mob_id, level, intDiv(ms, 600000)),
+m AS (SELECT rp.mob_id AS mob_id, rp.level AS level, rp.capture_id AS capture_id,
+             s.zone_id AS lsb_zone, s.subject AS subject, v.lo AS lo, v.hi AS hi,
+             v.lua_file AS lua_file, v.lua_line AS lua_line, v.note AS note,
+             (s.spawn_id IS NOT NULL)
+             AND lower(replaceRegexpAll(coalesce(rp.mob_name, ''), '[^A-Za-z0-9]', '')) != ''
+             AND (startsWith(lower(replaceRegexpAll(coalesce(s.display_name, ''), '[^A-Za-z0-9]', '')),
+                             lower(replaceRegexpAll(coalesce(rp.mob_name, ''), '[^A-Za-z0-9]', '')))
+                  OR startsWith(lower(replaceRegexpAll(coalesce(s.label, ''), '[^A-Za-z0-9]', '')),
+                                lower(replaceRegexpAll(coalesce(rp.mob_name, ''), '[^A-Za-z0-9]', '')))) AS matched
+      FROM rp LEFT JOIN sp AS s ON s.spawn_id = rp.mob_id LEFT JOIN lv AS v ON v.spawn_id = rp.mob_id)
+SELECT mob_id, level, lsb_zone AS zone_id, any(subject) AS subject, any(lo) AS lo, any(hi) AS hi,
+       any(lua_file) AS lua_file, any(lua_line) AS lua_line, any(note) AS note,
+       count() AS reports, uniqExact(capture_id) AS captures,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids
+FROM m
+WHERE matched
+GROUP BY mob_id, level, lsb_zone
+ORDER BY mob_id, level
+"""
+page_size = 9000
+
+# LSB's own range for every spawn of the subjects above at the gaps' LSB load, so a
+# group holds the uncaptured spawns of the same template and range too, and a re-run on
+# an edited tree still knows each spawn's LSB range. LSB data: no capture ids.
+[queries.level_spawns]
+sql = """
+WITH ld AS (SELECT lsb_commit FROM lsb_load),
+g AS (SELECT DISTINCT zone_id, subject FROM gaps
+      WHERE check = 'level' AND kind = 'retail_level')
+SELECT s.spawn_id AS spawn_id, s.zone_id AS zone_id, s.subject AS subject,
+       v.lo AS lo, v.hi AS hi, v.lua_file AS lua_file, v.file AS file
+FROM lsb_spawns AS s
+INNER JOIN lsb_levels AS v ON v.spawn_id = s.spawn_id AND v.lsb_commit = s.lsb_commit
+WHERE s.lsb_commit IN (SELECT lsb_commit FROM ld)
+  AND (s.zone_id, s.subject) IN (SELECT zone_id, subject FROM g)
+ORDER BY spawn_id
+"""
+page_size = 9000
+cite = false

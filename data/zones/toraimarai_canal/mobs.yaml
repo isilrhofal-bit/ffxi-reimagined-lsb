@@ -1848,7 +1848,7 @@ spawns:
   17469554:
     template: Makara
     region:   nw_114
-    level:    [50, 51]
+    level:    [49, 51]
   17469555:
     template: Makara
     region:   nw_114
@@ -1944,7 +1944,7 @@ spawns:
   17469578:
     template: Canal_Moocher
     region:   c_136
-    level:    [73, 74]
+    level:    [72, 74]
   17469579:
     template: Stygian_Pugil
     region:   w_139

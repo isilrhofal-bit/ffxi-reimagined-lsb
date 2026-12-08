@@ -4103,7 +4103,7 @@ spawns:
   17101200:
     template: Mahjlaef_the_Paintorn
     at:       [695.369, -7.147, 527.646, 42]
-    level:    [83, 85]
+    level:    [83, 86]
   17101201:
     template: Experimental_Lamia
     at:       [-773.369, -11.824, 322.298, 15]

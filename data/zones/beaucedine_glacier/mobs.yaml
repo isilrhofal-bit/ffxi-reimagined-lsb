@@ -2158,7 +2158,7 @@ spawns:
   17231904:
     template: Gigass_Tiger
     at:       [1.000, 1.000, 1.000]
-    level:    [33, 34]
+    level:    [33, 35]
   17231905:
     template: Sleet_Gigas
     region:   s_26
@@ -2727,7 +2727,7 @@ spawns:
   17232044:
     template: Kirata
     region:   s_170
-    level:    [41, 41]
+    level:    [41, 42]
   17232045:
     template: Goblin_Poacher
     region:   s_170
@@ -2927,7 +2927,7 @@ spawns:
   17232094:
     template: Humbaba
     region:   e_215
-    level:    [62, 62]
+    level:    [62, 63]
   17232095:
     template: Cold_Gigas
     region:   ne_223

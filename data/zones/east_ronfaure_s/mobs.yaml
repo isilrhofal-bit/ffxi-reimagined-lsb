@@ -3965,12 +3965,12 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   c_10
-    level:    [11, 13]
+    level:    [11, 14]
   17109003:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   c_11
-    level:    [11, 13]
+    level:    [11, 14]
   17109004:
     template: Scarab_Beetle
     region:   c_12
@@ -4100,7 +4100,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   e_42
-    level:    [11, 13]
+    level:    [11, 14]
   17109035:
     template: Wild_Sheep
     region:   e_43
@@ -4143,12 +4143,12 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     at:       [403.000, -61.000, 391.000, 25]
-    level:    [11, 13]
+    level:    [11, 14]
   17109045:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   c_53
-    level:    [11, 13]
+    level:    [11, 14]
   17109046:
     template: Scarab_Beetle
     region:   c_54
@@ -4320,7 +4320,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   ne_93
-    level:    [11, 13]
+    level:    [11, 14]
   17109086:
     template: Forest_Hare
     region:   n_94
@@ -4358,7 +4358,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   ne_102
-    level:    [11, 13]
+    level:    [11, 14]
   17109095:
     template: Goblin_Patrolman
     region:   ne_103
@@ -4383,7 +4383,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [721.000, -60.000, 473.000, 242]
-    level:    [54, 54]
+    level:    [52, 54]
   17109101:
     template: Goblin_Franctireur
     region:   ne_109
@@ -4497,7 +4497,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   ne_136
-    level:    [11, 13]
+    level:    [11, 14]
   17109129:
     template: Goblin_Franctireur
     region:   ne_137
@@ -4514,7 +4514,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [562.000, -46.000, 305.000, 4]
-    level:    [54, 54]
+    level:    [52, 54]
   17109133:
     template: Goblin_Franctireur
     region:   ne_141
@@ -4531,7 +4531,7 @@ spawns:
     template: Goblin_Mine_Small
     script:   Goblin_Mine
     at:       [526.000, -49.000, 335.000, 86]
-    level:    [54, 54]
+    level:    [52, 54]
   17109137:
     template: Goblin_Patrolman
     region:   ne_145
@@ -4601,7 +4601,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   n_161
-    level:    [11, 13]
+    level:    [11, 14]
   17109154:
     template: Forest_Hare
     region:   n_162
@@ -4639,7 +4639,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     region:   c_170
-    level:    [11, 13]
+    level:    [11, 14]
   17109163:
     template: Forest_Hare
     region:   c_171
@@ -4753,7 +4753,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     at:       [267.000, -39.000, 23.000, 162]
-    level:    [11, 13]
+    level:    [11, 14]
   17109191:
     template: Scarab_Beetle
     region:   c_61
@@ -4880,7 +4880,7 @@ spawns:
     template: Ding_Bats_ERS
     script:   Ding_Bats
     at:       [145.000, -46.000, 23.000, 49]
-    level:    [11, 13]
+    level:    [11, 14]
   17109221:
     template: Scarab_Beetle
     region:   c_68
@@ -4948,7 +4948,7 @@ spawns:
   17109235:
     template: Myradrosh
     region:   se_242
-    level:    [53, 53]
+    level:    [53, 54]
   17109236:
     template: Colibri_past
     script:   Colibri
@@ -6148,36 +6148,36 @@ spawns:
     level:    [75, 80]
   17109549:
     template: Dismemberment_Grappler
-    level:    [70, 70]
+    level:    [65, 70]
   17109550:
     template: Dismemberment_Grappler
-    level:    [70, 70]
+    level:    [65, 70]
   17109551:
     template: Dismemberment_Grappler
     at:       [279.392, -23.659, -141.424, 186]
-    level:    [70, 70]
+    level:    [65, 70]
   17109552:
     template: Dismemberment_Grappler
     at:       [321.496, -29.897, -126.410, 253]
-    level:    [70, 70]
+    level:    [65, 70]
   17109553:
     template: Dismemberment_Grappler
     at:       [304.821, -27.261, -136.304, 139]
-    level:    [70, 70]
+    level:    [65, 70]
   17109554:
     template: Dismemberment_Grappler
     region:   c_562
-    level:    [70, 70]
+    level:    [65, 70]
   17109555:
     template: Dismemberment_Grappler
-    level:    [70, 70]
+    level:    [65, 70]
   17109556:
     template: Dismemberment_Grappler
     at:       [279.999, -26.791, -134.834, 210]
-    level:    [70, 70]
+    level:    [65, 70]
   17109557:
     template: Dismemberment_Grappler
-    level:    [70, 70]
+    level:    [65, 70]
   17109558:
     template: Clan_Bear_Fighter
   17109559:

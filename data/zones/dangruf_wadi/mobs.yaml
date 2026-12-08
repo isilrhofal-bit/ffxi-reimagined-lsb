@@ -1697,7 +1697,7 @@ spawns:
   17559684:
     template: Witchetty_Grub
     region:   c_126
-    level:    [89, 90]
+    level:    [88, 90]
   17559685:
     template: Witchetty_Grub
     region:   c_133
@@ -1945,7 +1945,7 @@ spawns:
   17559746:
     template: Trimmer
     region:   ne_187
-    level:    [90, 91]
+    level:    [90, 92]
   17559747:
     template: Witchetty_Grub
     region:   ne_195
@@ -1961,11 +1961,11 @@ spawns:
   17559750:
     template: Witchetty_Grub
     region:   ne_198
-    level:    [88, 89]
+    level:    [88, 90]
   17559751:
     template: Witchetty_Grub
     region:   ne_198
-    level:    [89, 90]
+    level:    [88, 90]
   17559752:
     template: Witchetty_Grub
     region:   ne_198
@@ -1993,7 +1993,7 @@ spawns:
   17559758:
     template: Trimmer
     region:   n_201
-    level:    [91, 92]
+    level:    [90, 92]
   17559759:
     template: Natty_Gibbon
     region:   n_207
@@ -2033,15 +2033,15 @@ spawns:
   17559768:
     template: Trimmer
     region:   ne_213
-    level:    [91, 92]
+    level:    [90, 92]
   17559769:
     template: Trimmer
     region:   ne_213
-    level:    [90, 91]
+    level:    [90, 92]
   17559770:
     template: Trimmer
     region:   ne_213
-    level:    [90, 91]
+    level:    [90, 92]
   17559771:
     template: Natty_Gibbon
     region:   n_219
@@ -2421,15 +2421,15 @@ spawns:
   17559865:
     template: Witchetty_Grub
     region:   sw_311
-    level:    [89, 90]
+    level:    [88, 90]
   17559866:
     template: Witchetty_Grub
     region:   sw_314
-    level:    [89, 90]
+    level:    [88, 90]
   17559867:
     template: Witchetty_Grub
     region:   sw_314
-    level:    [89, 90]
+    level:    [88, 90]
   17559868:
     template: Witchetty_Grub
     region:   sw_314

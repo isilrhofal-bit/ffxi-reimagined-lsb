@@ -4209,7 +4209,7 @@ spawns:
     template: Orcish_Bowshooter_CZBS
     script:   Orcish_Bowshooter
     region:   sw_46
-    level:    [76, 78]
+    level:    [76, 79]
   17342511:
     template: Orcish_Augur_CZBS
     script:   Orcish_Augur
@@ -4250,7 +4250,7 @@ spawns:
     template: Orcish_Dragonbrander_CZB
     script:   Orcish_Dragonbrander
     region:   sw_54
-    level:    [76, 78]
+    level:    [76, 79]
   17342520:
     template: Orcish_Champion_CZBS
     script:   Orcish_Champion
@@ -4260,7 +4260,7 @@ spawns:
     template: Orcish_Dragonbrander_CZB
     script:   Orcish_Dragonbrander
     region:   sw_54
-    level:    [76, 78]
+    level:    [76, 79]
   17342522:
     template: Demon_Magus
     at:       [220.000, -24.000, 63.000, 10]
@@ -4313,12 +4313,12 @@ spawns:
     template: Orcish_Bowshooter_CZBS
     script:   Orcish_Bowshooter
     region:   sw_70
-    level:    [76, 78]
+    level:    [76, 79]
   17342535:
     template: Orcish_Veteran_CZBS
     script:   Orcish_Veteran
     region:   sw_70
-    level:    [76, 78]
+    level:    [76, 79]
   17342536:
     template: Orcish_Champion_CZBS
     script:   Orcish_Champion
@@ -4341,17 +4341,17 @@ spawns:
     template: Orcish_Dragonbrander_CZB
     script:   Orcish_Dragonbrander
     at:       [-54.000, -24.000, -60.000, 194]
-    level:    [76, 78]
+    level:    [76, 79]
   17342541:
     template: Orcish_Veteran_CZBS
     script:   Orcish_Veteran
     region:   s_77
-    level:    [76, 78]
+    level:    [76, 79]
   17342542:
     template: Orcish_Warlord_CZBS
     script:   Orcish_Warlord
     at:       [20.000, -24.000, -33.000, 192]
-    level:    [76, 78]
+    level:    [76, 79]
   17342543:
     template: Orcish_Protector_CZBS
     script:   Orcish_Protector
@@ -4385,12 +4385,12 @@ spawns:
     template: Orcish_Bowshooter_CZBS
     script:   Orcish_Bowshooter
     region:   sw_86
-    level:    [76, 78]
+    level:    [76, 79]
   17342551:
     template: Orcish_Veteran_CZBS
     script:   Orcish_Veteran
     region:   sw_86
-    level:    [76, 78]
+    level:    [76, 79]
   17342552:
     template: Orcish_Augur_CZBS
     script:   Orcish_Augur
@@ -4400,7 +4400,7 @@ spawns:
     template: Orcish_Warlord_CZBS
     script:   Orcish_Warlord
     at:       [-22.000, -22.000, -101.000, 66]
-    level:    [76, 78]
+    level:    [76, 79]
   17342554:
     template: Adaman_Quadav_past
     script:   Adaman_Quadav
@@ -4714,7 +4714,7 @@ spawns:
   17342622:
     template: Deathwreaker_Demon
     region:   w_158
-    level:    [85, 87]
+    level:    [85, 88]
   17342623:
     template: Demon_Corrupter
     region:   w_158
@@ -4794,7 +4794,7 @@ spawns:
   17342642:
     template: Deathwreaker_Demon
     region:   c_178
-    level:    [85, 87]
+    level:    [85, 88]
   17342643:
     template: Soulsearer_Demon
     region:   c_178
@@ -4806,7 +4806,7 @@ spawns:
   17342645:
     template: Deathwreaker_Demon
     region:   c_181
-    level:    [85, 87]
+    level:    [85, 88]
   17342646:
     template: Soulsearer_Demon
     level:    [85, 88]
@@ -4841,7 +4841,7 @@ spawns:
   17342654:
     template: Deathwreaker_Demon
     region:   s_189
-    level:    [85, 87]
+    level:    [85, 88]
   17342655:
     template: Woebringer_Demon
     at:       [-58.820, 22.414, 48.516, 127]
@@ -4852,7 +4852,7 @@ spawns:
     level:    [85, 88]
   17342657:
     template: Deathwreaker_Demon
-    level:    [85, 87]
+    level:    [85, 88]
   17342658:
     template: Foredoomer_Demon
     region:   w_192
@@ -4888,7 +4888,7 @@ spawns:
   17342666:
     template: Deathwreaker_Demon
     region:   sw_200
-    level:    [85, 87]
+    level:    [85, 88]
   17342667:
     template: Soulsearer_Demon
     level:    [85, 88]
@@ -4902,7 +4902,7 @@ spawns:
     level:    [75, 78]
   17342670:
     template: Deathwreaker_Demon
-    level:    [85, 87]
+    level:    [85, 88]
   17342671:
     template: Woebringer_Demon
     region:   sw_204
@@ -4950,7 +4950,7 @@ spawns:
   17342680:
     template: Deathwreaker_Demon
     region:   sw_216
-    level:    [85, 87]
+    level:    [85, 88]
   17342681:
     template: Demon_Entomber
     region:   sw_216
@@ -5086,7 +5086,7 @@ spawns:
   17342709:
     template: Deathwreaker_Demon
     region:   sw_245
-    level:    [85, 87]
+    level:    [85, 88]
   17342710:
     template: Soulsearer_Demon
     region:   sw_245
@@ -5102,7 +5102,7 @@ spawns:
   17342713:
     template: Deathwreaker_Demon
     region:   sw_249
-    level:    [85, 87]
+    level:    [85, 88]
   17342714:
     template: Soulsearer_Demon
     region:   sw_250
@@ -5110,7 +5110,7 @@ spawns:
   17342715:
     template: Deathwreaker_Demon
     at:       [-34.628, 22.394, 14.811, 123]
-    level:    [85, 87]
+    level:    [85, 88]
   17342716:
     template: Woebringer_Demon
     at:       [-46.295, 18.499, 0.429, 158]
@@ -5150,7 +5150,7 @@ spawns:
   17342725:
     template: Deathwreaker_Demon
     at:       [-78.000, 19.000, 36.000, 11]
-    level:    [85, 87]
+    level:    [85, 88]
   17342726:
     template: Woebringer_Demon
     region:   sw_262

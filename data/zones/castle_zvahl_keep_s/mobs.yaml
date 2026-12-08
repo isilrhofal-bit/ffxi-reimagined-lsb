@@ -4258,7 +4258,7 @@ spawns:
   17412097:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412098:
     template: Ogler
     region:   s_2
@@ -4274,7 +4274,7 @@ spawns:
   17412101:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412102:
     template: Ogler
     region:   s_6
@@ -4282,7 +4282,7 @@ spawns:
   17412103:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412104:
     template: Ogler
     region:   s_8
@@ -4290,7 +4290,7 @@ spawns:
   17412105:
     template: Cointeach
     region:   s_1
-    level:    [79, 82]
+    level:    [78, 82]
   17412106:
     template: Ogler
     region:   s_10
@@ -5058,11 +5058,11 @@ spawns:
   17412279:
     template: Titanotaur
     region:   w_183
-    level:    [83, 83]
+    level:    [82, 83]
   17412280:
     template: Titanotaur
     region:   sw_184
-    level:    [83, 83]
+    level:    [82, 83]
   17412281:
     template: Demon_Suppressor_Large
     script:   Demon_Suppressor

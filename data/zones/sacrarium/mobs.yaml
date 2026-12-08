@@ -1558,7 +1558,7 @@ spawns:
   16891970:
     template: Old_Professor_Mariselle
     at:       [57.135, -2.023, -123.622, 190]
-    level:    [55, 55]
+    level:    [55, 56]
   16891971:
     template: Mariselles_Pupil
     at:       [57.959, -2.500, -123.480, 166]
@@ -1789,7 +1789,7 @@ spawns:
   16892025:
     template: Fomor_Summoner
     region:   c_118
-    level:    [54, 55]
+    level:    [54, 56]
   16892026:
     template: Fomors_Elemental
     at:       [1.000, 1.000, 1.000, 193]
@@ -1837,7 +1837,7 @@ spawns:
   16892037:
     template: Fomor_Bard
     region:   e_130
-    level:    [56, 57]
+    level:    [56, 58]
   16892038:
     template: Fomor_Dark_Knight
     region:   e_130

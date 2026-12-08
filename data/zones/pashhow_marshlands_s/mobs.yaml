@@ -4528,7 +4528,7 @@ spawns:
     template: Croque-Mitaine
     script:   Croque-mitaine
     region:   c_101
-    level:    [78, 78]
+    level:    [78, 79]
   17145966:
     template: Snipper
     region:   c_110
@@ -5234,27 +5234,27 @@ spawns:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   e_273
-    level:    [65, 66]
+    level:    [65, 67]
   17146130:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   e_273
-    level:    [65, 66]
+    level:    [65, 67]
   17146131:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   e_273
-    level:    [65, 66]
+    level:    [65, 67]
   17146132:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   e_276
-    level:    [65, 66]
+    level:    [65, 67]
   17146133:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   e_276
-    level:    [65, 66]
+    level:    [65, 67]
   17146134:
     template: Bogy
     region:   e_276
@@ -5267,12 +5267,12 @@ spawns:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   se_280
-    level:    [65, 66]
+    level:    [65, 67]
   17146137:
     template: Night_Bats_PMS
     script:   Night_Bats
     region:   se_280
-    level:    [65, 66]
+    level:    [65, 67]
   17146138:
     template: Bogy
     region:   se_280
@@ -5284,15 +5284,15 @@ spawns:
   17146140:
     template: Sprite
     region:   n_284
-    level:    [61, 63]
+    level:    [61, 64]
   17146141:
     template: Sprite
     region:   c_285
-    level:    [61, 63]
+    level:    [61, 64]
   17146142:
     template: Sprite
     region:   sw_286
-    level:    [61, 63]
+    level:    [61, 64]
   17146143:
     template: Goblin_Toxophilite
     region:   n_287

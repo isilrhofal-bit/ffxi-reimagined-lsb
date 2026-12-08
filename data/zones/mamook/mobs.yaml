@@ -2092,7 +2092,7 @@ spawns:
   17043466:
     template: Venomfang
     region:   se_7
-    level:    [78, 78]
+    level:    [78, 79]
   17043467:
     template: Hunting_Raptor
     region:   se_11
@@ -2212,7 +2212,7 @@ spawns:
   17043496:
     template: Suhur_Mas
     region:   se_40
-    level:    [71, 71]
+    level:    [70, 71]
   17043497:
     template: Suhur_Mas
     region:   se_41
@@ -2308,7 +2308,7 @@ spawns:
   17043520:
     template: Carriage_Lizard
     region:   se_62
-    level:    [72, 72]
+    level:    [70, 72]
   17043521:
     template: Mamool_Ja_Sophist
     region:   se_65
@@ -2435,7 +2435,7 @@ spawns:
   17043551:
     template: Carriage_Lizard
     region:   c_93
-    level:    [72, 72]
+    level:    [70, 72]
   17043552:
     template: Ziz
     region:   s_96
@@ -2605,7 +2605,7 @@ spawns:
   17043593:
     template: Suhur_Mas
     region:   c_137
-    level:    [71, 71]
+    level:    [70, 71]
   17043594:
     template: Mamool_Ja_Frogman
     region:   c_137
@@ -2717,7 +2717,7 @@ spawns:
   17043621:
     template: Carriage_Lizard
     region:   w_165
-    level:    [72, 72]
+    level:    [70, 72]
   17043622:
     template: Battle_Bugard
     region:   w_166
@@ -2822,7 +2822,7 @@ spawns:
   17043647:
     template: Carriage_Lizard
     region:   w_190
-    level:    [72, 72]
+    level:    [70, 72]
   17043648:
     template: Carriage_Lizard
     region:   w_190
@@ -2932,7 +2932,7 @@ spawns:
   17043672:
     template: Suhur_Mas
     region:   sw_216
-    level:    [71, 71]
+    level:    [70, 71]
   17043673:
     template: Suhur_Mas
     region:   sw_217
@@ -3194,12 +3194,12 @@ spawns:
     template: Sea_Puk_M
     script:   Sea_Puk
     region:   s_278
-    level:    [76, 77]
+    level:    [76, 78]
   17043735:
     template: Sea_Puk_M
     script:   Sea_Puk
     region:   s_278
-    level:    [76, 77]
+    level:    [76, 78]
   17043736:
     template: Darting_Kachaal_Ja
     region:   s_278
@@ -3216,12 +3216,12 @@ spawns:
     template: Sea_Puk_M
     script:   Sea_Puk
     region:   s_282
-    level:    [76, 77]
+    level:    [76, 78]
   17043740:
     template: Sea_Puk_M
     script:   Sea_Puk
     region:   s_284
-    level:    [76, 77]
+    level:    [76, 78]
   17043741:
     template: Watch_Wyvern
     region:   s_285
@@ -3230,12 +3230,12 @@ spawns:
     template: Sea_Puk_M
     script:   Sea_Puk
     region:   s_285
-    level:    [76, 77]
+    level:    [76, 78]
   17043743:
     template: Sea_Puk_M
     script:   Sea_Puk
     region:   s_287
-    level:    [76, 77]
+    level:    [76, 78]
   17043744:
     template: Watch_Wyvern
     region:   s_288
@@ -3806,7 +3806,7 @@ spawns:
   17043871:
     template: Mamool_Ja
     at:       [-260.382, 5.070, -142.875, 62]
-    level:    [75, 83]
+    level:    [74, 83]
   17043872:
     template: Sagelord_Molaal_Ja_M
     script:   Sagelord_Molaal_Ja
@@ -3894,23 +3894,23 @@ spawns:
   17043894:
     template: Predatory_Colibri
     at:       [321.315, -3.673, -183.084, 67]
-    level:    [99, 99]
+    level:    [99, 100]
   17043895:
     template: Predatory_Colibri
     at:       [319.988, -3.675, -183.062, 47]
-    level:    [99, 99]
+    level:    [99, 100]
   17043896:
     template: Predatory_Colibri
     at:       [323.019, -3.597, -184.990, 116]
-    level:    [99, 99]
+    level:    [99, 100]
   17043897:
     template: Predatory_Colibri
     at:       [321.228, -3.707, -182.696, 112]
-    level:    [99, 99]
+    level:    [99, 100]
   17043898:
     template: Predatory_Colibri
     at:       [318.220, -3.501, -186.018, 48]
-    level:    [99, 99]
+    level:    [99, 100]
   17043899:
     template: Yalungur
     at:       [182.634, 13.860, -194.985, 8]
@@ -3918,22 +3918,22 @@ spawns:
   17043900:
     template: Predatory_Colibri
     at:       [183.711, 13.838, -194.356, 119]
-    level:    [99, 99]
+    level:    [99, 100]
   17043901:
     template: Predatory_Colibri
     at:       [184.092, 13.844, -194.292, 130]
-    level:    [99, 99]
+    level:    [99, 100]
   17043902:
     template: Predatory_Colibri
     at:       [184.898, 14.369, -197.526, 170]
-    level:    [99, 99]
+    level:    [99, 100]
   17043903:
     template: Predatory_Colibri
     at:       [185.733, 14.160, -196.305, 125]
-    level:    [99, 99]
+    level:    [99, 100]
   17043904:
     template: Predatory_Colibri
-    level:    [99, 99]
+    level:    [99, 100]
   17043905:
     template: Yalungur
     at:       [61.315, -4.382, -85.856, 19]
@@ -3941,21 +3941,21 @@ spawns:
   17043906:
     template: Predatory_Colibri
     at:       [61.839, -4.512, -86.987, 202]
-    level:    [99, 99]
+    level:    [99, 100]
   17043907:
     template: Predatory_Colibri
     at:       [63.393, -3.880, -83.427, 255]
-    level:    [99, 99]
+    level:    [99, 100]
   17043908:
     template: Predatory_Colibri
     at:       [62.314, -3.761, -82.124, 28]
-    level:    [99, 99]
+    level:    [99, 100]
   17043909:
     template: Predatory_Colibri
-    level:    [99, 99]
+    level:    [99, 100]
   17043910:
     template: Predatory_Colibri
-    level:    [99, 99]
+    level:    [99, 100]
 
 slots:
   - members:

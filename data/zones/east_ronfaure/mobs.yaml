@@ -2271,7 +2271,7 @@ spawns:
   17191058:
     template: Goblin_Thug
     region:   n_137
-    level:    [3, 4]
+    level:    [3, 5]
   17191059:
     template: Ding_Bats
     region:   n_137
@@ -2355,11 +2355,11 @@ spawns:
   17191075:
     template: Goblin_Thug
     region:   n_150
-    level:    [3, 4]
+    level:    [3, 5]
   17191076:
     template: Goblin_Thug
     region:   n_150
-    level:    [3, 4]
+    level:    [3, 5]
   17191077:
     template: Goblin_Weaver
     region:   n_150
@@ -2513,7 +2513,7 @@ spawns:
   17191103:
     template: Goblin_Weaver
     region:   region_45
-    level:    [5, 6]
+    level:    [4, 6]
   17191104:
     template: Forest_Hare
     region:   ne_192
@@ -2958,11 +2958,11 @@ spawns:
   17191202:
     template: Goblin_Weaver
     region:   s_278
-    level:    [5, 6]
+    level:    [4, 6]
   17191203:
     template: Goblin_Weaver
     region:   s_278
-    level:    [5, 6]
+    level:    [4, 6]
   17191204:
     template: Orcish_Fodder
     region:   s_278

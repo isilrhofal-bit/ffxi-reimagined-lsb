@@ -1060,7 +1060,7 @@ spawns:
   17563680:
     template: Troika_Bats
     region:   ne_32
-    level:    [79, 80]
+    level:    [78, 80]
   17563681:
     template: Troika_Bats
     region:   ne_32
@@ -1068,7 +1068,7 @@ spawns:
   17563682:
     template: Deathwatch_Beetle
     region:   ne_32
-    level:    [79, 80]
+    level:    [79, 81]
   17563683:
     template: Deathwatch_Beetle
     region:   ne_32
@@ -1104,7 +1104,7 @@ spawns:
   17563691:
     template: Troika_Bats
     region:   e_43
-    level:    [79, 80]
+    level:    [78, 80]
   17563692:
     template: Troika_Bats
     region:   e_43
@@ -1112,7 +1112,7 @@ spawns:
   17563693:
     template: Troika_Bats
     region:   e_43
-    level:    [79, 80]
+    level:    [78, 80]
   17563694:
     template: Troika_Bats
     region:   e_43
@@ -1120,7 +1120,7 @@ spawns:
   17563695:
     template: Deathwatch_Beetle
     region:   e_43
-    level:    [79, 80]
+    level:    [79, 81]
   17563696:
     template: Deathwatch_Beetle
     region:   e_43
@@ -1140,11 +1140,11 @@ spawns:
   17563700:
     template: Troika_Bats
     region:   e_50
-    level:    [79, 80]
+    level:    [78, 80]
   17563701:
     template: Troika_Bats
     region:   c_53
-    level:    [79, 80]
+    level:    [78, 80]
   17563702:
     template: Troika_Bats
     region:   c_53
@@ -1164,11 +1164,11 @@ spawns:
   17563706:
     template: Deathwatch_Beetle
     region:   c_58
-    level:    [79, 80]
+    level:    [79, 81]
   17563707:
     template: Deathwatch_Beetle
     region:   c_58
-    level:    [80, 81]
+    level:    [79, 81]
   17563708:
     template: Covin_Bat
     region:   c_60
@@ -1204,11 +1204,11 @@ spawns:
   17563716:
     template: Deathwatch_Beetle
     region:   n_68
-    level:    [80, 81]
+    level:    [79, 81]
   17563717:
     template: Deathwatch_Beetle
     region:   n_68
-    level:    [80, 81]
+    level:    [79, 81]
   17563718:
     template: Deathwatch_Beetle
     region:   n_68
@@ -1240,7 +1240,7 @@ spawns:
   17563725:
     template: Deathwatch_Beetle
     region:   c_73
-    level:    [80, 81]
+    level:    [79, 81]
   17563726:
     template: Deathwatch_Beetle
     region:   c_73
@@ -1284,11 +1284,11 @@ spawns:
   17563736:
     template: Deathwatch_Beetle
     region:   s_86
-    level:    [79, 80]
+    level:    [79, 81]
   17563737:
     template: Deathwatch_Beetle
     region:   s_86
-    level:    [79, 80]
+    level:    [79, 81]
   17563738:
     template: Deathwatch_Beetle
     region:   s_86
@@ -1496,7 +1496,7 @@ spawns:
   17563789:
     template: Will-o-the-Wisp
     region:   sw_141
-    level:    [24, 25]
+    level:    [22, 25]
   17563790:
     template: Boggart
     region:   sw_142
@@ -1508,7 +1508,7 @@ spawns:
   17563792:
     template: Will-o-the-Wisp
     region:   region_51
-    level:    [23, 25]
+    level:    [22, 25]
   17563793:
     template: Boggart
     region:   w_145
@@ -1548,7 +1548,7 @@ spawns:
   17563802:
     template: Will-o-the-Wisp
     region:   w_154
-    level:    [23, 25]
+    level:    [22, 25]
   17563803:
     template: Battue_Bats
     region:   w_155
@@ -1560,11 +1560,11 @@ spawns:
   17563805:
     template: Will-o-the-Wisp
     region:   w_158
-    level:    [23, 25]
+    level:    [22, 25]
   17563806:
     template: Will-o-the-Wisp
     region:   w_158
-    level:    [23, 25]
+    level:    [22, 25]
   17563807:
     template: Boggart
     region:   w_158

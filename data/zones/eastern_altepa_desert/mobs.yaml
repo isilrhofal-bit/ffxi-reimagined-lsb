@@ -1986,11 +1986,11 @@ spawns:
   17244177:
     template: Antican_Auxiliarius
     region:   e_14
-    level:    [35, 38]
+    level:    [35, 39]
   17244178:
     template: Antican_Auxiliarius
     region:   e_14
-    level:    [35, 38]
+    level:    [35, 39]
   17244179:
     template: Giant_Spider
     region:   ne_19
@@ -2006,11 +2006,11 @@ spawns:
   17244182:
     template: Antican_Auxiliarius
     region:   ne_19
-    level:    [35, 38]
+    level:    [35, 39]
   17244183:
     template: Antican_Auxiliarius
     region:   ne_19
-    level:    [35, 38]
+    level:    [35, 39]
   17244184:
     template: Giant_Spider
     region:   ne_24
@@ -2034,7 +2034,7 @@ spawns:
   17244189:
     template: Antican_Auxiliarius
     region:   ne_27
-    level:    [35, 38]
+    level:    [35, 39]
   17244190:
     template: Diatryma_Altepa
     script:   Diatryma
@@ -2051,7 +2051,7 @@ spawns:
   17244193:
     template: Antican_Auxiliarius
     region:   e_31
-    level:    [37, 38]
+    level:    [35, 38]
   17244194:
     template: Antican_Auxiliarius
     region:   e_31
@@ -2188,7 +2188,7 @@ spawns:
   17244227:
     template: Antican_Funditor
     region:   c_64
-    level:    [36, 39]
+    level:    [35, 39]
   17244228:
     template: Flesh_Eater_EAD
     script:   Flesh_Eater
@@ -2370,11 +2370,11 @@ spawns:
   17244272:
     template: Antican_Faber
     region:   n_109
-    level:    [35, 38]
+    level:    [35, 39]
   17244273:
     template: Antican_Faber
     region:   n_109
-    level:    [35, 38]
+    level:    [35, 39]
   17244274:
     template: Desert_Dhalmel
     region:   n_109
@@ -2447,7 +2447,7 @@ spawns:
   17244291:
     template: Antican_Funditor
     region:   n_128
-    level:    [35, 38]
+    level:    [35, 39]
   17244292:
     template: Antican_Decurio
     region:   n_128
@@ -2464,11 +2464,11 @@ spawns:
   17244295:
     template: Antican_Faber
     region:   n_135
-    level:    [35, 38]
+    level:    [35, 39]
   17244296:
     template: Antican_Funditor
     region:   region_65
-    level:    [35, 38]
+    level:    [35, 39]
   17244297:
     template: Antican_Decurio
     region:   region_65
@@ -2518,11 +2518,11 @@ spawns:
   17244308:
     template: Antican_Faber
     region:   c_146
-    level:    [35, 38]
+    level:    [35, 39]
   17244309:
     template: Antican_Funditor
     region:   c_146
-    level:    [35, 38]
+    level:    [35, 39]
   17244310:
     template: Antican_Decurio
     region:   c_146
@@ -2543,7 +2543,7 @@ spawns:
   17244314:
     template: Antican_Faber
     region:   c_153
-    level:    [35, 38]
+    level:    [35, 39]
   17244315:
     template: Antican_Decurio
     region:   c_153
@@ -2600,7 +2600,7 @@ spawns:
   17244328:
     template: Antican_Funditor
     region:   c_165
-    level:    [36, 39]
+    level:    [35, 39]
   17244329:
     template: Flesh_Eater_EAD
     script:   Flesh_Eater
@@ -2650,7 +2650,7 @@ spawns:
     template: Lost_Soul_war
     script:   Lost_Soul
     region:   s_173
-    level:    [45, 47]
+    level:    [44, 48]
   17244340:
     template: Sabotender
     region:   s_173
@@ -2719,7 +2719,7 @@ spawns:
     template: Lost_Soul_war
     script:   Lost_Soul
     region:   s_191
-    level:    [45, 47]
+    level:    [44, 48]
   17244356:
     template: Lost_Soul_war
     script:   Lost_Soul
@@ -2763,7 +2763,7 @@ spawns:
     template: Lost_Soul_war
     script:   Lost_Soul
     region:   s_198
-    level:    [45, 47]
+    level:    [44, 48]
   17244366:
     template: Lost_Soul_blm
     script:   Lost_Soul
@@ -2793,7 +2793,7 @@ spawns:
   17244372:
     template: Centurio_XII-I
     region:   s_208
-    level:    [56, 57]
+    level:    [55, 57]
   17244373:
     template: Antican_Decurio_2
     script:   Antican_Decurio
@@ -2869,7 +2869,7 @@ spawns:
   17244390:
     template: Antican_Funditor
     region:   c_227
-    level:    [35, 38]
+    level:    [35, 39]
   17244391:
     template: Flesh_Eater_EAD
     script:   Flesh_Eater
@@ -3077,7 +3077,7 @@ spawns:
   17244438:
     template: Antican_Funditor
     region:   nw_276
-    level:    [36, 39]
+    level:    [35, 39]
   17244439:
     template: Antican_Decurio
     region:   nw_276
@@ -3273,7 +3273,7 @@ spawns:
     template: Lost_Soul_war
     script:   Lost_Soul
     region:   w_320
-    level:    [45, 47]
+    level:    [44, 48]
   17244486:
     template: Lost_Soul_blm
     script:   Lost_Soul
@@ -3368,7 +3368,7 @@ spawns:
     template: Lost_Soul_war
     script:   Lost_Soul
     region:   sw_345
-    level:    [47, 47]
+    level:    [44, 48]
   17244509:
     template: Goblin_Robber
     region:   sw_349
@@ -3498,7 +3498,7 @@ spawns:
   17244539:
     template: Cactrot_Rapido
     region:   region_64
-    level:    [80, 81]
+    level:    [79, 81]
   17244540:
     template: Hastatus_XIII-LXXV
     at:       [-251.792, 8.111, -256.624, 188]

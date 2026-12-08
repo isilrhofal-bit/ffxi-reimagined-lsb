@@ -1848,7 +1848,7 @@ spawns:
   17436691:
     template: Demon_Pawn
     region:   c_19
-    level:    [50, 52]
+    level:    [49, 52]
   17436692:
     template: Demon_Knight
     region:   c_19
@@ -1856,7 +1856,7 @@ spawns:
   17436693:
     template: Demon_Pawn
     region:   c_21
-    level:    [50, 52]
+    level:    [49, 52]
   17436694:
     template: Demon_Knight
     region:   c_21
@@ -1864,7 +1864,7 @@ spawns:
   17436695:
     template: Demon_Pawn
     region:   c_23
-    level:    [50, 52]
+    level:    [49, 52]
   17436696:
     template: Demon_Knight
     region:   c_23
@@ -1872,7 +1872,7 @@ spawns:
   17436697:
     template: Demon_Pawn
     region:   c_25
-    level:    [50, 52]
+    level:    [49, 52]
   17436698:
     template: Demon_Knight
     region:   c_25
@@ -1884,15 +1884,15 @@ spawns:
   17436700:
     template: Demon_Pawn
     region:   e_28
-    level:    [50, 52]
+    level:    [49, 52]
   17436701:
     template: Demon_Pawn
     region:   e_29
-    level:    [50, 52]
+    level:    [49, 52]
   17436702:
     template: Demon_Pawn
     region:   ne_30
-    level:    [50, 52]
+    level:    [49, 52]
   17436703:
     template: Demon_Wizard
     region:   ne_30
@@ -1900,7 +1900,7 @@ spawns:
   17436704:
     template: Demon_Pawn
     region:   se_32
-    level:    [50, 52]
+    level:    [49, 52]
   17436705:
     template: Demon_Wizard
     region:   se_32
@@ -1908,7 +1908,7 @@ spawns:
   17436706:
     template: Demon_Pawn
     region:   n_34
-    level:    [50, 52]
+    level:    [49, 52]
   17436707:
     template: Dark_Elemental
     region:   n_34
@@ -1920,7 +1920,7 @@ spawns:
   17436709:
     template: Demon_Pawn
     region:   s_37
-    level:    [50, 52]
+    level:    [49, 52]
   17436710:
     template: Dark_Elemental
     region:   s_37
@@ -1952,11 +1952,11 @@ spawns:
   17436717:
     template: Demon_Pawn
     region:   region_103
-    level:    [50, 52]
+    level:    [49, 52]
   17436718:
     template: Demon_Pawn
     region:   region_103
-    level:    [50, 52]
+    level:    [49, 52]
   17436719:
     template: Demon_Wizard
     region:   region_103
@@ -1968,11 +1968,11 @@ spawns:
   17436721:
     template: Demon_Pawn
     region:   c_49
-    level:    [50, 52]
+    level:    [49, 52]
   17436722:
     template: Demon_Pawn
     region:   c_49
-    level:    [50, 52]
+    level:    [49, 52]
   17436723:
     template: Demon_Wizard
     region:   c_49
@@ -2352,11 +2352,11 @@ spawns:
   17436817:
     template: Demon_Pawn
     region:   w_145
-    level:    [50, 52]
+    level:    [49, 52]
   17436818:
     template: Demon_Pawn
     region:   w_145
-    level:    [50, 52]
+    level:    [49, 52]
   17436819:
     template: Demon_Wizard
     region:   w_145
@@ -2396,11 +2396,11 @@ spawns:
   17436828:
     template: Demon_Pawn
     region:   w_156
-    level:    [50, 52]
+    level:    [49, 52]
   17436829:
     template: Demon_Pawn
     region:   w_156
-    level:    [50, 52]
+    level:    [49, 52]
   17436830:
     template: Demon_Wizard
     region:   w_156
@@ -2444,19 +2444,19 @@ spawns:
   17436840:
     template: Morbid_Eye
     region:   nw_168
-    level:    [54, 55]
+    level:    [53, 55]
   17436841:
     template: Morbid_Eye
     region:   nw_168
-    level:    [54, 55]
+    level:    [53, 55]
   17436842:
     template: Morbid_Eye
     region:   sw_170
-    level:    [54, 55]
+    level:    [53, 55]
   17436843:
     template: Morbid_Eye
     region:   sw_170
-    level:    [54, 55]
+    level:    [53, 55]
   17436844:
     template: Demon_Commander
     region:   n_172
@@ -2476,7 +2476,7 @@ spawns:
   17436848:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436849:
     template: Demon_Commander
     region:   n_177
@@ -2496,7 +2496,7 @@ spawns:
   17436853:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436854:
     template: Demon_Commander
     region:   s_182
@@ -2516,7 +2516,7 @@ spawns:
   17436858:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436859:
     template: Demon_Commander
     region:   nw_187
@@ -2536,7 +2536,7 @@ spawns:
   17436863:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436864:
     template: Demon_Commander
     region:   sw_192
@@ -2556,7 +2556,7 @@ spawns:
   17436868:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436869:
     template: Blood_Demon
     region:   n_197
@@ -2584,11 +2584,11 @@ spawns:
   17436875:
     template: Demons_Elemental
     at:       [96.725, -8.500, 148.978, 252]
-    level:    [49, 54]
+    level:    [48, 54]
   17436876:
     template: Marquis_Naberius
     region:   n_202
-    level:    [63, 64]
+    level:    [62, 64]
   17436877:
     template: Blood_Demon
     region:   s_205
@@ -2604,7 +2604,7 @@ spawns:
   17436880:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436881:
     template: Marquis_Sabnock
     region:   region_101
@@ -2624,7 +2624,7 @@ spawns:
   17436885:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436886:
     template: Blood_Demon
     region:   nw_214
@@ -2640,7 +2640,7 @@ spawns:
   17436889:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436890:
     template: Blood_Demon
     region:   nw_218
@@ -2668,7 +2668,7 @@ spawns:
   17436896:
     template: Demons_Elemental
     at:       [-193.236, -8.500, -139.596, 95]
-    level:    [49, 54]
+    level:    [48, 54]
   17436897:
     template: Blood_Demon
     region:   sw_225
@@ -2684,7 +2684,7 @@ spawns:
   17436900:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436901:
     template: Ahriman
     region:   region_95
@@ -2735,7 +2735,7 @@ spawns:
   17436912:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [60, 64]
+    level:    [59, 64]
   17436913:
     template: Marquis_Allocen
     region:   w_237
@@ -2758,7 +2758,7 @@ spawns:
   17436917:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [60, 64]
+    level:    [59, 64]
   17436918:
     template: Marquis_Amon
     region:   w_242
@@ -2781,7 +2781,7 @@ spawns:
   17436922:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [60, 64]
+    level:    [59, 64]
   17436923:
     template: Duke_Haborym
     region:   w_247
@@ -2808,7 +2808,7 @@ spawns:
   17436928:
     template: Demons_Elemental
     region:   w_252
-    level:    [60, 64]
+    level:    [59, 64]
   17436929:
     template: Demons_Avatar
     at:       [1.000, 1.000, 1.000, 127]
@@ -2887,7 +2887,7 @@ spawns:
   17436947:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436948:
     template: Gore_Demon_CZB
     script:   Gore_Demon
@@ -2911,7 +2911,7 @@ spawns:
   17436952:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436953:
     template: Dread_Demon_CZB
     script:   Dread_Demon
@@ -2935,7 +2935,7 @@ spawns:
   17436957:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436958:
     template: Judicator_Demon_CZB
     script:   Judicator_Demon
@@ -2964,7 +2964,7 @@ spawns:
   17436963:
     template: Demons_Elemental
     at:       [1.000, 1.000, 1.000]
-    level:    [49, 54]
+    level:    [48, 54]
   17436964:
     template: Dark_Spark
     at:       [62.000, -24.000, 19.000, 10]

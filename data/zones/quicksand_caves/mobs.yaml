@@ -3036,7 +3036,7 @@ spawns:
   17629541:
     template: Sand_Lizard
     region:   region_125
-    level:    [57, 59]
+    level:    [56, 59]
   17629542:
     template: Girtab
     region:   region_126

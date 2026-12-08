@@ -1695,7 +1695,7 @@ spawns:
   17379369:
     template: Old_Quadav
     region:   nw_43
-    level:    [22, 25]
+    level:    [22, 26]
   17379370:
     template: Copper_Quadav
     region:   nw_43
@@ -1707,7 +1707,7 @@ spawns:
   17379372:
     template: Old_Quadav
     region:   nw_43
-    level:    [22, 25]
+    level:    [22, 26]
   17379373:
     template: Copper_Quadav
     region:   nw_43
@@ -1735,7 +1735,7 @@ spawns:
   17379379:
     template: Old_Quadav
     region:   w_53
-    level:    [22, 25]
+    level:    [22, 26]
   17379380:
     template: Copper_Quadav
     region:   w_53

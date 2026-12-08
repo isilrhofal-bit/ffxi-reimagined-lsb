@@ -3205,7 +3205,7 @@ spawns:
   17211652:
     template: Amethyst_Quadav
     region:   region_49
-    level:    [3, 3]
+    level:    [3, 4]
   17211653:
     template: Stone_Eater
     region:   s_266

@@ -2283,7 +2283,7 @@ spawns:
   17371459:
     template: Yagudo_Piper
     region:   ne_319
-    level:    [11, 12]
+    level:    [11, 13]
   17371460:
     template: Yagudo_Persecutor
     region:   ne_319

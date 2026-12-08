@@ -1030,7 +1030,7 @@ spawns:
   17457159:
     template: Goblin_Thug
     region:   sw_7
-    level:    [4, 6]
+    level:    [4, 7]
   17457160:
     template: Goblin_Weaver
     region:   sw_7
@@ -1258,15 +1258,15 @@ spawns:
   17457210:
     template: Stirge
     region:   c_57
-    level:    [31, 33]
+    level:    [30, 33]
   17457211:
     template: Stirge
     region:   c_57
-    level:    [31, 33]
+    level:    [30, 33]
   17457212:
     template: Stirge
     region:   s_60
-    level:    [30, 32]
+    level:    [30, 33]
   17457213:
     template: Taisai
     region:   s_60
@@ -1310,11 +1310,11 @@ spawns:
   17457223:
     template: Stirge
     region:   s_65
-    level:    [31, 33]
+    level:    [30, 33]
   17457224:
     template: Stirge
     region:   s_65
-    level:    [31, 33]
+    level:    [30, 33]
   17457225:
     template: Giant_Scorpion
     region:   s_73
@@ -1361,11 +1361,11 @@ spawns:
   17457234:
     template: Stirge
     region:   e_77
-    level:    [32, 32]
+    level:    [31, 33]
   17457235:
     template: Stirge
     region:   e_77
-    level:    [31, 31]
+    level:    [31, 33]
   17457236:
     template: Hyakume
     region:   e_77
@@ -1393,11 +1393,11 @@ spawns:
   17457241:
     template: Stirge
     region:   se_87
-    level:    [31, 31]
+    level:    [31, 33]
   17457242:
     template: Stirge
     region:   se_87
-    level:    [32, 32]
+    level:    [31, 33]
   17457243:
     template: Ooze
     region:   se_91
@@ -1463,7 +1463,7 @@ spawns:
   17457258:
     template: Goblins_Bats
     at:       [1.000, 1.000, 1.000]
-    level:    [83, 84]
+    level:    [83, 85]
   17457259:
     template: Bilesucker
     region:   w_107
@@ -1495,7 +1495,7 @@ spawns:
   17457266:
     template: Goblins_Bats
     at:       [1.000, 1.000, 1.000]
-    level:    [83, 84]
+    level:    [83, 85]
   17457267:
     template: Bilesucker
     region:   nw_110
@@ -1595,7 +1595,7 @@ spawns:
   17457291:
     template: Goblins_Bats
     at:       [1.000, 1.000, 1.000]
-    level:    [83, 84]
+    level:    [83, 85]
   17457292:
     template: Bilesucker
     region:   n_140

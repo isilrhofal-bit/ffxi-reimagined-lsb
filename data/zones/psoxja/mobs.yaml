@@ -2026,12 +2026,12 @@ spawns:
     template: Vampire_Bat_PsoXja
     script:   Vampire_Bat
     region:   e_17
-    level:    [45, 47]
+    level:    [45, 48]
   16814098:
     template: Vampire_Bat_PsoXja
     script:   Vampire_Bat
     region:   e_17
-    level:    [45, 47]
+    level:    [45, 48]
   16814099:
     template: Maze_Lizard
     region:   e_17
@@ -2082,11 +2082,11 @@ spawns:
   16814110:
     template: Cryptonberry_Cutter
     region:   e_31
-    level:    [54, 56]
+    level:    [53, 56]
   16814111:
     template: Cryptonberry_Cutter
     region:   e_31
-    level:    [54, 56]
+    level:    [53, 56]
   16814112:
     template: Blubber_Eyes_PX
     script:   Blubber_Eyes
@@ -2105,11 +2105,11 @@ spawns:
   16814115:
     template: Magic_Millstone
     region:   e_35
-    level:    [54, 56]
+    level:    [54, 58]
   16814116:
     template: Magic_Millstone
     region:   e_37
-    level:    [54, 56]
+    level:    [54, 58]
   16814117:
     template: Snoll
     region:   e_37
@@ -2121,11 +2121,11 @@ spawns:
   16814119:
     template: Cryptonberry_Harrier
     region:   e_39
-    level:    [54, 56]
+    level:    [54, 57]
   16814120:
     template: Tonberrys_Elemental
     at:       [291.087, -0.352, -4.973, 254]
-    level:    [49, 53]
+    level:    [48, 53]
   16814121:
     template: Cryptonberry_Stalker
     region:   e_39
@@ -2133,11 +2133,11 @@ spawns:
   16814122:
     template: Cryptonberry_Harrier
     region:   e_44
-    level:    [54, 56]
+    level:    [54, 57]
   16814123:
     template: Tonberrys_Elemental
     at:       [305.394, -0.352, -8.821, 188]
-    level:    [49, 53]
+    level:    [48, 53]
   16814124:
     template: Cryptonberry_Stalker
     region:   e_44
@@ -2145,7 +2145,7 @@ spawns:
   16814125:
     template: Cryptonberry_Cutter
     region:   e_45
-    level:    [54, 56]
+    level:    [53, 56]
   16814126:
     template: Diremite_Stalker
     region:   e_46
@@ -2181,7 +2181,7 @@ spawns:
   16814134:
     template: Tonberrys_Elemental
     at:       [336.624, 31.416, -59.555, 105]
-    level:    [49, 53]
+    level:    [48, 53]
   16814135:
     template: Cryptonberry_Stalker
     region:   e_51
@@ -2210,7 +2210,7 @@ spawns:
   16814141:
     template: Magic_Millstone
     region:   se_61
-    level:    [54, 56]
+    level:    [54, 58]
   16814142:
     template: Goblin_Jeweler
     region:   se_62
@@ -2234,73 +2234,73 @@ spawns:
   16814147:
     template: Maledict_Millstone
     region:   s_67
-    level:    [64, 66]
+    level:    [64, 68]
   16814148:
     template: Dire_Bat_PsoXja
     script:   Dire_Bat
     region:   s_68
-    level:    [65, 68]
+    level:    [63, 68]
   16814149:
     template: Dire_Bat_PsoXja
     script:   Dire_Bat
     region:   s_68
-    level:    [65, 68]
+    level:    [63, 68]
   16814150:
     template: Maledict_Millstone
     region:   s_70
-    level:    [64, 66]
+    level:    [64, 68]
   16814151:
     template: Diremite_Assaulter
     region:   se_71
-    level:    [65, 68]
+    level:    [63, 68]
   16814152:
     template: Diremite_Assaulter
     region:   se_71
-    level:    [65, 68]
+    level:    [63, 68]
   16814153:
     template: Dire_Bat_PsoXja
     script:   Dire_Bat
     region:   se_71
-    level:    [65, 68]
+    level:    [63, 68]
   16814154:
     template: Diremite_Assaulter
     region:   se_74
-    level:    [65, 68]
+    level:    [63, 68]
   16814155:
     template: Diremite_Assaulter
     region:   se_74
-    level:    [65, 68]
+    level:    [63, 68]
   16814156:
     template: Dire_Bat_PsoXja
     script:   Dire_Bat
     region:   se_74
-    level:    [65, 68]
+    level:    [63, 68]
   16814157:
     template: Diremite_Assaulter
     region:   s_77
-    level:    [65, 68]
+    level:    [63, 68]
   16814158:
     template: Diremite_Assaulter
     region:   s_77
-    level:    [65, 68]
+    level:    [63, 68]
   16814159:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   s_77
-    level:    [64, 66]
+    level:    [64, 68]
   16814160:
     template: Diremite_Assaulter
     region:   s_80
-    level:    [65, 68]
+    level:    [63, 68]
   16814161:
     template: Diremite_Assaulter
     region:   s_80
-    level:    [65, 68]
+    level:    [63, 68]
   16814162:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   s_80
-    level:    [64, 66]
+    level:    [64, 68]
   16814163:
     template: Goblin_Mercenary
     region:   region_141
@@ -2308,29 +2308,29 @@ spawns:
   16814164:
     template: Goblin_Alchemist
     region:   region_141
-    level:    [65, 67]
+    level:    [62, 67]
   16814165:
     template: Goblin_Bandit
     region:   region_141
-    level:    [65, 67]
+    level:    [62, 67]
   16814166:
     template: Goblin_Alchemist
     region:   se_86
-    level:    [65, 67]
+    level:    [62, 67]
   16814167:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   se_87
-    level:    [64, 66]
+    level:    [64, 68]
   16814168:
     template: Goblin_Bandit
     region:   se_88
-    level:    [65, 67]
+    level:    [62, 67]
   16814169:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   region_142
-    level:    [64, 66]
+    level:    [64, 68]
   16814170:
     template: Goblin_Alchemist
     region:   se_92
@@ -2339,7 +2339,7 @@ spawns:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   se_91
-    level:    [64, 66]
+    level:    [64, 68]
   16814172:
     template: Goblin_Bandit
     region:   se_92
@@ -2348,7 +2348,7 @@ spawns:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   se_93
-    level:    [64, 66]
+    level:    [64, 68]
   16814174:
     template: Goblin_Veterinarian
     region:   se_94
@@ -2357,23 +2357,23 @@ spawns:
     template: Goblins_Bat_PsoXja
     script:   Goblins_Bat
     at:       [171.377, 15.647, -354.418, 126]
-    level:    [57, 61]
+    level:    [57, 63]
   16814176:
     template: Diremite_Assaulter
     region:   s_96
-    level:    [65, 68]
+    level:    [63, 68]
   16814177:
     template: Maledict_Millstone
     region:   se_97
-    level:    [64, 66]
+    level:    [64, 68]
   16814178:
     template: Maledict_Millstone
     region:   se_97
-    level:    [64, 66]
+    level:    [64, 68]
   16814179:
     template: Maledict_Millstone
     region:   se_97
-    level:    [64, 66]
+    level:    [64, 68]
   16814180:
     template: Goblin_Veterinarian
     region:   se_97
@@ -2382,7 +2382,7 @@ spawns:
     template: Goblins_Bat_PsoXja
     script:   Goblins_Bat
     at:       [1.000, 1.000, 1.000, 255]
-    level:    [57, 61]
+    level:    [57, 63]
   16814182:
     template: Goblin_Mercenary
     region:   se_102
@@ -2407,17 +2407,17 @@ spawns:
     template: Goblins_Bat_PsoXja
     script:   Goblins_Bat
     at:       [1.000, 1.000, 1.000, 2]
-    level:    [57, 61]
+    level:    [57, 63]
   16814188:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   region_143
-    level:    [64, 66]
+    level:    [64, 68]
   16814189:
     template: Thousand_Eyes_PX
     script:   Thousand_Eyes
     region:   region_143
-    level:    [64, 66]
+    level:    [64, 68]
   16814190:
     template: Morozko
     region:   region_144
@@ -2434,7 +2434,7 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   ne_113
-    level:    [56, 58]
+    level:    [55, 58]
   16814194:
     template: Snoll
     region:   ne_114
@@ -2443,7 +2443,7 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   ne_115
-    level:    [56, 58]
+    level:    [55, 58]
   16814196:
     template: Cryptonberry_Plaguer
     region:   ne_116
@@ -2456,7 +2456,7 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   ne_118
-    level:    [56, 58]
+    level:    [55, 58]
   16814199:
     template: Snoll
     region:   ne_119
@@ -2465,7 +2465,7 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   ne_120
-    level:    [56, 58]
+    level:    [55, 58]
   16814201:
     template: Snoll
     region:   ne_121
@@ -2474,7 +2474,7 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   ne_122
-    level:    [56, 58]
+    level:    [55, 58]
   16814203:
     template: Snoll
     region:   ne_123
@@ -2494,7 +2494,7 @@ spawns:
   16814207:
     template: Tonberrys_Elemental
     at:       [235.660, 15.647, 291.072, 187]
-    level:    [49, 53]
+    level:    [48, 53]
   16814208:
     template: Snow_Lizard
     region:   ne_128
@@ -2562,7 +2562,7 @@ spawns:
   16814224:
     template: Tonberrys_Elemental
     at:       [1.000, 1.000, 1.000, 58]
-    level:    [49, 53]
+    level:    [48, 53]
   16814225:
     template: Diremite_Assaulter
     region:   ne_145
@@ -2612,7 +2612,7 @@ spawns:
   16814236:
     template: Tonberrys_Elemental
     at:       [-302.628, 15.399, -260.958, 253]
-    level:    [49, 53]
+    level:    [48, 53]
   16814237:
     template: Cryptonberry_Stalker
     region:   sw_155
@@ -2671,11 +2671,11 @@ spawns:
   16814249:
     template: Magic_Millstone
     region:   sw_169
-    level:    [54, 56]
+    level:    [54, 58]
   16814250:
     template: Magic_Millstone
     region:   sw_169
-    level:    [54, 56]
+    level:    [54, 58]
   16814251:
     template: Camazotz_PX
     script:   Camazotz
@@ -2692,7 +2692,7 @@ spawns:
   16814254:
     template: Tonberrys_Elemental
     at:       [-363.802, 0.393, -169.525, 126]
-    level:    [49, 53]
+    level:    [48, 53]
   16814255:
     template: Cryptonberry_Stalker
     region:   sw_172
@@ -2735,28 +2735,28 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   sw_184
-    level:    [56, 58]
+    level:    [55, 58]
   16814265:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   sw_184
-    level:    [56, 58]
+    level:    [55, 58]
   16814266:
     template: Magic_Millstone
     region:   sw_186
-    level:    [54, 56]
+    level:    [54, 58]
   16814267:
     template: Magic_Millstone
     region:   sw_186
-    level:    [54, 56]
+    level:    [54, 58]
   16814268:
     template: Magic_Millstone
     region:   sw_186
-    level:    [54, 56]
+    level:    [54, 58]
   16814269:
     template: Magic_Millstone
     region:   sw_186
-    level:    [54, 56]
+    level:    [54, 58]
   16814270:
     template: Camazotz_PX
     script:   Camazotz
@@ -2770,15 +2770,15 @@ spawns:
   16814272:
     template: Cryptonberry_Cutter
     region:   sw_190
-    level:    [54, 56]
+    level:    [53, 56]
   16814273:
     template: Cryptonberry_Harrier
     region:   sw_193
-    level:    [54, 56]
+    level:    [54, 57]
   16814274:
     template: Tonberrys_Elemental
     at:       [-345.403, 15.647, -266.755, 49]
-    level:    [49, 53]
+    level:    [48, 53]
   16814275:
     template: Ice_Elemental
     region:   sw_195
@@ -2799,17 +2799,17 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   sw_197
-    level:    [56, 58]
+    level:    [55, 58]
   16814280:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   sw_197
-    level:    [56, 58]
+    level:    [55, 58]
   16814281:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   sw_201
-    level:    [56, 58]
+    level:    [55, 58]
   16814282:
     template: Magic_Millstone
     region:   sw_202
@@ -2906,12 +2906,12 @@ spawns:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   region_148
-    level:    [56, 58]
+    level:    [55, 58]
   16814304:
     template: Labyrinth_Lizard_PX
     script:   Labyrinth_Lizard
     region:   region_149
-    level:    [56, 58]
+    level:    [55, 58]
   16814305:
     template: Gazer_PX
     script:   Gazer
@@ -3093,12 +3093,12 @@ spawns:
     template: Vampire_Bat_PsoXja
     script:   Vampire_Bat
     region:   c_266
-    level:    [45, 47]
+    level:    [45, 48]
   16814347:
     template: Vampire_Bat_PsoXja
     script:   Vampire_Bat
     region:   c_266
-    level:    [45, 47]
+    level:    [45, 48]
   16814348:
     template: Diremite
     region:   c_268
@@ -3160,7 +3160,7 @@ spawns:
   16814361:
     template: Nunyunuwi
     at:       [-329.971, -0.500, 316.561, 132]
-    level:    [56, 58]
+    level:    [56, 59]
   16814362:
     template: Maze_Lizard
     region:   nw_282
@@ -3172,11 +3172,11 @@ spawns:
   16814364:
     template: Diremite
     region:   nw_284
-    level:    [43, 45]
+    level:    [42, 45]
   16814365:
     template: Diremite
     region:   nw_284
-    level:    [44, 44]
+    level:    [42, 44]
   16814366:
     template: Maze_Lizard
     region:   nw_284
@@ -3306,22 +3306,22 @@ spawns:
     template: Million_Eyes_PX
     script:   Million_Eyes
     region:   nw_314
-    level:    [74, 75]
+    level:    [74, 76]
   16814395:
     template: Million_Eyes_PX
     script:   Million_Eyes
     region:   nw_314
-    level:    [74, 75]
+    level:    [74, 76]
   16814396:
     template: Million_Eyes_PX
     script:   Million_Eyes
     region:   nw_316
-    level:    [74, 75]
+    level:    [74, 76]
   16814397:
     template: Million_Eyes_PX
     script:   Million_Eyes
     region:   nw_316
-    level:    [74, 75]
+    level:    [74, 76]
   16814398:
     template: Purgatory_Bat_PsoXja
     script:   Purgatory_Bat

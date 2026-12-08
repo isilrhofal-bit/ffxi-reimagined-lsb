@@ -1483,7 +1483,7 @@ spawns:
   17506396:
     template: Mother_Globe
     region:   se_92
-    level:    [83, 84]
+    level:    [83, 85]
   17506397:
     template: Slave_Globe
     region:   se_92

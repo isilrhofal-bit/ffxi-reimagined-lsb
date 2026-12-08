@@ -1817,7 +1817,7 @@ spawns:
     template: Treant_Sapling_AS_CM
     script:   Treant_Sapling
     region:   c_39
-    level:    [67, 68]
+    level:    [66, 68]
   17055784:
     template: Puktrap
     region:   c_40
@@ -1856,7 +1856,7 @@ spawns:
   17055793:
     template: Qiqirn_Enterpriser
     region:   w_49
-    level:    [69, 70]
+    level:    [68, 70]
   17055794:
     template: Qiqirn_Enterpriser
     region:   w_50
@@ -2323,11 +2323,11 @@ spawns:
   17055911:
     template: Slime_Mold
     region:   sw_167
-    level:    [68, 70]
+    level:    [67, 70]
   17055912:
     template: Slime_Mold
     region:   sw_167
-    level:    [68, 70]
+    level:    [67, 70]
   17055913:
     template: Fossorial_Flea
     region:   sw_167
@@ -2425,11 +2425,11 @@ spawns:
   17055937:
     template: Slime_Mold
     region:   sw_193
-    level:    [68, 70]
+    level:    [67, 70]
   17055938:
     template: Slime_Mold
     region:   sw_193
-    level:    [68, 70]
+    level:    [67, 70]
   17055939:
     template: Qiqirn_Archaeologist
     region:   sw_195
@@ -2449,11 +2449,11 @@ spawns:
   17055943:
     template: Slime_Mold
     region:   s_199
-    level:    [68, 70]
+    level:    [67, 70]
   17055944:
     template: Slime_Mold
     region:   s_199
-    level:    [68, 70]
+    level:    [67, 70]
   17055945:
     template: Qiqirn_Mosstrooper
     region:   s_201
@@ -2528,16 +2528,16 @@ spawns:
   17055963:
     template: Slime_Mold
     region:   s_219
-    level:    [68, 70]
+    level:    [67, 70]
   17055964:
     template: Slime_Mold
     region:   s_219
-    level:    [68, 70]
+    level:    [67, 70]
   17055965:
     template: Treant_Sapling_AS_CM
     script:   Treant_Sapling
     region:   s_221
-    level:    [67, 68]
+    level:    [66, 68]
   17055966:
     template: Phlebotomic_Slug
     region:   c_222
@@ -2572,11 +2572,11 @@ spawns:
   17055974:
     template: Slime_Mold
     region:   w_230
-    level:    [68, 70]
+    level:    [67, 70]
   17055975:
     template: Slime_Mold
     region:   w_230
-    level:    [68, 70]
+    level:    [67, 70]
   17055976:
     template: Mycohopper
     region:   sw_232
@@ -2868,11 +2868,11 @@ spawns:
   17056048:
     template: Slime_Mold
     region:   s_304
-    level:    [68, 70]
+    level:    [67, 70]
   17056049:
     template: Slime_Mold
     region:   s_304
-    level:    [68, 70]
+    level:    [67, 70]
   17056050:
     template: Phlebotomic_Slug
     region:   s_306
@@ -2920,27 +2920,27 @@ spawns:
   17056061:
     template: Slime_Mold
     region:   s_317
-    level:    [68, 70]
+    level:    [67, 70]
   17056062:
     template: Slime_Mold
     region:   s_317
-    level:    [68, 70]
+    level:    [67, 70]
   17056063:
     template: Slime_Mold
     region:   s_317
-    level:    [68, 70]
+    level:    [67, 70]
   17056064:
     template: Slime_Mold
     region:   s_320
-    level:    [68, 70]
+    level:    [67, 70]
   17056065:
     template: Slime_Mold
     region:   s_320
-    level:    [68, 70]
+    level:    [67, 70]
   17056066:
     template: Slime_Mold
     region:   s_320
-    level:    [68, 70]
+    level:    [67, 70]
   17056067:
     template: Phlebotomic_Slug
     region:   e_323
@@ -2952,7 +2952,7 @@ spawns:
   17056069:
     template: Slime_Mold
     region:   s_324
-    level:    [68, 70]
+    level:    [67, 70]
   17056070:
     template: Phlebotomic_Slug
     region:   se_326
@@ -2960,11 +2960,11 @@ spawns:
   17056071:
     template: Slime_Mold
     region:   e_327
-    level:    [68, 70]
+    level:    [67, 70]
   17056072:
     template: Slime_Mold
     region:   e_328
-    level:    [68, 70]
+    level:    [67, 70]
   17056073:
     template: Air_Elemental
     region:   e_328
@@ -2988,7 +2988,7 @@ spawns:
   17056078:
     template: Slime_Mold
     region:   e_333
-    level:    [68, 70]
+    level:    [67, 70]
   17056079:
     template: Phlebotomic_Slug
     region:   e_335
@@ -3020,7 +3020,7 @@ spawns:
   17056086:
     template: Slime_Mold
     region:   e_341
-    level:    [68, 70]
+    level:    [67, 70]
   17056087:
     template: Air_Elemental
     region:   e_341
@@ -3036,7 +3036,7 @@ spawns:
   17056090:
     template: Slime_Mold
     at:       [281.670, 33.327, -67.779, 82]
-    level:    [68, 70]
+    level:    [67, 70]
   17056091:
     template: Qiqirn_Enterpriser
     at:       [488.590, -27.030, 418.352, 141]
@@ -3107,11 +3107,11 @@ spawns:
   17056108:
     template: Slime_Mold
     region:   ne_364
-    level:    [68, 70]
+    level:    [67, 70]
   17056109:
     template: Slime_Mold
     region:   ne_364
-    level:    [68, 70]
+    level:    [67, 70]
   17056110:
     template: Mold_Eater
     region:   region_235
@@ -3207,7 +3207,7 @@ spawns:
   17056132:
     template: Slime_Eater
     region:   ne_388
-    level:    [87, 88]
+    level:    [87, 89]
   17056133:
     template: Slime_Eater
     region:   ne_388
@@ -3247,11 +3247,11 @@ spawns:
   17056142:
     template: Qiqirn_Enterpriser
     region:   ne_398
-    level:    [69, 70]
+    level:    [68, 70]
   17056143:
     template: Qiqirn_Enterpriser
     region:   ne_399
-    level:    [69, 70]
+    level:    [68, 70]
   17056144:
     template: Phlebotomic_Slug
     region:   ne_400
@@ -3259,7 +3259,7 @@ spawns:
   17056145:
     template: Qiqirn_Enterpriser
     region:   ne_401
-    level:    [69, 70]
+    level:    [68, 70]
   17056146:
     template: Qiqirn_Lieuter
     region:   ne_402
@@ -3287,11 +3287,11 @@ spawns:
   17056152:
     template: Qiqirn_Enterpriser
     region:   ne_408
-    level:    [69, 70]
+    level:    [68, 70]
   17056153:
     template: Qiqirn_Enterpriser
     region:   ne_409
-    level:    [69, 70]
+    level:    [68, 70]
   17056154:
     template: Phlebotomic_Slug
     region:   ne_410
@@ -3307,7 +3307,7 @@ spawns:
   17056157:
     template: Nosferatu
     at:       [-198.600, 8.387, -60.832, 207]
-    level:    [87, 88]
+    level:    [86, 88]
   17056158:
     template: Nosferatu_Bats
     at:       [-194.500, 7.908, -61.998, 157]

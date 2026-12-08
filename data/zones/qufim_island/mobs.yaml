@@ -2342,7 +2342,7 @@ spawns:
   17293486:
     template: Kraken
     region:   region_45
-    level:    [37, 37]
+    level:    [37, 38]
   17293487:
     template: Clipper
     region:   c_175

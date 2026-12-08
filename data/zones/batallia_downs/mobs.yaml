@@ -2424,7 +2424,7 @@ spawns:
   17207357:
     template: Stalking_Sapling
     region:   w_58
-    level:    [23, 23]
+    level:    [23, 24]
   17207358:
     template: Stalking_Sapling
     region:   w_58
@@ -2468,7 +2468,7 @@ spawns:
   17207367:
     template: Stalking_Sapling
     region:   w_69
-    level:    [24, 24]
+    level:    [23, 24]
   17207368:
     template: Stalking_Sapling
     region:   w_69

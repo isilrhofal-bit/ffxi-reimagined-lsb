@@ -1520,7 +1520,7 @@ spawns:
   17363080:
     template: QuVho_Deathhurler
     region:   n_133
-    level:    [17, 17]
+    level:    [16, 17]
   17363081:
     template: Young_Quadav
     region:   n_138
@@ -2104,7 +2104,7 @@ spawns:
   17363226:
     template: Rabid_Rat
     region:   e_282
-    level:    [11, 12]
+    level:    [11, 13]
   17363227:
     template: Rabid_Rat
     region:   e_282
@@ -2288,7 +2288,7 @@ spawns:
   17363272:
     template: Greater_Quadav
     region:   c_327
-    level:    [16, 18]
+    level:    [15, 18]
   17363273:
     template: Onyx_Quadav
     region:   c_327
@@ -2396,7 +2396,7 @@ spawns:
   17363299:
     template: Brass_Quadav
     region:   s_353
-    level:    [21, 22]
+    level:    [21, 23]
   17363300:
     template: Old_Quadav
     region:   s_353
@@ -2408,7 +2408,7 @@ spawns:
   17363302:
     template: Brass_Quadav
     region:   s_353
-    level:    [21, 22]
+    level:    [21, 23]
   17363303:
     template: Old_Quadav
     region:   sw_359
@@ -2440,11 +2440,11 @@ spawns:
   17363310:
     template: Copper_Quadav
     region:   s_362
-    level:    [22, 23]
+    level:    [21, 23]
   17363311:
     template: Brass_Quadav
     region:   s_362
-    level:    [21, 22]
+    level:    [21, 23]
   17363312:
     template: Old_Quadav
     region:   s_368

@@ -2282,7 +2282,7 @@ spawns:
   17571906:
     template: Thorn_Bat
     region:   nw_66
-    level:    [84, 84]
+    level:    [82, 84]
   17571907:
     template: Thorn_Bat
     region:   nw_66
@@ -2298,7 +2298,7 @@ spawns:
   17571910:
     template: Thorn_Bat
     region:   nw_66
-    level:    [84, 84]
+    level:    [82, 84]
   17571911:
     template: Thorn_Bat
     region:   nw_66
@@ -2314,7 +2314,7 @@ spawns:
   17571914:
     template: Thorn_Bat
     region:   nw_66
-    level:    [84, 84]
+    level:    [82, 84]
   17571915:
     template: Thorn_Bat
     region:   nw_66

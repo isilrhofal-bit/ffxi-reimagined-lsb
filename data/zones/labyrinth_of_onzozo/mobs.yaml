@@ -1335,7 +1335,7 @@ spawns:
     template: Mushussu_LO
     script:   Mushussu
     region:   w_79
-    level:    [52, 55]
+    level:    [52, 56]
   17649702:
     template: Cockatrice
     region:   se_38
@@ -1388,12 +1388,12 @@ spawns:
     template: Mushussu_LO
     script:   Mushussu
     region:   e_50
-    level:    [52, 55]
+    level:    [52, 56]
   17649715:
     template: Mushussu_LO
     script:   Mushussu
     region:   e_50
-    level:    [52, 55]
+    level:    [52, 56]
   17649716:
     template: Goblin_Enchanter
     region:   e_50
@@ -1446,7 +1446,7 @@ spawns:
     template: Mushussu_LO
     script:   Mushussu
     region:   c_62
-    level:    [52, 55]
+    level:    [52, 56]
   17649729:
     template: Goblin_Miner
     region:   c_65
@@ -1712,7 +1712,7 @@ spawns:
   17649792:
     template: Goblin_Hunter
     region:   e_127
-    level:    [56, 58]
+    level:    [55, 58]
   17649793:
     template: Goblin_Hunter
     region:   e_129
@@ -1741,7 +1741,7 @@ spawns:
   17649799:
     template: Goblin_Enchanter
     region:   e_134
-    level:    [54, 57]
+    level:    [54, 58]
   17649800:
     template: Goblin_Miner
     region:   e_134
@@ -1753,7 +1753,7 @@ spawns:
   17649802:
     template: Goblin_Enchanter
     region:   ne_137
-    level:    [54, 57]
+    level:    [54, 58]
   17649803:
     template: Goblin_Bouncer
     region:   ne_139
@@ -1761,7 +1761,7 @@ spawns:
   17649804:
     template: Goblin_Enchanter
     region:   ne_139
-    level:    [54, 57]
+    level:    [54, 58]
   17649805:
     template: Goblin_Hunter
     region:   ne_139

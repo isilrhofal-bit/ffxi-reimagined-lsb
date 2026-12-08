@@ -1635,7 +1635,7 @@ spawns:
   17871084:
     template: Kumhau
     region:   ne_236
-    level:    [117, 119]
+    level:    [116, 119]
   17871085:
     script: Kumhaus_Claw
     region: ne_237

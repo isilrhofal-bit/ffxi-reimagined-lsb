@@ -1661,7 +1661,7 @@ spawns:
   17395750:
     template: Yagudo_Priest
     region:   c_36
-    level:    [24, 26]
+    level:    [24, 28]
   17395751:
     template: Bastion_Bats
     region:   c_36
@@ -2245,7 +2245,7 @@ spawns:
   17395896:
     template: Lii_Jixa_the_Somnolist
     region:   c_182
-    level:    [43, 43]
+    level:    [43, 44]
   17395897:
     template: Yagudo_Oracle
     region:   s_185
