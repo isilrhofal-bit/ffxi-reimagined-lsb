@@ -540,6 +540,16 @@ class Citations(unittest.TestCase):
         with self.assertRaisesRegex(MogsafeError, "already lists"):
             citations.add_changes_line(second, "- aaaaaaaaaa | 2026-12-08 | X | again")
 
+        # The real file as it stands, with whatever changes it already lists, also takes a line:
+        # at the top of its list, keeping the head and every line it had.
+        real = (REPO_ROOT / "MOGSAFE.md").read_text()
+        added = citations.add_changes_line(real, "- cccccccccc | 2026-12-10 | Z | real")
+        self.assertIn("\n## Changes\n\n- cccccccccc | 2026-12-10 | Z | real\n", added)
+        self.assertEqual(added.split("## Changes")[0], real.split("## Changes")[0])
+        for line in real.split("## Changes")[1].splitlines():
+            if line.startswith("- "):
+                self.assertIn(line, added)
+
 
 MOBS = """\
 templates:
