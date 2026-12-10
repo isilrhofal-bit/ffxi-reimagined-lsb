@@ -25,6 +25,7 @@ zoneObject.onZoneIn = function(player, prevZone)
 end
 
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
+    xi.reives.onTriggerAreaEnter(player, triggerArea)
 end
 
 zoneObject.onEventUpdate = function(player, csid, option, npc)

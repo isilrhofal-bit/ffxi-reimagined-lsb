@@ -74,6 +74,8 @@ local regionEventTable =
 }
 
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
+    xi.reives.onTriggerAreaEnter(player, triggerArea)
+
     local regionId = triggerArea:getTriggerAreaID()
     local eventId  = regionEventTable[regionId]
 
