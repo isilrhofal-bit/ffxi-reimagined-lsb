@@ -3075,9 +3075,9 @@ function CBaseEntity:hasStatusEffect(StatusID, SubType)
 end
 
 ---@nodiscard
----@param StatusID integer
+---@param flag integer
 ---@return boolean
-function CBaseEntity:hasStatusEffectByFlag(StatusID)
+function CBaseEntity:hasStatusEffectByFlag(flag)
 end
 
 ---@nodiscard

@@ -220,7 +220,7 @@ xi.reives.join = function(player, reiveNum)
     if
         not xi.reives.isActive(zoneID, reiveNum) or
         player:isDead() or
-        player:countEffectWithFlag(xi.effectFlag.CONFRONTATION) > 0
+        player:hasStatusEffectByFlag(xi.effectFlag.CONFRONTATION)
     then
         return false
     end
