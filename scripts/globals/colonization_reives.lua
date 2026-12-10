@@ -17,18 +17,33 @@ xi.reives = xi.reives or {}
 --          and Reive Mark (511) with the reive's gate id; the reive's mobs carry the same gate id while it runs.
 --   end:   0 s    the defenders go to status 2 (despawn) with their HP unchanged; each participant gets the points,
 --                 7186 (bayld), 6395 (item), loses Reive Mark (206) and gets 7182 (victorious).
---          0.9 s  the music returns to the zone's; the first collision NPC opens.
---          6.6 s  the other collision NPC opens.
+--          0.9 s  the music returns to the zone's; the visual collision NPC (_784) opens.
+--          6.6 s  the collision blocker NPC (_785) opens.
 --          8.4 s  the defenders fade out (0x038 'kesu').
-
--- Trigger area ids of the reives' join areas: this base plus the reive number, clear of the zones' own areas.
-local triggerAreaBase = 1000
+--
+-- Participation is a record per player (xi.reives.participants), not the mark: the mark is lost on KO (the effect's
+-- death flag) and comes back on raise inside the area; the record holds the reive, the stray countdown and the
+-- rewards stored for a participant who is KO'd when the reive ends (texts 7185 and 7188).
+-- Mogsafe: a participant who took no action in 167 s was paid at the end like the party members who fought
+-- (captures C9nkc1fbPVbY, aYzEw0ami-nU, VCNcyzvK46hF, sgInqZ8jEeKF), so every participant is paid.
 
 -- End step timings in milliseconds, after the last obstacle's defeat.
-local musicRestoreDelay   = 900
-local firstDoorDelay      = 900
-local otherDoorDelay      = 6600
+local musicRestoreDelay    = 900
+local visualDoorDelay      = 900
+local blockerDoorDelay     = 6600
 local defenderDespawnDelay = 8400
+
+-- Stand-ins, not retail values: no capture shows the stray distance, height band or countdown.
+-- A participant strays when outside the join radius or the height band; the countdown is 5 seconds because no
+-- Reive Mark of a passer-by in Mogsafe lasted under 6 seconds (capture UWeEU5JXOhBv: 6 s, others 8 to 13 s).
+local strayCountdown = 5 -- seconds
+local heightBand     = 8 -- yalms above the highest and below the lowest obstacle
+
+-- Participation records: participants[zoneID][playerID] = { reiveNum, strayEnds, lastCount, stored }.
+xi.reives.participants = xi.reives.participants or {}
+
+-- Join areas, computed once per zone: areas[zoneID][reiveNum] = { x, z, radius, minY, maxY }.
+xi.reives.areas = xi.reives.areas or {}
 
 local function getReiveData(zoneID, reiveNum)
     local zoneData = xi.reives.zoneData[zoneID]
@@ -37,6 +52,12 @@ local function getReiveData(zoneID, reiveNum)
     end
 
     return zoneData, zoneData.reive[reiveNum]
+end
+
+local function getRecords(zoneID)
+    xi.reives.participants[zoneID] = xi.reives.participants[zoneID] or {}
+
+    return xi.reives.participants[zoneID]
 end
 
 -----------------------------------
@@ -56,22 +77,31 @@ local function setActive(zoneID, reiveNum, active)
 end
 
 -----------------------------------
--- The join area: a cylinder around the mean spawn position of the reive's obstacles.
+-- The join area: a cylinder around the mean spawn position of the reive's obstacles, limited in height to the
+-- obstacles' heights plus the height band, so a level above or below does not join.
 -- A reive's data can set its own radius; the zone's or the global one applies otherwise.
 -----------------------------------
 xi.reives.getArea = function(zoneID, reiveNum)
+    xi.reives.areas[zoneID] = xi.reives.areas[zoneID] or {}
+    if xi.reives.areas[zoneID][reiveNum] then
+        return xi.reives.areas[zoneID][reiveNum]
+    end
+
     local zoneData, reiveData = getReiveData(zoneID, reiveNum)
     if not reiveData then
         return nil
     end
 
     local x, z, count = 0, 0, 0
+    local minY, maxY  = math.huge, -math.huge
     for _, id in ipairs(reiveData.obstacles) do
         local mob = GetMobByID(id)
         if mob then
             local pos = mob:getSpawnPos()
             x     = x + pos.x
             z     = z + pos.z
+            minY  = math.min(minY, pos.y)
+            maxY  = math.max(maxY, pos.y)
             count = count + 1
         end
     end
@@ -80,12 +110,24 @@ xi.reives.getArea = function(zoneID, reiveNum)
         return nil
     end
 
-    return
+    xi.reives.areas[zoneID][reiveNum] =
     {
         x      = x / count,
         z      = z / count,
         radius = reiveData.radius or zoneData.joinRadius or xi.reives.JOIN_RADIUS,
+        minY   = minY - heightBand,
+        maxY   = maxY + heightBand,
     }
+
+    return xi.reives.areas[zoneID][reiveNum]
+end
+
+local function isInArea(entity, area)
+    local dx = entity:getXPos() - area.x
+    local dz = entity:getZPos() - area.z
+    local y  = entity:getYPos()
+
+    return dx * dx + dz * dz <= area.radius * area.radius and y >= area.minY and y <= area.maxY
 end
 
 -----------------------------------
@@ -137,10 +179,11 @@ end
 
 -----------------------------------
 -- Puts the reive's gate id on one of its mobs (retail 0x00E: the gate id in Flags2 from the reive's start).
--- Defenders stay idle until attacked and do not link (retail: wasps beside the fight stayed status 0).
------------------------------------
 -- The Reive Mark power ties a reive's participants to its mobs: players, mobs, pets and trusts can only fight
 -- entities with the same confrontation power, so the power is the reive's number within its zone.
+-- Defenders stay idle until attacked and do not link (retail: wasps beside the fight stayed status 0). A defender
+-- that was killed or despawned during the end step's fade comes back targetable and out of the despawn animation.
+-----------------------------------
 local function markMob(mob, reiveNum, isDefender)
     if not mob:hasStatusEffect(xi.effect.REIVE_MARK) then
         mob:addStatusEffect(xi.effect.REIVE_MARK, { power = reiveNum, subPower = xi.reives.GATE_ID, origin = mob, silent = true })
@@ -149,6 +192,10 @@ local function markMob(mob, reiveNum, isDefender)
     if isDefender then
         mob:setMobMod(xi.mobMod.NO_AGGRO, 1)
         mob:setMobMod(xi.mobMod.NO_LINK, 1)
+        mob:setUntargetable(false)
+        if mob:getAnimation() == xi.animation.DESPAWN then
+            mob:setAnimation(xi.animation.NONE)
+        end
     end
 end
 
@@ -184,29 +231,17 @@ end
 xi.reives.setupZone = function(zone)
     local zoneID = zone:getID()
 
+    xi.reives.areas[zoneID]        = {}
+    xi.reives.participants[zoneID] = {}
+
     for reiveNum, _ in ipairs(xi.reives.zoneData[zoneID].reive) do
-        local area = xi.reives.getArea(zoneID, reiveNum)
-        if area then
-            zone:registerCylindricalTriggerArea(triggerAreaBase + reiveNum, area.x, area.z, area.radius)
-        end
+        xi.reives.getArea(zoneID, reiveNum)
     end
 
     if xi.settings.main.ENABLE_SOA == 1 then -- If SOA is enabled, spawn the zone's reives on zone initialize.
         for reiveNum, _ in ipairs(xi.reives.zoneData[zoneID].reive) do
             xi.reives.enableReive(zoneID, reiveNum)
         end
-    end
-end
-
------------------------------------
--- Called from the zone's onTriggerAreaEnter: a player who walks into a running reive's area joins it.
------------------------------------
-xi.reives.onTriggerAreaEnter = function(player, triggerArea)
-    local reiveNum = triggerArea:getTriggerAreaID() - triggerAreaBase
-    local _, reiveData = getReiveData(player:getZoneID(), reiveNum)
-
-    if reiveData then
-        xi.reives.join(player, reiveNum)
     end
 end
 
@@ -225,6 +260,8 @@ xi.reives.join = function(player, reiveNum)
         return false
     end
 
+    getRecords(zoneID)[player:getID()] = { reiveNum = reiveNum }
+
     -- Retail sends the two messages first, then the mark and the music.
     local text = zones[zoneID].text
     player:messageSpecial(text.REIVE_JOINED, xi.reives.TYPE_COLONIZATION)
@@ -232,6 +269,104 @@ xi.reives.join = function(player, reiveNum)
     player:addStatusEffect(xi.effect.REIVE_MARK, { power = reiveNum, subPower = xi.reives.GATE_ID, origin = player })
 
     return true
+end
+
+-- Points and bayld, as at the end of a reive (371 or 8, then 7186).
+local function payPoints(player, text, points, bayld)
+    player:addExp(points)
+    player:addCurrency('bayld', bayld)
+    player:messageSpecial(text.REIVE_BAYLD_OBTAINED, bayld)
+end
+
+-----------------------------------
+-- One participant's state on a zone tick: stored rewards paid once raised, the mark back after a raise inside the
+-- area, and the stray countdown (7178, 7179 each second, 7181 on return, 7180 and removal on expiry).
+-----------------------------------
+local function updateParticipant(player, record, records, zoneID)
+    local text = zones[zoneID].text
+
+    if record.stored then
+        if not player:isDead() then
+            payPoints(player, text, record.stored.points, record.stored.bayld)
+            records[player:getID()] = nil
+        end
+
+        return
+    end
+
+    if not xi.reives.isActive(zoneID, record.reiveNum) then
+        records[player:getID()] = nil
+        return
+    end
+
+    if player:isDead() then
+        return
+    end
+
+    if isInArea(player, xi.reives.getArea(zoneID, record.reiveNum)) then
+        if record.strayEnds then
+            record.strayEnds = nil
+            player:messageSpecial(text.REIVE_RETURNED, xi.reives.TYPE_COLONIZATION)
+        end
+
+        if not player:hasStatusEffect(xi.effect.REIVE_MARK) then
+            player:addStatusEffect(xi.effect.REIVE_MARK, { power = record.reiveNum, subPower = xi.reives.GATE_ID, origin = player })
+        end
+
+        return
+    end
+
+    local now = GetSystemTime()
+    if not record.strayEnds then
+        record.strayEnds = now + strayCountdown
+        record.lastCount = strayCountdown
+        player:messageSpecial(text.REIVE_STRAYED, xi.reives.TYPE_COLONIZATION, strayCountdown)
+        return
+    end
+
+    local left = record.strayEnds - now
+    if left <= 0 then
+        records[player:getID()] = nil
+        player:messageSpecial(text.REIVE_REMOVED, xi.reives.TYPE_COLONIZATION)
+        player:delStatusEffect(xi.effect.REIVE_MARK)
+    elseif left < record.lastCount then
+        record.lastCount = left
+        player:messageSpecial(text.REIVE_DISCHARGE_COUNTDOWN, left)
+    end
+end
+
+-----------------------------------
+-- Called from each reive zone's onZoneTick: joins players who are in a running reive's area, keeps participants'
+-- records, and drops the records of players who left the zone.
+-----------------------------------
+xi.reives.onZoneTick = function(zone)
+    local zoneID   = zone:getID()
+    local zoneData = xi.reives.zoneData[zoneID]
+    local records  = getRecords(zoneID)
+    local present  = {}
+
+    for _, player in pairs(zone:getPlayers()) do
+        local id = player:getID()
+        present[id] = true
+
+        if records[id] then
+            updateParticipant(player, records[id], records, zoneID)
+        elseif not player:isDead() then
+            for reiveNum, _ in ipairs(zoneData.reive) do
+                local area = xi.reives.getArea(zoneID, reiveNum)
+                if area and xi.reives.isActive(zoneID, reiveNum) and isInArea(player, area) then
+                    xi.reives.join(player, reiveNum)
+                    break
+                end
+            end
+        end
+    end
+
+    for id, _ in pairs(records) do
+        if not present[id] then
+            records[id] = nil
+        end
+    end
 end
 
 -----------------------------------
@@ -248,7 +383,6 @@ xi.reives.enableReive = function(zoneID, reiveNum)
 
     local reiveObjRespawnTime = 0
     local reiveMobRespawnTime = zoneData.reiveMobRespawnTime
-    local wasActive           = xi.reives.isActive(zoneID, reiveNum)
 
     setActive(zoneID, reiveNum, true)
 
@@ -300,22 +434,8 @@ xi.reives.enableReive = function(zoneID, reiveNum)
         end
     end
 
-    -- Players already standing in the area when the reive starts join now: the trigger area fired for them before.
-    local area = xi.reives.getArea(zoneID, reiveNum)
-    local zone = GetZone(zoneID)
-    if not wasActive and area and zone then
-        for _, player in pairs(zone:getPlayers()) do
-            local dx = player:getXPos() - area.x
-            local dz = player:getZPos() - area.z
-            if dx * dx + dz * dz <= area.radius * area.radius then
-                xi.reives.join(player, reiveNum)
-            end
-        end
-    end
-
     -- TODO: Handle announcement message when a reive spawns.
-    -- Not built: straying from the reive (7178-7181), the discharge countdown and the lockout (7183).
-    -- No retail capture settles their distances and times.
+    -- Not built: the lockout after a discharge (7183); no retail source gives its length or rule.
 end
 
 -----------------------------------
@@ -365,19 +485,26 @@ xi.reives.disableReive = function(zoneID, reiveNum)
         end
     end
 
-    -- Participants: everyone in the zone who holds this reive's mark. Retail's order: points, bayld, item,
-    -- the mark wearing off, victory.
-    local zone  = GetZone(zoneID)
-    local text  = zones[zoneID].text
-    local items = zoneData.rewardItems or {}
-    local bayld = xi.reives.REWARD_BAYLD * xi.settings.main.BAYLD_RATE
+    -- Participants: every record of this reive, paid in retail's order: points, bayld, item, the mark wearing off,
+    -- victory. A participant who is KO'd has the points and bayld stored (7185, 7188) and paid once raised.
+    local zone    = GetZone(zoneID)
+    local text    = zones[zoneID].text
+    local items   = zoneData.rewardItems or {}
+    local points  = xi.reives.REWARD_POINTS
+    local bayld   = xi.reives.REWARD_BAYLD * xi.settings.main.BAYLD_RATE
+    local records = getRecords(zoneID)
 
     for _, player in pairs(zone and zone:getPlayers() or {}) do
-        local mark = player:getStatusEffect(xi.effect.REIVE_MARK)
-        if mark and mark:getPower() == reiveNum then
-            player:addExp(xi.reives.REWARD_POINTS) -- Sends 'gains <number> limit points' (371) or the experience message.
-            player:addCurrency('bayld', bayld)
-            player:messageSpecial(text.REIVE_BAYLD_OBTAINED, bayld)
+        local record = records[player:getID()]
+        if record and record.reiveNum == reiveNum and not record.stored then
+            if player:isDead() then
+                record.stored = { points = points, bayld = bayld }
+                player:messageSpecial(text.REIVE_EXP_STORED)
+                player:messageSpecial(text.REIVE_BAYLD_STORED)
+            else
+                records[player:getID()] = nil
+                payPoints(player, text, points, bayld)
+            end
 
             if #items > 0 then
                 local itemId = items[math.random(1, #items)]
@@ -393,11 +520,12 @@ xi.reives.disableReive = function(zoneID, reiveNum)
         end
     end
 
-    -- Collision objects: the first opens with the music's return, the others 6.6 s after the defeat.
+    -- Collision objects: the first of a reive is the visual NPC (_784 in the capture) or the one NPC that is both,
+    -- and opens with the music's return; a separate collision blocker (_785) opens 6.6 s after the defeat.
     for i, entryId in ipairs(reiveData.collision) do
         local npc = GetNPCByID(entryId)
         if npc then
-            local delay = (i == 1 and #reiveData.collision > 1) and firstDoorDelay or otherDoorDelay
+            local delay = i == 1 and visualDoorDelay or blockerDoorDelay
             npc:timer(delay, function(npcArg)
                 if not xi.reives.isActive(zoneID, reiveNum) then
                     npcArg:setAnimation(xi.animation.OPEN_DOOR) -- Open the collision blocker until the next reive spawns

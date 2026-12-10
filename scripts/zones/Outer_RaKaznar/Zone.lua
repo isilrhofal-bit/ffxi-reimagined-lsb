@@ -10,6 +10,10 @@ zoneObject.onInitialize = function(zone)
     zone:registerCuboidTriggerArea(1, -942, -191.6, -22, -937, -191.4, -18)
 end
 
+zoneObject.onZoneTick = function(zone)
+    xi.reives.onZoneTick(zone)
+end
+
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
@@ -25,8 +29,6 @@ zoneObject.onZoneIn = function(player, prevZone)
 end
 
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
-    xi.reives.onTriggerAreaEnter(player, triggerArea)
-
     switch (triggerArea:getTriggerAreaID()): caseof
     {
         [1] = function()

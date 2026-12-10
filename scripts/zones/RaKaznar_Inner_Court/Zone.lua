@@ -35,6 +35,10 @@ zoneObject.onInitialize = function(zone)
     xi.reives.setupZone(zone)
 end
 
+zoneObject.onZoneTick = function(zone)
+    xi.reives.onZoneTick(zone)
+end
+
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
@@ -74,8 +78,6 @@ local regionEventTable =
 }
 
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
-    xi.reives.onTriggerAreaEnter(player, triggerArea)
-
     local regionId = triggerArea:getTriggerAreaID()
     local eventId  = regionEventTable[regionId]
 

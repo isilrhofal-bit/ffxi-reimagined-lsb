@@ -14,6 +14,10 @@ zoneObject.onInitialize = function(zone)
     xi.reives.setupZone(zone)
 end
 
+zoneObject.onZoneTick = function(zone)
+    xi.reives.onZoneTick(zone)
+end
+
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 
@@ -26,10 +30,6 @@ zoneObject.onZoneIn = function(player, prevZone)
     end
 
     return cs
-end
-
-zoneObject.onTriggerAreaEnter = function(player, triggerArea)
-    xi.reives.onTriggerAreaEnter(player, triggerArea)
 end
 
 zoneObject.onEventUpdate = function(player, csid, option, npc)
