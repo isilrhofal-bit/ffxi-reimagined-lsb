@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 710edde347 | 2026-12-10 | 9zdRIV4-IXt5, GnS39GKGND-I, blzrE1h1P9bl, d33djWYKOfz0, fx3vfRimjHhf, g1uTmDiXXKYu | Reive monsters and obstacles give no experience points and drop nothing
 - 1ac0beca2b | 2026-12-10 | 160 captures, listed in tools/mogsafe/changes/entity_ids/citations.list at 1ac0beca2b | Entity ids of 40 zones renumbered to the 2026-12 client (positions of unnamed NPCs)
 - d75cd2e3a7 | 2026-12-08 | 4592 captures, listed in tools/mogsafe/changes/mob_data/tp_moves/citations.list at d75cd2e3a7 | Mob TP move lists from retail
 - 24053f784a | 2026-12-08 | 4526 captures, listed in tools/mogsafe/changes/mob_data/spells/citations.list at 24053f784a | Mob spell lists from retail
