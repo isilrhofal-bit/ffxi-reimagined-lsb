@@ -2246,7 +2246,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842561:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2254,7 +2255,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842562:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2262,35 +2264,40 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842563:
     template: Shrubshredder_Chapuli
     region:   se_386
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842564:
     template: Shrubshredder_Chapuli
     region:   se_386
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842565:
     template: Shrubshredder_Chapuli
     region:   s_388
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842566:
     template: Shrubshredder_Chapuli
     region:   s_388
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842567:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2298,7 +2305,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842568:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2306,7 +2314,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842569:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2314,35 +2323,40 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842570:
     template: Lancing_Wasp
     region:   e_393
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842571:
     template: Lancing_Wasp
     region:   e_393
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842572:
     template: Lancing_Wasp
     region:   e_395
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842573:
     template: Lancing_Wasp
     region:   e_395
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842574:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2350,7 +2364,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842575:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2358,7 +2373,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842576:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2366,49 +2382,56 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842577:
     template: Temblor_Beetle
     region:   c_400
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842578:
     template: Temblor_Beetle
     region:   c_400
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842579:
     template: Temblor_Beetle
     region:   c_400
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842580:
     template: Temblor_Beetle
     region:   c_403
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842581:
     template: Temblor_Beetle
     region:   c_403
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842582:
     template: Temblor_Beetle
     region:   c_403
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842583:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2416,7 +2439,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842584:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2424,7 +2448,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842585:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2432,49 +2457,56 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842586:
     template: Lancing_Wasp
     region:   c_409
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842587:
     template: Lancing_Wasp
     region:   c_409
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842588:
     template: Lancing_Wasp
     region:   c_409
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842589:
     template: Lancing_Wasp
     region:   c_412
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842590:
     template: Lancing_Wasp
     region:   c_412
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842591:
     template: Lancing_Wasp
     at:       [-96.130, -0.068, -51.497, 196]
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842592:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2482,7 +2514,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842593:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2490,7 +2523,8 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842594:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
@@ -2498,46 +2532,53 @@ spawns:
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842595:
     template: Quivering_Twitherym
     at:       [-337.600, 0.013, -218.630, 65]
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842596:
     template: Quivering_Twitherym
     at:       [-334.300, 0.076, -221.920, 54]
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842597:
     template: Quivering_Twitherym
     at:       [-337.100, 0.042, -219.710, 154]
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842598:
     template: Quivering_Twitherym
     at:       [-305.700, 0.214, -221.890, 183]
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842599:
     template: Quivering_Twitherym
     region:   sw_422
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17842600:
     template: Quivering_Twitherym
     region:   sw_422
     level:    [100, 103]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1

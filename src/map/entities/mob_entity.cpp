@@ -894,7 +894,10 @@ void CMobEntity::DistributeRewards()
             });
             // clang-format on
 
-            if (m_giveExp && !PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Battlefield))
+            // A reive monster or obstacle gives no points and no gil (data/zones mob_mods no_kill_reward).
+            const bool givesKillReward = !getMobMod(xi::MobMod::NoKillReward);
+
+            if (givesKillReward && m_giveExp && !PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Battlefield))
             {
                 charutils::DistributeExperiencePoints(PChar, this);
                 charutils::DistributeCapacityPoints(PChar, this);
@@ -912,9 +915,10 @@ void CMobEntity::DistributeRewards()
             }
 
             // check for gil (beastmen drop gil, some NMs drop gil)
-            if ((settings::get<float>("map.MOB_GIL_MULTIPLIER") > 0.0f && CanDropGil()) ||
+            if (givesKillReward &&
+                ((settings::get<float>("map.MOB_GIL_MULTIPLIER") > 0.0f && CanDropGil()) ||
                 (settings::get<float>("map.ALL_MOBS_GIL_BONUS") > 0 &&
-                 getMobMod(xi::MobMod::GilMax) >= 0)) // Negative value of xi::MobMod::GilMax is used to prevent gil drops in Dynamis/Limbus.
+                 getMobMod(xi::MobMod::GilMax) >= 0))) // Negative value of xi::MobMod::GilMax is used to prevent gil drops in Dynamis/Limbus.
             {
                 charutils::DistributeGil(PChar, this); // TODO: REALISATION MUST BE IN TREASUREPOOL
             }

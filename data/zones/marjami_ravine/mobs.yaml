@@ -1884,294 +1884,336 @@ spawns:
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867004:
     template: Monolithic_Boulder
     at:       [340.000, -42.500, -21.000, 26]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867005:
     template: Precipice_Vulture
     at:       [350.650, -41.040, -19.513, 177]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867006:
     template: Preening_Tulfaire
     at:       [349.810, -41.180, -21.670, 7]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867007:
     template: Resilient_Colibri
     at:       [331.700, -41.170, -18.559, 167]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867008:
     template: Preening_Tulfaire
     at:       [331.700, -41.230, -16.260, 107]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867009:
     template: Monolithic_Boulder
     at:       [218.000, -22.500, 60.000, 117]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867010:
     template: Monolithic_Boulder
     at:       [221.000, -22.500, 60.000, 122]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867011:
     template: Embattled_Roc
     at:       [219.070, -20.680, 74.090, 173]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867012:
     template: Resilient_Colibri
     at:       [220.940, -20.760, 73.315, 187]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867013:
     template: Embattled_Roc
     region:   e_259
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867014:
     template: Resilient_Colibri
     region:   e_259
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867015:
     template: Monolithic_Boulder
     at:       [180.000, -2.500, -138.000, 55]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867016:
     template: Monolithic_Boulder
     at:       [180.000, -2.500, -141.000, 65]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867017:
     template: Precipice_Vulture
     at:       [185.330, -1.590, -141.840, 245]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867018:
     template: Preening_Tulfaire
     at:       [189.090, -1.570, -141.600, 177]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867019:
     template: Precipice_Vulture
     at:       [180.360, -1.667, -139.720, 26]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867020:
     template: Preening_Tulfaire
     at:       [187.910, -1.151, -140.730, 4]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867021:
     template: Monolithic_Boulder
     at:       [102.000, 37.500, -180.000, 18]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867022:
     template: Monolithic_Boulder
     at:       [99.000, 37.500, -180.000, 47]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867023:
     template: Embattled_Roc
     at:       [98.818, 38.993, -191.360, 181]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867024:
     template: Gerent_Apkallu
     at:       [100.670, 39.263, -193.310, 170]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867025:
     template: Embattled_Roc
     at:       [106.080, 38.602, -170.980, 204]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867026:
     template: Gerent_Apkallu
     at:       [105.750, 38.611, -170.480, 213]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867027:
     template: Monolithic_Boulder
     at:       [-98.000, 37.500, -140.000, 27]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867028:
     template: Monolithic_Boulder
     at:       [-101.000, 37.500, -140.000, 114]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867029:
     template: Resilient_Colibri
     at:       [-101.200, 38.796, -147.840, 77]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867030:
     template: Precipice_Vulture
     at:       [-99.270, 38.937, -149.390, 67]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867031:
     template: Resilient_Colibri
     at:       [-102.100, 38.415, -132.100, 73]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867032:
     template: Precipice_Vulture
     at:       [-97.320, 38.763, -129.770, 136]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867033:
     template: Monolithic_Boulder
     at:       [-178.000, -2.500, -60.000, 104]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867034:
     template: Monolithic_Boulder
     at:       [-181.000, -2.500, -60.000, 36]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867035:
     template: Resilient_Colibri
     at:       [-181.900, -1.383, -53.452, 69]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867036:
     template: Preening_Tulfaire
     at:       [-179.200, -1.396, -53.609, 43]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867037:
     template: Resilient_Colibri
     at:       [-186.200, -1.332, -70.035, 76]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867038:
     template: Preening_Tulfaire
     at:       [-175.200, -1.261, -70.318, 27]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867039:
     template: Monolithic_Boulder
     at:       [-298.000, -22.170, 100.000, 30]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867040:
     template: Monolithic_Boulder
     at:       [-301.000, -22.500, 100.000, 50]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867041:
     template: Gerent_Apkallu
     at:       [-279.800, -20.570, 92.723, 248]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867042:
     template: Preening_Tulfaire
     at:       [-280.000, -20.760, 92.843, 250]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867043:
     template: Gerent_Apkallu
     at:       [-279.700, -20.790, 92.867, 250]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867044:
     template: Preening_Tulfaire
     at:       [-298.700, -21.690, 99.818, 188]
     level:    [106, 109]
     attributes:
       mob_mods:
-        exp_bonus: -100
+        no_drops:       1
+        no_kill_reward: 1
   17867045:
     template: Hurkan
     region:   n_291
