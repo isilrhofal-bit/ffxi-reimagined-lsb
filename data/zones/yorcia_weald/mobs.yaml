@@ -1486,16 +1486,12 @@ spawns:
     template: Snapweed
     region:   se_163
     level:    [107, 109]
-  17854631:
-    template: Droughted_Treant
-    region:   se_167
-    level:    [107, 109]
   17854632:
     template: Droughted_Treant
     region:   se_167
     level:    [107, 109]
   17854633:
-    template: Nascent_Sapling
+    template: Droughted_Treant
     region:   se_167
     level:    [107, 109]
   17854634:
@@ -1503,12 +1499,12 @@ spawns:
     region:   se_167
     level:    [107, 109]
   17854635:
-    template: Shadowscourge_Umbril
+    template: Nascent_Sapling
     region:   se_167
     level:    [107, 109]
   17854636:
-    template: Twitherym
-    region:   se_172
+    template: Shadowscourge_Umbril
+    region:   se_167
     level:    [107, 109]
   17854637:
     template: Twitherym
@@ -1523,8 +1519,8 @@ spawns:
     region:   se_172
     level:    [107, 109]
   17854640:
-    template: Snapweed
-    region:   se_176
+    template: Twitherym
+    region:   se_172
     level:    [107, 109]
   17854641:
     template: Snapweed
@@ -1536,7 +1532,7 @@ spawns:
     level:    [107, 109]
   17854643:
     template: Snapweed
-    region:   se_179
+    region:   se_176
     level:    [107, 109]
   17854644:
     template: Snapweed
@@ -1547,7 +1543,7 @@ spawns:
     region:   se_179
     level:    [107, 109]
   17854646:
-    template: Droughted_Treant
+    template: Snapweed
     region:   se_179
     level:    [107, 109]
   17854647:
@@ -1555,8 +1551,8 @@ spawns:
     region:   se_179
     level:    [107, 109]
   17854648:
-    template: Saptrap
-    region:   se_184
+    template: Droughted_Treant
+    region:   se_179
     level:    [107, 109]
   17854649:
     template: Saptrap
@@ -1575,8 +1571,8 @@ spawns:
     region:   se_184
     level:    [107, 109]
   17854653:
-    template: Droughted_Treant
-    region:   se_189
+    template: Saptrap
+    region:   se_184
     level:    [107, 109]
   17854654:
     template: Droughted_Treant
@@ -1587,11 +1583,11 @@ spawns:
     region:   se_189
     level:    [107, 109]
   17854656:
-    template: Stolid_Byrgen
+    template: Droughted_Treant
     region:   se_189
     level:    [107, 109]
   17854657:
-    template: Nascent_Sapling
+    template: Stolid_Byrgen
     region:   se_189
     level:    [107, 109]
   17854658:
@@ -1615,15 +1611,15 @@ spawns:
     region:   se_189
     level:    [107, 109]
   17854663:
-    template: Snapweed
-    region:   se_199
+    template: Nascent_Sapling
+    region:   se_189
     level:    [107, 109]
   17854664:
     template: Snapweed
     region:   se_199
     level:    [107, 109]
   17854665:
-    template: Nascent_Sapling
+    template: Snapweed
     region:   se_199
     level:    [107, 109]
   17854666:
@@ -1631,21 +1627,21 @@ spawns:
     region:   se_199
     level:    [107, 109]
   17854667:
+    template: Nascent_Sapling
+    region:   se_199
+    level:    [107, 109]
+  17854668:
     template: Numbing_Blossom
     at:       [167.380, -0.409, -153.920, 121]
     level:    [1, 1]
-  17854668:
+  17854669:
     template: Numbing_Blossom
     at:       [169.290, -0.142, -166.690, 68]
     level:    [1, 1]
-  17854669:
+  17854670:
     template: Numbing_Blossom
     at:       [159.480, -0.497, -160.440, 51]
     level:    [1, 1]
-  17854670:
-    template: Snapweed
-    region:   s_206
-    level:    [107, 109]
   17854671:
     template: Snapweed
     region:   s_206
@@ -1659,8 +1655,8 @@ spawns:
     region:   s_206
     level:    [107, 109]
   17854674:
-    template: Luckybug
-    region:   s_210
+    template: Snapweed
+    region:   s_206
     level:    [107, 109]
   17854675:
     template: Luckybug
@@ -1683,7 +1679,7 @@ spawns:
     region:   s_210
     level:    [107, 109]
   17854680:
-    template: Corpse_Flower
+    template: Luckybug
     region:   s_210
     level:    [107, 109]
   17854681:
@@ -1691,12 +1687,8 @@ spawns:
     region:   s_210
     level:    [107, 109]
   17854682:
-    template: Underwood_Eruca
-    region:   c_218
-    level:    [107, 109]
-  17854683:
-    template: Underwood_Eruca
-    region:   c_218
+    template: Corpse_Flower
+    region:   s_210
     level:    [107, 109]
   17854684:
     template: Underwood_Eruca
@@ -1711,12 +1703,12 @@ spawns:
     region:   c_218
     level:    [107, 109]
   17854687:
-    template: Shade-speckled_Spider
-    region:   c_223
+    template: Underwood_Eruca
+    region:   c_218
     level:    [107, 109]
   17854688:
-    template: Shade-speckled_Spider
-    region:   c_223
+    template: Underwood_Eruca
+    region:   c_218
     level:    [107, 109]
   17854689:
     template: Shade-speckled_Spider
@@ -1731,132 +1723,132 @@ spawns:
     region:   c_223
     level:    [107, 109]
   17854692:
+    template: Shade-speckled_Spider
+    region:   c_223
+    level:    [107, 109]
+  17854693:
+    template: Shade-speckled_Spider
+    region:   c_223
+    level:    [107, 109]
+  17854694:
     template: Numbing_Blossom
     at:       [38.099, -0.293, 25.667, 124]
     level:    [1, 1]
-  17854693:
+  17854695:
     template: Numbing_Blossom
     at:       [21.724, 0.103, 29.483, 5]
     level:    [1, 1]
-  17854694:
+  17854696:
     template: Numbing_Blossom
     at:       [37.610, -0.076, 21.672, 91]
     level:    [1, 1]
-  17854695:
-    template: Shade-speckled_Spider
-    region:   c_231
-    level:    [107, 109]
-  17854696:
-    template: Shade-speckled_Spider
-    region:   c_231
-    level:    [107, 109]
   17854697:
     template: Shade-speckled_Spider
     region:   c_231
     level:    [107, 109]
   17854698:
+    template: Shade-speckled_Spider
+    region:   c_231
+    level:    [107, 109]
+  17854699:
+    template: Shade-speckled_Spider
+    region:   c_231
+    level:    [107, 109]
+  17854700:
     template: Numbing_Blossom
     at:       [28.645, 0.623, 69.136, 122]
     level:    [1, 1]
-  17854699:
+  17854701:
     template: Numbing_Blossom
     at:       [38.491, -0.270, 54.586, 79]
     level:    [1, 1]
-  17854700:
+  17854702:
     template: Numbing_Blossom
     at:       [29.569, 0.058, 46.292, 116]
     level:    [1, 1]
-  17854701:
-    template: Underwood_Eruca
-    region:   c_237
-    level:    [107, 109]
-  17854702:
-    template: Underwood_Eruca
-    region:   c_237
-    level:    [107, 109]
   17854703:
+    template: Underwood_Eruca
+    region:   c_237
+    level:    [107, 109]
+  17854704:
+    template: Underwood_Eruca
+    region:   c_237
+    level:    [107, 109]
+  17854705:
     template: Numbing_Blossom
     at:       [109.660, -0.718, 82.150, 80]
     level:    [1, 1]
-  17854704:
+  17854706:
     template: Numbing_Blossom
     at:       [129.310, -0.300, 29.934, 95]
     level:    [1, 1]
-  17854705:
+  17854707:
     template: Numbing_Blossom
     at:       [116.720, -0.472, 44.558, 75]
     level:    [1, 1]
-  17854706:
+  17854708:
     template: Numbing_Blossom
     at:       [114.930, -0.501, 84.901, 74]
     level:    [1, 1]
-  17854707:
+  17854709:
     template: Numbing_Blossom
     at:       [133.090, 0.009, 41.786, 55]
     level:    [1, 1]
-  17854708:
+  17854710:
     template: Numbing_Blossom
     at:       [155.120, -0.500, 29.216, 98]
     level:    [1, 1]
-  17854709:
+  17854711:
     template: Numbing_Blossom
     at:       [137.780, -0.224, 30.096, 18]
     level:    [1, 1]
-  17854710:
+  17854712:
     template: Numbing_Blossom
     at:       [137.590, -0.103, 33.592, 58]
     level:    [1, 1]
-  17854711:
+  17854713:
     template: Numbing_Blossom
     at:       [141.900, -0.133, 29.966, 35]
     level:    [1, 1]
-  17854712:
+  17854714:
     template: Numbing_Blossom
     at:       [164.110, -0.493, 36.403, 67]
     level:    [1, 1]
-  17854713:
-    template: Shade-speckled_Spider
-    region:   c_249
-    level:    [107, 109]
-  17854714:
-    template: Shade-speckled_Spider
-    region:   c_249
-    level:    [107, 109]
   17854715:
     template: Shade-speckled_Spider
     region:   c_249
     level:    [107, 109]
   17854716:
-    template: Grove_Wasp
-    region:   c_252
+    template: Shade-speckled_Spider
+    region:   c_249
     level:    [107, 109]
   17854717:
-    template: Grove_Wasp
-    region:   c_252
+    template: Shade-speckled_Spider
+    region:   c_249
     level:    [107, 109]
   17854718:
     template: Grove_Wasp
     region:   c_252
     level:    [107, 109]
   17854719:
-    template: Shade-speckled_Spider
-    region:   c_255
+    template: Grove_Wasp
+    region:   c_252
     level:    [107, 109]
   17854720:
-    template: Shade-speckled_Spider
-    region:   c_255
+    template: Grove_Wasp
+    region:   c_252
     level:    [107, 109]
   17854721:
     template: Shade-speckled_Spider
     region:   c_255
     level:    [107, 109]
   17854722:
-    template: Underwood_Eruca
-    region:   c_258
+    template: Shade-speckled_Spider
+    region:   c_255
     level:    [107, 109]
   17854723:
-    template: Underwood_Eruca
-    region:   c_258
+    template: Shade-speckled_Spider
+    region:   c_255
     level:    [107, 109]
   17854724:
     template: Underwood_Eruca
@@ -1879,12 +1871,12 @@ spawns:
     region:   c_258
     level:    [107, 109]
   17854729:
-    template: Grove_Wasp
-    region:   c_265
+    template: Underwood_Eruca
+    region:   c_258
     level:    [107, 109]
   17854730:
-    template: Grove_Wasp
-    region:   c_265
+    template: Underwood_Eruca
+    region:   c_258
     level:    [107, 109]
   17854731:
     template: Grove_Wasp
@@ -1911,51 +1903,51 @@ spawns:
     region:   c_265
     level:    [107, 109]
   17854737:
-    template: Stolid_Byrgen
+    template: Grove_Wasp
     region:   c_265
     level:    [107, 109]
   17854738:
-    template: Snapweed
-    region:   c_274
+    template: Grove_Wasp
+    region:   c_265
     level:    [107, 109]
   17854739:
-    template: Snapweed
-    region:   c_274
+    template: Stolid_Byrgen
+    region:   c_265
     level:    [107, 109]
   17854740:
     template: Snapweed
     region:   c_274
     level:    [107, 109]
   17854741:
-    template: Grove_Wasp
-    region:   c_277
+    template: Snapweed
+    region:   c_274
     level:    [107, 109]
   17854742:
-    template: Grove_Wasp
-    region:   c_277
+    template: Snapweed
+    region:   c_274
     level:    [107, 109]
   17854743:
     template: Grove_Wasp
     region:   c_277
     level:    [107, 109]
   17854744:
-    template: Luckybug
-    region:   c_280
+    template: Grove_Wasp
+    region:   c_277
     level:    [107, 109]
   17854745:
-    template: Luckybug
-    region:   c_280
+    template: Grove_Wasp
+    region:   c_277
     level:    [107, 109]
   17854746:
     template: Luckybug
     region:   c_280
     level:    [107, 109]
   17854747:
-    template: Grove_Wasp
+    template: Luckybug
     region:   c_280
     level:    [107, 109]
   17854748:
-    template: Grove_Wasp
+    template: Luckybug
     region:   c_280
     level:    [107, 109]
   17854749:
@@ -1963,76 +1955,76 @@ spawns:
     region:   c_280
     level:    [107, 109]
   17854750:
-    template: Corpse_Flower
+    template: Grove_Wasp
     region:   c_280
     level:    [107, 109]
   17854751:
-    template: Snapweed
-    region:   w_287
+    template: Grove_Wasp
+    region:   c_280
     level:    [107, 109]
   17854752:
-    template: Snapweed
-    region:   w_287
+    template: Corpse_Flower
+    region:   c_280
     level:    [107, 109]
   17854753:
     template: Snapweed
     region:   w_287
     level:    [107, 109]
   17854754:
-    template: Twitherym
-    region:   w_290
+    template: Snapweed
+    region:   w_287
     level:    [107, 109]
   17854755:
-    template: Twitherym
-    region:   w_290
+    template: Snapweed
+    region:   w_287
     level:    [107, 109]
   17854756:
     template: Twitherym
     region:   w_290
     level:    [107, 109]
   17854757:
-    template: Saptrap
-    region:   w_293
+    template: Twitherym
+    region:   w_290
     level:    [107, 109]
   17854758:
-    template: Saptrap
-    region:   w_293
+    template: Twitherym
+    region:   w_290
     level:    [107, 109]
   17854759:
     template: Saptrap
     region:   w_293
     level:    [107, 109]
   17854760:
-    template: Underwood_Eruca
-    region:   c_296
+    template: Saptrap
+    region:   w_293
     level:    [107, 109]
   17854761:
-    template: Underwood_Eruca
-    region:   c_296
+    template: Saptrap
+    region:   w_293
     level:    [107, 109]
   17854762:
     template: Underwood_Eruca
     region:   c_296
     level:    [107, 109]
   17854763:
-    template: Droughted_Treant
-    region:   w_299
+    template: Underwood_Eruca
+    region:   c_296
     level:    [107, 109]
   17854764:
-    template: Droughted_Treant
-    region:   w_299
+    template: Underwood_Eruca
+    region:   c_296
     level:    [107, 109]
   17854765:
     template: Droughted_Treant
     region:   w_299
     level:    [107, 109]
   17854766:
-    template: Nascent_Sapling
-    region:   w_302
+    template: Droughted_Treant
+    region:   w_299
     level:    [107, 109]
   17854767:
-    template: Nascent_Sapling
-    region:   w_302
+    template: Droughted_Treant
+    region:   w_299
     level:    [107, 109]
   17854768:
     template: Nascent_Sapling
@@ -2043,344 +2035,442 @@ spawns:
     region:   w_302
     level:    [107, 109]
   17854770:
+    template: Nascent_Sapling
+    region:   w_302
+    level:    [107, 109]
+  17854771:
+    template: Nascent_Sapling
+    region:   w_302
+    level:    [107, 109]
+  17854772:
     template: Shadowscourge_Umbril
     region:   nw_306
     level:    [107, 109]
-  17854771:
-    template: Swollen_Chigoe
-    region:   w_307
-    level:    [115, 117]
-  17854772:
-    template: Swollen_Chigoe
-    region:   w_307
-    level:    [115, 117]
   17854773:
     template: Swollen_Chigoe
     region:   w_307
     level:    [115, 117]
   17854774:
-    template: Snapweed
-    region:   nw_310
-    level:    [107, 109]
+    template: Swollen_Chigoe
+    region:   w_307
+    level:    [115, 117]
   17854775:
-    template: Snapweed
-    region:   nw_310
-    level:    [107, 109]
+    template: Swollen_Chigoe
+    region:   w_307
+    level:    [115, 117]
   17854776:
     template: Snapweed
     region:   nw_310
     level:    [107, 109]
   17854777:
-    template: Swollen_Chigoe
-    region:   e_313
-    level:    [115, 117]
+    template: Snapweed
+    region:   nw_310
+    level:    [107, 109]
   17854778:
-    template: Swollen_Chigoe
-    region:   e_313
-    level:    [115, 117]
+    template: Snapweed
+    region:   nw_310
+    level:    [107, 109]
   17854779:
     template: Swollen_Chigoe
     region:   e_313
     level:    [115, 117]
   17854780:
     template: Swollen_Chigoe
-    region:   e_316
+    region:   e_313
     level:    [115, 117]
   17854781:
     template: Swollen_Chigoe
-    region:   e_316
+    region:   e_313
     level:    [115, 117]
   17854782:
-    template: Nascent_Sapling
-    region:   se_318
-    level:    [107, 109]
+    template: Swollen_Chigoe
+    region:   e_316
+    level:    [115, 117]
   17854783:
-    template: Nascent_Sapling
-    region:   se_318
-    level:    [107, 109]
+    template: Swollen_Chigoe
+    region:   e_316
+    level:    [115, 117]
   17854784:
     template: Nascent_Sapling
     region:   se_318
     level:    [107, 109]
   17854785:
-    template: Twitherym
-    region:   c_321
+    template: Nascent_Sapling
+    region:   se_318
     level:    [107, 109]
   17854786:
-    template: Twitherym
-    region:   c_321
+    template: Nascent_Sapling
+    region:   se_318
     level:    [107, 109]
   17854787:
     template: Twitherym
     region:   c_321
     level:    [107, 109]
   17854788:
-    template: Shade-speckled_Spider
-    region:   c_324
+    template: Twitherym
+    region:   c_321
     level:    [107, 109]
   17854789:
-    template: Shade-speckled_Spider
-    region:   c_324
+    template: Twitherym
+    region:   c_321
     level:    [107, 109]
   17854790:
     template: Shade-speckled_Spider
-    region:   c_326
+    region:   c_324
     level:    [107, 109]
   17854791:
     template: Shade-speckled_Spider
-    region:   c_326
+    region:   c_324
     level:    [107, 109]
   17854792:
     template: Shade-speckled_Spider
-    region:   c_328
+    region:   c_326
     level:    [107, 109]
   17854793:
     template: Shade-speckled_Spider
-    region:   c_328
+    region:   c_326
     level:    [107, 109]
   17854794:
-    template: Abashed_Heartwing
-    region:   c_330
+    template: Shade-speckled_Spider
+    region:   c_328
     level:    [107, 109]
   17854795:
-    template: Irksome_Leafkin
-    region:   n_331
+    template: Shade-speckled_Spider
+    region:   c_328
     level:    [107, 109]
   17854796:
-    template: Irksome_Leafkin
-    region:   n_331
+    template: Abashed_Heartwing
+    region:   c_330
     level:    [107, 109]
   17854797:
     template: Irksome_Leafkin
     region:   n_331
     level:    [107, 109]
   17854798:
+    template: Irksome_Leafkin
+    region:   n_331
+    level:    [107, 109]
+  17854799:
+    template: Irksome_Leafkin
+    region:   n_331
+    level:    [107, 109]
+  17854800:
     template: Arboreal_Bastion
     at:       [400.000, -0.811, 490.000, 33]
     level:    [107, 109]
-  17854799:
-    template: Loyal_Snapweed
-    region:   ne_335
-    level:    [107, 109]
-  17854800:
-    template: Loyal_Snapweed
-    region:   ne_335
-    level:    [107, 109]
   17854801:
-    template: Tenacious_Panopt
+    template: Loyal_Snapweed
     region:   ne_335
     level:    [107, 109]
   17854802:
-    template: Tenacious_Panopt
+    template: Loyal_Snapweed
     region:   ne_335
     level:    [107, 109]
   17854803:
-    template: Arboreal_Bastion
-    at:       [80.000, -0.500, 480.000, 83]
+    template: Tenacious_Panopt
+    region:   ne_335
     level:    [107, 109]
   17854804:
     template: Tenacious_Panopt
-    region:   n_340
+    region:   ne_335
     level:    [107, 109]
   17854805:
+    template: Arboreal_Bastion
+    at:       [80.000, -0.500, 480.000, 83]
+    level:    [107, 109]
+  17854806:
     template: Tenacious_Panopt
     region:   n_340
     level:    [107, 109]
-  17854806:
-    template: Tight-lipped_Flytrap
-    region:   n_340
-    level:    [107, 109]
   17854807:
-    template: Tight-lipped_Flytrap
+    template: Tenacious_Panopt
     region:   n_340
     level:    [107, 109]
   17854808:
-    template: Arboreal_Bastion
-    at:       [490.000, -0.811, -82.000, 120]
+    template: Tight-lipped_Flytrap
+    region:   n_340
     level:    [107, 109]
   17854809:
     template: Tight-lipped_Flytrap
-    region:   e_345
+    region:   n_340
     level:    [107, 109]
   17854810:
+    template: Arboreal_Bastion
+    at:       [490.000, -0.811, -82.000, 120]
+    level:    [107, 109]
+  17854811:
     template: Tight-lipped_Flytrap
     region:   e_345
     level:    [107, 109]
-  17854811:
-    template: Fervid_Funguar
-    region:   e_345
-    level:    [107, 109]
   17854812:
-    template: Fervid_Funguar
+    template: Tight-lipped_Flytrap
     region:   e_345
     level:    [107, 109]
   17854813:
-    template: Arboreal_Bastion
-    at:       [350.000, -0.811, -400.000, 73]
+    template: Fervid_Funguar
+    region:   e_345
     level:    [107, 109]
   17854814:
     template: Fervid_Funguar
-    region:   se_350
+    region:   e_345
     level:    [107, 109]
   17854815:
+    template: Arboreal_Bastion
+    at:       [350.000, -0.811, -400.000, 73]
+    level:    [107, 109]
+  17854816:
     template: Fervid_Funguar
     region:   se_350
     level:    [107, 109]
-  17854816:
-    template: Furibund_Rafflesia
-    region:   se_350
-    level:    [107, 109]
   17854817:
-    template: Furibund_Rafflesia
+    template: Fervid_Funguar
     region:   se_350
     level:    [107, 109]
   17854818:
-    template: Arboreal_Bastion
-    at:       [-247.000, -0.683, 241.000, 40]
+    template: Furibund_Rafflesia
+    region:   se_350
     level:    [107, 109]
   17854819:
     template: Furibund_Rafflesia
-    region:   nw_355
+    region:   se_350
     level:    [107, 109]
   17854820:
-    template: Furibund_Rafflesia
-    region:   nw_355
+    template: Arboreal_Bastion
+    at:       [-247.000, -0.683, 241.000, 40]
     level:    [107, 109]
   17854821:
     template: Furibund_Rafflesia
     region:   nw_355
     level:    [107, 109]
   17854822:
-    template: Loyal_Snapweed
+    template: Furibund_Rafflesia
     region:   nw_355
     level:    [107, 109]
   17854823:
-    template: Loyal_Snapweed
+    template: Furibund_Rafflesia
     region:   nw_355
     level:    [107, 109]
   17854824:
+    template: Loyal_Snapweed
+    region:   nw_355
+    level:    [107, 109]
+  17854825:
+    template: Loyal_Snapweed
+    region:   nw_355
+    level:    [107, 109]
+  17854826:
     template: Gnarled_Rampart
     at:       [100.000, 0.001, 342.000, 50]
     level:    [107, 109]
-  17854825:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854827:
     template: Gnarled_Rampart
     at:       [100.000, 0.001, 338.000, 80]
     level:    [107, 109]
-  17854826:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854828:
     template: Sloshmouth_Snapweed
     region:   n_362
     level:    [107, 109]
-  17854827:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854829:
     template: Rustled_Panopt
     at:       [113.940, 0.183, 342.932, 204]
     level:    [107, 109]
-  17854828:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854830:
     template: Sloshmouth_Snapweed
     at:       [83.678, 0.021, 341.108, 77]
     level:    [107, 109]
-  17854829:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854831:
     template: Rustled_Panopt
     at:       [89.603, 0.448, 339.481, 55]
     level:    [107, 109]
-  17854830:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854832:
     template: Gnarled_Rampart
     at:       [-102.000, 0.001, 180.000, 82]
     level:    [107, 109]
-  17854831:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854833:
     template: Gnarled_Rampart
     at:       [-98.000, 0.001, 180.000, 88]
     level:    [107, 109]
-  17854832:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854834:
     template: Soiled_Funguar
     at:       [-105.100, 0.013, 193.231, 72]
     level:    [107, 109]
-  17854833:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854835:
     template: Crabapple_Treant
     at:       [-104.600, -0.108, 195.817, 182]
     level:    [107, 109]
-  17854834:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854836:
     template: Soiled_Funguar
     region:   c_370
     level:    [107, 109]
-  17854835:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854837:
     template: Crabapple_Treant
     at:       [-103.900, 0.670, 168.850, 74]
     level:    [107, 109]
-  17854836:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854838:
     template: Gnarled_Rampart
     at:       [258.000, 0.001, -140.000, 38]
     level:    [107, 109]
-  17854837:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854839:
     template: Gnarled_Rampart
     at:       [262.000, 0.001, -140.000, 47]
     level:    [107, 109]
-  17854838:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854840:
     template: Furfluff_Lapinion
     region:   se_374
     level:    [107, 109]
-  17854839:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854841:
     template: Larkish_Opo-opo
     region:   se_374
     level:    [107, 109]
-  17854840:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854842:
     template: Furfluff_Lapinion
     at:       [257.710, 0.352, -154.500, 74]
     level:    [107, 109]
-  17854841:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854843:
     template: Larkish_Opo-opo
     at:       [264.130, 0.241, -154.740, 36]
     level:    [107, 109]
-  17854842:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854844:
     template: Gnarled_Rampart
     at:       [60.000, 0.001, -178.000, 103]
     level:    [107, 109]
-  17854843:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854845:
     template: Gnarled_Rampart
     at:       [60.000, 0.001, -182.000, 126]
     level:    [107, 109]
-  17854844:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854846:
     template: Twitherym_Windstorm
     at:       [72.968, 0.531, -180.750, 54]
     level:    [107, 109]
-  17854845:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854847:
     template: Uprooted_Sapling
     at:       [65.960, 0.842, -181.190, 70]
     level:    [107, 109]
-  17854846:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854848:
     template: Twitherym_Windstorm
     at:       [55.604, 0.392, -181.080, 55]
     level:    [107, 109]
-  17854847:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854849:
     template: Uprooted_Sapling
     at:       [50.256, 0.339, -180.100, 93]
     level:    [107, 109]
-  17854848:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17854850:
     template: Yumcax
     region:   w_384
     level:    [107, 116]
-  17854849:
-    script: Yumcaxs_Watchman
-    region: w_385
-  17854850:
-    script: Yumcaxs_Watchman
-    region: w_385
   17854851:
     script: Yumcaxs_Watchman
     region: w_385
   17854852:
-    script: Yumcaxs_Maw
-    region: w_388
+    script: Yumcaxs_Watchman
+    region: w_385
   17854853:
-    script: Yumcaxs_Maw
-    region: w_388
+    script: Yumcaxs_Watchman
+    region: w_385
   17854854:
     script: Yumcaxs_Maw
     region: w_388
   17854855:
-    script: Yumcaxs_Watchman
+    script: Yumcaxs_Maw
     region: w_388
   17854856:
-    script: Yumcaxs_Watchman
+    script: Yumcaxs_Maw
     region: w_388
   17854857:
     script: Yumcaxs_Watchman
@@ -2389,20 +2479,26 @@ spawns:
     script: Yumcaxs_Watchman
     region: w_388
   17854859:
-    script: XagNar
+    script: Yumcaxs_Watchman
+    region: w_388
   17854860:
-    script: Laevvid
+    script: Yumcaxs_Watchman
+    region: w_388
   17854861:
+    script: XagNar
+  17854862:
+    script: Laevvid
+  17854863:
     template: Morseiu
     at:       [-71.528, -0.492, 253.835, 219]
-  17854862:
-    script: Ircinraq
-  17854863:
-    script: Hyoscya
   17854864:
+    script: Ircinraq
+  17854865:
+    script: Hyoscya
+  17854866:
     template: Inquisitor_Mortuus
     at:       [135.472, 0.193, -212.972, 202]
     level:    [115, 115]
-  17854865:
+  17854867:
     template: Jovial_Ahriman
     at:       [166.714, -0.458, 33.056, 160]

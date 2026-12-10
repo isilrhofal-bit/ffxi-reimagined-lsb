@@ -872,10 +872,6 @@ spawns:
     template: Burning_Mantis
     region:   ne_34
     level:    [100, 102]
-  17842216:
-    template: Twitherym_Infestation
-    region:   ne_40
-    level:    [100, 101]
   17842217:
     template: Twitherym_Infestation
     region:   ne_40
@@ -889,17 +885,17 @@ spawns:
     region:   ne_40
     level:    [100, 101]
   17842220:
-    template: Umbril
+    template: Twitherym_Infestation
     region:   ne_40
     level:    [100, 101]
   17842221:
+    template: Umbril
+    region:   ne_40
+    level:    [100, 101]
+  17842222:
     template: Burning_Mantis
     region:   ne_40
     level:    [100, 102]
-  17842222:
-    template: Calfcleaving_Chapuli
-    region:   ne_46
-    level:    [100, 101]
   17842223:
     template: Calfcleaving_Chapuli
     region:   ne_46
@@ -913,12 +909,12 @@ spawns:
     region:   ne_46
     level:    [100, 101]
   17842226:
-    template: Wooded_Ungeweder
+    template: Calfcleaving_Chapuli
     region:   ne_46
     level:    [100, 101]
   17842227:
-    template: Nettled_Wasp
-    region:   ne_51
+    template: Wooded_Ungeweder
+    region:   ne_46
     level:    [100, 101]
   17842228:
     template: Nettled_Wasp
@@ -941,12 +937,12 @@ spawns:
     region:   ne_51
     level:    [100, 101]
   17842233:
-    template: Umbril
+    template: Nettled_Wasp
     region:   ne_51
     level:    [100, 101]
   17842234:
-    template: Nettled_Wasp
-    region:   ne_58
+    template: Umbril
+    region:   ne_51
     level:    [100, 101]
   17842235:
     template: Nettled_Wasp
@@ -957,8 +953,8 @@ spawns:
     region:   ne_58
     level:    [100, 101]
   17842237:
-    template: Twitherym_Infestation
-    region:   e_61
+    template: Nettled_Wasp
+    region:   ne_58
     level:    [100, 101]
   17842238:
     template: Twitherym_Infestation
@@ -977,12 +973,12 @@ spawns:
     region:   e_61
     level:    [100, 101]
   17842242:
-    template: Umbril
+    template: Twitherym_Infestation
     region:   e_61
     level:    [100, 101]
   17842243:
-    template: Nettled_Wasp
-    region:   e_67
+    template: Umbril
+    region:   e_61
     level:    [100, 101]
   17842244:
     template: Nettled_Wasp
@@ -993,12 +989,12 @@ spawns:
     region:   e_67
     level:    [100, 101]
   17842246:
-    template: Umbril
+    template: Nettled_Wasp
     region:   e_67
     level:    [100, 101]
   17842247:
-    template: Nettled_Wasp
-    region:   e_71
+    template: Umbril
+    region:   e_67
     level:    [100, 101]
   17842248:
     template: Nettled_Wasp
@@ -1009,8 +1005,8 @@ spawns:
     region:   e_71
     level:    [100, 101]
   17842250:
-    template: Calfcleaving_Chapuli
-    region:   c_74
+    template: Nettled_Wasp
+    region:   e_71
     level:    [100, 101]
   17842251:
     template: Calfcleaving_Chapuli
@@ -1021,16 +1017,16 @@ spawns:
     region:   c_74
     level:    [100, 101]
   17842253:
+    template: Calfcleaving_Chapuli
+    region:   c_74
+    level:    [100, 101]
+  17842254:
     template: Burning_Mantis
     at:       [52.631, 0.052, 130.240, 135]
     level:    [100, 102]
-  17842254:
+  17842255:
     template: Jungle_Baelfyr
     region:   c_74
-    level:    [100, 101]
-  17842255:
-    template: Calfcleaving_Chapuli
-    region:   c_79
     level:    [100, 101]
   17842256:
     template: Calfcleaving_Chapuli
@@ -1041,25 +1037,25 @@ spawns:
     region:   c_79
     level:    [100, 101]
   17842258:
+    template: Calfcleaving_Chapuli
+    region:   c_79
+    level:    [100, 101]
+  17842259:
     template: Burning_Mantis
     at:       [39.199, -0.204, 112.077, 106]
     level:    [100, 102]
-  17842259:
-    template: Calfcleaving_Chapuli
-    region:   n_83
-    level:    [100, 101]
   17842260:
     template: Calfcleaving_Chapuli
     region:   n_83
     level:    [100, 101]
   17842261:
+    template: Calfcleaving_Chapuli
+    region:   n_83
+    level:    [100, 101]
+  17842262:
     template: Burning_Mantis
     at:       [1.396, -0.449, 197.975, 68]
     level:    [100, 102]
-  17842262:
-    template: Calfcleaving_Chapuli
-    region:   n_86
-    level:    [100, 101]
   17842263:
     template: Calfcleaving_Chapuli
     region:   n_86
@@ -1069,16 +1065,16 @@ spawns:
     region:   n_86
     level:    [100, 101]
   17842265:
+    template: Calfcleaving_Chapuli
+    region:   n_86
+    level:    [100, 101]
+  17842266:
     template: Burning_Mantis
     at:       [44.960, -0.451, 202.212, 153]
     level:    [100, 102]
-  17842266:
+  17842267:
     template: Umbril
     region:   n_86
-    level:    [100, 101]
-  17842267:
-    template: Ulbukan_Sheep
-    region:   n_91
     level:    [100, 101]
   17842268:
     template: Ulbukan_Sheep
@@ -1089,12 +1085,12 @@ spawns:
     region:   n_91
     level:    [100, 101]
   17842270:
-    template: Umbril
+    template: Ulbukan_Sheep
     region:   n_91
     level:    [100, 101]
   17842271:
-    template: Ulbukan_Sheep
-    region:   n_95
+    template: Umbril
+    region:   n_91
     level:    [100, 101]
   17842272:
     template: Ulbukan_Sheep
@@ -1105,7 +1101,7 @@ spawns:
     region:   n_95
     level:    [100, 101]
   17842274:
-    template: Twitherym_Infestation
+    template: Ulbukan_Sheep
     region:   n_95
     level:    [100, 101]
   17842275:
@@ -1117,15 +1113,15 @@ spawns:
     region:   n_95
     level:    [100, 101]
   17842277:
-    template: Ulbukan_Sheep
-    region:   n_101
+    template: Twitherym_Infestation
+    region:   n_95
     level:    [100, 101]
   17842278:
     template: Ulbukan_Sheep
     region:   n_101
     level:    [100, 101]
   17842279:
-    template: Twitherym_Infestation
+    template: Ulbukan_Sheep
     region:   n_101
     level:    [100, 101]
   17842280:
@@ -1137,8 +1133,8 @@ spawns:
     region:   n_101
     level:    [100, 101]
   17842282:
-    template: Ulbukan_Sheep
-    region:   n_106
+    template: Twitherym_Infestation
+    region:   n_101
     level:    [100, 101]
   17842283:
     template: Ulbukan_Sheep
@@ -1154,7 +1150,7 @@ spawns:
     level:    [100, 101]
   17842286:
     template: Ulbukan_Sheep
-    region:   n_110
+    region:   n_106
     level:    [100, 101]
   17842287:
     template: Ulbukan_Sheep
@@ -1169,8 +1165,8 @@ spawns:
     region:   n_110
     level:    [100, 101]
   17842290:
-    template: Twitherym_Infestation
-    region:   nw_114
+    template: Ulbukan_Sheep
+    region:   n_110
     level:    [100, 101]
   17842291:
     template: Twitherym_Infestation
@@ -1185,12 +1181,12 @@ spawns:
     region:   nw_114
     level:    [100, 101]
   17842294:
-    template: Umbril
+    template: Twitherym_Infestation
     region:   nw_114
     level:    [100, 101]
   17842295:
-    template: Calfcleaving_Chapuli
-    region:   n_119
+    template: Umbril
+    region:   nw_114
     level:    [100, 101]
   17842296:
     template: Calfcleaving_Chapuli
@@ -1201,7 +1197,7 @@ spawns:
     region:   n_119
     level:    [100, 101]
   17842298:
-    template: Canopycrusher_Beetle
+    template: Calfcleaving_Chapuli
     region:   n_119
     level:    [100, 101]
   17842299:
@@ -1209,12 +1205,12 @@ spawns:
     region:   n_119
     level:    [100, 101]
   17842300:
-    template: Wooded_Ungeweder
+    template: Canopycrusher_Beetle
     region:   n_119
     level:    [100, 101]
   17842301:
-    template: Calfcleaving_Chapuli
-    region:   n_125
+    template: Wooded_Ungeweder
+    region:   n_119
     level:    [100, 101]
   17842302:
     template: Calfcleaving_Chapuli
@@ -1225,7 +1221,7 @@ spawns:
     region:   n_125
     level:    [100, 101]
   17842304:
-    template: Canopycrusher_Beetle
+    template: Calfcleaving_Chapuli
     region:   n_125
     level:    [100, 101]
   17842305:
@@ -1233,8 +1229,8 @@ spawns:
     region:   n_125
     level:    [100, 101]
   17842306:
-    template: Twitherym_Infestation
-    region:   c_130
+    template: Canopycrusher_Beetle
+    region:   n_125
     level:    [100, 101]
   17842307:
     template: Twitherym_Infestation
@@ -1245,13 +1241,13 @@ spawns:
     region:   c_130
     level:    [100, 101]
   17842309:
+    template: Twitherym_Infestation
+    region:   c_130
+    level:    [100, 101]
+  17842310:
     template: Burning_Mantis
     region:   c_130
     level:    [100, 102]
-  17842310:
-    template: Twitherym_Infestation
-    region:   c_134
-    level:    [100, 101]
   17842311:
     template: Twitherym_Infestation
     region:   c_134
@@ -1261,12 +1257,12 @@ spawns:
     region:   c_134
     level:    [100, 101]
   17842313:
-    template: Wooded_Ungeweder
+    template: Twitherym_Infestation
     region:   c_134
     level:    [100, 101]
   17842314:
-    template: Twitherym_Infestation
-    region:   c_138
+    template: Wooded_Ungeweder
+    region:   c_134
     level:    [100, 101]
   17842315:
     template: Twitherym_Infestation
@@ -1277,13 +1273,13 @@ spawns:
     region:   c_138
     level:    [100, 101]
   17842317:
+    template: Twitherym_Infestation
+    region:   c_138
+    level:    [100, 101]
+  17842318:
     template: Burning_Mantis
     region:   c_138
     level:    [100, 102]
-  17842318:
-    template: Pinetorum
-    region:   e_142
-    level:    [100, 101]
   17842319:
     template: Pinetorum
     region:   e_142
@@ -1297,12 +1293,12 @@ spawns:
     region:   e_142
     level:    [100, 101]
   17842322:
-    template: Wooded_Ungeweder
+    template: Pinetorum
     region:   e_142
     level:    [100, 101]
   17842323:
-    template: Nettled_Wasp
-    region:   s_147
+    template: Wooded_Ungeweder
+    region:   e_142
     level:    [100, 101]
   17842324:
     template: Nettled_Wasp
@@ -1321,12 +1317,12 @@ spawns:
     region:   s_147
     level:    [100, 101]
   17842328:
-    template: Wooded_Ungeweder
+    template: Nettled_Wasp
     region:   s_147
     level:    [100, 101]
   17842329:
-    template: Pinetorum
-    region:   se_153
+    template: Wooded_Ungeweder
+    region:   s_147
     level:    [100, 101]
   17842330:
     template: Pinetorum
@@ -1345,12 +1341,12 @@ spawns:
     region:   se_153
     level:    [100, 101]
   17842334:
-    template: Umbril
+    template: Pinetorum
     region:   se_153
     level:    [100, 101]
   17842335:
-    template: Twitherym_Infestation
-    region:   se_159
+    template: Umbril
+    region:   se_153
     level:    [100, 101]
   17842336:
     template: Twitherym_Infestation
@@ -1365,8 +1361,8 @@ spawns:
     region:   se_159
     level:    [100, 101]
   17842339:
-    template: Calfcleaving_Chapuli
-    region:   se_163
+    template: Twitherym_Infestation
+    region:   se_159
     level:    [100, 101]
   17842340:
     template: Calfcleaving_Chapuli
@@ -1374,7 +1370,7 @@ spawns:
     level:    [100, 101]
   17842341:
     template: Calfcleaving_Chapuli
-    region:   se_165
+    region:   se_163
     level:    [100, 101]
   17842342:
     template: Calfcleaving_Chapuli
@@ -1382,19 +1378,19 @@ spawns:
     level:    [100, 101]
   17842343:
     template: Calfcleaving_Chapuli
-    region:   se_167
+    region:   se_165
     level:    [100, 101]
   17842344:
     template: Calfcleaving_Chapuli
     region:   se_167
     level:    [100, 101]
   17842345:
-    template: Umbril
-    at:       [220.940, 0.005, -373.730, 53]
+    template: Calfcleaving_Chapuli
+    region:   se_167
     level:    [100, 101]
   17842346:
-    template: Pinetorum
-    region:   e_170
+    template: Umbril
+    at:       [220.940, 0.005, -373.730, 53]
     level:    [100, 101]
   17842347:
     template: Pinetorum
@@ -1406,7 +1402,7 @@ spawns:
     level:    [100, 101]
   17842349:
     template: Pinetorum
-    region:   e_173
+    region:   e_170
     level:    [100, 101]
   17842350:
     template: Pinetorum
@@ -1417,25 +1413,25 @@ spawns:
     region:   e_173
     level:    [100, 101]
   17842352:
-    template: Edacious_Orobon
-    region:   e_176
-    level:    [100, 102]
+    template: Pinetorum
+    region:   e_173
+    level:    [100, 101]
   17842353:
     template: Edacious_Orobon
     region:   e_176
     level:    [100, 102]
   17842354:
     template: Edacious_Orobon
-    region:   e_178
+    region:   e_176
     level:    [100, 102]
   17842355:
     template: Edacious_Orobon
     region:   e_178
     level:    [100, 102]
   17842356:
-    template: Pinetorum
-    region:   e_180
-    level:    [100, 101]
+    template: Edacious_Orobon
+    region:   e_178
+    level:    [100, 102]
   17842357:
     template: Pinetorum
     region:   e_180
@@ -1446,7 +1442,7 @@ spawns:
     level:    [100, 101]
   17842359:
     template: Pinetorum
-    region:   e_183
+    region:   e_180
     level:    [100, 101]
   17842360:
     template: Pinetorum
@@ -1457,8 +1453,8 @@ spawns:
     region:   e_183
     level:    [100, 101]
   17842362:
-    template: Bight_Uragnite
-    region:   e_186
+    template: Pinetorum
+    region:   e_183
     level:    [100, 101]
   17842363:
     template: Bight_Uragnite
@@ -1466,19 +1462,19 @@ spawns:
     level:    [100, 101]
   17842364:
     template: Bight_Uragnite
-    region:   e_188
+    region:   e_186
     level:    [100, 101]
   17842365:
     template: Bight_Uragnite
     region:   e_188
     level:    [100, 101]
   17842366:
-    template: Wooded_Ungeweder
+    template: Bight_Uragnite
     region:   e_188
     level:    [100, 101]
   17842367:
-    template: Luckybug_Hoarder
-    region:   w_191
+    template: Wooded_Ungeweder
+    region:   e_188
     level:    [100, 101]
   17842368:
     template: Luckybug_Hoarder
@@ -1489,79 +1485,79 @@ spawns:
     region:   w_191
     level:    [100, 101]
   17842370:
+    template: Luckybug_Hoarder
+    region:   w_191
+    level:    [100, 101]
+  17842371:
     template: Numbing_Blossom
     level:    [1, 1]
-  17842371:
+  17842372:
     template: Beady_Panopt
     at:       [-315.100, -0.633, 166.320]
     level:    [100, 101]
-  17842372:
+  17842373:
     template: Beady_Panopt
     at:       [-317.700, -0.126, 150.526]
     level:    [100, 101]
-  17842373:
+  17842374:
     template: Beady_Panopt
     at:       [-314.100, -0.703, 165.386]
     level:    [100, 101]
-  17842374:
+  17842375:
     template: Numbing_Blossom
     at:       [-321.500, 0.023, 147.074, 8]
     level:    [1, 1]
-  17842375:
+  17842376:
     template: Beady_Panopt
     at:       [-312.000, -0.500, 119.847]
     level:    [100, 101]
-  17842376:
+  17842377:
     template: Beady_Panopt
     at:       [-325.400, 0.035, 130.759]
     level:    [100, 101]
-  17842377:
+  17842378:
     template: Beady_Panopt
     at:       [-313.000, -0.500, 118.872]
     level:    [100, 101]
-  17842378:
+  17842379:
     template: Numbing_Blossom
     level:    [1, 1]
-  17842379:
+  17842380:
     template: Beady_Panopt
     at:       [-339.500, -0.023, 132.889]
-    level:    [100, 101]
-  17842380:
-    template: Monstrosiraptor
-    region:   nw_204
     level:    [100, 101]
   17842381:
     template: Monstrosiraptor
     region:   nw_204
     level:    [100, 101]
   17842382:
+    template: Monstrosiraptor
+    region:   nw_204
+    level:    [100, 101]
+  17842383:
     template: Hinterland_Peiste
     region:   nw_204
     level:    [101, 103]
-  17842383:
+  17842384:
     template: Jungle_Baelfyr
     region:   nw_204
-    level:    [100, 101]
-  17842384:
-    template: Monstrosiraptor
-    region:   nw_208
     level:    [100, 101]
   17842385:
     template: Monstrosiraptor
     region:   nw_208
     level:    [100, 101]
   17842386:
+    template: Monstrosiraptor
+    region:   nw_208
+    level:    [100, 101]
+  17842387:
     template: Hinterland_Peiste
     at:       [-361.800, -0.476, 244.957, 203]
     level:    [101, 103]
-  17842387:
+  17842388:
     template: Numbing_Blossom
     at:       [-378.600, 0.100, 246.934, 39]
     level:    [1, 1]
-  17842388:
-    template: Monstrosiraptor
-    region:   nw_212
-    level:    [100, 101]
   17842389:
     template: Monstrosiraptor
     region:   nw_212
@@ -1575,21 +1571,21 @@ spawns:
     region:   nw_212
     level:    [100, 101]
   17842392:
-    template: Jungle_Baelfyr
+    template: Monstrosiraptor
     region:   nw_212
     level:    [100, 101]
   17842393:
+    template: Jungle_Baelfyr
+    region:   nw_212
+    level:    [100, 101]
+  17842394:
     template: Hinterland_Peiste
     at:       [-418.700, 0.092, 355.770, 169]
     level:    [101, 103]
-  17842394:
+  17842395:
     template: Numbing_Blossom
     at:       [-406.300, -0.321, 354.061, 71]
     level:    [1, 1]
-  17842395:
-    template: Monstrosiraptor
-    region:   nw_219
-    level:    [100, 101]
   17842396:
     template: Monstrosiraptor
     region:   nw_219
@@ -1603,65 +1599,65 @@ spawns:
     region:   nw_219
     level:    [100, 101]
   17842399:
+    template: Monstrosiraptor
+    region:   nw_219
+    level:    [100, 101]
+  17842400:
     template: Hinterland_Peiste
     region:   nw_219
     level:    [101, 103]
-  17842400:
+  17842401:
     template: Numbing_Blossom
     at:       [-397.237, -0.055, 330.891, 34]
     level:    [1, 1]
-  17842401:
+  17842402:
     template: Beady_Panopt
     at:       [-529.000, -0.500, 241.735]
     level:    [100, 101]
-  17842402:
+  17842403:
     template: Beady_Panopt
     at:       [-520.500, -0.500, 239.718]
     level:    [100, 101]
-  17842403:
+  17842404:
     template: Beady_Panopt
     at:       [-524.900, -0.639, 234.270]
     level:    [100, 101]
-  17842404:
+  17842405:
     template: Numbing_Blossom
     at:       [-526.900, -0.500, 240.744, 22]
     level:    [1, 1]
-  17842405:
-    template: Luckybug_Hoarder
-    region:   w_229
-    level:    [100, 101]
   17842406:
     template: Luckybug_Hoarder
     region:   w_229
     level:    [100, 101]
   17842407:
+    template: Luckybug_Hoarder
+    region:   w_229
+    level:    [100, 101]
+  17842408:
     template: Verdant_Treant
     region:   w_229
     level:    [100, 102]
-  17842408:
+  17842409:
     template: Numbing_Blossom
     at:       [-404.800, -0.419, 74.940, 99]
     level:    [1, 1]
-  17842409:
-    template: Luckybug_Hoarder
-    region:   w_233
-    level:    [100, 101]
   17842410:
     template: Luckybug_Hoarder
     region:   w_233
     level:    [100, 101]
   17842411:
+    template: Luckybug_Hoarder
+    region:   w_233
+    level:    [100, 101]
+  17842412:
     template: Verdant_Treant
     region:   w_233
     level:    [100, 102]
-  17842412:
+  17842413:
     template: Numbing_Blossom
     at:       [-395.592, -0.478, 44.285, 78]
     level:    [1, 1]
-  17842413:
-    template: Twitherym_Infestation
-    region:   w_237
-    level:    [100, 101]
   17842414:
     template: Twitherym_Infestation
     region:   w_237
@@ -1671,33 +1667,33 @@ spawns:
     region:   w_237
     level:    [100, 101]
   17842416:
+    template: Twitherym_Infestation
+    region:   w_237
+    level:    [100, 101]
+  17842417:
     template: Numbing_Blossom
     at:       [-484.285, -0.541, -33.849, 26]
     level:    [1, 1]
-  17842417:
+  17842418:
     template: Beady_Panopt
     at:       [-191.768, -0.500, 0.979, 11]
     level:    [100, 101]
-  17842418:
+  17842419:
     template: Beady_Panopt
     at:       [-206.219, -0.500, 1.495]
     level:    [100, 101]
-  17842419:
+  17842420:
     template: Beady_Panopt
     at:       [-194.977, -0.649, -6.121]
     level:    [100, 101]
-  17842420:
+  17842421:
     template: Wooded_Ungeweder
     region:   c_244
     level:    [100, 101]
-  17842421:
+  17842422:
     template: Numbing_Blossom
     at:       [-200.735, -0.500, 8.272, 124]
     level:    [1, 1]
-  17842422:
-    template: Luckybug_Hoarder
-    region:   w_246
-    level:    [100, 101]
   17842423:
     template: Luckybug_Hoarder
     region:   w_246
@@ -1707,75 +1703,75 @@ spawns:
     region:   w_246
     level:    [100, 101]
   17842425:
-    template: Jungle_Baelfyr
+    template: Luckybug_Hoarder
     region:   w_246
     level:    [100, 101]
   17842426:
+    template: Jungle_Baelfyr
+    region:   w_246
+    level:    [100, 101]
+  17842427:
     template: Numbing_Blossom
     at:       [-241.408, -0.500, -73.258, 71]
     level:    [1, 1]
-  17842427:
-    template: Verdant_Treant
-    region:   sw_251
-    level:    [100, 102]
   17842428:
     template: Verdant_Treant
     region:   sw_251
     level:    [100, 102]
   17842429:
+    template: Verdant_Treant
+    region:   sw_251
+    level:    [100, 102]
+  17842430:
     template: Hinterland_Peiste
     region:   sw_251
     level:    [101, 103]
-  17842430:
-    template: Verdant_Treant
-    region:   sw_254
-    level:    [100, 102]
   17842431:
     template: Verdant_Treant
     region:   sw_254
     level:    [100, 102]
   17842432:
+    template: Verdant_Treant
+    region:   sw_254
+    level:    [100, 102]
+  17842433:
     template: Hinterland_Peiste
     region:   sw_254
     level:    [101, 103]
-  17842433:
+  17842434:
     template: Verdant_Treant
     at:       [-478.200, -0.328, -165.000, 53]
     level:    [100, 102]
-  17842434:
+  17842435:
     template: Jungle_Baelfyr
     at:       [-484.500, -0.500, -161.070, 154]
     level:    [100, 101]
-  17842435:
+  17842436:
     template: Numbing_Blossom
     at:       [-468.100, -0.006, -163.780, 96]
     level:    [1, 1]
-  17842436:
+  17842437:
     template: Nettled_Wasp
     at:       [-400.900, -0.528, -317.380, 17]
     level:    [100, 101]
-  17842437:
+  17842438:
     template: Nettled_Wasp
     at:       [-403.200, -0.199, -333.470, 155]
-    level:    [100, 101]
-  17842438:
-    template: Luckybug_Hoarder
-    region:   sw_262
     level:    [100, 101]
   17842439:
     template: Luckybug_Hoarder
     region:   sw_262
     level:    [100, 101]
   17842440:
-    template: Nettled_Wasp
-    region:   sw_264
+    template: Luckybug_Hoarder
+    region:   sw_262
     level:    [100, 101]
   17842441:
     template: Nettled_Wasp
     region:   sw_264
     level:    [100, 101]
   17842442:
-    template: Luckybug_Hoarder
+    template: Nettled_Wasp
     region:   sw_264
     level:    [100, 101]
   17842443:
@@ -1783,36 +1779,36 @@ spawns:
     region:   sw_264
     level:    [100, 101]
   17842444:
-    template: Nettled_Wasp
-    region:   sw_268
+    template: Luckybug_Hoarder
+    region:   sw_264
     level:    [100, 101]
   17842445:
     template: Nettled_Wasp
     region:   sw_268
     level:    [100, 101]
   17842446:
+    template: Nettled_Wasp
+    region:   sw_268
+    level:    [100, 101]
+  17842447:
     template: Numbing_Blossom
     at:       [-433.700, -0.354, -353.930, 51]
     level:    [1, 1]
-  17842447:
-    template: Broad_Scarlet
-    region:   s_271
-    level:    [100, 101]
   17842448:
     template: Broad_Scarlet
     region:   s_271
     level:    [100, 101]
   17842449:
     template: Broad_Scarlet
-    region:   s_273
+    region:   s_271
     level:    [100, 101]
   17842450:
     template: Broad_Scarlet
     region:   s_273
     level:    [100, 101]
   17842451:
-    template: Fiery_Wasp
-    region:   sw_275
+    template: Broad_Scarlet
+    region:   s_273
     level:    [100, 101]
   17842452:
     template: Fiery_Wasp
@@ -1828,14 +1824,14 @@ spawns:
     level:    [100, 101]
   17842455:
     template: Fiery_Wasp
-    region:   sw_279
+    region:   sw_275
     level:    [100, 101]
   17842456:
     template: Fiery_Wasp
     region:   sw_279
     level:    [100, 101]
   17842457:
-    template: Broad_Scarlet
+    template: Fiery_Wasp
     region:   sw_279
     level:    [100, 101]
   17842458:
@@ -1843,12 +1839,12 @@ spawns:
     region:   sw_279
     level:    [100, 101]
   17842459:
-    template: Jungle_Baelfyr
+    template: Broad_Scarlet
     region:   sw_279
     level:    [100, 101]
   17842460:
-    template: Broad_Scarlet
-    region:   sw_284
+    template: Jungle_Baelfyr
+    region:   sw_279
     level:    [100, 101]
   17842461:
     template: Broad_Scarlet
@@ -1864,7 +1860,7 @@ spawns:
     level:    [100, 101]
   17842464:
     template: Broad_Scarlet
-    region:   s_288
+    region:   sw_284
     level:    [100, 101]
   17842465:
     template: Broad_Scarlet
@@ -1879,12 +1875,12 @@ spawns:
     region:   s_288
     level:    [100, 101]
   17842468:
-    template: Wooded_Ungeweder
+    template: Broad_Scarlet
     region:   s_288
     level:    [100, 101]
   17842469:
-    template: Fiery_Wasp
-    region:   s_293
+    template: Wooded_Ungeweder
+    region:   s_288
     level:    [100, 101]
   17842470:
     template: Fiery_Wasp
@@ -1896,7 +1892,7 @@ spawns:
     level:    [100, 101]
   17842472:
     template: Fiery_Wasp
-    region:   s_296
+    region:   s_293
     level:    [100, 101]
   17842473:
     template: Fiery_Wasp
@@ -1907,12 +1903,12 @@ spawns:
     region:   s_296
     level:    [100, 101]
   17842475:
-    template: Jungle_Baelfyr
+    template: Fiery_Wasp
     region:   s_296
     level:    [100, 101]
   17842476:
-    template: Fiery_Wasp
-    region:   sw_300
+    template: Jungle_Baelfyr
+    region:   s_296
     level:    [100, 101]
   17842477:
     template: Fiery_Wasp
@@ -1923,12 +1919,12 @@ spawns:
     region:   sw_300
     level:    [100, 101]
   17842479:
-    template: Wooded_Ungeweder
+    template: Fiery_Wasp
     region:   sw_300
     level:    [100, 101]
   17842480:
-    template: Nettled_Wasp
-    region:   sw_304
+    template: Wooded_Ungeweder
+    region:   sw_300
     level:    [100, 101]
   17842481:
     template: Nettled_Wasp
@@ -1939,8 +1935,8 @@ spawns:
     region:   sw_304
     level:    [100, 101]
   17842483:
-    template: Twitherym_Infestation
-    region:   ne_307
+    template: Nettled_Wasp
+    region:   sw_304
     level:    [100, 101]
   17842484:
     template: Twitherym_Infestation
@@ -1955,8 +1951,8 @@ spawns:
     region:   ne_307
     level:    [100, 101]
   17842487:
-    template: Luckybug_Hoarder
-    region:   nw_311
+    template: Twitherym_Infestation
+    region:   ne_307
     level:    [100, 101]
   17842488:
     template: Luckybug_Hoarder
@@ -1967,8 +1963,8 @@ spawns:
     region:   nw_311
     level:    [100, 101]
   17842490:
-    template: Twitherym_Infestation
-    region:   w_314
+    template: Luckybug_Hoarder
+    region:   nw_311
     level:    [100, 101]
   17842491:
     template: Twitherym_Infestation
@@ -1979,8 +1975,8 @@ spawns:
     region:   w_314
     level:    [100, 101]
   17842493:
-    template: Calfcleaving_Chapuli
-    region:   w_317
+    template: Twitherym_Infestation
+    region:   w_314
     level:    [100, 101]
   17842494:
     template: Calfcleaving_Chapuli
@@ -1991,8 +1987,8 @@ spawns:
     region:   w_317
     level:    [100, 101]
   17842496:
-    template: Luckybug_Hoarder
-    region:   w_320
+    template: Calfcleaving_Chapuli
+    region:   w_317
     level:    [100, 101]
   17842497:
     template: Luckybug_Hoarder
@@ -2003,8 +1999,8 @@ spawns:
     region:   w_320
     level:    [100, 101]
   17842499:
-    template: Twitherym_Infestation
-    region:   ne_323
+    template: Luckybug_Hoarder
+    region:   w_320
     level:    [100, 101]
   17842500:
     template: Twitherym_Infestation
@@ -2012,79 +2008,79 @@ spawns:
     level:    [100, 101]
   17842501:
     template: Twitherym_Infestation
-    region:   ne_325
+    region:   ne_323
     level:    [100, 101]
   17842502:
     template: Twitherym_Infestation
-    at:       [317.340, 0.023, 421.239, 127]
+    region:   ne_325
     level:    [100, 101]
   17842503:
-    template: Nettled_Wasp
-    at:       [139.200, 0.120, 247.505, 183]
+    template: Twitherym_Infestation
+    at:       [317.340, 0.023, 421.239, 127]
     level:    [100, 101]
   17842504:
     template: Nettled_Wasp
-    at:       [137.880, 0.393, 250.781, 47]
+    at:       [139.200, 0.120, 247.505, 183]
     level:    [100, 101]
   17842505:
     template: Nettled_Wasp
-    at:       [138.500, 2.617, 266.855, 192]
+    at:       [137.880, 0.393, 250.781, 47]
     level:    [100, 101]
   17842506:
     template: Nettled_Wasp
-    at:       [146.040, 1.492, 267.994, 146]
+    at:       [138.500, 2.617, 266.855, 192]
     level:    [100, 101]
   17842507:
-    template: Twitherym_Infestation
-    at:       [217.450, 0.089, 156.764, 75]
+    template: Nettled_Wasp
+    at:       [146.040, 1.492, 267.994, 146]
     level:    [100, 101]
   17842508:
     template: Twitherym_Infestation
-    at:       [237.400, -0.048, 141.123, 123]
+    at:       [217.450, 0.089, 156.764, 75]
     level:    [100, 101]
   17842509:
     template: Twitherym_Infestation
-    at:       [259.210, 0.028, 113.246, 63]
+    at:       [237.400, -0.048, 141.123, 123]
     level:    [100, 101]
   17842510:
     template: Twitherym_Infestation
-    at:       [218.770, -0.020, 38.263, 197]
+    at:       [259.210, 0.028, 113.246, 63]
     level:    [100, 101]
   17842511:
     template: Twitherym_Infestation
-    at:       [218.430, -0.027, 42.247, 187]
+    at:       [218.770, -0.020, 38.263, 197]
     level:    [100, 101]
   17842512:
     template: Twitherym_Infestation
-    at:       [230.820, 0.496, 65.007, 152]
+    at:       [218.430, -0.027, 42.247, 187]
     level:    [100, 101]
   17842513:
     template: Twitherym_Infestation
-    at:       [235.570, 0.103, 60.535, 125]
+    at:       [230.820, 0.496, 65.007, 152]
     level:    [100, 101]
   17842514:
-    template: Calfcleaving_Chapuli
-    at:       [257.890, -0.001, -120.040, 63]
+    template: Twitherym_Infestation
+    at:       [235.570, 0.103, 60.535, 125]
     level:    [100, 101]
   17842515:
     template: Calfcleaving_Chapuli
-    at:       [260.510, 1.893, -144.320, 128]
+    at:       [257.890, -0.001, -120.040, 63]
     level:    [100, 101]
   17842516:
-    template: Nettled_Wasp
-    at:       [179.080, 0.055, -84.044, 61]
+    template: Calfcleaving_Chapuli
+    at:       [260.510, 1.893, -144.320, 128]
     level:    [100, 101]
   17842517:
     template: Nettled_Wasp
-    at:       [137.780, 2.493, -96.574, 163]
+    at:       [179.080, 0.055, -84.044, 61]
     level:    [100, 101]
   17842518:
     template: Nettled_Wasp
-    region:   se_342
+    at:       [137.780, 2.493, -96.574, 163]
     level:    [100, 101]
   17842519:
-    template: Twitherym_Infestation
-    region:   c_343
+    template: Nettled_Wasp
+    region:   se_342
     level:    [100, 101]
   17842520:
     template: Twitherym_Infestation
@@ -2092,31 +2088,31 @@ spawns:
     level:    [100, 101]
   17842521:
     template: Twitherym_Infestation
-    region:   c_345
+    region:   c_343
     level:    [100, 101]
   17842522:
-    template: Calfcleaving_Chapuli
-    region:   c_346
+    template: Twitherym_Infestation
+    region:   c_345
     level:    [100, 101]
   17842523:
     template: Calfcleaving_Chapuli
-    region:   c_347
+    region:   c_346
     level:    [100, 101]
   17842524:
-    template: Beady_Panopt
-    at:       [-218.600, 2.761, 53.864]
+    template: Calfcleaving_Chapuli
+    region:   c_347
     level:    [100, 101]
   17842525:
     template: Beady_Panopt
-    at:       [-239.300, -0.197, 61.584]
+    at:       [-218.600, 2.761, 53.864]
     level:    [100, 101]
   17842526:
     template: Beady_Panopt
-    at:       [-222.400, -0.082, 92.090]
+    at:       [-239.300, -0.197, 61.584]
     level:    [100, 101]
   17842527:
-    template: Broad_Scarlet
-    region:   s_351
+    template: Beady_Panopt
+    at:       [-222.400, -0.082, 92.090]
     level:    [100, 101]
   17842528:
     template: Broad_Scarlet
@@ -2127,294 +2123,462 @@ spawns:
     region:   s_351
     level:    [100, 101]
   17842530:
+    template: Broad_Scarlet
+    region:   s_351
+    level:    [100, 101]
+  17842531:
     template: Shy_Heartwing
     region:   ne_354
     level:    [100, 101]
-  17842531:
+  17842532:
     template: Frondescent_Leafkin
     region:   n_355
     level:    [100, 101]
-  17842532:
+  17842533:
     template: Velkk_Marauder
     region:   w_356
     level:    [100, 103]
-  17842533:
+  17842534:
     template: Velkk_Marauder
     region:   s_357
     level:    [100, 103]
-  17842534:
+  17842535:
     template: Velkk_Marauder
     region:   n_358
     level:    [100, 103]
-  17842535:
+  17842536:
     template: Velkk_Marauder
     region:   ne_359
     level:    [100, 103]
-  17842536:
-    script: Alluring_Orobon
   17842537:
+    script: Alluring_Orobon
+  17842538:
     template: Startled_Uragnite
     at:       [353.960, 3.127, 8.217]
     level:    [100, 101]
-  17842538:
+  17842539:
     template: Bothersome_Chapuli
     at:       [26.180, -0.227, 205.247, 22]
-  17842539:
+  17842540:
     template: Wasp_Nest
     at:       [280.100, -0.500, 321.200, 21]
     level:    [100, 101]
-  17842540:
+  17842541:
     template: Cerise_Wasp
     at:       [279.780, -0.493, 316.063, 101]
     level:    [100, 101]
-  17842541:
+  17842542:
     template: Cerise_Wasp
     at:       [276.850, -0.493, 326.049, 175]
     level:    [100, 101]
-  17842542:
+  17842543:
     template: Temblor_Beetle
     at:       [276.650, -0.493, 317.704, 211]
     level:    [100, 103]
-  17842543:
+  17842544:
     template: Wasp_Nest
     at:       [-39.290, -0.500, 280.600, 3]
     level:    [100, 101]
-  17842544:
+  17842545:
     template: Cerise_Wasp
     at:       [-43.830, -0.564, 277.709, 216]
     level:    [100, 101]
-  17842545:
+  17842546:
     template: Cerise_Wasp
     at:       [-29.480, 0.037, 274.128, 1]
     level:    [100, 101]
-  17842546:
+  17842547:
     template: Thrashing_Mantis
     at:       [-32.350, -0.006, 272.925, 105]
     level:    [100, 101]
-  17842547:
+  17842548:
     template: Wasp_Nest
     at:       [-440.000, -0.500, 160.000, 121]
-    level:    [100, 101]
-  17842548:
-    template: Cerise_Wasp
-    region:   nw_372
     level:    [100, 101]
   17842549:
     template: Cerise_Wasp
     region:   nw_372
     level:    [100, 101]
   17842550:
+    template: Cerise_Wasp
+    region:   nw_372
+    level:    [100, 101]
+  17842551:
     template: Shrubshredder_Chapuli
     region:   nw_372
     level:    [100, 103]
-  17842551:
+  17842552:
     template: Wasp_Nest
     at:       [-360.000, -0.500, -80.000, 122]
-    level:    [100, 101]
-  17842552:
-    template: Cerise_Wasp
-    region:   w_376
     level:    [100, 101]
   17842553:
     template: Cerise_Wasp
     region:   w_376
     level:    [100, 101]
   17842554:
+    template: Cerise_Wasp
+    region:   w_376
+    level:    [100, 101]
+  17842555:
     template: Quivering_Twitherym
     region:   w_376
     level:    [100, 103]
-  17842555:
+  17842556:
     template: Wasp_Nest
     at:       [-40.000, -0.500, -240.000, 22]
-    level:    [100, 101]
-  17842556:
-    template: Cerise_Wasp
-    region:   s_380
     level:    [100, 101]
   17842557:
     template: Cerise_Wasp
     region:   s_380
     level:    [100, 101]
   17842558:
-    template: Red_Dropwing
+    template: Cerise_Wasp
     region:   s_380
     level:    [100, 101]
   17842559:
+    template: Red_Dropwing
+    region:   s_380
+    level:    [100, 101]
+  17842560:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [120.500, -1.000, -173.000, 46]
     level:    [100, 103]
-  17842560:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842561:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [120.500, -1.000, -178.000, 49]
     level:    [100, 103]
-  17842561:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842562:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [120.500, -1.000, -183.000, 10]
     level:    [100, 103]
-  17842562:
-    template: Shrubshredder_Chapuli
-    region:   se_386
-    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842563:
     template: Shrubshredder_Chapuli
     region:   se_386
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842564:
     template: Shrubshredder_Chapuli
-    region:   s_388
+    region:   se_386
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842565:
     template: Shrubshredder_Chapuli
     region:   s_388
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842566:
+    template: Shrubshredder_Chapuli
+    region:   s_388
+    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842567:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [160.500, -1.000, -13.000, 114]
     level:    [100, 103]
-  17842567:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842568:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [160.500, -1.000, -18.000, 100]
     level:    [100, 103]
-  17842568:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842569:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [160.500, -1.000, -23.000, 99]
     level:    [100, 103]
-  17842569:
-    template: Lancing_Wasp
-    region:   e_393
-    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842570:
     template: Lancing_Wasp
     region:   e_393
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842571:
     template: Lancing_Wasp
-    region:   e_395
+    region:   e_393
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842572:
     template: Lancing_Wasp
     region:   e_395
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842573:
+    template: Lancing_Wasp
+    region:   e_395
+    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842574:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-159.500, -1.000, 147.000, 88]
     level:    [100, 103]
-  17842574:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842575:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-159.500, -1.000, 142.000, 39]
     level:    [100, 103]
-  17842575:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842576:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-159.500, -1.000, 137.000, 87]
     level:    [100, 103]
-  17842576:
-    template: Temblor_Beetle
-    region:   c_400
-    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842577:
     template: Temblor_Beetle
     region:   c_400
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842578:
     template: Temblor_Beetle
     region:   c_400
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842579:
     template: Temblor_Beetle
-    region:   c_403
+    region:   c_400
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842580:
     template: Temblor_Beetle
     region:   c_403
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842581:
     template: Temblor_Beetle
     region:   c_403
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842582:
+    template: Temblor_Beetle
+    region:   c_403
+    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842583:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-97.000, -1.000, -39.500, 44]
     level:    [100, 103]
-  17842583:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842584:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-102.000, -1.000, -39.500, 104]
     level:    [100, 103]
-  17842584:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842585:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-107.000, -1.000, -39.500, 49]
     level:    [100, 103]
-  17842585:
-    template: Lancing_Wasp
-    region:   c_409
-    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842586:
     template: Lancing_Wasp
     region:   c_409
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842587:
     template: Lancing_Wasp
     region:   c_409
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842588:
     template: Lancing_Wasp
-    region:   c_412
+    region:   c_409
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842589:
     template: Lancing_Wasp
     region:   c_412
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842590:
+    template: Lancing_Wasp
+    region:   c_412
+    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842591:
     template: Lancing_Wasp
     at:       [-96.130, -0.068, -51.497, 196]
     level:    [100, 103]
-  17842591:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842592:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-320.500, -1.000, -217.000, 13]
     level:    [100, 103]
-  17842592:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842593:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-320.500, -1.000, -222.000, 84]
     level:    [100, 103]
-  17842593:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842594:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-320.500, -1.000, -227.000, 68]
     level:    [100, 103]
-  17842594:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842595:
     template: Quivering_Twitherym
     at:       [-337.600, 0.013, -218.630, 65]
     level:    [100, 103]
-  17842595:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842596:
     template: Quivering_Twitherym
     at:       [-334.300, 0.076, -221.920, 54]
     level:    [100, 103]
-  17842596:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842597:
     template: Quivering_Twitherym
     at:       [-337.100, 0.042, -219.710, 154]
     level:    [100, 103]
-  17842597:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842598:
     template: Quivering_Twitherym
     at:       [-305.700, 0.214, -221.890, 183]
     level:    [100, 103]
-  17842598:
-    template: Quivering_Twitherym
-    region:   sw_422
-    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17842599:
     template: Quivering_Twitherym
     region:   sw_422
     level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17842600:
+    template: Quivering_Twitherym
+    region:   sw_422
+    level:    [100, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1

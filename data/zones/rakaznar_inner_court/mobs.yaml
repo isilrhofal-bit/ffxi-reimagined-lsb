@@ -2945,127 +2945,239 @@ spawns:
     template: Heliotrope_Barrier
     at:       [900.000, 100.000, 202.850, 74]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908143:
     template: Heliotrope_Barrier
     at:       [900.000, 100.000, 200.000, 95]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908144:
     template: Heliotrope_Barrier
     at:       [900.000, 100.000, 197.149, 97]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908145:
     template: Indomitable_Spurned_1
     script:   Indomitable_Spurned
     region:   ne_433
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908146:
     template: Indomitable_Spurned_1
     script:   Indomitable_Spurned
     at:       [891.660, 99.517, 204.511, 207]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908147:
     template: Indomitable_Spurned_3
     script:   Indomitable_Spurned
     at:       [890.280, 99.500, 200.195, 39]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908148:
     template: Indomitable_Spurned_3
     script:   Indomitable_Spurned
     at:       [887.270, 99.509, 205.412, 135]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908149:
     template: Heliotrope_Barrier
     at:       [522.840, 100.000, 220.000, 92]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908150:
     template: Heliotrope_Barrier
     at:       [520.000, 100.000, 220.000, 43]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908151:
     template: Heliotrope_Barrier
     at:       [517.150, 100.000, 220.000, 38]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908152:
     template: Indomitable_Spurned_4
     script:   Indomitable_Spurned
     at:       [513.780, 99.500, 231.035, 186]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908153:
     template: Indomitable_Spurned_4
     script:   Indomitable_Spurned
     at:       [525.670, 99.500, 231.690, 232]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908154:
     template: Indomitable_Spurned_2
     script:   Indomitable_Spurned
     region:   ne_442
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908155:
     template: Indomitable_Spurned_2
     script:   Indomitable_Spurned
     region:   ne_442
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908156:
     template: Heliotrope_Barrier
     at:       [500.000, 90.000, -157.140, 77]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908157:
     template: Heliotrope_Barrier
     at:       [500.000, 90.000, -160.000, 107]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908158:
     template: Heliotrope_Barrier
     at:       [500.000, 90.000, -162.850, 89]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908159:
     template: Indomitable_Spurned_4840
     script:   Indomitable_Spurned
     region:   se_447
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908160:
     template: Indomitable_Spurned_4840
     script:   Indomitable_Spurned
     region:   se_447
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908161:
     template: Indomitable_Spurned_4841
     script:   Indomitable_Spurned
     region:   se_449
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908162:
     template: Indomitable_Spurned_4841
     script:   Indomitable_Spurned
     region:   se_449
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908163:
     template: Heliotrope_Barrier
     at:       [882.840, 90.000, -180.000, 76]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908164:
     template: Heliotrope_Barrier
     at:       [880.000, 90.000, -180.000, 40]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908165:
     template: Heliotrope_Barrier
     at:       [877.150, 90.000, -180.000, 94]
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908166:
     template: Indomitable_Spurned_5
     script:   Indomitable_Spurned
     region:   se_454
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908167:
     template: Indomitable_Spurned_5
     script:   Indomitable_Spurned
     region:   se_454
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908168:
     template: Indomitable_Spurned_4842
     script:   Indomitable_Spurned
     region:   se_456
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17908169:
     template: Indomitable_Spurned_4842
     script:   Indomitable_Spurned
     region:   se_456
     level:    [118, 124]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1

@@ -1034,10 +1034,6 @@ spawns:
     template: Tulfaire
     region:   se_36
     level:    [106, 109]
-  17866790:
-    template: Canyon_Apkallu
-    region:   se_38
-    level:    [106, 109]
   17866791:
     template: Canyon_Apkallu
     region:   se_38
@@ -1047,7 +1043,7 @@ spawns:
     region:   se_38
     level:    [106, 109]
   17866793:
-    template: Tulfaire
+    template: Canyon_Apkallu
     region:   se_38
     level:    [106, 109]
   17866794:
@@ -1056,10 +1052,10 @@ spawns:
     level:    [106, 109]
   17866795:
     template: Tulfaire
-    region:   se_43
+    region:   se_38
     level:    [106, 109]
   17866796:
-    template: Vinelash_Vulture
+    template: Tulfaire
     region:   se_43
     level:    [106, 109]
   17866797:
@@ -1071,101 +1067,101 @@ spawns:
     region:   se_43
     level:    [106, 109]
   17866799:
+    template: Vinelash_Vulture
+    region:   se_43
+    level:    [106, 109]
+  17866800:
     template: Spinescent_Protuberance
     at:       [278.180, -20.500, -286.150, 31]
     level:    [1, 1]
-  17866800:
-    template: Velkk_Jaguar
-    region:   se_48
-    level:    [106, 109]
   17866801:
     template: Velkk_Jaguar
     region:   se_48
     level:    [106, 109]
   17866802:
-    template: Velkk_Shadowmancer
+    template: Velkk_Jaguar
     region:   se_48
     level:    [106, 109]
   17866803:
-    template: Velkk_Jaguar
-    region:   e_51
+    template: Velkk_Shadowmancer
+    region:   se_48
     level:    [106, 109]
   17866804:
-    template: Velkk_Shadowmancer
+    template: Velkk_Jaguar
     region:   e_51
     level:    [106, 109]
   17866805:
-    template: Velkk_Defiler
+    template: Velkk_Shadowmancer
     region:   e_51
     level:    [106, 109]
   17866806:
+    template: Velkk_Defiler
+    region:   e_51
+    level:    [106, 109]
+  17866807:
     template: Velkk_Inquisitor
     region:   e_54
     level:    [106, 109]
-  17866807:
+  17866808:
     template: Velkk_Defiler
     region:   e_54
     level:    [106, 109]
-  17866808:
+  17866809:
     template: Velkk_Shadowmancer
     region:   e_54
     level:    [106, 109]
-  17866809:
+  17866810:
     template: Spinescent_Protuberance
     at:       [257.690, -1.236, -88.851, 92]
     level:    [1, 1]
-  17866810:
-    template: Velkk_Jaguar
-    region:   e_58
-    level:    [106, 109]
   17866811:
     template: Velkk_Jaguar
     region:   e_58
     level:    [106, 109]
   17866812:
-    template: Velkk_Defiler
+    template: Velkk_Jaguar
     region:   e_58
     level:    [106, 109]
   17866813:
-    template: Velkk_Inquisitor
-    at:       [286.690, 0.015, -68.707, 17]
+    template: Velkk_Defiler
+    region:   e_58
     level:    [106, 109]
   17866814:
     template: Velkk_Inquisitor
-    region:   e_62
+    at:       [286.690, 0.015, -68.707, 17]
     level:    [106, 109]
   17866815:
-    template: Velkk_Shadowmancer
+    template: Velkk_Inquisitor
     region:   e_62
     level:    [106, 109]
   17866816:
-    template: Velkk_Defiler
-    region:   e_64
+    template: Velkk_Shadowmancer
+    region:   e_62
     level:    [106, 109]
   17866817:
     template: Velkk_Defiler
     region:   e_64
     level:    [106, 109]
   17866818:
-    template: Velkk_Inquisitor
+    template: Velkk_Defiler
     region:   e_64
     level:    [106, 109]
   17866819:
-    template: Velkk_Shadowmancer
-    region:   e_67
+    template: Velkk_Inquisitor
+    region:   e_64
     level:    [106, 109]
   17866820:
     template: Velkk_Shadowmancer
     region:   e_67
     level:    [106, 109]
   17866821:
+    template: Velkk_Shadowmancer
+    region:   e_67
+    level:    [106, 109]
+  17866822:
     template: Spinescent_Protuberance
     at:       [202.620, -0.500, -41.154, 47]
     level:    [1, 1]
-  17866822:
-    template: Lapiniontrap
-    region:   e_70
-    level:    [106, 109]
   17866823:
     template: Lapiniontrap
     region:   e_70
@@ -1179,15 +1175,15 @@ spawns:
     region:   e_70
     level:    [106, 109]
   17866826:
+    template: Lapiniontrap
+    region:   e_70
+    level:    [106, 109]
+  17866827:
     template: Velkk_Jaguar
     region:   c_74
     level:    [106, 109]
-  17866827:
-    template: Tulfaire
-    region:   c_74
-    level:    [106, 109]
   17866828:
-    template: Longface_Colibri
+    template: Tulfaire
     region:   c_74
     level:    [106, 109]
   17866829:
@@ -1195,15 +1191,15 @@ spawns:
     region:   c_74
     level:    [106, 109]
   17866830:
+    template: Longface_Colibri
+    region:   c_74
+    level:    [106, 109]
+  17866831:
     template: Velkk_Shadowmancer
     region:   c_78
     level:    [106, 109]
-  17866831:
-    template: Tulfaire
-    region:   c_78
-    level:    [106, 109]
   17866832:
-    template: Longface_Colibri
+    template: Tulfaire
     region:   c_78
     level:    [106, 109]
   17866833:
@@ -1211,15 +1207,15 @@ spawns:
     region:   c_78
     level:    [106, 109]
   17866834:
-    template: Lapiniontrap
-    region:   c_82
+    template: Longface_Colibri
+    region:   c_78
     level:    [106, 109]
   17866835:
     template: Lapiniontrap
     region:   c_82
     level:    [106, 109]
   17866836:
-    template: Dirtcaked_Jagil
+    template: Lapiniontrap
     region:   c_82
     level:    [106, 109]
   17866837:
@@ -1227,8 +1223,8 @@ spawns:
     region:   c_82
     level:    [106, 109]
   17866838:
-    template: Cliffclinger_Toad
-    region:   c_86
+    template: Dirtcaked_Jagil
+    region:   c_82
     level:    [106, 109]
   17866839:
     template: Cliffclinger_Toad
@@ -1239,7 +1235,7 @@ spawns:
     region:   c_86
     level:    [106, 109]
   17866841:
-    template: Dirtcaked_Jagil
+    template: Cliffclinger_Toad
     region:   c_86
     level:    [106, 109]
   17866842:
@@ -1247,8 +1243,8 @@ spawns:
     region:   c_86
     level:    [106, 109]
   17866843:
-    template: Cliffclinger_Toad
-    region:   c_91
+    template: Dirtcaked_Jagil
+    region:   c_86
     level:    [106, 109]
   17866844:
     template: Cliffclinger_Toad
@@ -1259,7 +1255,7 @@ spawns:
     region:   c_91
     level:    [106, 109]
   17866846:
-    template: Dirtcaked_Jagil
+    template: Cliffclinger_Toad
     region:   c_91
     level:    [106, 109]
   17866847:
@@ -1267,8 +1263,8 @@ spawns:
     region:   c_91
     level:    [106, 109]
   17866848:
-    template: Cliffclinger_Toad
-    region:   c_96
+    template: Dirtcaked_Jagil
+    region:   c_91
     level:    [106, 109]
   17866849:
     template: Cliffclinger_Toad
@@ -1283,7 +1279,7 @@ spawns:
     region:   c_96
     level:    [106, 109]
   17866852:
-    template: Dirtcaked_Jagil
+    template: Cliffclinger_Toad
     region:   c_96
     level:    [106, 109]
   17866853:
@@ -1295,15 +1291,15 @@ spawns:
     region:   c_96
     level:    [106, 109]
   17866855:
-    template: Cliffclinger_Toad
-    region:   c_103
+    template: Dirtcaked_Jagil
+    region:   c_96
     level:    [106, 109]
   17866856:
     template: Cliffclinger_Toad
     region:   c_103
     level:    [106, 109]
   17866857:
-    template: Dirtcaked_Jagil
+    template: Cliffclinger_Toad
     region:   c_103
     level:    [106, 109]
   17866858:
@@ -1311,15 +1307,15 @@ spawns:
     region:   c_103
     level:    [106, 109]
   17866859:
-    template: Cliffclinger_Toad
-    region:   c_107
+    template: Dirtcaked_Jagil
+    region:   c_103
     level:    [106, 109]
   17866860:
     template: Cliffclinger_Toad
     region:   c_107
     level:    [106, 109]
   17866861:
-    template: Whispering_Twitherym
+    template: Cliffclinger_Toad
     region:   c_107
     level:    [106, 109]
   17866862:
@@ -1328,7 +1324,7 @@ spawns:
     level:    [106, 109]
   17866863:
     template: Whispering_Twitherym
-    region:   c_111
+    region:   c_107
     level:    [106, 109]
   17866864:
     template: Whispering_Twitherym
@@ -1339,8 +1335,8 @@ spawns:
     region:   c_111
     level:    [106, 109]
   17866866:
-    template: Lapiniontrap
-    region:   sw_114
+    template: Whispering_Twitherym
+    region:   c_111
     level:    [106, 109]
   17866867:
     template: Lapiniontrap
@@ -1351,11 +1347,11 @@ spawns:
     region:   sw_114
     level:    [106, 109]
   17866869:
-    template: Lapinion
-    region:   sw_117
+    template: Lapiniontrap
+    region:   sw_114
     level:    [106, 109]
   17866870:
-    template: Lapiniontrap
+    template: Lapinion
     region:   sw_117
     level:    [106, 109]
   17866871:
@@ -1367,12 +1363,12 @@ spawns:
     region:   sw_117
     level:    [106, 109]
   17866873:
-    template: Crackling_Ungeweder
+    template: Lapiniontrap
     region:   sw_117
     level:    [106, 109]
   17866874:
-    template: Lapinion
-    region:   sw_122
+    template: Crackling_Ungeweder
+    region:   sw_117
     level:    [106, 109]
   17866875:
     template: Lapinion
@@ -1383,12 +1379,12 @@ spawns:
     region:   sw_122
     level:    [106, 109]
   17866877:
-    template: Lapiniontrap
+    template: Lapinion
     region:   sw_122
     level:    [106, 109]
   17866878:
-    template: Lapinion
-    region:   sw_126
+    template: Lapiniontrap
+    region:   sw_122
     level:    [106, 109]
   17866879:
     template: Lapinion
@@ -1399,12 +1395,12 @@ spawns:
     region:   sw_126
     level:    [106, 109]
   17866881:
-    template: Lapiniontrap
+    template: Lapinion
     region:   sw_126
     level:    [106, 109]
   17866882:
-    template: Lapinion
-    region:   sw_130
+    template: Lapiniontrap
+    region:   sw_126
     level:    [106, 109]
   17866883:
     template: Lapinion
@@ -1415,8 +1411,8 @@ spawns:
     region:   sw_130
     level:    [106, 109]
   17866885:
-    template: Stryx
-    region:   c_133
+    template: Lapinion
+    region:   sw_130
     level:    [106, 109]
   17866886:
     template: Stryx
@@ -1424,7 +1420,7 @@ spawns:
     level:    [106, 109]
   17866887:
     template: Stryx
-    region:   n_135
+    region:   c_133
     level:    [106, 109]
   17866888:
     template: Stryx
@@ -1432,19 +1428,15 @@ spawns:
     level:    [106, 109]
   17866889:
     template: Stryx
-    region:   nw_137
+    region:   n_135
     level:    [106, 109]
-  17866890:
+  17866891:
     template: Stryx
     region:   nw_137
     level:    [106, 109]
-  17866891:
-    template: Canyon_Apkallu
-    region:   nw_139
-    level:    [106, 109]
   17866892:
-    template: Canyon_Apkallu
-    region:   nw_139
+    template: Stryx
+    region:   nw_137
     level:    [106, 109]
   17866893:
     template: Canyon_Apkallu
@@ -1452,47 +1444,47 @@ spawns:
     level:    [106, 109]
   17866894:
     template: Canyon_Apkallu
-    region:   nw_142
+    region:   nw_139
     level:    [106, 109]
   17866895:
     template: Canyon_Apkallu
-    region:   nw_142
+    region:   nw_139
     level:    [106, 109]
   17866896:
-    template: Lapiniontrap
-    region:   nw_144
+    template: Canyon_Apkallu
+    region:   nw_142
     level:    [106, 109]
   17866897:
-    template: Lapiniontrap
-    region:   nw_144
+    template: Canyon_Apkallu
+    region:   nw_142
     level:    [106, 109]
   17866898:
     template: Lapiniontrap
     region:   nw_144
     level:    [106, 109]
   17866899:
-    template: Tulfaire
-    region:   nw_147
+    template: Lapiniontrap
+    region:   nw_144
     level:    [106, 109]
   17866900:
-    template: Tulfaire
-    region:   nw_147
+    template: Lapiniontrap
+    region:   nw_144
     level:    [106, 109]
   17866901:
     template: Tulfaire
     region:   nw_147
     level:    [106, 109]
   17866902:
-    template: Crackling_Ungeweder
+    template: Tulfaire
     region:   nw_147
     level:    [106, 109]
   17866903:
-    template: Stryx
-    region:   ne_151
+    template: Tulfaire
+    region:   nw_147
     level:    [106, 109]
   17866904:
-    template: Stryx
-    region:   ne_151
+    template: Crackling_Ungeweder
+    region:   nw_147
     level:    [106, 109]
   17866905:
     template: Stryx
@@ -1503,136 +1495,136 @@ spawns:
     region:   ne_151
     level:    [106, 109]
   17866907:
-    template: Crackling_Ungeweder
+    template: Stryx
     region:   ne_151
     level:    [106, 109]
   17866908:
     template: Stryx
-    region:   ne_156
+    region:   ne_151
     level:    [106, 109]
   17866909:
-    template: Velkk_Shadowmancer
-    region:   c_157
+    template: Crackling_Ungeweder
+    region:   ne_151
     level:    [106, 109]
   17866910:
+    template: Stryx
+    region:   ne_156
+    level:    [106, 109]
+  17866911:
     template: Velkk_Shadowmancer
     region:   c_157
     level:    [106, 109]
-  17866911:
-    template: Velkk_Jaguar
-    region:   s_159
-    level:    [106, 109]
   17866912:
-    template: Velkk_Jaguar
-    region:   s_159
+    template: Velkk_Shadowmancer
+    region:   c_157
     level:    [106, 109]
   17866913:
-    template: Velkk_Shadowmancer
+    template: Velkk_Jaguar
     region:   s_159
     level:    [106, 109]
   17866914:
+    template: Velkk_Jaguar
+    region:   s_159
+    level:    [106, 109]
+  17866915:
+    template: Velkk_Shadowmancer
+    region:   s_159
+    level:    [106, 109]
+  17866916:
     template: Spinescent_Protuberance
     at:       [69.369, 39.831, -157.670, 112]
     level:    [1, 1]
-  17866915:
-    template: Velkk_Jaguar
-    region:   s_163
-    level:    [106, 109]
-  17866916:
-    template: Velkk_Defiler
-    region:   s_163
-    level:    [106, 109]
   17866917:
-    template: Velkk_Defiler
+    template: Velkk_Jaguar
     region:   s_163
     level:    [106, 109]
   17866918:
-    template: Velkk_Shadowmancer
-    region:   c_166
+    template: Velkk_Defiler
+    region:   s_163
     level:    [106, 109]
   17866919:
     template: Velkk_Defiler
-    region:   c_166
+    region:   s_163
     level:    [106, 109]
   17866920:
-    template: Velkk_Defiler
+    template: Velkk_Shadowmancer
     region:   c_166
     level:    [106, 109]
   17866921:
-    template: Velkk_Inquisitor
-    region:   s_169
+    template: Velkk_Defiler
+    region:   c_166
     level:    [106, 109]
   17866922:
-    template: Velkk_Inquisitor
-    region:   s_169
+    template: Velkk_Defiler
+    region:   c_166
     level:    [106, 109]
   17866923:
-    template: Velkk_Jaguar
+    template: Velkk_Inquisitor
     region:   s_169
     level:    [106, 109]
   17866924:
     template: Velkk_Inquisitor
-    region:   c_172
+    region:   s_169
     level:    [106, 109]
   17866925:
+    template: Velkk_Jaguar
+    region:   s_169
+    level:    [106, 109]
+  17866926:
     template: Velkk_Inquisitor
     region:   c_172
     level:    [106, 109]
-  17866926:
-    template: Velkk_Defiler
-    region:   c_174
-    level:    [106, 109]
   17866927:
-    template: Velkk_Defiler
-    region:   c_174
+    template: Velkk_Inquisitor
+    region:   c_172
     level:    [106, 109]
   17866928:
+    template: Velkk_Defiler
+    region:   c_174
+    level:    [106, 109]
+  17866929:
+    template: Velkk_Defiler
+    region:   c_174
+    level:    [106, 109]
+  17866930:
     template: Spinescent_Protuberance
     at:       [-42.530, 19.500, -41.556, 120]
     level:    [1, 1]
-  17866929:
+  17866931:
     template: Velkk_Defiler
     region:   s_177
     level:    [106, 109]
-  17866930:
-    template: Velkk_Inquisitor
-    region:   s_178
-    level:    [106, 109]
-  17866931:
-    template: Velkk_Shadowmancer
-    region:   s_178
-    level:    [106, 109]
   17866932:
     template: Velkk_Inquisitor
-    region:   s_180
+    region:   s_178
     level:    [106, 109]
   17866933:
     template: Velkk_Shadowmancer
-    region:   s_180
+    region:   s_178
     level:    [106, 109]
   17866934:
+    template: Velkk_Inquisitor
+    region:   s_180
+    level:    [106, 109]
+  17866935:
+    template: Velkk_Shadowmancer
+    region:   s_180
+    level:    [106, 109]
+  17866936:
     template: Spinescent_Protuberance
     at:       [-43.440, 19.483, -209.500, 67]
     level:    [1, 1]
-  17866935:
+  17866937:
     template: Velkk_Defiler
     region:   c_82
     level:    [106, 109]
-  17866936:
-    template: Velkk_Jaguar
-    region:   c_184
-    level:    [106, 109]
-  17866937:
-    template: Velkk_Jaguar
-    region:   c_184
-    level:    [106, 109]
   17866938:
-    template: Stryx
-    region:   w_186
+    template: Velkk_Jaguar
+    region:   c_184
     level:    [106, 109]
   17866939:
-    template: Stryx
-    region:   w_186
+    template: Velkk_Jaguar
+    region:   c_184
     level:    [106, 109]
   17866940:
     template: Stryx
@@ -1640,142 +1632,142 @@ spawns:
     level:    [106, 109]
   17866941:
     template: Stryx
-    region:   w_189
+    region:   w_186
     level:    [106, 109]
   17866942:
     template: Stryx
-    region:   w_189
+    region:   w_186
     level:    [106, 109]
   17866943:
     template: Stryx
     region:   w_189
     level:    [106, 109]
   17866944:
-    template: Crackling_Ungeweder
+    template: Stryx
     region:   w_189
     level:    [106, 109]
   17866945:
     template: Stryx
-    region:   w_193
+    region:   w_189
     level:    [106, 109]
   17866946:
-    template: Stryx
-    region:   w_193
+    template: Crackling_Ungeweder
+    region:   w_189
     level:    [106, 109]
   17866947:
     template: Stryx
     region:   w_193
     level:    [106, 109]
   17866948:
+    template: Stryx
+    region:   w_193
+    level:    [106, 109]
+  17866949:
+    template: Stryx
+    region:   w_193
+    level:    [106, 109]
+  17866950:
     template: Diffident_Heartwing
     at:       [-266.300, -39.680, 3.533, 145]
     level:    [106, 109]
-  17866949:
-    template: Whispering_Twitherym
-    region:   ne_197
-    level:    [106, 109]
-  17866950:
-    template: Whispering_Twitherym
-    region:   ne_197
-    level:    [106, 109]
   17866951:
+    template: Whispering_Twitherym
+    region:   ne_197
+    level:    [106, 109]
+  17866952:
+    template: Whispering_Twitherym
+    region:   ne_197
+    level:    [106, 109]
+  17866953:
     template: Tulfaire
     at:       [418.800, -62.650, 91.890, 190]
     level:    [106, 109]
-  17866952:
+  17866954:
     template: Tulfaire
     at:       [259.880, -21.540, -205.080, 60]
     level:    [106, 109]
-  17866953:
+  17866955:
     template: Vinelash_Vulture
     at:       [240.870, -20.670, -298.690, 126]
     level:    [106, 109]
-  17866954:
+  17866956:
     template: Vinelash_Vulture
     at:       [240.570, -20.650, -298.940, 126]
     level:    [106, 109]
-  17866955:
+  17866957:
     template: Lapinion
     at:       [-216.900, -4.592, -258.980, 127]
     level:    [106, 109]
-  17866956:
+  17866958:
     template: Lapinion
     at:       [-189.200, -2.997, -259.620, 126]
     level:    [106, 109]
-  17866957:
+  17866959:
     template: Lapiniontrap
     at:       [-198.500, -0.745, -179.810, 126]
     level:    [106, 109]
-  17866958:
+  17866960:
     template: Lapiniontrap
     at:       [-193.400, -1.889, -179.870, 254]
     level:    [106, 109]
-  17866959:
+  17866961:
     template: Canyon_Apkallu
     region:   nw_207
     level:    [106, 109]
-  17866960:
+  17866962:
     template: Tulfaire
     at:       [-422.300, -41.450, 205.832, 65]
     level:    [106, 109]
-  17866961:
+  17866963:
     template: Riverscum
     at:       [135.030, 0.730, -58.754, 46]
     level:    [106, 109]
-  17866962:
+  17866964:
     template: Riverscum
     at:       [126.910, 14.815, -21.447, 8]
     level:    [106, 109]
-  17866963:
+  17866965:
     template: Riverscum
     at:       [96.607, 30.690, -51.883, 182]
     level:    [106, 109]
-  17866964:
+  17866966:
     template: Riverscum
     at:       [79.154, 39.993, -100.790, 138]
     level:    [106, 109]
-  17866965:
+  17866967:
     template: Riverscum
     at:       [37.041, 39.290, -102.600, 125]
     level:    [106, 109]
-  17866966:
+  17866968:
     template: Soulwrenching_Umbril
     at:       [19.461, 19.218, 8.256, 181]
     level:    [106, 108]
-  17866967:
+  17866969:
     template: Soulwrenching_Umbril
     at:       [-23.890, 20.802, 16.042, 240]
     level:    [106, 108]
-  17866968:
+  17866970:
     template: Soulwrenching_Umbril
     at:       [-23.950, 20.752, 16.027, 109]
     level:    [106, 108]
-  17866969:
+  17866971:
     template: Soulwrenching_Umbril
     at:       [-59.520, 19.749, 4.201, 193]
     level:    [106, 108]
-  17866970:
+  17866972:
     template: Playful_Leafkin
     region:   w_218
     level:    [106, 109]
-  17866971:
+  17866973:
     template: Avian_Roost
     at:       [194.000, -20.240, -246.000, 86]
     level:    [106, 109]
-  17866972:
-    template: Trembling_Tulfaire
-    region:   se_220
-    level:    [106, 109]
-  17866973:
-    template: Trembling_Tulfaire
-    region:   se_220
-    level:    [106, 109]
   17866974:
-    template: Gorge_Vulture
+    template: Trembling_Tulfaire
     region:   se_220
     level:    [106, 109]
   17866975:
-    template: Gorge_Vulture
+    template: Trembling_Tulfaire
     region:   se_220
     level:    [106, 109]
   17866976:
@@ -1783,23 +1775,23 @@ spawns:
     region:   se_220
     level:    [106, 109]
   17866977:
+    template: Gorge_Vulture
+    region:   se_220
+    level:    [106, 109]
+  17866978:
+    template: Gorge_Vulture
+    region:   se_220
+    level:    [106, 109]
+  17866979:
     template: Avian_Roost
     at:       [82.000, -0.500, 42.000, 30]
     level:    [106, 109]
-  17866978:
-    template: Trembling_Tulfaire
-    region:   c_226
-    level:    [106, 109]
-  17866979:
-    template: Trembling_Tulfaire
-    region:   c_226
-    level:    [106, 109]
   17866980:
-    template: Undaunted_Colibri
+    template: Trembling_Tulfaire
     region:   c_226
     level:    [106, 109]
   17866981:
-    template: Undaunted_Colibri
+    template: Trembling_Tulfaire
     region:   c_226
     level:    [106, 109]
   17866982:
@@ -1807,16 +1799,16 @@ spawns:
     region:   c_226
     level:    [106, 109]
   17866983:
-    template: Avian_Roost
-    at:       [-238.000, -0.500, -118.000, 95]
+    template: Undaunted_Colibri
+    region:   c_226
     level:    [106, 109]
   17866984:
-    template: Trembling_Tulfaire
-    region:   sw_232
+    template: Undaunted_Colibri
+    region:   c_226
     level:    [106, 109]
   17866985:
-    template: Trembling_Tulfaire
-    region:   sw_232
+    template: Avian_Roost
+    at:       [-238.000, -0.500, -118.000, 95]
     level:    [106, 109]
   17866986:
     template: Trembling_Tulfaire
@@ -1831,23 +1823,23 @@ spawns:
     region:   sw_232
     level:    [106, 109]
   17866989:
-    template: Avian_Roost
-    at:       [-202.000, -20.280, 114.000, 115]
+    template: Trembling_Tulfaire
+    region:   sw_232
     level:    [106, 109]
   17866990:
     template: Trembling_Tulfaire
-    region:   nw_238
+    region:   sw_232
     level:    [106, 109]
   17866991:
+    template: Avian_Roost
+    at:       [-202.000, -20.280, 114.000, 115]
+    level:    [106, 109]
+  17866992:
     template: Trembling_Tulfaire
     region:   nw_238
     level:    [106, 109]
-  17866992:
-    template: Foraging_Apkallu
-    region:   nw_238
-    level:    [106, 109]
   17866993:
-    template: Foraging_Apkallu
+    template: Trembling_Tulfaire
     region:   nw_238
     level:    [106, 109]
   17866994:
@@ -1855,23 +1847,23 @@ spawns:
     region:   nw_238
     level:    [106, 109]
   17866995:
+    template: Foraging_Apkallu
+    region:   nw_238
+    level:    [106, 109]
+  17866996:
+    template: Foraging_Apkallu
+    region:   nw_238
+    level:    [106, 109]
+  17866997:
     template: Avian_Roost
     at:       [-398.000, -40.500, 122.000, 117]
     level:    [106, 109]
-  17866996:
-    template: Undaunted_Colibri
-    region:   nw_244
-    level:    [106, 109]
-  17866997:
-    template: Undaunted_Colibri
-    region:   nw_244
-    level:    [106, 109]
   17866998:
-    template: Gorge_Vulture
+    template: Undaunted_Colibri
     region:   nw_244
     level:    [106, 109]
   17866999:
-    template: Gorge_Vulture
+    template: Undaunted_Colibri
     region:   nw_244
     level:    [106, 109]
   17867000:
@@ -1879,189 +1871,359 @@ spawns:
     region:   nw_244
     level:    [106, 109]
   17867001:
+    template: Gorge_Vulture
+    region:   nw_244
+    level:    [106, 109]
+  17867002:
+    template: Gorge_Vulture
+    region:   nw_244
+    level:    [106, 109]
+  17867003:
     template: Monolithic_Boulder
     at:       [340.000, -42.500, -18.000, 71]
     level:    [106, 109]
-  17867002:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867004:
     template: Monolithic_Boulder
     at:       [340.000, -42.500, -21.000, 26]
     level:    [106, 109]
-  17867003:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867005:
     template: Precipice_Vulture
     at:       [350.650, -41.040, -19.513, 177]
     level:    [106, 109]
-  17867004:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867006:
     template: Preening_Tulfaire
     at:       [349.810, -41.180, -21.670, 7]
     level:    [106, 109]
-  17867005:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867007:
     template: Resilient_Colibri
     at:       [331.700, -41.170, -18.559, 167]
     level:    [106, 109]
-  17867006:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867008:
     template: Preening_Tulfaire
     at:       [331.700, -41.230, -16.260, 107]
     level:    [106, 109]
-  17867007:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867009:
     template: Monolithic_Boulder
     at:       [218.000, -22.500, 60.000, 117]
     level:    [106, 109]
-  17867008:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867010:
     template: Monolithic_Boulder
     at:       [221.000, -22.500, 60.000, 122]
     level:    [106, 109]
-  17867009:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867011:
     template: Embattled_Roc
     at:       [219.070, -20.680, 74.090, 173]
     level:    [106, 109]
-  17867010:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867012:
     template: Resilient_Colibri
     at:       [220.940, -20.760, 73.315, 187]
     level:    [106, 109]
-  17867011:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867013:
     template: Embattled_Roc
     region:   e_259
     level:    [106, 109]
-  17867012:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867014:
     template: Resilient_Colibri
     region:   e_259
     level:    [106, 109]
-  17867013:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867015:
     template: Monolithic_Boulder
     at:       [180.000, -2.500, -138.000, 55]
     level:    [106, 109]
-  17867014:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867016:
     template: Monolithic_Boulder
     at:       [180.000, -2.500, -141.000, 65]
     level:    [106, 109]
-  17867015:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867017:
     template: Precipice_Vulture
     at:       [185.330, -1.590, -141.840, 245]
     level:    [106, 109]
-  17867016:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867018:
     template: Preening_Tulfaire
     at:       [189.090, -1.570, -141.600, 177]
     level:    [106, 109]
-  17867017:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867019:
     template: Precipice_Vulture
     at:       [180.360, -1.667, -139.720, 26]
     level:    [106, 109]
-  17867018:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867020:
     template: Preening_Tulfaire
     at:       [187.910, -1.151, -140.730, 4]
     level:    [106, 109]
-  17867019:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867021:
     template: Monolithic_Boulder
     at:       [102.000, 37.500, -180.000, 18]
     level:    [106, 109]
-  17867020:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867022:
     template: Monolithic_Boulder
     at:       [99.000, 37.500, -180.000, 47]
     level:    [106, 109]
-  17867021:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867023:
     template: Embattled_Roc
     at:       [98.818, 38.993, -191.360, 181]
     level:    [106, 109]
-  17867022:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867024:
     template: Gerent_Apkallu
     at:       [100.670, 39.263, -193.310, 170]
     level:    [106, 109]
-  17867023:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867025:
     template: Embattled_Roc
     at:       [106.080, 38.602, -170.980, 204]
     level:    [106, 109]
-  17867024:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867026:
     template: Gerent_Apkallu
     at:       [105.750, 38.611, -170.480, 213]
     level:    [106, 109]
-  17867025:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867027:
     template: Monolithic_Boulder
     at:       [-98.000, 37.500, -140.000, 27]
     level:    [106, 109]
-  17867026:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867028:
     template: Monolithic_Boulder
     at:       [-101.000, 37.500, -140.000, 114]
     level:    [106, 109]
-  17867027:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867029:
     template: Resilient_Colibri
     at:       [-101.200, 38.796, -147.840, 77]
     level:    [106, 109]
-  17867028:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867030:
     template: Precipice_Vulture
     at:       [-99.270, 38.937, -149.390, 67]
     level:    [106, 109]
-  17867029:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867031:
     template: Resilient_Colibri
     at:       [-102.100, 38.415, -132.100, 73]
     level:    [106, 109]
-  17867030:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867032:
     template: Precipice_Vulture
     at:       [-97.320, 38.763, -129.770, 136]
     level:    [106, 109]
-  17867031:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867033:
     template: Monolithic_Boulder
     at:       [-178.000, -2.500, -60.000, 104]
     level:    [106, 109]
-  17867032:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867034:
     template: Monolithic_Boulder
     at:       [-181.000, -2.500, -60.000, 36]
     level:    [106, 109]
-  17867033:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867035:
     template: Resilient_Colibri
     at:       [-181.900, -1.383, -53.452, 69]
     level:    [106, 109]
-  17867034:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867036:
     template: Preening_Tulfaire
     at:       [-179.200, -1.396, -53.609, 43]
     level:    [106, 109]
-  17867035:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867037:
     template: Resilient_Colibri
     at:       [-186.200, -1.332, -70.035, 76]
     level:    [106, 109]
-  17867036:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867038:
     template: Preening_Tulfaire
     at:       [-175.200, -1.261, -70.318, 27]
     level:    [106, 109]
-  17867037:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867039:
     template: Monolithic_Boulder
     at:       [-298.000, -22.170, 100.000, 30]
     level:    [106, 109]
-  17867038:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867040:
     template: Monolithic_Boulder
     at:       [-301.000, -22.500, 100.000, 50]
     level:    [106, 109]
-  17867039:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867041:
     template: Gerent_Apkallu
     at:       [-279.800, -20.570, 92.723, 248]
     level:    [106, 109]
-  17867040:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867042:
     template: Preening_Tulfaire
     at:       [-280.000, -20.760, 92.843, 250]
     level:    [106, 109]
-  17867041:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867043:
     template: Gerent_Apkallu
     at:       [-279.700, -20.790, 92.867, 250]
     level:    [106, 109]
-  17867042:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867044:
     template: Preening_Tulfaire
     at:       [-298.700, -21.690, 99.818, 188]
     level:    [106, 109]
-  17867043:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17867045:
     template: Hurkan
     region:   n_291
     level:    [115, 120]
-  17867044:
-    script: Stonefaced_Roc
-    region: n_291
-  17867045:
-    script: Stonefaced_Roc
-    region: n_291
   17867046:
-    script: Ironclaw_Tulfaire
-    region: n_294
+    script: Stonefaced_Roc
+    region: n_291
   17867047:
-    script: Ironclaw_Tulfaire
-    region: n_294
+    script: Stonefaced_Roc
+    region: n_291
   17867048:
     script: Ironclaw_Tulfaire
     region: n_294
@@ -2069,10 +2231,10 @@ spawns:
     script: Ironclaw_Tulfaire
     region: n_294
   17867050:
-    script: Breezewing_Vulture
+    script: Ironclaw_Tulfaire
     region: n_294
   17867051:
-    script: Breezewing_Vulture
+    script: Ironclaw_Tulfaire
     region: n_294
   17867052:
     script: Breezewing_Vulture
@@ -2084,38 +2246,44 @@ spawns:
     script: Breezewing_Vulture
     region: n_294
   17867055:
+    script: Breezewing_Vulture
+    region: n_294
+  17867056:
+    script: Breezewing_Vulture
+    region: n_294
+  17867057:
     template: Velkk_Sentinel
     at:       [-112.610, 19.669, -79.685, 55]
-  17867056:
-    script: Broxa
-  17867057:
-    script: Plaguevein_Bats
   17867058:
-    script: Plaguevein_Bats
+    script: Broxa
   17867059:
     script: Plaguevein_Bats
   17867060:
+    script: Plaguevein_Bats
+  17867061:
+    script: Plaguevein_Bats
+  17867062:
     template: Hakawai
     at:       [-119.146, -0.615, -30.087, 57]
-  17867061:
+  17867063:
     template: Ironbeak_Inguza
     at:       [-314.167, -0.269, -158.794, 25]
-  17867062:
+  17867064:
     template: Podarge
     at:       [-230.386, -20.600, 240.251]
-  17867063:
+  17867065:
     template: Mligni-Vorgut
     at:       [61.690, 17.826, -73.840, 176]
-  17867064:
+  17867066:
     template: Gramk-Droog
     at:       [64.150, 20.580, -96.930, 15]
     level:    [139, 139]
-  17867065:
+  17867067:
     template: Velkk_Defiler_TVR
     script:   Velkk_Defiler
     at:       [66.550, 20.530, -101.240, 207]
     level:    [139, 139]
-  17867066:
+  17867068:
     template: Velkk_Inquisitor_TVR
     script:   Velkk_Inquisitor
     at:       [67.560, 20.510, -101.070, 192]

@@ -39,6 +39,7 @@ LandSandBoat does not use, so its next ids never collide with ours:
 |---|---|---|---|
 | `mob_spell_lists` (`spell_list_id`) | 4000 to 4999 | up to 568; the server reads ids below 5000 (`MAX_MOBSPELLLIST_ID`) | `tools/mogsafe/changes/mob_data/spells/gen.py` |
 | `mob_skill_lists` (`skill_list_id`) | 60000 to 60999 | up to 2114, and the Ambuscade block from 30000 | `tools/mogsafe/changes/mob_data/tp_moves/gen.py` |
+| `data/enums/mob_mod.yaml` (mob mod ids) | 1000 to 1099 | up to 100 | by hand (`no_kill_reward` 1000) |
 
 Each generator writes its lists between a header and an end comment at the end of the
 table, and rewrites only that region. It takes the next ids of its block that the file

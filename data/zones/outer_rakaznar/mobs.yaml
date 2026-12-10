@@ -2033,130 +2033,242 @@ spawns:
     template: Amaranth_Barrier
     at:       [740.000, 100.000, 122.550]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899797:
     template: Amaranth_Barrier
     at:       [740.000, 100.000, 120.000]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899798:
     template: Amaranth_Barrier
     at:       [740.000, 100.000, 117.449]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899799:
     template: Vengeful_Shunned_3
     script:   Vengeful_Shunned
     region:   ne_279
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899800:
     template: Vengeful_Shunned_3
     script:   Vengeful_Shunned
     region:   ne_279
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899801:
     template: Vengeful_Shunned_2
     script:   Vengeful_Shunned
     region:   ne_281
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899802:
     template: Vengeful_Shunned_2
     script:   Vengeful_Shunned
     region:   ne_281
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899803:
     template: Amaranth_Barrier
     at:       [722.540, 100.000, -180.000, 64]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899804:
     template: Amaranth_Barrier
     at:       [720.000, 100.000, -180.000, 64]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899805:
     template: Amaranth_Barrier
     at:       [717.450, 100.000, -180.000, 64]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899806:
     template: Vengeful_Shunned_1
     script:   Vengeful_Shunned
     region:   se_286
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899807:
     template: Vengeful_Shunned_1
     script:   Vengeful_Shunned
     region:   se_286
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899808:
     template: Vengeful_Shunned_4
     script:   Vengeful_Shunned
     region:   se_288
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899809:
     template: Vengeful_Shunned_4
     script:   Vengeful_Shunned
     region:   se_288
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899810:
     template: Amaranth_Barrier
     at:       [420.000, 100.000, -157.440]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899811:
     template: Amaranth_Barrier
     at:       [420.000, 100.000, -160.000]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899812:
     template: Amaranth_Barrier
     at:       [420.000, 100.000, -162.550]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899813:
     template: Vengeful_Shunned_5
     script:   Vengeful_Shunned
     region:   se_293
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899814:
     template: Vengeful_Shunned_5
     script:   Vengeful_Shunned
     region:   se_293
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899815:
     template: Vengeful_Shunned_7
     script:   Vengeful_Shunned
     region:   se_295
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899816:
     template: Vengeful_Shunned_7
     script:   Vengeful_Shunned
     region:   se_295
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899817:
     template: Amaranth_Barrier
     at:       [442.540, 100.000, 140.000, 64]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899818:
     template: Amaranth_Barrier
     at:       [440.000, 100.000, 140.000, 64]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899819:
     template: Amaranth_Barrier
     at:       [437.450, 100.000, 140.000, 64]
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899820:
     template: Vengeful_Shunned_6
     script:   Vengeful_Shunned
     region:   ne_300
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899821:
     template: Vengeful_Shunned_6
     script:   Vengeful_Shunned
     region:   ne_300
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899822:
     template: Vengeful_Shunned_8
     script:   Vengeful_Shunned
     region:   ne_302
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899823:
     template: Vengeful_Shunned_8
     script:   Vengeful_Shunned
     region:   ne_302
     level:    [113, 116]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17899824:
     template: Apex_Twitherym
     region:   s_304

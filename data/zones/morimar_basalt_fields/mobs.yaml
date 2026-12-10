@@ -2280,10 +2280,6 @@ spawns:
     template: Sinewy_Matamata
     region:   nw_372
     level:    [102, 104]
-  17863031:
-    template: Acerbic_Jagil
-    region:   nw_375
-    level:    [102, 104]
   17863032:
     template: Acerbic_Jagil
     region:   nw_375
@@ -2297,7 +2293,7 @@ spawns:
     region:   nw_375
     level:    [102, 104]
   17863035:
-    template: Animosiraptor
+    template: Acerbic_Jagil
     region:   nw_375
     level:    [102, 104]
   17863036:
@@ -2305,7 +2301,7 @@ spawns:
     region:   nw_375
     level:    [102, 104]
   17863037:
-    template: Sinewy_Matamata
+    template: Animosiraptor
     region:   nw_375
     level:    [102, 104]
   17863038:
@@ -2313,13 +2309,13 @@ spawns:
     region:   nw_375
     level:    [102, 104]
   17863039:
+    template: Sinewy_Matamata
+    region:   nw_375
+    level:    [102, 104]
+  17863040:
     template: Steam_Spout
     at:       [-487.800, -48.220, 247.643, 23]
     level:    [1, 1]
-  17863040:
-    template: Acerbic_Jagil
-    region:   nw_384
-    level:    [102, 104]
   17863041:
     template: Acerbic_Jagil
     region:   nw_384
@@ -2329,8 +2325,8 @@ spawns:
     region:   nw_384
     level:    [102, 104]
   17863043:
-    template: Tundra_Eft
-    region:   nw_387
+    template: Acerbic_Jagil
+    region:   nw_384
     level:    [102, 104]
   17863044:
     template: Tundra_Eft
@@ -2345,7 +2341,7 @@ spawns:
     region:   nw_387
     level:    [102, 104]
   17863047:
-    template: Mountain_Peiste
+    template: Tundra_Eft
     region:   nw_387
     level:    [102, 104]
   17863048:
@@ -2353,68 +2349,68 @@ spawns:
     region:   nw_387
     level:    [102, 104]
   17863049:
+    template: Mountain_Peiste
+    region:   nw_387
+    level:    [102, 104]
+  17863050:
     template: Snowcap_Umbril
     at:       [-337.400, -47.660, 282.744, 138]
     level:    [103, 106]
-  17863050:
+  17863051:
     template: Acerbic_Jagil
     at:       [-255.100, -47.820, 472.399, 152]
     level:    [102, 104]
-  17863051:
+  17863052:
     template: Acerbic_Jagil
     at:       [-230.300, -48.100, 474.687, 140]
     level:    [102, 104]
-  17863052:
+  17863053:
     template: Acerbic_Jagil
     at:       [-211.300, -47.870, 457.871, 206]
     level:    [102, 104]
-  17863053:
+  17863054:
     template: Acerbic_Jagil
     at:       [-253.600, -47.950, 470.071, 148]
     level:    [102, 104]
-  17863054:
+  17863055:
     template: Sinewy_Matamata
     at:       [-211.400, -47.850, 457.283, 202]
     level:    [102, 104]
-  17863055:
+  17863056:
     template: Sinewy_Matamata
     at:       [-217.700, -48.150, 449.455, 92]
     level:    [102, 104]
-  17863056:
+  17863057:
     template: Acerbic_Jagil
     at:       [-168.800, -47.790, 419.125, 194]
     level:    [102, 104]
-  17863057:
+  17863058:
     template: Acerbic_Jagil
     at:       [-165.900, -48.410, 396.093, 22]
     level:    [102, 104]
-  17863058:
+  17863059:
     template: Acerbic_Jagil
     region:   nw_402
     level:    [102, 104]
-  17863059:
+  17863060:
     template: Hoarfrost_Gefyrst
     region:   nw_402
     level:    [102, 104]
-  17863060:
+  17863061:
     template: Steam_Spout
     at:       [-174.400, -48.140, 390.835, 69]
     level:    [1, 1]
-  17863061:
-    template: Sinewy_Matamata
-    region:   nw_402
-    level:    [102, 104]
   17863062:
     template: Sinewy_Matamata
     region:   nw_402
     level:    [102, 104]
   17863063:
-    template: Hoarfrost_Gefyrst
+    template: Sinewy_Matamata
     region:   nw_402
     level:    [102, 104]
   17863064:
-    template: Animosiraptor
-    region:   n_408
+    template: Hoarfrost_Gefyrst
+    region:   nw_402
     level:    [102, 104]
   17863065:
     template: Animosiraptor
@@ -2425,7 +2421,7 @@ spawns:
     region:   n_408
     level:    [102, 104]
   17863067:
-    template: Sinewy_Matamata
+    template: Animosiraptor
     region:   n_408
     level:    [102, 104]
   17863068:
@@ -2437,8 +2433,8 @@ spawns:
     region:   n_408
     level:    [102, 104]
   17863070:
-    template: Animosiraptor
-    region:   n_414
+    template: Sinewy_Matamata
+    region:   n_408
     level:    [102, 104]
   17863071:
     template: Animosiraptor
@@ -2449,7 +2445,7 @@ spawns:
     region:   n_414
     level:    [102, 104]
   17863073:
-    template: Tundra_Eft
+    template: Animosiraptor
     region:   n_414
     level:    [102, 104]
   17863074:
@@ -2461,8 +2457,8 @@ spawns:
     region:   n_414
     level:    [102, 104]
   17863076:
-    template: Mountain_Peiste
-    region:   n_420
+    template: Tundra_Eft
+    region:   n_414
     level:    [102, 104]
   17863077:
     template: Mountain_Peiste
@@ -2474,51 +2470,51 @@ spawns:
     level:    [102, 104]
   17863079:
     template: Mountain_Peiste
-    at:       [11.722, -48.270, 439.540, 102]
+    region:   n_420
     level:    [102, 104]
   17863080:
     template: Mountain_Peiste
-    at:       [31.450, -48.430, 441.378, 52]
+    at:       [11.722, -48.270, 439.540, 102]
     level:    [102, 104]
   17863081:
-    template: Tundra_Eft
-    at:       [-4.192, -48.340, 479.873, 179]
+    template: Mountain_Peiste
+    at:       [31.450, -48.430, 441.378, 52]
     level:    [102, 104]
   17863082:
     template: Tundra_Eft
-    at:       [-33.160, -48.350, 477.427, 157]
+    at:       [-4.192, -48.340, 479.873, 179]
     level:    [102, 104]
   17863083:
-    template: Mountain_Peiste
-    at:       [-22.980, -48.100, 471.986, 28]
+    template: Tundra_Eft
+    at:       [-33.160, -48.350, 477.427, 157]
     level:    [102, 104]
   17863084:
     template: Mountain_Peiste
-    at:       [2.263, -48.040, 471.350, 206]
+    at:       [-22.980, -48.100, 471.986, 28]
     level:    [102, 104]
   17863085:
     template: Mountain_Peiste
-    at:       [-33.560, -48.240, 478.998, 125]
+    at:       [2.263, -48.040, 471.350, 206]
     level:    [102, 104]
   17863086:
-    template: Animosiraptor
-    at:       [-326.100, -64.200, 432.559, 143]
+    template: Mountain_Peiste
+    at:       [-33.560, -48.240, 478.998, 125]
     level:    [102, 104]
   17863087:
     template: Animosiraptor
-    at:       [-317.700, -63.790, 453.476, 252]
+    at:       [-326.100, -64.200, 432.559, 143]
     level:    [102, 104]
   17863088:
-    template: Mountain_Peiste
-    region:   nw_432
+    template: Animosiraptor
+    at:       [-317.700, -63.790, 453.476, 252]
     level:    [102, 104]
   17863089:
     template: Mountain_Peiste
     region:   nw_432
     level:    [102, 104]
   17863090:
-    template: Sinewy_Matamata
-    region:   nw_434
+    template: Mountain_Peiste
+    region:   nw_432
     level:    [102, 104]
   17863091:
     template: Sinewy_Matamata
@@ -2541,36 +2537,32 @@ spawns:
     region:   nw_434
     level:    [102, 104]
   17863096:
-    template: Anthousai
-    region:   n_440
-    level:    [105, 110]
+    template: Sinewy_Matamata
+    region:   nw_434
+    level:    [102, 104]
   17863097:
     template: Anthousai
     region:   n_440
     level:    [105, 110]
   17863098:
     template: Anthousai
-    region:   n_442
+    region:   n_440
     level:    [105, 110]
-  17863099:
+  17863100:
     template: Anthousai
     region:   n_442
     level:    [105, 110]
-  17863100:
-    template: Lavawalker_Raptor
-    region:   n_442
-    level:    [105, 110]
   17863101:
-    template: Lavawalker_Raptor
+    template: Anthousai
     region:   n_442
     level:    [105, 110]
   17863102:
     template: Lavawalker_Raptor
-    region:   n_446
+    region:   n_442
     level:    [105, 110]
   17863103:
     template: Lavawalker_Raptor
-    region:   n_446
+    region:   n_442
     level:    [105, 110]
   17863104:
     template: Lavawalker_Raptor
@@ -2586,55 +2578,55 @@ spawns:
     level:    [105, 110]
   17863107:
     template: Lavawalker_Raptor
-    region:   n_451
+    region:   n_446
     level:    [105, 110]
   17863108:
     template: Lavawalker_Raptor
-    region:   n_451
+    region:   n_446
     level:    [105, 110]
   17863109:
     template: Lavawalker_Raptor
-    at:       [-48.520, -32.120, 297.910, 217]
+    region:   n_451
     level:    [105, 110]
   17863110:
-    template: Befuddled_Twitherym
-    at:       [-50.520, -31.930, 276.548, 1]
+    template: Lavawalker_Raptor
+    region:   n_451
     level:    [105, 110]
   17863111:
-    template: Befuddled_Twitherym
-    at:       [-68.510, -32.080, 287.640, 156]
+    template: Lavawalker_Raptor
+    at:       [-48.520, -32.120, 297.910, 217]
     level:    [105, 110]
   17863112:
     template: Befuddled_Twitherym
-    at:       [-116.900, -32.530, 253.561, 24]
+    at:       [-50.520, -31.930, 276.548, 1]
     level:    [105, 110]
   17863113:
     template: Befuddled_Twitherym
-    at:       [-121.400, -32.130, 259.510, 97]
+    at:       [-68.510, -32.080, 287.640, 156]
     level:    [105, 110]
   17863114:
     template: Befuddled_Twitherym
-    at:       [-117.600, -32.210, 260.130, 222]
+    at:       [-116.900, -32.530, 253.561, 24]
     level:    [105, 110]
   17863115:
     template: Befuddled_Twitherym
-    at:       [-145.500, -31.920, 266.188, 65]
+    at:       [-121.400, -32.130, 259.510, 97]
     level:    [105, 110]
   17863116:
     template: Befuddled_Twitherym
-    at:       [-159.700, -32.360, 255.188, 41]
+    at:       [-117.600, -32.210, 260.130, 222]
     level:    [105, 110]
   17863117:
     template: Befuddled_Twitherym
-    region:   n_461
+    at:       [-145.500, -31.920, 266.188, 65]
     level:    [105, 110]
   17863118:
     template: Befuddled_Twitherym
-    region:   nw_462
+    at:       [-159.700, -32.360, 255.188, 41]
     level:    [105, 110]
   17863119:
     template: Befuddled_Twitherym
-    region:   nw_462
+    region:   n_461
     level:    [105, 110]
   17863120:
     template: Befuddled_Twitherym
@@ -2650,18 +2642,18 @@ spawns:
     level:    [105, 110]
   17863123:
     template: Befuddled_Twitherym
-    region:   w_467
+    region:   nw_462
     level:    [105, 110]
   17863124:
     template: Befuddled_Twitherym
-    region:   w_467
+    region:   nw_462
     level:    [105, 110]
   17863125:
-    template: Petrous_Lizard
+    template: Befuddled_Twitherym
     region:   w_467
     level:    [105, 110]
   17863126:
-    template: Petrous_Lizard
+    template: Befuddled_Twitherym
     region:   w_467
     level:    [105, 110]
   17863127:
@@ -2670,11 +2662,11 @@ spawns:
     level:    [105, 110]
   17863128:
     template: Petrous_Lizard
-    region:   w_472
+    region:   w_467
     level:    [105, 110]
   17863129:
     template: Petrous_Lizard
-    region:   w_472
+    region:   w_467
     level:    [105, 110]
   17863130:
     template: Petrous_Lizard
@@ -2689,12 +2681,12 @@ spawns:
     region:   w_472
     level:    [105, 110]
   17863133:
-    template: Anthousai
-    region:   n_477
+    template: Petrous_Lizard
+    region:   w_472
     level:    [105, 110]
   17863134:
-    template: Anthousai
-    region:   n_477
+    template: Petrous_Lizard
+    region:   w_472
     level:    [105, 110]
   17863135:
     template: Anthousai
@@ -2702,62 +2694,62 @@ spawns:
     level:    [105, 110]
   17863136:
     template: Anthousai
-    region:   n_480
+    region:   n_477
     level:    [105, 110]
   17863137:
     template: Anthousai
-    region:   n_480
+    region:   n_477
     level:    [105, 110]
   17863138:
-    template: Lavawalker_Raptor
-    at:       [-95.190, -15.370, 198.610, 75]
+    template: Anthousai
+    region:   n_480
     level:    [105, 110]
   17863139:
-    template: Lavawalker_Raptor
-    at:       [-106.100, -16.250, 198.035, 99]
+    template: Anthousai
+    region:   n_480
     level:    [105, 110]
   17863140:
     template: Lavawalker_Raptor
-    at:       [-107.600, -15.950, 196.514, 3]
+    at:       [-95.190, -15.370, 198.610, 75]
     level:    [105, 110]
   17863141:
     template: Lavawalker_Raptor
-    at:       [-100.600, -15.560, 201.218, 44]
+    at:       [-106.100, -16.250, 198.035, 99]
     level:    [105, 110]
   17863142:
-    template: Petrous_Lizard
-    at:       [-172.000, -16.240, 167.175, 138]
+    template: Lavawalker_Raptor
+    at:       [-107.600, -15.950, 196.514, 3]
     level:    [105, 110]
   17863143:
-    template: Petrous_Lizard
-    at:       [-167.900, -16.430, 161.151, 50]
+    template: Lavawalker_Raptor
+    at:       [-100.600, -15.560, 201.218, 44]
     level:    [105, 110]
   17863144:
     template: Petrous_Lizard
-    at:       [-176.400, -16.190, 166.662, 152]
+    at:       [-172.000, -16.240, 167.175, 138]
     level:    [105, 110]
   17863145:
+    template: Petrous_Lizard
+    at:       [-167.900, -16.430, 161.151, 50]
+    level:    [105, 110]
+  17863146:
+    template: Petrous_Lizard
+    at:       [-176.400, -16.190, 166.662, 152]
+    level:    [105, 110]
+  17863147:
     template: Lavawalker_Raptor
     at:       [-192.200, -16.430, 161.104, 76]
     level:    [105, 110]
-  17863146:
+  17863148:
     template: Lavawalker_Raptor
     at:       [-172.800, -16.420, 157.977, 14]
     level:    [105, 110]
-  17863147:
-    template: Petrous_Lizard
-    region:   w_491
-    level:    [105, 110]
-  17863148:
-    template: Petrous_Lizard
-    region:   w_491
-    level:    [105, 110]
   17863149:
-    template: Lavawalker_Raptor
+    template: Petrous_Lizard
     region:   w_491
     level:    [105, 110]
   17863150:
-    template: Lavawalker_Raptor
+    template: Petrous_Lizard
     region:   w_491
     level:    [105, 110]
   17863151:
@@ -2765,35 +2757,35 @@ spawns:
     region:   w_491
     level:    [105, 110]
   17863152:
-    template: Emberflash_Matamata
-    region:   w_496
-    level:    [107, 109]
+    template: Lavawalker_Raptor
+    region:   w_491
+    level:    [105, 110]
   17863153:
-    template: Emberflash_Matamata
-    region:   w_496
-    level:    [107, 109]
+    template: Lavawalker_Raptor
+    region:   w_491
+    level:    [105, 110]
   17863154:
     template: Emberflash_Matamata
     region:   w_496
     level:    [107, 109]
   17863155:
-    template: Befuddled_Twitherym
-    region:   se_499
-    level:    [105, 110]
+    template: Emberflash_Matamata
+    region:   w_496
+    level:    [107, 109]
   17863156:
-    template: Befuddled_Twitherym
-    region:   se_499
-    level:    [105, 110]
+    template: Emberflash_Matamata
+    region:   w_496
+    level:    [107, 109]
   17863157:
     template: Befuddled_Twitherym
     region:   se_499
     level:    [105, 110]
   17863158:
-    template: Petrous_Lizard
+    template: Befuddled_Twitherym
     region:   se_499
     level:    [105, 110]
   17863159:
-    template: Petrous_Lizard
+    template: Befuddled_Twitherym
     region:   se_499
     level:    [105, 110]
   17863160:
@@ -2801,23 +2793,23 @@ spawns:
     region:   se_499
     level:    [105, 110]
   17863161:
-    template: Befuddled_Twitherym
-    region:   se_505
+    template: Petrous_Lizard
+    region:   se_499
     level:    [105, 110]
   17863162:
-    template: Befuddled_Twitherym
-    region:   se_505
+    template: Petrous_Lizard
+    region:   se_499
     level:    [105, 110]
   17863163:
     template: Befuddled_Twitherym
     region:   se_505
     level:    [105, 110]
   17863164:
-    template: Petrous_Lizard
+    template: Befuddled_Twitherym
     region:   se_505
     level:    [105, 110]
   17863165:
-    template: Petrous_Lizard
+    template: Befuddled_Twitherym
     region:   se_505
     level:    [105, 110]
   17863166:
@@ -2825,23 +2817,23 @@ spawns:
     region:   se_505
     level:    [105, 110]
   17863167:
-    template: Befuddled_Twitherym
-    region:   se_511
+    template: Petrous_Lizard
+    region:   se_505
     level:    [105, 110]
   17863168:
-    template: Befuddled_Twitherym
-    region:   se_511
+    template: Petrous_Lizard
+    region:   se_505
     level:    [105, 110]
   17863169:
     template: Befuddled_Twitherym
     region:   se_511
     level:    [105, 110]
   17863170:
-    template: Lavawalker_Raptor
+    template: Befuddled_Twitherym
     region:   se_511
     level:    [105, 110]
   17863171:
-    template: Lavawalker_Raptor
+    template: Befuddled_Twitherym
     region:   se_511
     level:    [105, 110]
   17863172:
@@ -2849,47 +2841,47 @@ spawns:
     region:   se_511
     level:    [105, 110]
   17863173:
+    template: Lavawalker_Raptor
+    region:   se_511
+    level:    [105, 110]
+  17863174:
+    template: Lavawalker_Raptor
+    region:   se_511
+    level:    [105, 110]
+  17863175:
     template: Bumbling_Leafkin
     region:   w_517
     level:    [103, 104]
-  17863174:
+  17863176:
     template: Twirling_Heartwing
     region:   n_518
     level:    [103, 106]
-  17863175:
+  17863177:
     template: Mountain_Peiste
     level:    [102, 104]
-  17863176:
-    template: Volcanic_Wivre
-    level:    [102, 105]
-  17863177:
-    template: Volcanic_Wivre
-    level:    [102, 105]
   17863178:
     template: Volcanic_Wivre
     level:    [102, 105]
   17863179:
+    template: Volcanic_Wivre
+    level:    [102, 105]
+  17863180:
+    template: Volcanic_Wivre
+    level:    [102, 105]
+  17863181:
     template: Grimy_Boulders
     at:       [200.000, -15.500, 220.000, 63]
-    level:    [103, 103]
-  17863180:
-    template: Matamata
-    region:   ne_524
-    level:    [103, 103]
-  17863181:
-    template: Matamata
-    region:   ne_524
     level:    [103, 103]
   17863182:
     template: Matamata
     region:   ne_524
     level:    [103, 103]
   17863183:
-    template: Basalt_Lizard
+    template: Matamata
     region:   ne_524
     level:    [103, 103]
   17863184:
-    template: Basalt_Lizard
+    template: Matamata
     region:   ne_524
     level:    [103, 103]
   17863185:
@@ -2897,83 +2889,83 @@ spawns:
     region:   ne_524
     level:    [103, 103]
   17863186:
+    template: Basalt_Lizard
+    region:   ne_524
+    level:    [103, 103]
+  17863187:
+    template: Basalt_Lizard
+    region:   ne_524
+    level:    [103, 103]
+  17863188:
     template: Grimy_Boulders
     at:       [-100.000, -1.677, 140.000, 127]
     level:    [103, 103]
-  17863187:
-    template: Matamata
-    region:   c_531
-    level:    [103, 103]
-  17863188:
-    template: Matamata
-    region:   c_531
-    level:    [103, 103]
   17863189:
+    template: Matamata
+    region:   c_531
+    level:    [103, 103]
+  17863190:
+    template: Matamata
+    region:   c_531
+    level:    [103, 103]
+  17863191:
     template: Matamata
     at:       [-102.600, -0.546, 146.009, 89]
     level:    [103, 103]
-  17863190:
+  17863192:
     template: Alpine_Eft
     at:       [-104.200, -1.156, 135.339, 82]
     level:    [102, 103]
-  17863191:
+  17863193:
     template: Alpine_Eft
     at:       [-103.600, 0.007, 124.371, 28]
     level:    [102, 103]
-  17863192:
+  17863194:
     template: Alpine_Eft
     at:       [-87.940, -0.050, 135.470, 234]
     level:    [102, 103]
-  17863193:
+  17863195:
     template: Grimy_Boulders
     at:       [-70.000, -16.516, -140.000, 125]
     level:    [103, 103]
-  17863194:
+  17863196:
     template: Matamata
     at:       [-62.126, -15.700, -145.319, 102]
     level:    [103, 103]
-  17863195:
+  17863197:
     template: Matamata
     at:       [-69.523, -15.537, -140.710, 150]
     level:    [103, 103]
-  17863196:
+  17863198:
     template: Matamata
     at:       [-67.329, -15.720, -135.685, 107]
-    level:    [103, 103]
-  17863197:
-    template: Wivre_Cragdweller
-    region:   c_541
-    level:    [103, 103]
-  17863198:
-    template: Wivre_Cragdweller
-    region:   c_541
     level:    [103, 103]
   17863199:
     template: Wivre_Cragdweller
     region:   c_541
     level:    [103, 103]
   17863200:
-    template: Grimy_Boulders
-    at:       [-460.000, -32.160, -140.000, 46]
+    template: Wivre_Cragdweller
+    region:   c_541
     level:    [103, 103]
   17863201:
-    template: Matamata
-    region:   w_545
+    template: Wivre_Cragdweller
+    region:   c_541
     level:    [103, 103]
   17863202:
-    template: Matamata
-    region:   w_545
+    template: Grimy_Boulders
+    at:       [-460.000, -32.160, -140.000, 46]
     level:    [103, 103]
   17863203:
     template: Matamata
     region:   w_545
     level:    [103, 103]
   17863204:
-    template: Outlands_Peiste
+    template: Matamata
     region:   w_545
     level:    [103, 103]
   17863205:
-    template: Outlands_Peiste
+    template: Matamata
     region:   w_545
     level:    [103, 103]
   17863206:
@@ -2981,27 +2973,27 @@ spawns:
     region:   w_545
     level:    [103, 103]
   17863207:
-    template: Grimy_Boulders
-    at:       [-340.000, -49.670, 340.000, 41]
+    template: Outlands_Peiste
+    region:   w_545
     level:    [103, 103]
   17863208:
-    template: Matamata
-    region:   nw_552
+    template: Outlands_Peiste
+    region:   w_545
     level:    [103, 103]
   17863209:
-    template: Matamata
-    region:   nw_552
+    template: Grimy_Boulders
+    at:       [-340.000, -49.670, 340.000, 41]
     level:    [103, 103]
   17863210:
     template: Matamata
     region:   nw_552
     level:    [103, 103]
   17863211:
-    template: Snaggletooth_Raptor
+    template: Matamata
     region:   nw_552
     level:    [103, 103]
   17863212:
-    template: Snaggletooth_Raptor
+    template: Matamata
     region:   nw_552
     level:    [103, 103]
   17863213:
@@ -3009,272 +3001,526 @@ spawns:
     region:   nw_552
     level:    [103, 103]
   17863214:
-    template: Bedrock_Crag
-    at:       [116.500, -1.000, -60.000, 110]
+    template: Snaggletooth_Raptor
+    region:   nw_552
     level:    [103, 103]
   17863215:
-    template: Bedrock_Crag
-    at:       [120.000, -1.000, -60.000, 35]
+    template: Snaggletooth_Raptor
+    region:   nw_552
     level:    [103, 103]
   17863216:
     template: Bedrock_Crag
+    at:       [116.500, -1.000, -60.000, 110]
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863217:
+    template: Bedrock_Crag
+    at:       [120.000, -1.000, -60.000, 35]
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863218:
+    template: Bedrock_Crag
     at:       [123.500, -1.000, -60.000, 39]
     level:    [103, 103]
-  17863217:
-    template: Matamata
-    region:   c_561
-    level:    [103, 103]
-  17863218:
-    template: Matamata
-    region:   c_561
-    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863219:
     template: Matamata
     region:   c_561
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863220:
-    template: Snaggletooth_Raptor
-    region:   c_564
+    template: Matamata
+    region:   c_561
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863221:
-    template: Snaggletooth_Raptor
-    region:   c_564
+    template: Matamata
+    region:   c_561
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863222:
     template: Snaggletooth_Raptor
     region:   c_564
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863223:
+    template: Snaggletooth_Raptor
+    region:   c_564
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863224:
+    template: Snaggletooth_Raptor
+    region:   c_564
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863225:
     template: Bedrock_Crag
     at:       [-3.500, -1.000, 60.000, 64]
     level:    [103, 103]
-  17863224:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863226:
     template: Bedrock_Crag
     at:       [0.001, -1.000, 60.000, 60]
     level:    [103, 103]
-  17863225:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863227:
     template: Bedrock_Crag
     at:       [3.500, -1.000, 60.000, 109]
     level:    [103, 103]
-  17863226:
-    template: Matamata
-    region:   c_570
-    level:    [103, 103]
-  17863227:
-    template: Matamata
-    region:   c_570
-    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863228:
     template: Matamata
     region:   c_570
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863229:
-    template: Snaggletooth_Raptor
-    region:   c_573
+    template: Matamata
+    region:   c_570
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863230:
-    template: Snaggletooth_Raptor
-    region:   c_573
+    template: Matamata
+    region:   c_570
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863231:
     template: Snaggletooth_Raptor
     region:   c_573
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863232:
+    template: Snaggletooth_Raptor
+    region:   c_573
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863233:
+    template: Snaggletooth_Raptor
+    region:   c_573
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863234:
     template: Bedrock_Crag
     at:       [-60.000, -17.000, -276.500, 37]
     level:    [103, 103]
-  17863233:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863235:
     template: Bedrock_Crag
     at:       [-60.000, -17.000, -280.000, 123]
     level:    [103, 103]
-  17863234:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863236:
     template: Bedrock_Crag
     at:       [-60.000, -17.000, -283.500, 36]
     level:    [103, 103]
-  17863235:
-    template: Matamata
-    region:   s_579
-    level:    [103, 103]
-  17863236:
-    template: Matamata
-    region:   s_579
-    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863237:
+    template: Matamata
+    region:   s_579
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863238:
+    template: Matamata
+    region:   s_579
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863239:
     template: Matamata
     at:       [-46.730, -15.970, -289.300, 79]
     level:    [103, 103]
-  17863238:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863240:
     template: Basalt_Lizard
     at:       [-43.290, -16.290, -288.050, 206]
     level:    [103, 103]
-  17863239:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863241:
     template: Basalt_Lizard
     at:       [-45.480, -15.990, -290.860, 112]
     level:    [103, 103]
-  17863240:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863242:
     template: Basalt_Lizard
     at:       [-43.780, -16.390, -276.630, 246]
     level:    [103, 103]
-  17863241:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863243:
     template: Bedrock_Crag
     at:       [-123.500, -17.000, -420.000, 89]
     level:    [103, 103]
-  17863242:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863244:
     template: Bedrock_Crag
     at:       [-120.000, -17.000, -420.000, 99]
     level:    [103, 103]
-  17863243:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863245:
     template: Bedrock_Crag
     at:       [-116.500, -17.000, -420.000, 98]
     level:    [103, 103]
-  17863244:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863246:
     template: Matamata
     at:       [-118.200, -16.430, -438.120, 73]
     level:    [103, 103]
-  17863245:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863247:
     template: Matamata
     at:       [-111.900, -16.250, -434.860, 136]
     level:    [103, 103]
-  17863246:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863248:
     template: Matamata
     at:       [-108.800, -16.410, -430.740, 224]
     level:    [103, 103]
-  17863247:
-    template: Basalt_Lizard
-    region:   s_591
-    level:    [103, 103]
-  17863248:
-    template: Basalt_Lizard
-    region:   s_591
-    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863249:
     template: Basalt_Lizard
     region:   s_591
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863250:
+    template: Basalt_Lizard
+    region:   s_591
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863251:
+    template: Basalt_Lizard
+    region:   s_591
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863252:
     template: Bedrock_Crag
     at:       [-243.500, -33.000, -220.000, 62]
     level:    [103, 103]
-  17863251:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863253:
     template: Bedrock_Crag
     at:       [-240.000, -33.000, -220.000, 93]
     level:    [103, 103]
-  17863252:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863254:
     template: Bedrock_Crag
     at:       [-236.500, -33.000, -220.000, 109]
     level:    [103, 103]
-  17863253:
-    template: Matamata
-    region:   sw_597
-    level:    [103, 103]
-  17863254:
-    template: Matamata
-    region:   sw_597
-    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863255:
     template: Matamata
     region:   sw_597
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863256:
-    template: Basalt_Lizard
-    region:   sw_600
+    template: Matamata
+    region:   sw_597
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863257:
-    template: Basalt_Lizard
-    region:   sw_600
+    template: Matamata
+    region:   sw_597
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863258:
     template: Basalt_Lizard
     region:   sw_600
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863259:
+    template: Basalt_Lizard
+    region:   sw_600
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863260:
+    template: Basalt_Lizard
+    region:   sw_600
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863261:
     template: Bedrock_Crag
     at:       [-363.500, -33.000, -140.000, 34]
     level:    [103, 103]
-  17863260:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863262:
     template: Bedrock_Crag
     at:       [-360.000, -33.000, -140.000, 83]
     level:    [103, 103]
-  17863261:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863263:
     template: Bedrock_Crag
     at:       [-356.500, -33.000, -140.000, 114]
     level:    [103, 103]
-  17863262:
-    template: Matamata
-    region:   w_606
-    level:    [103, 103]
-  17863263:
-    template: Matamata
-    region:   w_606
-    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863264:
     template: Matamata
     region:   w_606
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863265:
-    template: Basalt_Lizard
-    region:   w_609
+    template: Matamata
+    region:   w_606
     level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
   17863266:
+    template: Matamata
+    region:   w_606
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863267:
     template: Basalt_Lizard
     region:   w_609
     level:    [103, 103]
-  17863267:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863268:
+    template: Basalt_Lizard
+    region:   w_609
+    level:    [103, 103]
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863269:
     template: Basalt_Lizard
     at:       [-358.000, -32.360, -155.340, 179]
     level:    [103, 103]
-  17863268:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863270:
     template: Bedrock_Crag
     at:       [-243.500, -49.000, 340.000, 52]
     level:    [103, 103]
-  17863269:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863271:
     template: Bedrock_Crag
     at:       [-240.000, -49.000, 340.000, 13]
     level:    [103, 103]
-  17863270:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863272:
     template: Bedrock_Crag
     at:       [-236.500, -49.000, 340.000]
     level:    [103, 103]
-  17863271:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863273:
     template: Matamata
     at:       [-242.600, -48.230, 327.334, 1]
     level:    [103, 103]
-  17863272:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863274:
     template: Matamata
     at:       [-250.500, -47.820, 327.790, 105]
     level:    [103, 103]
-  17863273:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863275:
     template: Matamata
     at:       [-251.600, -47.580, 328.246, 79]
     level:    [103, 103]
-  17863274:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863276:
     template: Snaggletooth_Raptor
     at:       [-245.200, -48.420, 321.591, 127]
     level:    [103, 103]
-  17863275:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863277:
     template: Snaggletooth_Raptor
     at:       [-241.900, -48.350, 324.821, 201]
     level:    [103, 103]
-  17863276:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863278:
     template: Snaggletooth_Raptor
     at:       [-248.600, -48.130, 325.294, 241]
     level:    [103, 103]
-  17863277:
+    attributes:
+      mob_mods:
+        no_drops:       1
+        no_kill_reward: 1
+  17863279:
     template: Achuka
     at:       [-469.000, -63.000, 503.000, 32]
     level:    [115, 117]
-  17863278:
-    template: Outlands_Peiste
-    level:    [103, 103]
-  17863279:
-    template: Outlands_Peiste
-    level:    [103, 103]
   17863280:
-    template: Matamata
+    template: Outlands_Peiste
     level:    [103, 103]
   17863281:
-    template: Matamata
+    template: Outlands_Peiste
     level:    [103, 103]
   17863282:
     template: Matamata
@@ -3283,50 +3529,56 @@ spawns:
     template: Matamata
     level:    [103, 103]
   17863284:
-    template: Snaggletooth_Raptor
+    template: Matamata
     level:    [103, 103]
   17863285:
-    template: Snaggletooth_Raptor
+    template: Matamata
     level:    [103, 103]
   17863286:
     template: Snaggletooth_Raptor
     level:    [103, 103]
   17863287:
     template: Snaggletooth_Raptor
-    region:   nw_631
     level:    [103, 103]
   17863288:
     template: Snaggletooth_Raptor
-    region:   nw_631
     level:    [103, 103]
   17863289:
     template: Snaggletooth_Raptor
     region:   nw_631
     level:    [103, 103]
   17863290:
+    template: Snaggletooth_Raptor
+    region:   nw_631
+    level:    [103, 103]
+  17863291:
+    template: Snaggletooth_Raptor
+    region:   nw_631
+    level:    [103, 103]
+  17863292:
     template: Volatile_Matamata
     at:       [393.410, -16.500, -39.127, 147]
     level:    [110, 112]
-  17863291:
+  17863293:
     template: Perdurable_Raptor
     at:       [-7.209, -16.080, -492.370, 37]
     level:    [115, 115]
-  17863292:
+  17863294:
     template: Shimmering_Tarichuk
     at:       [362.000, -16.500, -490.000, 164]
-  17863293:
+  17863295:
     template: Tutewehiwehi
     at:       [-449.000, -48.249, 83.000, 114]
-  17863294:
+  17863296:
     template: Kurma
     at:       [-364.000, -32.500, -321.000, 69]
-  17863295:
+  17863297:
     template: Burgeoning_Flames
     at:       [484.657, -17.086, 270.256, 147]
-  17863296:
+  17863298:
     template: Burgeoning_Flames
     at:       [429.885, -16.964, 323.899]
-  17863297:
+  17863299:
     template: Deranged_Ameretat
     at:       [318.539, -0.542, 395.143, 237]
     level:    [109, 109]

@@ -527,3 +527,30 @@ spawns:
 
     REQUIRE_THROWS_AS(MobsDataset::decode(empty), std::runtime_error);
 }
+
+// Reive monsters and obstacles give no points, gil or items (retail capture
+// retail-ref/pktlog-2026-12-10/pktlog_20261210_194812.log, Yahse reive 2), so every spawn of
+// Yahse's reive block carries the two mob mods on the spawn, and the spawn before it does not.
+TEST_CASE("mobs: reive spawns carry no_kill_reward and no_drops", "[data][mob]")
+{
+    static const auto yahse = xi::data::loadZoneFile<MobsDataset>(xi::ZoneId::YahseHuntingGrounds);
+    REQUIRE(yahse.has_value());
+    const auto& spawns = yahse->Spawns;
+    const auto  at     = [&](const uint32 id) -> const xi::data::MobSpawnData&
+    {
+        const auto entry = std::ranges::find(spawns, id, &xi::data::MobSpawnData::Id);
+        REQUIRE(entry != spawns.end());
+        return *entry;
+    };
+
+    // Knotted Roots 17842583-85 and Lancing Wasps 17842586-91 of reive 2, and the rest of the block.
+    for (uint32 id = 17842560; id <= 17842600; ++id)
+    {
+        const auto& mods = at(id).Attributes.MobMods;
+        REQUIRE(mods.contains(xi::MobMod::NoKillReward));
+        REQUIRE(mods.at(xi::MobMod::NoKillReward) == 1);
+        REQUIRE(mods.at(xi::MobMod::NoDrops) == 1);
+    }
+
+    REQUIRE_FALSE(at(17842559).Attributes.MobMods.contains(xi::MobMod::NoKillReward));
+}

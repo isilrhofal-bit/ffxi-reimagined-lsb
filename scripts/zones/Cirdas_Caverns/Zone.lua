@@ -7,7 +7,7 @@ local zoneObject = {}
 zoneObject.onInitialize = function(zone)
     xi.reives.setupZone(zone)
 
-    -- Area around Ergon Locus (17883912)
+    -- Area around Ergon Locus (17883916)
     local locusX = -140.000
     local locusY = 10.000
     local locusZ = 60.000

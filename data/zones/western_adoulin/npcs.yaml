@@ -5993,7 +5993,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17826177:
+  17826178:
     script:       Rewardox
     display_name: Rewardox
     at:           [26.000, -0.150, -96.500, 128]
@@ -6008,7 +6008,7 @@ npcs:
     widescan: true
     content:  daily_tally
 
-  17826178:
+  17826179:
     script:       Treasure_Coffer
     display_name: Treasure Coffer
     render:
@@ -6022,7 +6022,7 @@ npcs:
     status:  normal
     content: daily_tally
 
-  17826179:
+  17826180:
     script:       Nunaarl_Bthtrogg
     display_name: Nunaarl Bthtrogg
     at:           [13.610, -0.150, -110.480]
@@ -6037,7 +6037,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17826180:
+  17826181:
     script:       qm1
     display_name: ???
     render:
@@ -6050,7 +6050,7 @@ npcs:
     status:  cutscene_only
     content: soa
 
-  17826181:
+  17826182:
     script:       qm2
     display_name: ???
     render:
@@ -6071,7 +6071,7 @@ npcs:
     status:  cutscene_only
     content: soa
 
-  17826182:
+  17826183:
     script:       Invincible_Shield
     display_name: Invincible Shield
     render:
@@ -6093,7 +6093,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17826183:
+  17826184:
     script:       Jakoh_Wahcondalo
     display_name: Jakoh Wahcondalo
     render:
@@ -6115,7 +6115,7 @@ npcs:
     widescan: true
     content:  soa
 
-  17826184:
+  17826185:
     script: blank
     render:
       look:
@@ -6124,7 +6124,7 @@ npcs:
       name_vis: 112
     status: cutscene_only
 
-  17826185:
+  17826186:
     script: blank
     render:
       look:
@@ -6132,7 +6132,7 @@ npcs:
         model: 52
       entity_flags: 2051
 
-  17826186:
+  17826187:
     script:       Repairer_Moogle
     display_name: Repairer Moogle
     at:           [13.760, -0.150, -108.400]
@@ -6146,7 +6146,7 @@ npcs:
     status:  normal
     content: soa
 
-  17826187:
+  17826188:
     script: blank
     render:
       look:
@@ -6155,7 +6155,7 @@ npcs:
       entity_flags: 2051
       name_vis:      112
 
-  17826188:
+  17826189:
     script:       Valli
     display_name: Valli
     render:
@@ -6175,7 +6175,7 @@ npcs:
     status:   cutscene_only
     widescan: true
 
-  17826189:
+  17826190:
     script:       Lerene
     display_name: Lerene
     render:
