@@ -1179,83 +1179,137 @@ spawns:
     script:   Knotted_Root
     at:       [-120.000, -11.500, -97.500, 39]
     level:    [99, 107]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875055:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [-120.000, -11.500, -100.000, 14]
     level:    [99, 107]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875056:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [-120.000, -11.500, -102.500, 115]
     level:    [99, 107]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875057:
     template: Cthonic_Chapuli_SG
     script:   Cthonic_Chapuli
     at:       [-116.800, -10.580, -102.360, 68]
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875058:
     template: Cthonic_Chapuli_SG
     script:   Cthonic_Chapuli
     at:       [-116.300, -10.480, -97.994, 147]
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875059:
     template: Fetid_Twitherym
     at:       [-113.200, -9.817, -102.080, 156]
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875060:
     template: Cthonic_Chapuli_SG
     script:   Cthonic_Chapuli
     at:       [-128.900, -10.320, -101.330, 98]
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875061:
     template: Cthonic_Chapuli_SG
     script:   Cthonic_Chapuli
     at:       [-123.300, -10.510, -102.660, 62]
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875062:
     template: Fetid_Twitherym
     at:       [-123.400, -10.500, -102.790, 36]
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875063:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [-80.000, -11.500, -257.500, 55]
     level:    [99, 107]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875064:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [-80.000, -11.500, -260.000, 73]
     level:    [99, 107]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875065:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [-80.000, -11.500, -262.500, 77]
     level:    [99, 107]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875066:
     template: Mighty_Craklaw
     at:       [-89.730, -10.700, -260.740, 143]
     level:    [102, 104]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875067:
     template: Somber_Obdella
     at:       [-86.500, -10.670, -261.250, 152]
     level:    [102, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875068:
     template: Somber_Obdella
     at:       [-89.560, -10.730, -259.980, 107]
     level:    [102, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875069:
     template: Mighty_Craklaw
     at:       [-72.500, -8.095, -259.270, 144]
     level:    [102, 104]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875070:
     template: Somber_Obdella
     at:       [-70.520, -7.010, -257.840, 85]
     level:    [102, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875071:
     template: Somber_Obdella
     at:       [-73.230, -9.083, -256.670, 217]
     level:    [102, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17875072:
     template: Fomor_Pioneer
     at:       [-417.600, -20.300, -58.867, 3]

@@ -687,53 +687,89 @@ spawns:
     script:   Knotted_Root
     at:       [280.000, 29.000, 98.000, 76]
     level:    [110, 111]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895431:
     template: Knotted_Root_DG_WG
     script:   Knotted_Root
     at:       [280.000, 29.000, 101.500, 26]
     level:    [110, 111]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895432:
     template: Stonesoftener_Acuex
     at:       [290.770, 30.297, 100.806, 1]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895433:
     template: Stonesoftener_Acuex
     at:       [286.920, 30.020, 100.927, 132]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895434:
     template: Stonesoftener_Acuex
     at:       [272.560, 29.951, 101.339, 5]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895435:
     template: Stonesoftener_Acuex
     at:       [265.320, 29.930, 102.227, 4]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895436:
     template: Knotted_Root_DG_WG
     script:   Knotted_Root
     at:       [280.000, 29.000, 258.500, 69]
     level:    [110, 111]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895437:
     template: Knotted_Root_DG_WG
     script:   Knotted_Root
     at:       [280.000, 29.000, 262.000, 31]
     level:    [110, 111]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895438:
     template: Draftrider_Bat
     at:       [291.320, 30.104, 259.730, 114]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895439:
     template: Draftrider_Bat
     at:       [291.200, 30.104, 259.536, 113]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895440:
     template: Draftrider_Bat
     at:       [271.670, 29.975, 260.071, 5]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895441:
     template: Draftrider_Bat
     at:       [265.010, 30.358, 260.720, 16]
     level:    [110, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17895442:
     template: Cliffclinger_Toad
     region:   e_18

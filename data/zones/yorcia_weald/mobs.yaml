@@ -2262,98 +2262,170 @@ spawns:
     template: Gnarled_Rampart
     at:       [100.000, 0.001, 342.000, 50]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854827:
     template: Gnarled_Rampart
     at:       [100.000, 0.001, 338.000, 80]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854828:
     template: Sloshmouth_Snapweed
     region:   n_362
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854829:
     template: Rustled_Panopt
     at:       [113.940, 0.183, 342.932, 204]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854830:
     template: Sloshmouth_Snapweed
     at:       [83.678, 0.021, 341.108, 77]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854831:
     template: Rustled_Panopt
     at:       [89.603, 0.448, 339.481, 55]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854832:
     template: Gnarled_Rampart
     at:       [-102.000, 0.001, 180.000, 82]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854833:
     template: Gnarled_Rampart
     at:       [-98.000, 0.001, 180.000, 88]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854834:
     template: Soiled_Funguar
     at:       [-105.100, 0.013, 193.231, 72]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854835:
     template: Crabapple_Treant
     at:       [-104.600, -0.108, 195.817, 182]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854836:
     template: Soiled_Funguar
     region:   c_370
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854837:
     template: Crabapple_Treant
     at:       [-103.900, 0.670, 168.850, 74]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854838:
     template: Gnarled_Rampart
     at:       [258.000, 0.001, -140.000, 38]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854839:
     template: Gnarled_Rampart
     at:       [262.000, 0.001, -140.000, 47]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854840:
     template: Furfluff_Lapinion
     region:   se_374
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854841:
     template: Larkish_Opo-opo
     region:   se_374
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854842:
     template: Furfluff_Lapinion
     at:       [257.710, 0.352, -154.500, 74]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854843:
     template: Larkish_Opo-opo
     at:       [264.130, 0.241, -154.740, 36]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854844:
     template: Gnarled_Rampart
     at:       [60.000, 0.001, -178.000, 103]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854845:
     template: Gnarled_Rampart
     at:       [60.000, 0.001, -182.000, 126]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854846:
     template: Twitherym_Windstorm
     at:       [72.968, 0.531, -180.750, 54]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854847:
     template: Uprooted_Sapling
     at:       [65.960, 0.842, -181.190, 70]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854848:
     template: Twitherym_Windstorm
     at:       [55.604, 0.392, -181.080, 55]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854849:
     template: Uprooted_Sapling
     at:       [50.256, 0.339, -180.100, 93]
     level:    [107, 109]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17854850:
     template: Yumcax
     region:   w_384

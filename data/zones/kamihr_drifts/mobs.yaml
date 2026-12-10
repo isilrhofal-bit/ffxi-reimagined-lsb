@@ -1542,98 +1542,170 @@ spawns:
     template: Icy_Palisade
     at:       [114.751, 38.621, -269.382, 126]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871063:
     template: Icy_Palisade
     at:       [110.185, 39.807, -273.816, 24]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871064:
     template: Alpine_Rabbit
     at:       [113.876, 39.890, -275.752, 221]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871065:
     template: Alpine_Rabbit
     at:       [117.389, 39.827, -272.190, 222]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871066:
     template: Territorial_Lucerewe
     at:       [107.165, 39.520, -270.041, 117]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871067:
     template: Territorial_Lucerewe
     at:       [110.566, 39.573, -269.579, 97]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871068:
     template: Icy_Palisade
     at:       [246.362, 38.000, -110.184, 114]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871069:
     template: Icy_Palisade
     at:       [250.712, 38.000, -114.448, 92]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871070:
     template: Sharptusk_Raaz
     at:       [245.069, 39.846, -115.016, 253]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871071:
     template: Sharptusk_Raaz
     at:       [245.343, 39.810, -115.216, 232]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871072:
     template: Raptor_Nightstalker
     region:   e_222
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871073:
     template: Raptor_Nightstalker
     region:   e_222
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871074:
     template: Icy_Palisade
     at:       [-34.229, 18.000, 11.000, 32]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871075:
     template: Icy_Palisade
     at:       [-30.394, 18.000, 6.062, 103]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871076:
     template: Umberwood_Tiger
     at:       [-37.614, 19.979, 9.011, 178]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871077:
     template: Umberwood_Tiger
     at:       [-34.671, 19.925, 5.422, 223]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871078:
     template: Chilblain_Snoll
     at:       [-26.975, 19.513, 14.247, 227]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871079:
     template: Chilblain_Snoll
     at:       [-29.266, 19.587, 15.244, 211]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871080:
     template: Icy_Palisade
     at:       [-354.640, -1.799, 269.495, 83]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871081:
     template: Icy_Palisade
     at:       [-350.069, -1.799, 273.916, 95]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871082:
     template: Alpine_Rabbit
     at:       [-346.755, -1.006, 268.213, 50]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871083:
     template: Territorial_Lucerewe
     at:       [-344.667, -0.663, 268.953, 239]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871084:
     template: Pungent_Ovim
     at:       [-354.602, -0.052, 274.754, 94]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871085:
     template: Territorial_Lucerewe
     at:       [-358.480, -0.304, 275.886, 189]
     level:    [111, 113]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17871086:
     template: Kumhau
     region:   ne_236

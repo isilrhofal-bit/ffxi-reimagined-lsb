@@ -1294,79 +1294,133 @@ spawns:
     script:   Knotted_Root
     at:       [240.000, 18.500, -57.500, 119]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879168:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [240.000, 18.500, -60.000, 80]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879169:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [240.000, 18.500, -62.500, 72]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879170:
     template: Ruby_Raptor
     region:   e_128
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879171:
     template: Ruby_Raptor
     region:   e_128
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879172:
     template: Skittish_Matamata
     region:   e_128
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879173:
     template: Ruby_Raptor
     region:   e_131
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879174:
     template: Ruby_Raptor
     region:   e_131
     level:    [101, 103]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879175:
     template: Skittish_Matamata
     region:   e_131
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879176:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [102.500, 28.500, -160.000, 50]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879177:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [100.000, 28.500, -160.000, 13]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879178:
     template: Knotted_Root_SG_MG
     script:   Knotted_Root
     at:       [97.500, 28.500, -160.000, 37]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879179:
     template: Scoriaceous_Clot
     at:       [99.580, 29.628, -161.980, 119]
     level:    [101, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879180:
     template: Scoriaceous_Clot
     at:       [99.247, 29.804, -163.270, 141]
     level:    [101, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879181:
     template: Skittish_Matamata
     at:       [96.454, 29.141, -158.350, 57]
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879182:
     template: Scoriaceous_Clot
     region:   s_140
     level:    [101, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879183:
     template: Scoriaceous_Clot
     region:   s_140
     level:    [101, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879184:
     template: Skittish_Matamata
     region:   s_140
     level:    [102, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17879185:
     template: Staumarth
     at:       [396.500, 29.520, -167.240, 6]

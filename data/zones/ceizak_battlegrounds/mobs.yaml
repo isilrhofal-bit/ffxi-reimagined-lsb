@@ -2446,149 +2446,251 @@ spawns:
     script:   Knotted_Root
     at:       [120.500, -1.000, -54.000, 95]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846626:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [120.500, -1.000, -58.000, 104]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846627:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [120.500, -1.000, -62.000, 77]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846628:
     template: Bounding_Chapuli
     region:   e_355
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846629:
     template: Bounding_Chapuli
     region:   e_355
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846630:
     template: Bounding_Chapuli
     region:   e_357
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846631:
     template: Bounding_Chapuli
     region:   e_357
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846632:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-239.500, -1.000, -174.000, 127]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846633:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-239.500, -1.000, -178.000, 14]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846634:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-239.500, -1.000, -182.000, 68]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846635:
     template: Lavender_Twitherym
     region:   c_362
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846636:
     template: Lavender_Twitherym
     region:   c_362
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846637:
     template: Lavender_Twitherym
     region:   c_362
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846638:
     template: Lavender_Twitherym
     region:   w_365
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846639:
     template: Lavender_Twitherym
     region:   w_365
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846640:
     template: Lavender_Twitherym
     region:   w_365
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846641:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-134.000, -1.000, 39.500, 62]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846642:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-138.000, -1.000, 39.500, 100]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846643:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-142.000, -1.000, 39.500, 48]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846644:
     template: Lightfoot_Lapinion
     region:   c_371
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846645:
     template: Lightfoot_Lapinion
     region:   c_371
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846646:
     template: Lightfoot_Lapinion
     region:   c_371
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846647:
     template: Lightfoot_Lapinion
     region:   c_374
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846648:
     template: Lightfoot_Lapinion
     region:   c_374
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846649:
     template: Lightfoot_Lapinion
     region:   c_374
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846650:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-280.500, -1.000, 182.000, 46]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846651:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-280.500, -1.000, 178.000, 25]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846652:
     template: Knotted_Root_YHG_CB
     script:   Knotted_Root
     at:       [-280.500, -1.000, 174.000, 35]
     level:    [100, 101]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846653:
     template: Floodplain_Spider
     region:   nw_380
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846654:
     template: Floodplain_Spider
     region:   nw_380
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846655:
     template: Floodplain_Spider
     region:   nw_380
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846656:
     template: Floodplain_Spider
     region:   nw_383
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846657:
     template: Floodplain_Spider
     at:       [-268.500, 0.016, 180.369, 221]
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846658:
     template: Floodplain_Spider
     at:       [-264.400, 0.314, 180.722, 190]
     level:    [100, 105]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17846659:
     template: Colkhab
     at:       [-143.000, 0.001, 432.000, 36]

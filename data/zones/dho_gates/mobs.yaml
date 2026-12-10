@@ -901,53 +901,89 @@ spawns:
     script:   Knotted_Root
     at:       [-58.000, -11.500, 80.000, 47]
     level:    [105, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891335:
     template: Knotted_Root_DG_WG
     script:   Knotted_Root
     at:       [-62.000, -11.500, 80.000, 52]
     level:    [105, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891336:
     template: Velkk_Punisher
     region:   c_8
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891337:
     template: Trogloptera
     region:   c_8
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891338:
     template: Velkk_Vaticinator
     region:   c_10
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891339:
     template: Trogloptera
     region:   c_10
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891340:
     template: Knotted_Root_DG_WG
     script:   Knotted_Root
     at:       [-160.000, -21.500, 302.000, 56]
     level:    [105, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891341:
     template: Knotted_Root_DG_WG
     script:   Knotted_Root
     at:       [-160.000, -21.500, 298.000, 19]
     level:    [105, 110]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891342:
     template: Velkk_Ravager
     region:   nw_14
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891343:
     template: Crevice_Tarichuk
     region:   nw_14
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891344:
     template: Velkk_Manipulator
     at:       [-156.500, -20.540, 302.148, 133]
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891345:
     template: Crevice_Tarichuk
     at:       [-154.800, -20.550, 301.657, 226]
     level:    [106, 106]
+    attributes:
+      mob_mods:
+        exp_bonus: -100
   17891346:
     template: Leafdancer_Twitherym
     region:   c_18
