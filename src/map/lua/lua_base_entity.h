@@ -725,7 +725,7 @@ public:
     auto getStatusEffectElement(uint16 statusId) -> int16;
     auto canGainStatusEffect(xi::StatusEffect effect, const sol::object& powerObj) -> bool;
     auto hasStatusEffect(xi::StatusEffect StatusID, const sol::object& SubType) -> bool;
-    auto hasStatusEffectByFlag(uint16 StatusID) -> bool;
+    auto hasStatusEffectByFlag(uint32 flag) -> bool;
     auto countEffect(xi::StatusEffect StatusID) -> uint8; // Gets the number of effects of a specific type on the entity
     auto countEffectWithFlag(uint32 flag) -> uint8;       // Gets the number of effects with a flag on the entity
 

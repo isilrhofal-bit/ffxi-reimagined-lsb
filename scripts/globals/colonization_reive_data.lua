@@ -19,7 +19,17 @@ local wohGatesID            = zones[xi.zone.WOH_GATES]
 local yahseHuntingGroundsID = zones[xi.zone.YAHSE_HUNTING_GROUNDS]
 local yorciaWealdID         = zones[xi.zone.YORCIA_WEALD]
 
---Zone Data
+-- Values seen in one retail capture: Yahse Hunting Grounds reive [2], 2026-12-10
+-- (retail-ref/pktlog-2026-12-10/pktlog_20261210_194812.log). Other reives may differ; no capture of them is read yet.
+xi.reives.TYPE_COLONIZATION = 1    -- Choice parameter of 7175 and 7182: Lair, Colonization, Wildskeeper.
+xi.reives.GATE_ID           = 9    -- Gate id of the participants (0x037 Flags5) and the reive's mobs (0x00E Flags2).
+xi.reives.MUSIC             = 64   -- Music in slots 0 to 3 from joining until the reive ends (0x05F).
+xi.reives.JOIN_RADIUS       = 30   -- The join came with the player 29.3 to 30.8 yalms from the obstacles' centre.
+xi.reives.REWARD_POINTS     = 2876 -- Experience or limit points at the end (0x029 371).
+xi.reives.REWARD_BAYLD      = 2876 -- Bayld at the end (7186).
+
+-- Zone Data
+-- reive[n].radius or zone.joinRadius can replace JOIN_RADIUS. rewardItems: one of them is given at the end.
 xi.reives.zoneData =
 {
     [xi.zone.CEIZAK_BATTLEGROUNDS] =
@@ -76,7 +86,7 @@ xi.reives.zoneData =
                 },
             },
 
-            -- !pos -239 0.184 174 261
+            -- !pos -239 0.184 -174 261
             [3] =
             {
                 mob =
@@ -966,7 +976,7 @@ xi.reives.zoneData =
                 },
             },
 
-            -- !pos -243 -47.89 399.9 265
+            -- !pos -240 -49 340 265
             [6] =
             {
                 mob =
@@ -1327,6 +1337,23 @@ xi.reives.zoneData =
     {
         reiveObjRespawnTime = 3600, -- 60 minutes
         reiveMobRespawnTime = 300,  -- 5 minutes
+        -- Items retail gave at a reive's end: the 2026-12-10 capture and Mogsafe captures EVvlsvGea1KV, GnS39GKGND-I.
+        rewardItems =
+        {
+            xi.item.BAG_OF_HERB_SEEDS,
+            xi.item.BAG_OF_VEGETABLE_SEEDS,
+            xi.item.BAG_OF_GRAIN_SEEDS,
+            xi.item.BAG_OF_WILDGRASS_SEEDS,
+            xi.item.ARROWWOOD_LOG,
+            xi.item.MAHOGANY_LOG,
+            xi.item.FEYWEALD_LOG,
+            xi.item.URUNDAY_LOG,
+            xi.item.CLUMP_OF_MOKO_GRASS,
+            xi.item.RALA_VISAGE_I,
+            xi.item.FAITHFULS_TORSO_II,
+            xi.item.CELADON_YGGRETE_SHARD_II,
+            xi.item.CELADON_YGGRETE_SHARD_V,
+        },
         reive =
         {
             -- !pos -155.5 0.3 141.9 260
@@ -1354,7 +1381,7 @@ xi.reives.zoneData =
                 },
             },
 
-            -- !pos 116 0.3 -177.9 260
+            -- !pos -102 -1 -39.5 260
             [2] =
             {
                 mob =

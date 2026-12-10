@@ -18,6 +18,10 @@ zoneObject.onInitialize = function(zone)
         locusX + distance, locusY + distance, locusZ + distance)
 end
 
+zoneObject.onZoneTick = function(zone)
+    xi.reives.onZoneTick(zone)
+end
+
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 

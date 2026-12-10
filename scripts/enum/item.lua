@@ -2563,6 +2563,7 @@ xi.item =
     CIRDAS_VISAGE_IV                    = 3913,
     CIRDAS_VISAGE_V                     = 3914,
     MARBLE_NUGGET                       = 3921,
+    URUNDAY_LOG                         = 3926,
     VELKK_NECKLACE                      = 3928,
     VELKK_MASK                          = 3929,
     TWITHERYM_WING                      = 3930,

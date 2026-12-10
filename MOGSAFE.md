@@ -49,7 +49,9 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 - 5cbffe9b45 | 2026-12-10 | 9zdRIV4-IXt5, GnS39GKGND-I, blzrE1h1P9bl, d33djWYKOfz0, fx3vfRimjHhf, g1uTmDiXXKYu | Reive kills give no points, gil or items (no_kill_reward, no_drops)
 - 710edde347 | 2026-12-10 | 9zdRIV4-IXt5, GnS39GKGND-I, blzrE1h1P9bl, d33djWYKOfz0, fx3vfRimjHhf, g1uTmDiXXKYu | Reive monsters and obstacles give no experience points and drop nothing
+- b32a9a1c88 | 2026-12-10 | C9nkc1fbPVbY, aYzEw0ami-nU, VCNcyzvK46hF, sgInqZ8jEeKF, UWeEU5JXOhBv | Colonization Reives: every participant paid at the end; stray countdown stand-in of 5 s (scripts/globals/colonization_reives.lua)
 - 1ac0beca2b | 2026-12-10 | 160 captures, listed in tools/mogsafe/changes/entity_ids/citations.list at 1ac0beca2b | Entity ids of 40 zones renumbered to the 2026-12 client (positions of unnamed NPCs)
+- a1fbf534d4 | 2026-12-10 | EVvlsvGea1KV, GnS39GKGND-I | Colonization Reive end rewards: the item list for Yahse Hunting Grounds (scripts/globals/colonization_reive_data.lua)
 - d75cd2e3a7 | 2026-12-08 | 4592 captures, listed in tools/mogsafe/changes/mob_data/tp_moves/citations.list at d75cd2e3a7 | Mob TP move lists from retail
 - 24053f784a | 2026-12-08 | 4526 captures, listed in tools/mogsafe/changes/mob_data/spells/citations.list at 24053f784a | Mob spell lists from retail
 - 65ab71104d | 2026-12-08 | 1013 captures, listed in tools/mogsafe/changes/mob_data/immunity/citations.list at 65ab71104d | Mob immunities from retail

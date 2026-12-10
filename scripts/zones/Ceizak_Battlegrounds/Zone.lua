@@ -14,6 +14,10 @@ zoneObject.onInitialize = function(zone)
     xi.reives.setupZone(zone)
 end
 
+zoneObject.onZoneTick = function(zone)
+    xi.reives.onZoneTick(zone)
+end
+
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 

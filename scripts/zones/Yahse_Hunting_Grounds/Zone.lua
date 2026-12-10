@@ -11,6 +11,10 @@ zoneObject.onInitialize = function(zone)
     zone:registerCylindricalTriggerArea(1, -447.7, 362.799, 6.6)
 end
 
+zoneObject.onZoneTick = function(zone)
+    xi.reives.onZoneTick(zone)
+end
+
 zoneObject.onZoneIn = function(player, prevZone)
     local cs = -1
 

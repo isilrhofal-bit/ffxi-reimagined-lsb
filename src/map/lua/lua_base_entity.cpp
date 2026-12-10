@@ -14573,7 +14573,7 @@ auto CLuaBaseEntity::hasStatusEffect(xi::StatusEffect StatusID, const sol::objec
  *  Notes   : More broad in scope than hasStatusEffect()
  ************************************************************************/
 
-auto CLuaBaseEntity::hasStatusEffectByFlag(uint16 StatusID) -> bool
+auto CLuaBaseEntity::hasStatusEffectByFlag(uint32 flag) -> bool
 {
     if (m_PBaseEntity->objtype == TYPE_NPC)
     {
@@ -14583,7 +14583,7 @@ auto CLuaBaseEntity::hasStatusEffectByFlag(uint16 StatusID) -> bool
 
     auto* PBattleEntity = static_cast<CBattleEntity*>(m_PBaseEntity);
 
-    return PBattleEntity->StatusEffectContainer->HasStatusEffectByFlag(static_cast<xi::StatusEffectFlag>(StatusID));
+    return PBattleEntity->StatusEffectContainer->HasStatusEffectByFlag(static_cast<xi::StatusEffectFlag>(flag));
 }
 
 /************************************************************************
