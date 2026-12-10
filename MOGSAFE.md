@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- a1fbf534d4 | 2026-12-10 | EVvlsvGea1KV, GnS39GKGND-I | Colonization Reive end rewards: the item list for Yahse Hunting Grounds (scripts/globals/colonization_reive_data.lua)
 - d75cd2e3a7 | 2026-12-08 | 4592 captures, listed in tools/mogsafe/changes/mob_data/tp_moves/citations.list at d75cd2e3a7 | Mob TP move lists from retail
 - 24053f784a | 2026-12-08 | 4526 captures, listed in tools/mogsafe/changes/mob_data/spells/citations.list at 24053f784a | Mob spell lists from retail
 - 65ab71104d | 2026-12-08 | 1013 captures, listed in tools/mogsafe/changes/mob_data/immunity/citations.list at 65ab71104d | Mob immunities from retail
