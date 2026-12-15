@@ -23,6 +23,8 @@
 
 #include "common/cbasetypes.h"
 
+#include <cstddef>
+
 #include "base.h"
 #include "data/enums/container.h"
 
@@ -49,7 +51,8 @@ public:
     {
         uint16_t                                MyroomItemNo;    // PS2: MyroomItemNo
         GP_SERV_COMMAND_MYROOM_OPERATION_RESULT Result;          // PS2: Result
-        uint16_t                                unknown00;       // PS2: (New; did not exist.)
+        uint8_t                                 padding00;
+        uint32_t                                unknown00;       // PS2: (New; did not exist.)
         uint8_t                                 MyroomItemIndex; // PS2: ItemIndex
         xi::Container                           MyroomCategory;  // PS2: (New; did not exist.)
         uint16_t                                unknown01;       // PS2: (New; did not exist.)
@@ -57,3 +60,10 @@ public:
 
     GP_SERV_COMMAND_MYROOM_OPERATION(const CItem* PItem, xi::Container locationId, uint8 slotId);
 };
+
+// Retail capture 2026-12-10 (pktlog_20261210_201213): the answer to a c2s 0x0FA place of
+// item 3736 from Mog Safe slot 5 is fa085300 980e 00 00 00000000 05 01 1050. The slot and
+// the category are at packet offsets 12 and 13 (body offsets 8 and 9), not 10 and 11.
+static_assert(offsetof(GP_SERV_COMMAND_MYROOM_OPERATION::PacketData, MyroomItemIndex) == 8);
+static_assert(offsetof(GP_SERV_COMMAND_MYROOM_OPERATION::PacketData, MyroomCategory) == 9);
+static_assert(sizeof(GP_SERV_COMMAND_MYROOM_OPERATION::PacketData) == 12);

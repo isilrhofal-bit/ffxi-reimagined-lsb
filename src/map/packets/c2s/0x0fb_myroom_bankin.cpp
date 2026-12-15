@@ -35,6 +35,7 @@
 #include "packets/s2c/0x01f_item_list.h"
 #include "packets/s2c/0x020_item_attr.h"
 #include "packets/s2c/0x026_item_subcontainer.h"
+#include "packets/s2c/0x0fa_myroom_operation.h"
 #include "utils/charutils.h"
 #include "zone.h"
 
@@ -130,6 +131,10 @@ void GP_CLI_COMMAND_MYROOM_BANKIN::process(MapSession* PSession, CCharEntity* PC
             }
         }
     }
+
+    // Retail capture 2026-12-10 (pktlog_20261210_201213): retail answers c2s 0x0FB with
+    // s2c 0x0FA (result 0) before 0x01C and 0x020.
+    PChar->pushPacket<GP_SERV_COMMAND_MYROOM_OPERATION>(PFurnishing, static_cast<xi::Container>(this->MyroomCategory), this->MyroomItemIndex);
 
     const auto rset = db::preparedStmt("UPDATE char_inventory "
                                        "SET "
