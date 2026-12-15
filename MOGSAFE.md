@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 67c7f790eb | 2026-12-15 | 68 captures, listed in tools/mogsafe/changes/mog_garden/citations.list at 67c7f790eb | Mog Garden gathering item lists, crops per seed and harvest charges per rank
 - 5cbffe9b45 | 2026-12-10 | 9zdRIV4-IXt5, GnS39GKGND-I, blzrE1h1P9bl, d33djWYKOfz0, fx3vfRimjHhf, g1uTmDiXXKYu | Reive kills give no points, gil or items (no_kill_reward, no_drops)
 - 710edde347 | 2026-12-10 | 9zdRIV4-IXt5, GnS39GKGND-I, blzrE1h1P9bl, d33djWYKOfz0, fx3vfRimjHhf, g1uTmDiXXKYu | Reive monsters and obstacles give no experience points and drop nothing
 - b32a9a1c88 | 2026-12-10 | C9nkc1fbPVbY, aYzEw0ami-nU, VCNcyzvK46hF, sgInqZ8jEeKF, UWeEU5JXOhBv | Colonization Reives: every participant paid at the end; stray countdown stand-in of 5 s (scripts/globals/colonization_reives.lua)
