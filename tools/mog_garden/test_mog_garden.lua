@@ -479,6 +479,34 @@ do
     check('cancelled planting returns the seed', other.items, { 940 })
     check('cancelled planting leaves the furrow empty', other:getCharVar('[MogGarden]FurrowSeed2'), 0)
 
+    -- A disconnect during the planting event keeps the seed in a char variable; the next
+    -- trigger gives it back once, and so does the next zone-in.
+    for _, settle in ipairs({
+        function(p)
+            script.onTrigger(p, npc)
+        end,
+        function(p)
+            zone.onZoneIn(p, 0)
+        end,
+    }) do
+        local lost = makePlayer()
+        script.onTrade(lost, npc, makeTrade(940))
+        check('the pending seed is kept past the session', lost.charVars['[MogGarden]FurrowPending2'], 940)
+        lost.localVars = {}
+        settle(lost)
+        check('the pending seed comes back', lost.items, { 940 })
+        check('and is cleared', lost:getCharVar('[MogGarden]FurrowPending2'), 0)
+        settle(lost)
+        check('only once', lost.items, { 940 })
+    end
+
+    -- With no free slot the pending seed waits for the next try.
+    local full = makePlayer()
+    script.onTrade(full, npc, makeTrade(940))
+    full.freeSlots = 0
+    script.onTrigger(full, npc)
+    check('a full bag keeps the pending seed', full:getCharVar('[MogGarden]FurrowPending2'), 940)
+
     -- An item that is not a seed is not taken.
     local wrong = makePlayer()
     script.onTrade(wrong, npc, makeTrade(4096))

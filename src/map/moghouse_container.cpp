@@ -54,6 +54,9 @@ void sendOwnGroupEntry(CCharEntity* PChar)
         .ZoneNo   = static_cast<uint16_t>(PChar->getZone()),
         .Name     = PChar->getName(),
     };
+    // The party state as the 0x0DD entries carry it (party.cpp GetMemberFlags), so the client keeps it; retail's
+    // solo capture has only bit 6.
+    member.GAttr           = groupAttrOf(PChar->PParty ? PChar->PParty->GetMemberFlags(PChar) : 0);
     member.GAttr.unknown06 = 1;
 
     if (!PChar->isAnon())
@@ -127,7 +130,7 @@ void MogHouseContainer::open()
     owner_.pushPacket<CCharSyncPacket>(&owner_);
 }
 
-void MogHouseContainer::close()
+void MogHouseContainer::close(const MogHouseClose cause)
 {
     if (!open_)
     {
@@ -139,9 +142,14 @@ void MogHouseContainer::close()
     db::preparedStmt("UPDATE accounts_parties SET partyflag = partyflag & ~? WHERE charid = ?", PARTY_MOGHOUSE, owner_.id);
     sendPartyReload(&owner_);
 
-    owner_.updatemask |= UPDATE_HP;
-    sendOwnGroupEntry(&owner_);
-    owner_.pushPacket<CCharSyncPacket>(&owner_);
+    // Only the explicit Close is answered: at a zone-out the 0x0DE would cancel a pending invite, and the
+    // next zone's 0x00A and 0x067 already carry the closed house.
+    if (cause == MogHouseClose::Request)
+    {
+        owner_.updatemask |= UPDATE_HP;
+        sendOwnGroupEntry(&owner_);
+        owner_.pushPacket<CCharSyncPacket>(&owner_);
+    }
 
     for (auto* PVisitor : visitors())
     {

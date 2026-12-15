@@ -540,7 +540,7 @@ void CZoneEntities::DecreaseZoneCounter(CCharEntity* PChar)
     battleutils::RelinquishClaim(PChar);
 
     // Any zone out closes the Mog House, floor changes and logouts included
-    PChar->moghouse().close();
+    PChar->moghouse().close(MogHouseClose::ZoneOut);
 
     // Remove pets
     if (PChar->PPet != nullptr)

@@ -141,6 +141,8 @@ xi.mog_garden.onInitialize = function(zone)
 end
 
 xi.mog_garden.onZoneIn = function(player, prevZone)
+    xi.mog_garden.returnPendingSeeds(player)
+
     -- Retail plays event 1000 at each arrival (capture 2026-12-10, and 466 starts in Mogsafe).
     return xi.mog_garden.event.ZONE_IN
 end
@@ -210,7 +212,23 @@ xi.mog_garden.isFurrowRipe = function(player, slot)
     return ripeAt ~= 0 and GetSystemTime() >= ripeAt
 end
 
+-- A traded seed waits in a char variable until the planting event ends, so a disconnect does not lose it.
+local function pendingSeedVar(slot)
+    return string.format('[MogGarden]FurrowPending%d', slot)
+end
+
+-- Gives back each seed whose planting event never ended (a disconnect); a seed that does not fit waits.
+xi.mog_garden.returnPendingSeeds = function(player)
+    for slot = 1, 3 do
+        local seed = player:getCharVar(pendingSeedVar(slot))
+        if seed ~= 0 and xi.mog_garden.giveItems(player, { seed }) > 0 then
+            player:setCharVar(pendingSeedVar(slot), 0)
+        end
+    end
+end
+
 xi.mog_garden.furrowOnTrigger = function(player, npc)
+    xi.mog_garden.returnPendingSeeds(player)
     local point = data.points[npc:getID() % 0x1000]
     local slot  = point.slot
     local seed  = player:getCharVar(string.format('[MogGarden]FurrowSeed%d', slot))
@@ -228,9 +246,13 @@ xi.mog_garden.furrowOnTrigger = function(player, npc)
 end
 
 xi.mog_garden.furrowOnTrade = function(player, npc, trade)
+    xi.mog_garden.returnPendingSeeds(player)
     local point = data.points[npc:getID() % 0x1000]
     local slot  = point.slot
-    if player:getCharVar(string.format('[MogGarden]FurrowSeed%d', slot)) ~= 0 then
+    if
+        player:getCharVar(string.format('[MogGarden]FurrowSeed%d', slot)) ~= 0 or
+        player:getCharVar(pendingSeedVar(slot)) ~= 0
+    then
         return
     end
 
@@ -244,8 +266,8 @@ xi.mog_garden.furrowOnTrade = function(player, npc, trade)
     end
 
     -- Retail removes the seed at the trade, before the event starts (0x01E at the 0x036).
+    player:setCharVar(pendingSeedVar(slot), seed)
     player:confirmTrade()
-    player:setLocalVar('[MogGarden]PendingSeed', seed)
     -- Capture: [seed, 242, 0, 0, 3, 0xC00003CB, 0, 100]; 242 and 3 are not explained.
     player:startEvent(point.plantEvent, seed, 0, 0, 0, 3, 0xC0000000, 0, 100)
 end
@@ -281,11 +303,12 @@ xi.mog_garden.furrowOnEventFinish = function(player, csid, option, npc)
         return
     end
 
-    local seed = player:getLocalVar('[MogGarden]PendingSeed')
-    player:setLocalVar('[MogGarden]PendingSeed', 0)
+    local seed = player:getCharVar(pendingSeedVar(point.slot))
     if seed == 0 then
         return
     end
+
+    player:setCharVar(pendingSeedVar(point.slot), 0)
 
     if option == xi.mog_garden.option.FURROW_PLANT then
         player:setCharVar(string.format('[MogGarden]FurrowSeed%d', point.slot), seed)

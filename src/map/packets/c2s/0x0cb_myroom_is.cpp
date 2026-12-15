@@ -79,7 +79,7 @@ void GP_CLI_COMMAND_MYROOM_IS::process(MapSession* PSession, CCharEntity* PChar)
             PChar->moghouse().open();
             break;
         case GP_CLI_COMMAND_MYROOM_IS_KIND::Close:
-            PChar->moghouse().close();
+            PChar->moghouse().close(MogHouseClose::Request);
             break;
         case GP_CLI_COMMAND_MYROOM_IS_KIND::Remodel:
         {

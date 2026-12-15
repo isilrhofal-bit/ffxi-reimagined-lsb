@@ -26,6 +26,19 @@
 #include <algorithm>
 #include <cstring>
 
+auto groupAttrOf(const uint16_t memberFlags) -> GP_GROUP_ATTR
+{
+    GP_GROUP_ATTR attr{};
+    attr.PartyNo           = (memberFlags >> 0) & 0x03;
+    attr.PartyLeaderFlg    = (memberFlags >> 2) & 0x01;
+    attr.AllianceLeaderFlg = (memberFlags >> 3) & 0x01;
+    attr.PartyRFlg         = (memberFlags >> 4) & 0x01;
+    attr.AllianceRFlg      = (memberFlags >> 5) & 0x01;
+    attr.unknown06         = (memberFlags >> 6) & 0x01;
+    attr.unknown07         = (memberFlags >> 7) & 0x01;
+    return attr;
+}
+
 GP_SERV_COMMAND_GROUP_LIST2::GP_SERV_COMMAND_GROUP_LIST2(const GroupList2Member& member)
 {
     auto& packet = this->data();

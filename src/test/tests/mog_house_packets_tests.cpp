@@ -101,6 +101,29 @@ TEST_CASE("Open and Close Mog House send the owner's own 0x0E2 entry", "[moghous
                       "427269646765000000000000");
 }
 
+TEST_CASE("The own 0x0E2 entry keeps the party state", "[moghouse]")
+{
+    // party.h PARTYFLAG: PARTY_SECOND 0x01, PARTY_THIRD 0x02, PARTY_LEADER 0x04, ALLIANCE_LEADER 0x08,
+    // PARTY_QM 0x10, PARTY_MOGHOUSE 0x200. Each case sets other bits than its neighbours.
+    const GP_GROUP_ATTR thirdLeader = groupAttrOf(0x02 | 0x04 | 0x200);
+    CHECK(thirdLeader.PartyNo == 2);
+    CHECK(thirdLeader.PartyLeaderFlg == 1);
+    CHECK(thirdLeader.AllianceLeaderFlg == 0);
+    CHECK(thirdLeader.PartyRFlg == 0);
+    CHECK(thirdLeader.unknown06 == 0);
+    CHECK(thirdLeader.unused == 0);
+
+    const GP_GROUP_ATTR secondAllianceQm = groupAttrOf(0x01 | 0x08 | 0x10);
+    CHECK(secondAllianceQm.PartyNo == 1);
+    CHECK(secondAllianceQm.PartyLeaderFlg == 0);
+    CHECK(secondAllianceQm.AllianceLeaderFlg == 1);
+    CHECK(secondAllianceQm.PartyRFlg == 1);
+
+    const GP_GROUP_ATTR solo = groupAttrOf(0);
+    CHECK(solo.PartyNo == 0);
+    CHECK(solo.PartyLeaderFlg == 0);
+}
+
 TEST_CASE("The 0x00A sub-map byte is 0x38 on 1F and 0x3A on 2F", "[moghouse]")
 {
     CHECK(MyroomSubMapBase == 0x38);

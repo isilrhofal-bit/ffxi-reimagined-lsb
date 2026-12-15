@@ -38,6 +38,9 @@ struct GP_GROUP_ATTR
     uint32_t unused : 24;           // PS2: dammy
 };
 
+// GAttr from a member's party flags (party.h PARTYFLAG), bit for bit as GP_SERV_COMMAND_GROUP_LIST fills it.
+auto groupAttrOf(uint16_t memberFlags) -> GP_GROUP_ATTR;
+
 // One member's values for GP_SERV_COMMAND_GROUP_LIST2. Jobs stay 0 for an anonymous member.
 struct GroupList2Member
 {
