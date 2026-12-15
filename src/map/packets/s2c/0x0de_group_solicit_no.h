@@ -23,6 +23,16 @@
 
 #include "base.h"
 
+// The Reason values (XiPackets world/server/0x00DE). Every value except OkSend clears the client's pending party invite.
+enum class GroupSolicitNoReason : uint8_t
+{
+    Error  = 0,
+    Other  = 1,
+    Member = 2,
+    OkSend = 3,
+    Normal = 4,
+};
+
 // https://github.com/atom0s/XiPackets/tree/main/world/server/0x00DE
 // This packet is sent by the server to update the local clients party mode.
 // This packet also resets the clients pending party invite status.
@@ -35,6 +45,8 @@ public:
         uint8_t padding05[3]; // PS2: (New; did not exist.)
     };
 
-    // TODO: Unimplemented
-    GP_SERV_COMMAND_GROUP_SOLICIT_NO() = default;
+    explicit GP_SERV_COMMAND_GROUP_SOLICIT_NO(GroupSolicitNoReason reason)
+    {
+        this->data().Reason = static_cast<uint8_t>(reason);
+    }
 };

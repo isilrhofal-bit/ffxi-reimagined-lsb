@@ -43,7 +43,9 @@ entity.onEventFinish = function(player, csid, option, npc)
         local dock = xi.mog_garden.WESTERN_ADOULIN_DOCK
         player:setPos(dock.x, dock.y, dock.z, dock.rot, xi.zone.WESTERN_ADOULIN)
     elseif option == 3 then
-        player:setPos(0, 0, 0, 0, xi.zone.EASTERN_ADOULIN) -- TODO: Capture the exit position.
+        -- Mogsafe captures WA0jIsIB7V3H (packet 9888) and szpNtVsMOnhY (packet 10292) answer 1015 with
+        -- option 3 and zone into Eastern Adoulin next. Their 0x00A position is not read yet.
+        player:setPos(0, 0, 0, 0, xi.zone.EASTERN_ADOULIN) -- TODO: Read the position from those 0x00A packets.
     end
 end
 

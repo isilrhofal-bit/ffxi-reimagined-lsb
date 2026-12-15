@@ -26,6 +26,9 @@
 #include "entities/char_entity.h"
 #include "ipc_client.h"
 #include "packets/char_sync.h"
+#include "packets/s2c/0x0de_group_solicit_no.h"
+#include "packets/s2c/0x0df_group_attr.h"
+#include "packets/s2c/0x0e2_group_list2.h"
 #include "party.h"
 #include "utils/charutils.h"
 #include "utils/zoneutils.h"
@@ -34,6 +37,37 @@
 
 namespace
 {
+
+// Retail answers Open and Close Mog House with the owner's own 0x0DF and 0x0E2 entries and a 0x0DE, before 0x067.
+// Both 0x0E2 entries carry GAttr bit 6, which XiPackets lists as unknown; the 0x0E2 sent on zone-in has it clear.
+// (retail-ref/pktlog-2026-12-10/pktlog_20261210_201213.log, the "Moghouse open" and "Moghouse close" marks.)
+void sendOwnGroupEntry(CCharEntity* PChar)
+{
+    GroupList2Member member{
+        .UniqueNo = PChar->id,
+        .Hp       = static_cast<uint32_t>(PChar->health.hp),
+        .Mp       = static_cast<uint32_t>(PChar->health.mp),
+        .Tp       = static_cast<uint32_t>(PChar->health.tp),
+        .ActIndex = PChar->targid,
+        .Hpp      = PChar->GetHPP(),
+        .Mpp      = PChar->GetMPP(),
+        .ZoneNo   = static_cast<uint16_t>(PChar->getZone()),
+        .Name     = PChar->getName(),
+    };
+    member.GAttr.unknown06 = 1;
+
+    if (!PChar->isAnon())
+    {
+        member.mjob_no = static_cast<uint8_t>(PChar->GetMJob());
+        member.mjob_lv = PChar->GetMLevel();
+        member.sjob_no = static_cast<uint8_t>(PChar->GetSJob());
+        member.sjob_lv = PChar->GetSLevel();
+    }
+
+    PChar->pushPacket<GP_SERV_COMMAND_GROUP_ATTR>(PChar);
+    PChar->pushPacket<GP_SERV_COMMAND_GROUP_LIST2>(member);
+    PChar->pushPacket<GP_SERV_COMMAND_GROUP_SOLICIT_NO>(GroupSolicitNoReason::Normal);
+}
 
 void sendPartyReload(const CCharEntity* PChar)
 {
@@ -89,6 +123,7 @@ void MogHouseContainer::open()
     db::preparedStmt("UPDATE accounts_parties SET partyflag = partyflag | ? WHERE charid = ?", PARTY_MOGHOUSE, owner_.id);
     sendPartyReload(&owner_);
 
+    sendOwnGroupEntry(&owner_);
     owner_.pushPacket<CCharSyncPacket>(&owner_);
 }
 
@@ -105,6 +140,7 @@ void MogHouseContainer::close()
     sendPartyReload(&owner_);
 
     owner_.updatemask |= UPDATE_HP;
+    sendOwnGroupEntry(&owner_);
     owner_.pushPacket<CCharSyncPacket>(&owner_);
 
     for (auto* PVisitor : visitors())

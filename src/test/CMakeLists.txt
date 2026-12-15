@@ -76,6 +76,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/item_container_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/local_persistence_modules_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/map_session_container_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/mog_house_packets_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/rng_runtime_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/pathfind_region_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/roam_region_tests.cpp

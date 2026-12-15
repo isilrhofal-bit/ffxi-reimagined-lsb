@@ -28,6 +28,7 @@
 #include "lua/luautils.h"
 #include "map/enums/furnishing_placement.h"
 #include "packets/c2s/validation.h"
+#include "packets/char_sync.h"
 #include "packets/s2c/0x01c_item_max.h"
 #include "packets/s2c/0x01d_item_same.h"
 #include "packets/s2c/0x020_item_attr.h"
@@ -162,7 +163,10 @@ void GP_CLI_COMMAND_MYROOM_LAYOUT::process(MapSession* PSession, CCharEntity* PC
 {
     if (this->MyroomItemNo == 0)
     {
-        // No item sent means the client has finished placing furniture
+        // No item sent means the client has finished placing furniture.
+        // Retail answers with 0x067 and then the moghancement message
+        // (retail-ref/pktlog-2026-12-10/pktlog_20261210_201213.log, before the "Moghouse open" mark).
+        PChar->pushPacket<CCharSyncPacket>(PChar);
         PChar->UpdateMoghancement();
         return;
     }

@@ -23,6 +23,8 @@
 
 #include "base.h"
 
+#include <string>
+
 // PS2: GP_GROUP_ATTR
 struct GP_GROUP_ATTR
 {
@@ -34,6 +36,25 @@ struct GP_GROUP_ATTR
     uint32_t unknown06 : 1;         // PS2: MasterComFlg
     uint32_t unknown07 : 1;         // PS2: SubMasterComFlg
     uint32_t unused : 24;           // PS2: dammy
+};
+
+// One member's values for GP_SERV_COMMAND_GROUP_LIST2. Jobs stay 0 for an anonymous member.
+struct GroupList2Member
+{
+    uint32_t      UniqueNo{};
+    uint32_t      Hp{};
+    uint32_t      Mp{};
+    uint32_t      Tp{};
+    GP_GROUP_ATTR GAttr{};
+    uint16_t      ActIndex{};
+    uint8_t       Hpp{};
+    uint8_t       Mpp{};
+    uint16_t      ZoneNo{};
+    uint8_t       mjob_no{};
+    uint8_t       mjob_lv{};
+    uint8_t       sjob_no{};
+    uint8_t       sjob_lv{};
+    std::string   Name;
 };
 
 // https://github.com/atom0s/XiPackets/tree/main/world/server/0x00E2
@@ -65,6 +86,5 @@ public:
         uint8_t       Name[16];        // PS2: Name
     };
 
-    // TODO: Unimplemented
-    GP_SERV_COMMAND_GROUP_LIST2() = default;
+    explicit GP_SERV_COMMAND_GROUP_LIST2(const GroupList2Member& member);
 };

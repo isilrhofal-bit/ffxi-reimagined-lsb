@@ -87,6 +87,10 @@ struct SAVE_CONF_PKT
 // https://github.com/atom0s/XiPackets/tree/main/world/server/0x000A
 // This packet is sent by the server to respond to a client login request (0x000A).
 // The client uses the information from this response to initialize the current GC_ZONE instance, preparing it for usage when the zone is initialized and loaded.
+// MyroomSubMapNumber bits. Retail sets the base bits in every 0x00A; the 2F bit marks the second floor.
+constexpr uint8_t MyroomSubMapBase        = 0x38;
+constexpr uint8_t MyroomSubMapSecondFloor = 0x02;
+
 class GP_SERV_COMMAND_LOGIN final : public GP_SERV_PACKET<PacketS2C::GP_SERV_COMMAND_LOGIN, GP_SERV_COMMAND_LOGIN>
 {
 public:

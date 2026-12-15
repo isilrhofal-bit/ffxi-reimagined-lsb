@@ -165,6 +165,10 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
     packet.DeadCounter   = static_cast<uint32>(60 * deadRemaining);
     packet.Ex            = 0x01;
 
+    // Every captured retail 0x00A has bits 0x38 set in this byte, inside and outside a Mog House; 0x02 adds the 2F.
+    // The meaning of 0x38 is not known (retail-ref/pktlog-2026-12-10, every "in 0x00a" line).
+    packet.MyroomSubMapNumber = MyroomSubMapBase;
+
     // The client animates the scenery along the voyage zone's path from these.
     if (const auto* voyage = ShipHandler::getInstance()->voyageAt(PChar->loc.zone, packet.GameTime))
     {
@@ -219,7 +223,7 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
         if (POwner->profile.mhflag & 0x0040) // On MH2F
         {
             // Ensure full exit menu appears
-            packet.MyroomSubMapNumber = 0x02;
+            packet.MyroomSubMapNumber |= MyroomSubMapSecondFloor;
         }
 
         packet.MyroomMapNumber = GetMogHouseModelID(POwner);
