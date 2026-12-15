@@ -35,9 +35,9 @@
 #include "packets/char_sync.h"
 #include "packets/char_update.h"
 #include "packets/entity_update.h"
+#include "packets/s2c/0x009_message.h"
 #include "packets/s2c/0x01d_item_same.h"
 #include "packets/s2c/0x01f_item_list.h"
-#include "packets/s2c/0x02a_talknumwork.h"
 #include "packets/s2c/0x032_event.h"
 #include "packets/s2c/0x033_eventstr.h"
 #include "packets/s2c/0x034_eventnum.h"
@@ -2731,7 +2731,9 @@ void CCharEntity::UpdateMoghancement()
     // Always show which moghancement the player has if they have one at all
     if (newMoghancementID != 0)
     {
-        pushPacket<GP_SERV_COMMAND_TALKNUMWORK>(this, luautils::GetTextIDVariable(getZone(), "KEYITEM_OBTAINED"), newMoghancementID, 0, 0, 0, false);
+        // Retail sends the standard message, "Para0 <key item>", after the layout ends
+        // (retail-ref/pktlog-2026-12-10/pktlog_20261210_201213.log, before the "Moghouse open" mark).
+        pushPacket<GP_SERV_COMMAND_MESSAGE>(newMoghancementID, MsgStd::KeyItemObtained);
     }
 
     if (newMoghancementID != m_moghancementID)

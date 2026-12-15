@@ -767,6 +767,11 @@ end
 function CBaseEntity:visitMogHouse(hostId, npc)
 end
 
+---@param zoneId xi.zone
+---@return boolean
+function CBaseEntity:returnToOwnMogHouse(zoneId)
+end
+
 ---@nodiscard
 ---@return CBaseEntity?
 function CBaseEntity:getMogHouseOwner()

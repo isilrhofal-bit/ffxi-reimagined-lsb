@@ -1,27 +1,51 @@
 -----------------------------------
--- Area: Mog Dinghy
+-- Area: Mog Garden
+--  NPC: Mog Dinghy
 -- !zone 280
+-----------------------------------
+-- Two NPCs use this script: the dock in the garden (event 1015) and the rearing grounds
+-- (event 1089). Capture 2026-12-10: 1089 started with the parameters below, and option 2 put
+-- the character in Western Adoulin at xi.mog_garden.WESTERN_ADOULIN_DOCK. The 1089 parameters
+-- are copied as sent; their meaning is not known.
+-----------------------------------
+local ID = zones[xi.zone.MOG_GARDEN]
 -----------------------------------
 ---@type TNpcEntity
 local entity = {}
 
 entity.onTrigger = function(player, npc)
+    if npc:getID() == ID.npc.MOG_DINGHY_REARING then
+        player:startEvent(xi.mog_garden.event.DINGHY_REARING, 5, 0x636346, 0x2700FF, 1768, 1, 0, 0x646464, 0)
+        return
+    end
+
     -- TODO: Cap and figure this out
-    player:startEvent(1015, 1, 1, 1, 1, 1, 1, 1, 1)
+    player:startEvent(xi.mog_garden.event.DINGHY_DOCK, 1, 1, 1, 1, 1, 1, 1, 1)
 end
 
 entity.onEventFinish = function(player, csid, option, npc)
-    if csid == 1015 then
-        -- TODO: Capture correct exit positions for all of these
-        if option == 1 then -- 1: Whence I came
-            player:warp() -- TODO: Workaround for now, the last zone seems to get messed up due to mog house issues.
-        elseif option == 2 then -- 2: Western Adoulin
-            player:setPos(0, 0, 0, 0, xi.zone.WESTERN_ADOULIN)
-        elseif option == 3 then -- 3: Eastern Adoulin
-            player:setPos(0, 0, 0, 0, xi.zone.EASTERN_ADOULIN)
+    if
+        csid ~= xi.mog_garden.event.DINGHY_DOCK and
+        csid ~= xi.mog_garden.event.DINGHY_REARING
+    then
+        return
+    end
+
+    -- Option 2 of 1089 is from the capture; options 1 and 3, and all of 1015, follow the
+    -- existing script's reading (1: whence I came, 2: Western Adoulin, 3: Eastern Adoulin).
+    if option == 1 then
+        -- Whence I came: back into the own Mog House the garden was entered from. The garden is
+        -- entered only from a Mog House, and zoning sets the previous zone on every zone-out.
+        if not player:returnToOwnMogHouse(player:getPreviousZone()) then
+            player:warp()
         end
-    elseif csid == 1089 then
-        -- TODO
+    elseif option == 2 then
+        local dock = xi.mog_garden.WESTERN_ADOULIN_DOCK
+        player:setPos(dock.x, dock.y, dock.z, dock.rot, xi.zone.WESTERN_ADOULIN)
+    elseif option == 3 then
+        -- Mogsafe captures WA0jIsIB7V3H (packet 9888) and szpNtVsMOnhY (packet 10292) answer 1015 with
+        -- option 3 and zone into Eastern Adoulin next. Their 0x00A position is not read yet.
+        player:setPos(0, 0, 0, 0, xi.zone.EASTERN_ADOULIN) -- TODO: Read the position from those 0x00A packets.
     end
 end
 

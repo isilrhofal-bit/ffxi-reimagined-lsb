@@ -84,6 +84,7 @@ enum class MsgStd : uint16_t
     CannotWhileInvisible         = 172, // You cannot use that command while invisible.
     CharacterInfoHidden          = 175, // Your character information is now hidden.
     CharacterInfoShown           = 176, // Your character information is now shown.
+    KeyItemObtained              = 179, // Obtained key item: <key item>.
     ThrowAway                    = 180, // You throw away <item>.
     TellNotReceivedAway          = 181, // Your tell was not received.  The recipient is currently away.
     PersonAlreadyInAlliance      = 182, // That person is already in an alliance.

@@ -3269,6 +3269,30 @@ auto CLuaBaseEntity::visitMogHouse(uint32 hostId, CLuaBaseEntity* PLuaNpc) -> bo
 }
 
 /************************************************************************
+ *  Function: returnToOwnMogHouse()
+ *  Purpose : Sends a PC into their own Mog House in the given zone
+ *  Example : player:returnToOwnMogHouse(player:getPreviousZone())
+ *  Notes   : Returns false, and does nothing, if that zone has no Mog House
+ *            or is not served
+ ************************************************************************/
+
+auto CLuaBaseEntity::returnToOwnMogHouse(const uint16 zoneId) -> bool
+{
+    if (m_PBaseEntity->objtype != TYPE_PC)
+    {
+        ShowWarning("Invalid entity type calling function (%s).", m_PBaseEntity->getName());
+        return false;
+    }
+
+    if (zoneId >= MAX_ZONEID)
+    {
+        return false;
+    }
+
+    return static_cast<CCharEntity*>(m_PBaseEntity)->moghouse().returnHome(static_cast<xi::ZoneId>(zoneId));
+}
+
+/************************************************************************
  *  Function: getMogHouseOwner()
  *  Purpose : Returns the owner of the Mog House the PC is in (themselves when at home)
  *  Example : local owner = player:getMogHouseOwner()
@@ -20853,6 +20877,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getContinentID", CLuaBaseEntity::getContinentID);
     SOL_REGISTER("inMogHouse", CLuaBaseEntity::inMogHouse);
     SOL_REGISTER("visitMogHouse", CLuaBaseEntity::visitMogHouse);
+    SOL_REGISTER("returnToOwnMogHouse", CLuaBaseEntity::returnToOwnMogHouse);
     SOL_REGISTER("getMogHouseOwner", CLuaBaseEntity::getMogHouseOwner);
     SOL_REGISTER("getMogHouseVisitors", CLuaBaseEntity::getMogHouseVisitors);
 

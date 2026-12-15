@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "query": "crops_by_seed",
+  "sql": "SELECT seed, arraySort(x -> -x.2, groupArray((item_id, n))) AS items, arraySlice(arrayDistinct(arrayFlatten(groupArray(caps))), 1, 3) AS capture_ids\nFROM (\n    SELECT e.params[2] AS seed, o.item_id AS item_id, count() AS n, groupUniqArray(3)(o.capture_id) AS caps\n    FROM obtained AS o\n    INNER JOIN events AS e ON e.capture_id = o.capture_id AND e.idx = o.event_idx\n    WHERE o.zone_id = 280 AND e.kind = 'start' AND e.event_id IN (1012, 1013, 1014)\n    GROUP BY seed, item_id\n)\nWHERE seed < 65536\nGROUP BY seed\nORDER BY seed",
+  "sql_sha256": "e4211e9f2b6fe86c840c51ec513466556423c9ff080a0f48ca9e74ee2f174f87",
+  "queried_at": "2026-12-15T08:01:22Z",
+  "mogsafe_version": {"captures": 9252, "last_capture_ms": 1797320520597, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9252, "last_capture_ms": 1797320520597, "latest_release": "30261204_0"}, "queried_at": "2026-12-15T08:01:22Z", "rows": 9}],
+  "complete": true,
+  "columns": ["seed", "items", "capture_ids"],
+  "rows": [
+    [572, [{"item_id": 4386, "n": 6}, {"item_id": 4101, "n": 6}, {"item_id": 4099, "n": 4}, {"item_id": 4103, "n": 4}, {"item_id": 4096, "n": 3}, {"item_id": 4097, "n": 3}, {"item_id": 4098, "n": 2}, {"item_id": 4102, "n": 2}, {"item_id": 4100, "n": 2}, {"item_id": 612, "n": 1}, {"item_id": 614, "n": 1}, {"item_id": 638, "n": 1}, {"item_id": 4566, "n": 1}, {"item_id": 626, "n": 1}], ["QixJKwRqk-3x", "hnTRWTlrs_DY", "AunsRHmCIvO_"]],
+    [573, [{"item_id": 4102, "n": 2}, {"item_id": 4097, "n": 2}, {"item_id": 4099, "n": 1}, {"item_id": 5651, "n": 1}, {"item_id": 4096, "n": 1}], ["pwOIE80Ujqa7", "aT80AEllnHCY", "irDPnSqTNvIu"]],
+    [574, [{"item_id": 4101, "n": 2}, {"item_id": 4100, "n": 1}, {"item_id": 4096, "n": 1}, {"item_id": 4097, "n": 1}, {"item_id": 4103, "n": 1}], ["zwvn64U9OxFU", "niBLqDhPVTfF", "GM8qiR46JG39"]],
+    [575, [{"item_id": 4096, "n": 2}, {"item_id": 4097, "n": 1}, {"item_id": 4101, "n": 1}, {"item_id": 4102, "n": 1}, {"item_id": 4098, "n": 1}, {"item_id": 4099, "n": 1}], ["WA0jIsIB7V3H", "2czX9_ltbee1", "5r7XmpXuZY7c"]],
+    [940, [{"item_id": 940, "n": 41}, {"item_id": 4102, "n": 8}, {"item_id": 4099, "n": 5}, {"item_id": 4098, "n": 4}, {"item_id": 4103, "n": 3}, {"item_id": 4100, "n": 3}, {"item_id": 4101, "n": 3}, {"item_id": 698, "n": 2}, {"item_id": 1446, "n": 2}, {"item_id": 4096, "n": 2}, {"item_id": 691, "n": 1}, {"item_id": 4097, "n": 1}], ["GYpYQVBkse7k", "4fo2NxlBV_Pl", "5yR9yzIu1I49"]],
+    [1236, [{"item_id": 4101, "n": 1}, {"item_id": 4103, "n": 1}, {"item_id": 4098, "n": 1}, {"item_id": 5566, "n": 1}], ["vRBE3Hqvsjo2", "are9k14NPnIp", "dgKWqKR2fwm_"]],
+    [2235, [{"item_id": 4097, "n": 8}, {"item_id": 5608, "n": 7}, {"item_id": 4098, "n": 6}, {"item_id": 4100, "n": 5}, {"item_id": 4102, "n": 4}, {"item_id": 4103, "n": 4}, {"item_id": 5606, "n": 4}, {"item_id": 5607, "n": 3}, {"item_id": 4101, "n": 3}, {"item_id": 4545, "n": 2}, {"item_id": 2205, "n": 2}, {"item_id": 4096, "n": 2}, {"item_id": 5605, "n": 1}, {"item_id": 2203, "n": 1}], ["5seaPetnBPGG", "byfxwzJh1jof", "Z8TqCeA2UYEs"]],
+    [3982, [{"item_id": 951, "n": 3}, {"item_id": 2645, "n": 3}, {"item_id": 17396, "n": 3}, {"item_id": 2503, "n": 2}, {"item_id": 4566, "n": 2}, {"item_id": 4099, "n": 1}, {"item_id": 4565, "n": 1}, {"item_id": 636, "n": 1}, {"item_id": 4102, "n": 1}, {"item_id": 4103, "n": 1}, {"item_id": 5661, "n": 1}, {"item_id": 623, "n": 1}, {"item_id": 4101, "n": 1}, {"item_id": 5984, "n": 1}], ["Utn5uKDImJx2", "slEfKaKZdKI3", "8Q6l3ZH8ZHVr"]],
+    [18468, [{"item_id": 6706, "n": 1}], ["CWTJs-ATbCZv"]]
+  ]
+}

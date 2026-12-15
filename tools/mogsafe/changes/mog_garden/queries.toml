@@ -1,0 +1,55 @@
+# Mog Garden gathering: item lists and harvest charges, copied by hand into
+# scripts/globals/mog_garden_data.lua. One row per event (or seed), compact;
+# capture_ids holds up to three example captures per row.
+
+# Items obtained after each gathering event start in zone 280, per event id:
+# items is [(item_id, times obtained)], most frequent first.
+[queries.items_by_event]
+sql = """
+SELECT event_id, arraySort(x -> -x.2, groupArray((item_id, n))) AS items, arraySlice(arrayDistinct(arrayFlatten(groupArray(caps))), 1, 3) AS capture_ids
+FROM (
+    SELECT e.event_id AS event_id, o.item_id AS item_id, count() AS n, groupUniqArray(3)(o.capture_id) AS caps
+    FROM obtained AS o
+    INNER JOIN events AS e ON e.capture_id = o.capture_id AND e.idx = o.event_idx
+    WHERE o.zone_id = 280 AND e.kind = 'start'
+      AND e.event_id IN (1003, 1005, 1065, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024,
+                         1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048)
+    GROUP BY event_id, item_id
+)
+GROUP BY event_id
+ORDER BY event_id
+"""
+
+# Garden Furrow crops: items after a harvest event start (1012-1014), per planted seed
+# (start parameter 1).
+[queries.crops_by_seed]
+sql = """
+SELECT seed, arraySort(x -> -x.2, groupArray((item_id, n))) AS items, arraySlice(arrayDistinct(arrayFlatten(groupArray(caps))), 1, 3) AS capture_ids
+FROM (
+    SELECT e.params[2] AS seed, o.item_id AS item_id, count() AS n, groupUniqArray(3)(o.capture_id) AS caps
+    FROM obtained AS o
+    INNER JOIN events AS e ON e.capture_id = o.capture_id AND e.idx = o.event_idx
+    WHERE o.zone_id = 280 AND e.kind = 'start' AND e.event_id IN (1012, 1013, 1014)
+    GROUP BY seed, item_id
+)
+WHERE seed < 65536
+GROUP BY seed
+ORDER BY seed
+"""
+
+# Harvest charges: the highest start parameter 2 seen per rank (start parameter 0), counting
+# only starts whose update's parameter 3 is one less (one harvest taken).
+[queries.charges_by_rank]
+sql = """
+SELECT rank, max(charges) AS max_charges, count() AS n, groupUniqArray(3)(cid) AS capture_ids
+FROM (
+    SELECT s.params[1] AS rank, s.params[3] AS charges, u.params[4] AS charges_after, u.capture_id AS cid
+    FROM events AS u
+    INNER JOIN events AS s ON s.capture_id = u.capture_id AND s.idx = u.event_idx
+    WHERE u.zone_id = 280 AND u.kind = 'update' AND s.kind = 'start'
+      AND s.event_id IN (1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048)
+)
+WHERE rank BETWEEN 1 AND 7 AND charges = charges_after + 1
+GROUP BY rank
+ORDER BY rank
+"""

@@ -31,6 +31,13 @@ class CBaseEntity;
 class CCharEntity;
 
 // Open Mog House state for a character, both as the host and as a visitor
+// Why the Mog House closes: the owner's c2s 0x0CB Close, or any zone-out.
+enum class MogHouseClose : uint8_t
+{
+    Request,
+    ZoneOut,
+};
+
 class MogHouseContainer
 {
 public:
@@ -39,7 +46,7 @@ public:
     // Host side
     auto isOpen() const -> bool;
     void open();
-    void close();                                 // also expels visitors
+    void close(MogHouseClose cause);              // also expels visitors
     auto visitors() -> std::vector<CCharEntity*>; // drops visitors who already left
     void addVisitor(CCharEntity* PVisitor);
 
@@ -48,6 +55,9 @@ public:
     auto visit(uint32 hostId, const CBaseEntity* PNpc) -> bool;
     void expel();
     auto returnZone() const -> xi::ZoneId; // zone of the NPC used to visit
+
+    // Own Mog House in the given zone (Mog Garden "Whence I came"); false if that zone has none
+    auto returnHome(xi::ZoneId zoneId) -> bool;
 
 private:
     CCharEntity&          owner_;

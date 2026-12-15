@@ -1557,6 +1557,27 @@ auto CanZoneUseMisc(xi::ZoneId zoneId, xi::ZoneMisc misc) -> bool
     return settings && (settings->Misc & misc) == misc;
 }
 
+auto HasMogHouse(const xi::ZoneId zoneId) -> bool
+{
+    const auto settings = xi::data::loadZoneFile<ZoneSettingsDataset>(zoneId);
+    if (!settings)
+    {
+        return false;
+    }
+
+    // Zone line ids pack their four characters little-endian; the Mog House entrances are
+    // zmr* in the classic cities and zms* in the WoTG [S] cities and Adoulin (see 0x05E).
+    constexpr uint32 zmr = 'z' | ('m' << 8) | ('r' << 16);
+    constexpr uint32 zms = 'z' | ('m' << 8) | ('s' << 16);
+
+    return std::ranges::any_of(settings->ZoneLines,
+                               [&](const xi::data::ZoneLineData& line)
+                               {
+                                   const auto prefix = line.Id & 0xFFFFFF;
+                                   return prefix == zmr || prefix == zms;
+                               });
+}
+
 auto IsZoneAtPlayerCap(xi::ZoneId zoneId, bool isGM) -> bool
 {
     const auto cap = settings::get<uint16>("map.ZONE_PLAYER_CAP");
