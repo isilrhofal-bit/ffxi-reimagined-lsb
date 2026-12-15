@@ -223,6 +223,7 @@ public:
     auto getContinentID() -> uint8;
     auto inMogHouse(sol::optional<xi::MogHouse> kind) -> bool;
     auto visitMogHouse(uint32 hostId, CLuaBaseEntity* PLuaNpc) -> bool;
+    auto returnToOwnMogHouse(uint16 zoneId) -> bool;
     auto getMogHouseOwner() -> CBaseEntity*;
     auto getMogHouseVisitors() -> sol::table;
 

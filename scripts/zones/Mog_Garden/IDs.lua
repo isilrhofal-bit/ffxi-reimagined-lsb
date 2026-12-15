@@ -10,6 +10,7 @@ zones[xi.zone.MOG_GARDEN] =
         ITEM_CANNOT_BE_OBTAINED       = 6387, -- You cannot obtain the <item>. Come back after sorting your inventory.
         ITEM_OBTAINED                 = 6395, -- Obtained: <item>.
         GIL_OBTAINED                  = 6396, -- Obtained <number> gil.
+        GIL_OBTAINED_NOSOUND          = 6397, -- Obtained <number> gil. (Garden Strongbox; the text has no sound code)
         KEYITEM_OBTAINED              = 6398, -- Obtained key item: <keyitem>.
         NOT_HAVE_ENOUGH_GIL           = 6400, -- You do not have enough gil.
         ITEM_OBTAINEDX                = 6404, -- You obtain <number> <item>!
@@ -28,9 +29,18 @@ zones[xi.zone.MOG_GARDEN] =
     },
     npc =
     {
-        GREEN_THUMB_MOOGLE = GetFirstID('Green_Thumb_Moogle'),
-        MOG_DINGHY         = GetFirstID('Mog_Dinghy'),
-        PORTER_MOOGLE      = GetFirstID('Porter_Moogle'),
+        GREEN_THUMB_MOOGLE   = GetFirstID('Green_Thumb_Moogle'),
+        MOG_DINGHY           = GetFirstID('Mog_Dinghy'),
+        MOG_DINGHY_REARING   = GetFirstID('Mog_Dinghy') + 1,
+        PORTER_MOOGLE        = GetFirstID('Porter_Moogle'),
+        GARDEN_FURROW        = GetFirstID('Garden_Furrow'),
+        ARBOREAL_GROVE       = GetFirstID('Arboreal_Grove'),
+        MINERAL_VEIN         = GetFirstID('Mineral_Vein'),
+        POND_DREDGER         = GetFirstID('Pond_Dredger'),
+        COASTAL_FISHING_NET  = GetFirstID('Coastal_Fishing_Net'),
+        FLOTSAM              = GetFirstID('Flotsam'),
+        GARDEN_STRONGBOX     = GetFirstID('Garden_Strongbox'),
+        MANDRAGORA_ASSISTANT = GetFirstID('Mandragora_Assistant'),
     },
 }
 

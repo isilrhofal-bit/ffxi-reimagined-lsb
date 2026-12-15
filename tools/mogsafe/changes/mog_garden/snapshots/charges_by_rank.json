@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "query": "charges_by_rank",
+  "sql": "SELECT rank, max(charges) AS max_charges, count() AS n, groupUniqArray(3)(cid) AS capture_ids\nFROM (\n    SELECT s.params[1] AS rank, s.params[3] AS charges, u.params[4] AS charges_after, u.capture_id AS cid\n    FROM events AS u\n    INNER JOIN events AS s ON s.capture_id = u.capture_id AND s.idx = u.event_idx\n    WHERE u.zone_id = 280 AND u.kind = 'update' AND s.kind = 'start'\n      AND s.event_id IN (1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048)\n)\nWHERE rank BETWEEN 1 AND 7 AND charges = charges_after + 1\nGROUP BY rank\nORDER BY rank",
+  "sql_sha256": "dd148e4b78e7f707572dca5370a109f1efca704f5f871caa20291361a72afe7e",
+  "queried_at": "2026-12-15T08:01:41Z",
+  "mogsafe_version": {"captures": 9252, "last_capture_ms": 1797320520597, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9252, "last_capture_ms": 1797320520597, "latest_release": "30261204_0"}, "queried_at": "2026-12-15T08:01:41Z", "rows": 6}],
+  "complete": true,
+  "columns": ["rank", "max_charges", "n", "capture_ids"],
+  "rows": [
+    [1, 3, 172, ["WA0jIsIB7V3H", "WfuwF3h9dvCh", "X_2DVSi7jBvd"]],
+    [3, 6, 326, ["_iuux0_cNx5G", "_G1dDbHF54vW", "Z8TqCeA2UYEs"]],
+    [4, 9, 211, ["_iuux0_cNx5G", "Zzc3jMqCLiBh", "Vc1rEeeNmJvx"]],
+    [5, 10, 169, ["WZk1MHclJ2K7", "Wked9-M4uqTX", "crU2_SnEAV9H"]],
+    [6, 13, 40, ["j-gnddKCEk47", "gMFFVxG4LxZG", "jGMIL1pjduj1"]],
+    [7, 14, 29, ["BzG7ijF58miB", "27BLrBoOxo3P", "vZhvYi7uEwGq"]]
+  ]
+}

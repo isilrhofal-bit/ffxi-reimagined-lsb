@@ -216,6 +216,21 @@ void MogHouseContainer::expel()
     sendVisitorTo(&owner_, returnZone(), 0);
 }
 
+auto MogHouseContainer::returnHome(const xi::ZoneId zoneId) -> bool
+{
+    if (!zoneutils::HasMogHouse(zoneId) || zoneutils::GetZoneIPP(zoneId) == 0)
+    {
+        return false;
+    }
+
+    // Arrive on the first floor, as from a city entrance
+    owner_.profile.mhflag &= ~0x40;
+
+    sendVisitorTo(&owner_, zoneId, owner_.id);
+
+    return true;
+}
+
 auto MogHouseContainer::returnZone() const -> xi::ZoneId
 {
     const auto npcId       = static_cast<uint32>(owner_.getCharVar("mh-visit-npc"));

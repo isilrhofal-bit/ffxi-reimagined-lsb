@@ -49,6 +49,9 @@ public:
     void expel();
     auto returnZone() const -> xi::ZoneId; // zone of the NPC used to visit
 
+    // Own Mog House in the given zone (Mog Garden "Whence I came"); false if that zone has none
+    auto returnHome(xi::ZoneId zoneId) -> bool;
+
 private:
     CCharEntity&          owner_;
     bool                  open_{ false };
