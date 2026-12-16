@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 4616421ce9 | 2026-12-16 | ghbCzuRGtmAx, ulSL22sfU5HE, vtXgXfJqKEvN | Foret de Hennetiel fishing: skill and level from the exact stamina divisor, shellfish flags on Mussel and Ulbukan Lobster
 - 87e6b37dc3 | 2026-12-16 | ghbCzuRGtmAx, ulSL22sfU5HE, vtXgXfJqKEvN | Foret de Hennetiel fishing areas, catches, bait affinities and fishing monsters
 - a1641b1db5 | 2026-12-16 | Zzc3jMqCLiBh, L4N8tcvHTN-e | Mog Garden tests: Mog Dinghy 1015 option 2 and 1089 option 3 landing positions (tests only; scripts already matched)
 - 56057e630c | 2026-12-16 | WA0jIsIB7V3H, szpNtVsMOnhY | Mog Dinghy: event 1015 option 3 lands in Eastern Adoulin at the captured 0x00A position
