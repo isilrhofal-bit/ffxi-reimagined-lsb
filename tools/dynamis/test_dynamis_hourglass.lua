@@ -4,9 +4,11 @@
 -- Run from the repository root:
 --   luajit tools/dynamis/test_dynamis_hourglass.lua
 --
--- Loads the real scripts/globals/dynamis.lua with stand-ins for the core functions and checks that
+-- Loads the real scripts/globals/dynamis.lua, scripts/globals/npc_util.lua and the three zones'
+-- IDs.lua, with stand-ins only for the player and the trade (the core binding), and checks that
 -- each trade starts the event that onEventFinish then pays out for: the Timeless Hourglass refund
--- and the Prismatic Hourglass purchase. Retail event ids are from Mogsafe captures: a 50,000 gil
+-- and the Prismatic Hourglass purchase. The payout is checked at the player calls the core makes
+-- (addGil, addKeyItem, messageSpecial with the zone's message id), not at npcUtil. Retail event ids are from Mogsafe captures: a 50,000 gil
 -- trade starts event 152 at Lootblox (https://lens.sruon.dev/c/xtmOS7uWSOQ8#packet=3443) and 96 at
 -- Antiqix (https://lens.sruon.dev/c/pyoXkQeHSgiW#packet=19357), each with key item 1550 as its first
 -- parameter; no capture holds a refund.
@@ -57,25 +59,26 @@ xi.settings =
     },
 }
 
-local calls = {}
-npcUtil =
-{
-    giveKeyItem = function(player, keyItem)
-        table.insert(calls, { 'giveKeyItem', keyItem })
-        return true
-    end,
+xi.settings.main.GIL_RATE = 1.000
 
-    giveCurrency = function(player, currency, amount)
-        table.insert(calls, { 'giveCurrency', currency, amount })
-        return true
-    end,
+-- The zones' IDs.lua look up entity ids from the map server at load; the message ids are literals.
+function GetFirstID()
+    return 0
+end
+
+function GetTableOfIDs()
+    return {}
+end
+
+zones = {}
+local zoneIds =
+{
+    [xi.zone.BEADEAUX]       = dofile('scripts/zones/Beadeaux/IDs.lua'),
+    [xi.zone.CASTLE_OZTROJA] = dofile('scripts/zones/Castle_Oztroja/IDs.lua'),
+    [xi.zone.DAVOI]          = dofile('scripts/zones/Davoi/IDs.lua'),
 }
 
-zones = setmetatable({}, {
-    __index = function()
-        return { text = {} }
-    end,
-})
+dofile('scripts/globals/npc_util.lua')
 
 local realRequire = require
 require = function(name)
@@ -93,7 +96,7 @@ require = realRequire
 -- Stand-ins for the player and the trade
 -----------------------------------
 local function makePlayer(zoneId)
-    local player = { zoneId = zoneId, events = {}, tradeCompleted = 0, keyItems = {} }
+    local player = { zoneId = zoneId, events = {}, tradeCompleted = 0, keyItems = {}, calls = {} }
 
     function player:getZoneID()
         return self.zoneId
@@ -112,6 +115,23 @@ local function makePlayer(zoneId)
 
     function player:tradeComplete()
         self.tradeCompleted = self.tradeCompleted + 1
+    end
+
+    function player:addGil(amount)
+        table.insert(self.calls, { 'addGil', amount })
+    end
+
+    function player:addKeyItem(keyItem)
+        self.keyItems[keyItem] = true
+        table.insert(self.calls, { 'addKeyItem', keyItem })
+    end
+
+    function player:messageSpecial(messageId, ...)
+        table.insert(self.calls, { 'messageSpecial', messageId, ... })
+    end
+
+    function player:getZoneName()
+        return tostring(self.zoneId)
     end
 
     return player
@@ -197,11 +217,15 @@ local npcs =
 
 check('zone ids', { xi.zone.BEADEAUX, xi.zone.CASTLE_OZTROJA, xi.zone.DAVOI }, { 147, 151, 149 })
 check('key item ids', { xi.keyItem.PRISMATIC_HOURGLASS, xi.keyItem.VIAL_OF_SHROUDED_SAND }, { 1550, 492 })
+check('message ids', {
+    zoneIds[xi.zone.BEADEAUX].text.GIL_OBTAINED, zoneIds[xi.zone.BEADEAUX].text.KEYITEM_OBTAINED,
+    zoneIds[xi.zone.CASTLE_OZTROJA].text.GIL_OBTAINED, zoneIds[xi.zone.CASTLE_OZTROJA].text.KEYITEM_OBTAINED,
+    zoneIds[xi.zone.DAVOI].text.GIL_OBTAINED, zoneIds[xi.zone.DAVOI].text.KEYITEM_OBTAINED,
+}, { 6396, 6398, 6581, 6583, 6396, 6398 })
 
 for _, entry in ipairs(npcs) do
     -- Timeless Hourglass refund
     do
-        calls = {}
         local player = makePlayer(entry.zone)
         player.keyItems[xi.keyItem.VIAL_OF_SHROUDED_SAND] = true
         xi.dynamis.hourglassAndCurrencyExchangeNPCOnTrade(player, nil, makeTrade(xi.item.TIMELESS_HOURGLASS))
@@ -211,12 +235,13 @@ for _, entry in ipairs(npcs) do
 
         xi.dynamis.hourglassAndCurrencyExchangeNPCOnEventFinish(player, csid, 0, nil)
         check(string.format('%s refund takes the hourglass', entry.name), player.tradeCompleted, 1)
-        check(string.format('%s refund pays 500000 gil', entry.name), calls, { { 'giveCurrency', 'gil', 500000 } })
+        local text = zoneIds[entry.zone].text
+        check(string.format('%s refund pays 500000 gil', entry.name), player.calls,
+            { { 'addGil', 500000 }, { 'messageSpecial', text.GIL_OBTAINED, 500000 } })
     end
 
     -- Prismatic Hourglass purchase
     do
-        calls = {}
         local player = makePlayer(entry.zone)
         player.keyItems[xi.keyItem.VIAL_OF_SHROUDED_SAND] = true
         xi.dynamis.hourglassAndCurrencyExchangeNPCOnTrade(player, nil, makeTrade(nil, 50000))
@@ -226,7 +251,9 @@ for _, entry in ipairs(npcs) do
 
         xi.dynamis.hourglassAndCurrencyExchangeNPCOnEventFinish(player, event.csid, 0, nil)
         check(string.format('%s prismatic takes the gil', entry.name), player.tradeCompleted, 1)
-        check(string.format('%s prismatic gives the key item', entry.name), calls, { { 'giveKeyItem', 1550 } })
+        local text = zoneIds[entry.zone].text
+        check(string.format('%s prismatic gives the key item', entry.name), player.calls,
+            { { 'addKeyItem', 1550 }, { 'messageSpecial', text.KEYITEM_OBTAINED, 1550 } })
     end
 end
 
