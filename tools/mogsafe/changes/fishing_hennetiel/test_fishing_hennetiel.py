@@ -68,10 +68,21 @@ def fishing_area(areas, p):
     return None
 
 
-def stamina_range(skill):
-    """CalculateStamina with count 1: GetRandomNumber(95, 105) * ((skill + 36) / 2), integer division."""
+# CalculateStamina draws GetRandomNumber(95, 105), which is [95, 105) since xirand's integer
+# overload returns min + bounded32(count). Retail sends multipliers 95 to 105 inclusive: 105
+# appears in 19 of these casts (for example Malicious Perch 5250 = 105 * 50). The row values are
+# checked against retail's range; LSB never draws 105, a separate, older difference.
+RETAIL_MULTIPLIERS = range(95, 106)
+LSB_MULTIPLIERS = range(95, 105)
+
+
+def stamina_fits(skill, stamina, multipliers=RETAIL_MULTIPLIERS):
+    """
+    CalculateStamina with count 1: multiplier * ((skill + 36) / 2), integer division, so the
+    stamina is an exact multiple of half and the quotient is the multiplier drawn.
+    """
     half = (skill + 36) // 2
-    return 95 * half, 105 * half
+    return stamina % half == 0 and stamina // half in multipliers
 
 
 def delay_move(base_delay, base_move, size_type, rod):
@@ -186,8 +197,10 @@ class Catches(unittest.TestCase):
             with self.subTest(cast=cast["lens_url"]):
                 fish = DATA.fish[cast["item_id"]]
                 rod = DATA.rods[cast["rod_id"]]
-                low, high = stamina_range(fish["skill_level"])
-                self.assertTrue(low <= cast["stamina"] <= high, (low, cast["stamina"], high))
+                self.assertTrue(
+                    stamina_fits(fish["skill_level"], cast["stamina"]),
+                    (fish["skill_level"], cast["stamina"]),
+                )
                 self.assertEqual(retail_attack(fish["difficulty"], rod), cast["arrow_damage"])
                 if cast["item_id"] in KNOWN_DELAY_MOVE_DIFFERENCES:
                     continue
@@ -208,12 +221,11 @@ class Monsters(unittest.TestCase):
                 rod = DATA.rods[cast["rod_id"]]
                 fits = []
                 for mob in DATA.mobs.values():
-                    low, high = stamina_range(mob["level"])
                     if (
                         mob["disabled"] == 0
                         and mob["nm"] == 0
                         and mob["areaid"] in (0, area["areaid"])
-                        and low <= cast["stamina"] <= high
+                        and stamina_fits(mob["level"], cast["stamina"])
                         and retail_attack(mob["difficulty"], rod) == cast["arrow_damage"]
                         and delay_move(mob["base_delay"], mob["base_move"], 1, rod)
                         == (cast["arrow_delay"], cast["move_frequency"])
@@ -225,6 +237,47 @@ class Monsters(unittest.TestCase):
                     named += 1
                     self.assertIn(mobid, fits)
         self.assertEqual(named, 7)
+
+
+class Stamina(unittest.TestCase):
+    def test_retail_draws_a_multiplier_that_lsb_does_not(self):
+        # Why the row checks use 95 to 105: retail sent multiplier 105, which LSB cannot draw
+        caught = [c for c in DATA.casts if c["item_id"] is not None]
+        multipliers = {
+            c["stamina"] // ((DATA.fish[c["item_id"]]["skill_level"] + 36) // 2) for c in caught
+        }
+        self.assertIn(105, multipliers)
+        self.assertNotIn(105, LSB_MULTIPLIERS)
+
+
+class Flags(unittest.TestCase):
+    # FISHFLAG_SHELLFISH (fishingutils.h). CalculateHookChance adds 50 when the bait has
+    # BAITFLAG_SHELLFISH_AFFINITY (Robber Rig) and the fish has this flag. LSB sets it on
+    # shellfish and crustaceans: Istiridye, Vongola Clam and Gold Lobster have flags 1.
+    SHELLFISH = 0x01
+    BAITFLAG_SHELLFISH_AFFINITY = 0x40
+    NEW_FISH = {
+        5949: 5456,  # Mussel, a bivalve like Istiridye
+        5960: 4383,  # Ulbukan Lobster, like Gold Lobster
+        5951: None,  # Bloodblotch
+        5952: None,  # Ruddy Seema
+        5959: None,  # Dragonfish
+        5995: None,  # Malicious Perch
+    }
+
+    def test_new_fish_flags_match_their_kind(self):
+        for fishid, like in self.NEW_FISH.items():
+            with self.subTest(fish=DATA.fish[fishid]["name"]):
+                expected = DATA.fish[like]["flags"] if like else 0
+                self.assertEqual(DATA.fish[fishid]["flags"], expected)
+        for like in (5456, 5131, 4383):
+            self.assertEqual(DATA.fish[like]["flags"] & self.SHELLFISH, self.SHELLFISH)
+
+    def test_mussel_gets_the_robber_rig_bonus(self):
+        bait = sql("fishing_bait").find_one("fishing_bait", baitid=17002)
+        self.assertTrue(bait["flags"] & self.BAITFLAG_SHELLFISH_AFFINITY)
+        self.assertTrue(DATA.fish[5949]["flags"] & self.SHELLFISH)
+        self.assertIn((17002, 5949), DATA.affinity)
 
 
 class Messages(unittest.TestCase):
