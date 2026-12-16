@@ -1295,7 +1295,6 @@ void CZoneEntities::SpawnConditionalNPCs(CCharEntity* PChar)
 
     const bool inMogHouse        = PChar->inMogHouse();
     const bool inMHinHomeNation  = inMogHouse && charutils::IsHomeNation(POwner->profile.nation, zoneutils::GetCurrentRegion(PChar->getZone()));
-    const bool onMH2F            = POwner->profile.mhflag & 0x40;
     const bool orchestrionPlaced = charutils::isOrchestrionPlaced(POwner);
 
     // NOTE: We're not changing the NPC's status to NORMAL here, because we don't want them to be visible to all players.
@@ -1321,7 +1320,9 @@ void CZoneEntities::SpawnConditionalNPCs(CCharEntity* PChar)
 
         if (PCurrentEntity->name == "Moogle" && PCurrentEntity->loc.p.z == 1.5 && PCurrentEntity->look.face == 0x52)
         {
-            toggleVisibilityForPlayer(PCurrentEntity, inMogHouse && !onMH2F);
+            // On both floors: retail sends the same 0x00E for the Moogle on 2F as on 1F
+            // (retail-ref/pktlog-2026-12-10/pktlog_20261210_201213.log at 327466 and 235692).
+            toggleVisibilityForPlayer(PCurrentEntity, inMogHouse);
             continue;
         }
 
