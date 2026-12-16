@@ -838,12 +838,19 @@ xi.dynamis.procMonster = function(mob, player)
     end
 end
 
+-- prismaticCs and refundCs are not a fixed offset from baseCs: retail starts the Prismatic Hourglass
+-- purchase as event 152 at Lootblox (baseCs + 22) and 96 at Antiqix (baseCs + 46), with the key item
+-- as its first parameter (Mogsafe captures, e.g. https://lens.sruon.dev/c/xtmOS7uWSOQ8#packet=3443 and
+-- https://lens.sruon.dev/c/pyoXkQeHSgiW#packet=19357). The Timeless Hourglass refund is the event after
+-- it, 153 and 97, as these NPC scripts had it before the 2023 refactor (eee0f90920).
 xi.dynamis.hourglassAndCurrencyExchangeNPCLookup =
 {
     -- Haggleblix
     [xi.zone.BEADEAUX] =
     {
-        baseCs = 130,
+        baseCs      = 130,
+        prismaticCs = 152,
+        refundCs    = 153,
         currency =
         {
             xi.item.ONE_BYNE_BILL,
@@ -864,7 +871,9 @@ xi.dynamis.hourglassAndCurrencyExchangeNPCLookup =
     -- Antiquix
     [xi.zone.CASTLE_OZTROJA] =
     {
-        baseCs = 50,
+        baseCs      = 50,
+        prismaticCs = 96,
+        refundCs    = 97,
         currency =
         {
             xi.item.TUKUKU_WHITESHELL,
@@ -885,7 +894,9 @@ xi.dynamis.hourglassAndCurrencyExchangeNPCLookup =
     -- Lootblox
     [xi.zone.DAVOI] =
     {
-        baseCs = 130,
+        baseCs      = 130,
+        prismaticCs = 152,
+        refundCs    = 153,
         currency =
         {
             xi.item.ORDELLE_BRONZEPIECE,
@@ -928,6 +939,7 @@ xi.dynamis.hourglassAndCurrencyExchangeNPCOnTrade = function(player, npc, trade)
     local baseCs   = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId].baseCs
     local currency = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId].currency
     local shop     = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId].shop
+    local npcInfo  = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId]
 
     -- Zero this out, just in case
     player:setLocalVar('currencyExchange', 0)
@@ -939,11 +951,11 @@ xi.dynamis.hourglassAndCurrencyExchangeNPCOnTrade = function(player, npc, trade)
             count == 1 and
             not player:hasKeyItem(xi.keyItem.PRISMATIC_HOURGLASS)
         then
-            player:startEvent(baseCs + 4)
+            player:startEvent(npcInfo.prismaticCs, xi.keyItem.PRISMATIC_HOURGLASS)
 
         -- return timeless hourglass for refund
         elseif count == 1 and trade:hasItemQty(xi.item.TIMELESS_HOURGLASS, 1) then
-            player:startEvent(baseCs + 23)
+            player:startEvent(npcInfo.refundCs)
 
         -- currency exchanges
         elseif -- 1's -> 100's
@@ -1050,14 +1062,15 @@ xi.dynamis.hourglassAndCurrencyExchangeNPCOnEventFinish = function(player, csid,
     local ID       = zones[zoneId]
     local baseCs   = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId].baseCs
     local currency = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId].currency
+    local npcInfo  = xi.dynamis.hourglassAndCurrencyExchangeNPCLookup[zoneId]
 
     -- bought prismatic hourglass
-    if csid == baseCs + 4 then
+    if csid == npcInfo.prismaticCs then
         player:tradeComplete()
         npcUtil.giveKeyItem(player, xi.keyItem.PRISMATIC_HOURGLASS)
 
     -- refund timeless hourglass
-    elseif csid == baseCs + 13 then
+    elseif csid == npcInfo.refundCs then
         player:tradeComplete()
         npcUtil.giveCurrency(player, 'gil', xi.settings.main.TIMELESS_HOURGLASS_COST)
 
