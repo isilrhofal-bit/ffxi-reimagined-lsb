@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- a1641b1db5 | 2026-12-16 | Zzc3jMqCLiBh, L4N8tcvHTN-e | Mog Garden tests: Mog Dinghy 1015 option 2 and 1089 option 3 landing positions (tests only; scripts already matched)
 - 56057e630c | 2026-12-16 | WA0jIsIB7V3H, szpNtVsMOnhY | Mog Dinghy: event 1015 option 3 lands in Eastern Adoulin at the captured 0x00A position
 - 38aec0b416 | 2026-12-15 | WA0jIsIB7V3H, szpNtVsMOnhY | Mog Dinghy: event 1015 option 3 goes to Eastern Adoulin (comment only; the landing position is not read yet)
 - 67c7f790eb | 2026-12-15 | 68 captures, listed in tools/mogsafe/changes/mog_garden/citations.list at 67c7f790eb | Mog Garden gathering item lists, crops per seed and harvest charges per rank
