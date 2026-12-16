@@ -130,8 +130,11 @@ local moghouseZoneLines =
     [1634954618] = 1, -- (257) EASTERN_ADOULIN
 }
 
+-- In the character's own Mog House, in a zone of its home nation. A visitor in another character's house is not:
+-- the intros, quests and missions that ask this are the owner's own, and retail plays none of them on a visit
+-- (Mogsafe captures qluD0jCYUT4J and Ir_1Qs3i_i28: no event between the visit reply and the next message).
 xi.moghouse.inMogHouseInHomeNation = function(player)
-    if not player:inMogHouse() then
+    if not player:inMogHouse(xi.mogHouse.OWN) then
         return false
     end
 

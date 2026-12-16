@@ -46,7 +46,7 @@ end
 
 quest.sections[2].check = function(player, currentMission, missionStatus, vars)
     return not xi.moghouse.inMogHouseInHomeNation(player) and
-        player:inMogHouse() and
+        player:inMogHouse(xi.mogHouse.OWN) and
         quest:getVar(player, 'oNation') == 1
 end
 

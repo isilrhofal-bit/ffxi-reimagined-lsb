@@ -24,9 +24,11 @@
 
 #include "alliance.h"
 #include "entities/battle_entity.h"
+#include "entities/char_entity.h"
 #include "ipc_client.h"
 #include "job_points.h"
 #include "latent_effect_container.h"
+#include "moghouse_container.h"
 #include "party.h"
 #include "status_effect_container.h"
 #include "treasure_pool.h"
@@ -828,6 +830,13 @@ auto CParty::GetMemberFlags(CBattleEntity* PEntity) -> uint16
     if (PEntity == m_PSyncTarget)
     {
         Flags |= PARTY_SYNC;
+    }
+    // A house opened before the party existed, or before this member joined: open() set the flag only on
+    // the rows there were then, and visit() reads it from this row. PEntity is on this process, so its
+    // open state is known here; a member on another process sets it at its own reload (syncPartyRow).
+    if (const auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
+    {
+        Flags = mogHousePartyFlags(Flags, PChar->moghouse().isOpen());
     }
 
     return Flags;
