@@ -6549,7 +6549,7 @@ void ReloadParty(CCharEntity* PChar)
 {
     TracyZoneScoped;
 
-    const auto rset = db::preparedStmt("SELECT partyid, allianceid, partyflag & ? AS partyflag "
+    const auto rset = db::preparedStmt("SELECT partyid, allianceid, partyflag & ? AS partyflag, partyflag AS rowflags "
                                        "FROM accounts_sessions s JOIN accounts_parties p ON "
                                        "s.charid = p.charid "
                                        "WHERE p.charid = ? LIMIT 1",
@@ -6560,6 +6560,7 @@ void ReloadParty(CCharEntity* PChar)
         auto       partyid     = rset->get<uint32>("partyid");
         auto       allianceid  = rset->get<uint32>("allianceid");
         const auto partynumber = rset->get<uint32>("partyflag");
+        const auto rowflags    = static_cast<uint16>(rset->get<uint32>("rowflags"));
 
         // first, parties and alliances must be created or linked if the character's current party has changed
         // for example, joining a party from another server
@@ -6660,6 +6661,10 @@ void ReloadParty(CCharEntity* PChar)
         {
             PChar->PParty->m_PAlliance->delParty(PChar->PParty);
         }
+
+        // The open house is known only on this process: a row another process inserted gets it here, before
+        // this reload reads the rows (and the members elsewhere reload once more).
+        PChar->moghouse().syncPartyRow(rowflags);
 
         // once parties and alliances have been reassembled, reload the party/parties
         PChar->PParty->ReloadParty();

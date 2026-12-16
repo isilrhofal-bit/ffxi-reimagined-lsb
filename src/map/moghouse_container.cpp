@@ -159,6 +159,26 @@ void MogHouseContainer::close(const MogHouseClose cause)
     visitors_.clear();
 }
 
+auto MogHouseContainer::syncPartyRow(const uint16 rowFlags) -> bool
+{
+    if (mogHousePartyFlags(rowFlags, open_) == rowFlags)
+    {
+        return false;
+    }
+
+    if (open_)
+    {
+        db::preparedStmt("UPDATE accounts_parties SET partyflag = partyflag | ? WHERE charid = ?", PARTY_MOGHOUSE, owner_.id);
+    }
+    else
+    {
+        db::preparedStmt("UPDATE accounts_parties SET partyflag = partyflag & ~? WHERE charid = ?", PARTY_MOGHOUSE, owner_.id);
+    }
+
+    sendPartyReload(&owner_);
+    return true;
+}
+
 auto MogHouseContainer::visitors() -> std::vector<CCharEntity*>
 {
     std::vector<CCharEntity*> visitors;

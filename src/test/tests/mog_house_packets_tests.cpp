@@ -20,6 +20,7 @@
 */
 
 #include "map/enums/msg_std.h"
+#include "map/moghouse_container.h"
 #include "map/packets/s2c/0x009_message.h"
 #include "map/packets/s2c/0x00a_login.h"
 #include "map/packets/s2c/0x0de_group_solicit_no.h"
@@ -128,4 +129,19 @@ TEST_CASE("The 0x00A sub-map byte is 0x38 on 1F and 0x3A on 2F", "[moghouse]")
 {
     CHECK(MyroomSubMapBase == 0x38);
     CHECK((MyroomSubMapBase | MyroomSubMapSecondFloor) == 0x3A);
+}
+
+TEST_CASE("The owner's process sets PARTY_MOGHOUSE on its party row as the house is", "[moghouse]")
+{
+    // A row the leader's process inserted for a member who joined from another process: flags without the bit.
+    constexpr uint16 inserted = PARTY_SECOND | PARTY_LEADER;
+    CHECK(mogHousePartyFlags(inserted, true) == (inserted | PARTY_MOGHOUSE));
+    CHECK(mogHousePartyFlags(inserted, false) == inserted);
+
+    // A row that has it: kept while open (no second write), cleared when the house is closed.
+    constexpr uint16 open = PARTY_THIRD | PARTY_QM | PARTY_SYNC | PARTY_MOGHOUSE;
+    CHECK(mogHousePartyFlags(open, true) == open);
+    CHECK(mogHousePartyFlags(open, false) == (PARTY_THIRD | PARTY_QM | PARTY_SYNC));
+
+    CHECK(mogHousePartyFlags(0, true) == PARTY_MOGHOUSE);
 }

@@ -710,11 +710,6 @@ void CParty::AddMember(uint32 id)
                 Flags = PARTY_THIRD;
             }
         }
-        // As GetMemberFlags: a house already open. A character on another map process is not seen here.
-        if (const auto* PChar = zoneutils::GetChar(id); PChar && PChar->moghouse().isOpen())
-        {
-            Flags |= PARTY_MOGHOUSE;
-        }
 
         db::preparedStmt("INSERT INTO accounts_parties (charid, partyid, allianceid, partyflag) VALUES (?, ?, ?, ?)",
                          id,
@@ -837,10 +832,11 @@ auto CParty::GetMemberFlags(CBattleEntity* PEntity) -> uint16
         Flags |= PARTY_SYNC;
     }
     // A house opened before the party existed, or before this member joined: open() set the flag only on
-    // the rows there were then, and visit() reads it from this row.
-    if (const auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PChar && PChar->moghouse().isOpen())
+    // the rows there were then, and visit() reads it from this row. PEntity is on this process, so its
+    // open state is known here; a member on another process sets it at its own reload (syncPartyRow).
+    if (const auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
     {
-        Flags |= PARTY_MOGHOUSE;
+        Flags = mogHousePartyFlags(Flags, PChar->moghouse().isOpen());
     }
 
     return Flags;

@@ -24,6 +24,7 @@
 #include "common/cbasetypes.h"
 #include "data/enums/zone.h"
 #include "entities/entity_id.h"
+#include "party.h"
 
 #include <vector>
 
@@ -38,6 +39,14 @@ enum class MogHouseClose : uint8_t
     ZoneOut,
 };
 
+// A character's party row flags with PARTY_MOGHOUSE as its house is: set while open, clear while closed, the
+// other flags kept. Only the character's own map process knows whether the house is open, so only that process
+// decides the bit (MogHouseContainer::syncPartyRow); a row written by another process carries no open state.
+constexpr auto mogHousePartyFlags(const uint16 flags, const bool open) -> uint16
+{
+    return open ? static_cast<uint16>(flags | PARTY_MOGHOUSE) : static_cast<uint16>(flags & ~PARTY_MOGHOUSE);
+}
+
 class MogHouseContainer
 {
 public:
@@ -49,6 +58,10 @@ public:
     void close(MogHouseClose cause);              // also expels visitors
     auto visitors() -> std::vector<CCharEntity*>; // drops visitors who already left
     void addVisitor(CCharEntity* PVisitor);
+    // The owner's party row as read at a party reload: writes PARTY_MOGHOUSE when it differs from the house's
+    // state (a row inserted by the leader's process when the owner joined from another one) and has the party
+    // reloaded again so every member's 0x0DD carries it. true when it wrote.
+    auto syncPartyRow(uint16 rowFlags) -> bool;
 
     // Visitor side
     auto host() const -> CCharEntity*; // owner of the Mog House we're in (self at home), if on this process
