@@ -364,7 +364,7 @@ struct fishingarea_t
     uint8         numBounds;  // Number of boundary vectors
     uint8         height;     // Height of bounds
     areavector_t  center;     // Center point for radius bound type
-    uint8         radius;     // Radius for radial boundary type
+    uint16        radius;     // Radius for radial boundary type (fishing_area.bound_radius is a smallint)
     uint8         difficulty; // Difficulty of area to fish in
 
     fishingarea_t()

@@ -21,6 +21,7 @@ zones[xi.zone.ULEGUERAND_RANGE] =
         ENTERED_BELLIGERENCY_GLADIATOR = 7039, -- You have entered belligerency. Your level has been restricted to <number> and the attributes of applicable equipment you may be wearing have been appropriately reduced.
         MEMBERS_LEVELS_ARE_RESTRICTED  = 7041, -- Your party is unable to participate because certain members' levels are restricted.
         CONQUEST_BASE                  = 7086, -- Tallying conquest results...
+        FISHING_MESSAGE_OFFSET         = 7245, -- You can't fish here.
         FOUND_ITEM_WITH_EASE           = 7335, -- It appears your chocobo found this item with ease.
         SOMETHING_GLITTERING           = 7358, -- You see something glittering beneath the surface of the ice.
         WHAT_LIES_BENEATH              = 7359, -- There are many cold <item> scattered around the area. Could someone be trying to melt the ice to retrieve what lies beneath?

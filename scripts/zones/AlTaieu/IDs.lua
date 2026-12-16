@@ -16,6 +16,7 @@ zones[xi.zone.ALTAIEU] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7073, -- You can't fish here.
         CONQUEST_BASE                 = 7174, -- Tallying conquest results...
         QUASILUMIN_01                 = 7390, -- This is Al'Taieu. The celestial capital overflowing with the blessings of Altana.
         IMPERVIOUS_FIELD_BLOCKS       = 7471, -- An impervious field of energy blocks your path...

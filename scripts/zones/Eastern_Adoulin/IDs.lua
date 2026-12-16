@@ -22,6 +22,7 @@ zones[xi.zone.EASTERN_ADOULIN] =
         YOU_CAN_NOW_BECOME            = 7016,  -- You can now become a [geomancer/rune fencer]!
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028,  -- Your party is unable to participate because certain members' levels are restricted.
         YOU_LEARNED_TRUST             = 7030,  -- You learned Trust: <name>!
+        FISHING_MESSAGE_OFFSET        = 7073, -- You can't fish here.
         MOG_LOCKER_OFFSET             = 7599,  -- Your Mog Locker lease is valid until <timestamp>, kupo.
         WAYPOINT_ATTUNED              = 7800,  -- Your <keyitem> has been attuned to a geomagnetic fount[/ in front of the Peacekeepers' Coalition/ in front of the Scouts' Coalition/ at the Statue of the Goddess/ at the wharf to Yahse Hunting Grounds/ in front of your Rent-a-Room/ in front of the auction house/ on Sverdhried Hillock/ in the Coronal Esplanade/ at the gates of Castle Adoulin]!
         EXPENDED_KINETIC_UNITS        = 7819,  -- You have expended <number> kinetic unit[/s] and will be transported to another locale.

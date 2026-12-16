@@ -19,6 +19,7 @@ zones[xi.zone.THE_ASHU_TALIF] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7069, -- You can't fish here.
         TIME_TO_COMPLETE              = 7424, -- You have <number> [minute/minutes] (Earth time) to complete this mission.
         MISSION_FAILED                = 7425, -- The mission has failed. Leaving area.
         TIME_REMAINING_MINUTES        = 7429, -- Time remaining: <number> [minute/minutes] (Earth time).

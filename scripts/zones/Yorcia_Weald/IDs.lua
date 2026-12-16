@@ -16,6 +16,7 @@ zones[xi.zone.YORCIA_WEALD] =
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
         ALTER_EGOS_NO_ENMITY          = 7037, -- Alter egos may be used here without any effect on enmity.
+        FISHING_MESSAGE_OFFSET        = 7073, -- You can't fish here.
         FOUND_ITEM_WITH_EASE          = 7163, -- It appears your chocobo found this item with ease.
         REIVE_JOINED                  = 7175, -- <player> has joined the [Lair/Colonization/Wildskeeper] Reive!
         WILDSKEEPER_ELIGIBLE          = 7176, -- You are now eligible to participate in the Wildskeeper Reive.

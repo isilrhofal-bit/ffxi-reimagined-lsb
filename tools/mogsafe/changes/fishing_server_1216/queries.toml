@@ -1,0 +1,42 @@
+# Retail evidence for six fishing server differences (docs/bugs.md of the client repository,
+# 2026-12-16 "LSB fishing differs from retail"). test_fishing_server.py checks the fixes in
+# src/map/utils/fishing_formulas.h, fishingutils.cpp and sql/fishing_fish.sql against these
+# snapshots.
+
+# Every minigame (0x115) of one catch (count 1) with a known rod and catch, grouped by the
+# values the server sent. arrow_damage tests CalculateAttack, arrow_regen CalculateHeal,
+# arrow_delay and move_frequency CalculateDelay and CalculateMovement, angler_sense the size.
+[queries.catch_stats]
+sql = """
+SELECT item_id, rod_id, hook, angler_sense, arrow_damage, arrow_regen, arrow_delay, move_frequency,
+       count() AS casts, groupUniqArray(capture_id) AS capture_ids, min(lens_url) AS lens_url
+FROM fishing
+WHERE item_id IS NOT NULL AND rod_id IS NOT NULL AND arrow_damage IS NOT NULL
+  AND coalesce(fishing.count, 1) = 1
+GROUP BY item_id, rod_id, hook, angler_sense, arrow_damage, arrow_regen, arrow_delay, move_frequency
+ORDER BY item_id, rod_id, hook, angler_sense, arrow_damage, arrow_regen, arrow_delay, move_frequency
+"""
+
+# Every stamina (fish HP) the catches of one fish (count 1) were sent, by fish and value, with
+# the first cast that showed it. CalculateStamina sends multiplier * ((skill + 36) / 2).
+[queries.stamina_values]
+sql = """
+SELECT item_id, stamina, count() AS casts, groupUniqArray(capture_id) AS capture_ids,
+       min(lens_url) AS lens_url
+FROM fishing
+WHERE item_id IS NOT NULL AND stamina IS NOT NULL AND coalesce(fishing.count, 1) = 1
+GROUP BY item_id, stamina
+ORDER BY item_id, stamina
+"""
+
+# A cast the server refused: a system message (0x053) at most three packets after the cast
+# (c2s 0x01A action 14), with its number. 38 is "You must wait longer to perform that action."
+[queries.refused_casts]
+sql = """
+SELECT e.capture_id AS capture_id, e.idx AS idx, e.zone_id AS zone_id, f.idx AS cast_idx,
+       e.message AS message, e.ts_ms - f.ts_ms AS ms_after_cast, e.lens_url AS lens_url
+FROM events AS e
+INNER JOIN fishing AS f ON f.capture_id = e.capture_id AND f.idx < e.idx AND f.idx >= e.idx - 3
+WHERE e.opcode = 83
+ORDER BY capture_id, idx, cast_idx
+"""

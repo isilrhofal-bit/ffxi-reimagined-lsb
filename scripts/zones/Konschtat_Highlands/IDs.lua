@@ -20,6 +20,7 @@ zones[xi.zone.KONSCHTAT_HIGHLANDS] =
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028,  -- Your party is unable to participate because certain members' levels are restricted.
         CONQUEST_BASE                 = 7073,  -- Tallying conquest results...
         ALREADY_OBTAINED_TELE         = 7232,  -- You already possess the gate crystal for this telepoint.
+        FISHING_MESSAGE_OFFSET        = 7236, -- You can't fish here.
         DIG_THROW_AWAY                = 7249,  -- You dig up <item>, but your inventory is full. You regretfully throw the <item> away.
         FIND_NOTHING                  = 7251,  -- You dig and you dig, but find nothing.
         AMK_DIGGING_OFFSET            = 7317,  -- You spot some familiar footprints. You are convinced that your moogle friend has been digging in the immediate vicinity.

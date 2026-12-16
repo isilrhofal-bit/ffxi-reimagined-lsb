@@ -18,6 +18,7 @@ zones[xi.zone.ABYSSEA_GRAUBERG] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007,  -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008,  -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028,  -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7232, -- You can't fish here.
         PLAYER_KEYITEM_OBTAINED       = 7334,  -- <player> obtained the key item: <keyitem>!
         LIGHTS_MESSAGE_1              = 7339,  -- Visitant Light Intensity Pearlescent: <number> / Ebon: <number> Golden: <number> / Silvery: <number>
         LIGHTS_MESSAGE_2              = 7340,  -- Azure: <number> / Ruby: <number> / Amber: <number>

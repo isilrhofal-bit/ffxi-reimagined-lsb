@@ -22,6 +22,7 @@ zones[xi.zone.WESTERN_ADOULIN] =
         BAYLD_OBTAINED                = 7012,  -- You have obtained <number> bayld!
         YOU_CAN_NOW_BECOME            = 7016,  -- You can now become a [geomancer/rune fencer]!
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028,  -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7073, -- You can't fish here.
         MOG_LOCKER_OFFSET             = 7599,  -- Your Mog Locker lease is valid until <timestamp>, kupo.
         RETRIEVE_DIALOG_ID            = 7772,  -- You retrieve <item> from the porter moogle's care.
         WAYPOINT_ATTUNED              = 7819,  -- Your <keyitem> has been attuned to a geomagnetic fount[/ in Platea Triumphus (Couriers' Coalition)/ in front of the Pioneers' Coalition/ in front of the Mummers' Coalition/ in front of the Inventors' Coalition/ in front of the auction house/ in front of your Rent-a-Room/ by Big Bridge/ by the airship docks/ on the Adoulin Waterfront]!

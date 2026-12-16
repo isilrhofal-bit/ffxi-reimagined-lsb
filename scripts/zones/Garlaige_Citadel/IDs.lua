@@ -39,6 +39,7 @@ zones[xi.zone.GARLAIGE_CITADEL] =
         BOXES_HERE                    = 7360,  -- Boxes are carelessly scattered here.
         BOXES_SCATTERED               = 7361,  -- Boxes are carelessly scattered here. Perhaps you could open them with %.
         FEELS_WRONG                   = 7365,  -- Something feels wrong, but nothing happens.
+        FISHING_MESSAGE_OFFSET        = 7366, -- You can't fish here.
         ITEMS_ITEMS_LA_LA             = 7478,  -- You can hear a strange voice... Items, items, la la la la la
         GOBLIN_SLIPPED_AWAY           = 7484,  -- The Goblin slipped away when you were not looking...
         YOU_COULD_OPEN_THE_GATE       = 7536,  -- If only you had %, you could open the banishing gate...

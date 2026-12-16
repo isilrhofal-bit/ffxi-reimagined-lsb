@@ -17,6 +17,7 @@ target_sources(xi_map_battle PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/dboxutils.h
     ${CMAKE_CURRENT_SOURCE_DIR}/fellowutils.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/fellowutils.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/fishing_formulas.h
     ${CMAKE_CURRENT_SOURCE_DIR}/fishingutils.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/fishingutils.h
     ${CMAKE_CURRENT_SOURCE_DIR}/gardenutils.cpp
