@@ -601,6 +601,21 @@ do
 
     local dock = makePlayer()
     local dockScript, dockNpc = scriptOf(0x1E)
+
+    -- Option 3 to Eastern Adoulin: the 0x00A of Mogsafe captures WA0jIsIB7V3H (3275, 9900) and
+    -- szpNtVsMOnhY (10306) after 1015, and L4N8tcvHTN-e (2206) after 1089.
+    for _, csid in ipairs({ 1015, 1089 }) do
+        local east = makePlayer()
+        dockScript.onEventFinish(east, csid, 3, dockNpc)
+        check(string.format('%d option 3 to Eastern Adoulin', csid), { east.pos.x, east.pos.y, east.pos.z, east.pos.rot, east.pos.zone }, { -56.006, -0.650, -136.429, 193, 257 })
+    end
+
+    -- Option 2 of 1015 to Western Adoulin: Mogsafe capture Zzc3jMqCLiBh (3213) lands at the
+    -- 1089 dock (z -147.054 there; the 2026-12-10 log's -147.050 is kept, 4 mm apart).
+    local west = makePlayer()
+    dockScript.onEventFinish(west, 1015, 2, dockNpc)
+    check('1015 option 2 to Western Adoulin', { west.pos.x, west.pos.y, west.pos.z, west.pos.rot, west.pos.zone }, { 7.664, -0.750, -147.050, 163, 256 })
+
     dockScript.onTrigger(dock, dockNpc)
     check('dock dinghy start', dock.events[1].id, 1015)
 

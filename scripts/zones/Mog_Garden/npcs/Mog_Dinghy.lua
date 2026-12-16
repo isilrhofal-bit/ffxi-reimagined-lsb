@@ -31,7 +31,7 @@ entity.onEventFinish = function(player, csid, option, npc)
         return
     end
 
-    -- Option 2 of 1089 is from the capture; options 1 and 3, and all of 1015, follow the
+    -- Option 2 of 1089 and option 3 of 1015 are from captures; the other options follow the
     -- existing script's reading (1: whence I came, 2: Western Adoulin, 3: Eastern Adoulin).
     if option == 1 then
         -- Whence I came: back into the own Mog House the garden was entered from. The garden is
@@ -43,9 +43,10 @@ entity.onEventFinish = function(player, csid, option, npc)
         local dock = xi.mog_garden.WESTERN_ADOULIN_DOCK
         player:setPos(dock.x, dock.y, dock.z, dock.rot, xi.zone.WESTERN_ADOULIN)
     elseif option == 3 then
-        -- Mogsafe captures WA0jIsIB7V3H (packet 9888) and szpNtVsMOnhY (packet 10292) answer 1015 with
-        -- option 3 and zone into Eastern Adoulin next. Their 0x00A position is not read yet.
-        player:setPos(0, 0, 0, 0, xi.zone.EASTERN_ADOULIN) -- TODO: Read the position from those 0x00A packets.
+        -- Mogsafe captures WA0jIsIB7V3H (packets 3262 and 9888) and szpNtVsMOnhY (packet 10292) answer
+        -- 1015 with option 3; the next 0x00A puts the character in Eastern Adoulin at this position.
+        local dock = xi.mog_garden.EASTERN_ADOULIN_DOCK
+        player:setPos(dock.x, dock.y, dock.z, dock.rot, xi.zone.EASTERN_ADOULIN)
     end
 end
 
