@@ -1998,7 +1998,14 @@ auto InstantiateDynamicMob(const uint32 groupid, const xi::ZoneId groupZoneId, c
 
 void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level)
 {
+    // Retail sends each trigger as a mob skill finish (category 11) on the mob itself, with the skill id
+    // in cmd_arg and one result of kind 3 carrying the animation, value 0 and message 0. Mogsafe captures
+    // show red as skill 2582 with animation 1806 (e.g. https://lens.sruon.dev/c/2zomxAHtaTz8#packet=86030)
+    // and yellow as skill 2583 with animation 1807 (https://lens.sruon.dev/c/t6ZbfROOm4BU#packet=4198).
+    // No capture holds blue (animation 1808) or white (animation 1946) as of 2026-12-16, so their skill
+    // ids are unknown and they keep 2582.
     ActionAnimation animationID = ActionAnimation::None;
+    uint16          skillID     = 2582;
     switch (level)
     {
         case WeaknessType::RED:
@@ -2006,6 +2013,7 @@ void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level)
             break;
         case WeaknessType::YELLOW:
             animationID = ActionAnimation::YellowTrigger;
+            skillID     = 2583;
             break;
         case WeaknessType::BLUE:
             animationID = ActionAnimation::BlueTrigger;
@@ -2018,13 +2026,14 @@ void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level)
     action_t action{
         .actorId    = PTarget->id,
         .actiontype = ActionCategory::MobSkillFinish,
+        .actionid   = skillID,
         .targets    = {
             {
                 .actorId = PTarget->id,
                 .results = {
                     {
+                        .kind      = 3,
                         .animation = animationID,
-                        .param     = 2582,
                     },
                 },
             },
