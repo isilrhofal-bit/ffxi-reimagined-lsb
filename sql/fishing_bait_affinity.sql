@@ -167,6 +167,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17396,4443,3); -- Little Worm,      
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4472,2); -- Little Worm,            Crayfish,         Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4528,2); -- Little Worm,            Crystal Bass,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,5447,3); -- Little Worm,            Denizanasi,       Power : 3
+INSERT INTO `fishing_bait_affinity` VALUES (17396,5959,2); -- Little Worm,            Dragonfish,       Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4469,2); -- Little Worm,            Giant Catfish,    Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4306,2); -- Little Worm,            Giant Donko,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4427,2); -- Little Worm,            Gold Carp,        Power : 2
@@ -175,12 +176,14 @@ INSERT INTO `fishing_bait_affinity` VALUES (17396,5460,2); -- Little Worm,      
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4315,2); -- Little Worm,            Lungfish,         Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4401,2); -- Little Worm,            Moat Carp,        Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4462,2); -- Little Worm,            Monke-Onke,       Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (17396,5952,2); -- Little Worm,            Ruddy Seema,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4291,2); -- Little Worm,            Sandfish,         Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,5459,2); -- Little Worm,            Sazanbaligi,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4354,2); -- Little Worm,            Shining Trout,    Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,5130,2); -- Little Worm,            Tavnazian Goby,   Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4310,2); -- Little Worm,            Tiny Goldfish,    Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4426,2); -- Little Worm,            Tricolored Carp,  Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (17396,5960,2); -- Little Worm,            Ulbukan Lobster,  Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,5458,2); -- Little Worm,            Yilanbaligi,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17396,4289,2); -- Little Worm,            Forest Carp,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17401,4443,2); -- Lizard Lure,            Cobalt Jellyfish, Power : 2
@@ -247,6 +250,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17000,4475,2); -- Meatball,         
 INSERT INTO `fishing_bait_affinity` VALUES (17000,4451,3); -- Meatball,               Silver Shark,     Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17000,5120,2); -- Meatball,               Titanic Sawfish,  Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17000,4476,3); -- Meatball,               Titanictus,       Power : 3
+INSERT INTO `fishing_bait_affinity` VALUES (17407,5951,2); -- Minnow,                 Bloodblotch,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4309,2); -- Minnow,                 Cave Cherax,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4379,2); -- Minnow,                 Cheval Salmon,    Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4443,2); -- Minnow,                 Cobalt Jellyfish, Power : 2
@@ -276,6 +280,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17407,5460,2); -- Minnow,           
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5450,2); -- Minnow,                 Lakerda,          Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5129,2); -- Minnow,                 Lik,              Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4315,2); -- Minnow,                 Lungfish,         Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (17407,5995,2); -- Minnow,                 Malicious Perch,  Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5467,2); -- Minnow,                 Megalodon,        Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5454,2); -- Minnow,                 Mercanbaligi,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5134,2); -- Minnow,                 Mola Mola,        Power : 2
@@ -368,6 +373,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17002,5451,1); -- Robber Rig,       
 INSERT INTO `fishing_bait_affinity` VALUES (17002,5467,1); -- Robber Rig,             Megalodon,        Power : 1
 INSERT INTO `fishing_bait_affinity` VALUES (17002,5454,1); -- Robber Rig,             Mercanbaligi,     Power : 1
 INSERT INTO `fishing_bait_affinity` VALUES (17002,4401,1); -- Robber Rig,             Moat Carp,        Power : 1
+INSERT INTO `fishing_bait_affinity` VALUES (17002,5949,1); -- Robber Rig,             Mussel,           Power : 1
 INSERT INTO `fishing_bait_affinity` VALUES (17002,4485,1); -- Robber Rig,             Noble Lady,       Power : 1
 INSERT INTO `fishing_bait_affinity` VALUES (17002,4481,1); -- Robber Rig,             Ogre Eel,         Power : 1
 INSERT INTO `fishing_bait_affinity` VALUES (17002,4464,1); -- Robber Rig,             Pipira,           Power : 1
@@ -500,6 +506,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17402,4480,2); -- Shrimp Lure,      
 INSERT INTO `fishing_bait_affinity` VALUES (17402,5140,3); -- Shrimp Lure,            Kalkanbaligi,     Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17402,5450,2); -- Shrimp Lure,            Lakerda,          Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17402,4315,3); -- Shrimp Lure,            Lungfish,         Power : 3
+INSERT INTO `fishing_bait_affinity` VALUES (17402,5995,2); -- Shrimp Lure,            Malicious Perch,  Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17402,5454,3); -- Shrimp Lure,            Mercanbaligi,     Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17402,5134,3); -- Shrimp Lure,            Mola Mola,        Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17402,4462,3); -- Shrimp Lure,            Monke-Onke,       Power : 3
@@ -546,6 +553,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17400,5460,3); -- Sinking Minnow,   
 INSERT INTO `fishing_bait_affinity` VALUES (17400,5450,3); -- Sinking Minnow,         Lakerda,          Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17400,5129,2); -- Sinking Minnow,         Lik,              Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17400,4315,2); -- Sinking Minnow,         Lungfish,         Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (17400,5995,2); -- Sinking Minnow,         Malicious Perch,  Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17400,5454,2); -- Sinking Minnow,         Mercanbaligi,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17400,5462,2); -- Sinking Minnow,         Morinabaligi,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17400,4485,3); -- Sinking Minnow,         Noble Lady,       Power : 3

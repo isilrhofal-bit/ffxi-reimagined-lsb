@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "query": "hooked_mobs",
+  "sql": "SELECT capture_id, idx, entity_id, entity_name, x, z AS y, y AS z\nFROM named_entities\nWHERE entity_id BETWEEN 17850369 AND 17850374\n  AND capture_id IN (SELECT DISTINCT capture_id FROM fishing WHERE zone_id = 262)\nORDER BY capture_id, idx",
+  "sql_sha256": "5fe3bf800eae66a500f6735681d410d3eef7c52ece3ffc86bdef928031f652f9",
+  "queried_at": "2026-12-16T22:01:37Z",
+  "mogsafe_version": {"captures": 9251, "last_capture_ms": 1797458402859, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9251, "last_capture_ms": 1797458402859, "latest_release": "30261204_0"}, "queried_at": "2026-12-16T22:01:37Z", "rows": 10}],
+  "complete": true,
+  "columns": ["capture_id", "idx", "entity_id", "entity_name", "x", "y", "z"],
+  "rows": [
+    ["ghbCzuRGtmAx", 821, 17850369, "Gurgling Crab", 20.868, -0.856, -71.148],
+    ["ghbCzuRGtmAx", 823, 17850370, "Gurgling Crab", 20.82, -0.834, -70.954],
+    ["ghbCzuRGtmAx", 825, 17850371, "Gurgling Crab", 20.75, -0.776, -70.436],
+    ["ghbCzuRGtmAx", 819, 17850374, "Delectable Orobon", 20.719, -0.951, -72.031],
+    ["ulSL22sfU5HE", 56610, 17850369, "Gurgling Crab", 387.121, -1.151, -411.864],
+    ["ulSL22sfU5HE", 50537, 17850370, "Gurgling Crab", 381.023, -0.822, -150.826],
+    ["ulSL22sfU5HE", 51090, 17850371, "Gurgling Crab", 381.044, -0.83, -151.064],
+    ["ulSL22sfU5HE", 57551, 17850372, "Famished Jagil", 387.483, -1.138, -412.291],
+    ["ulSL22sfU5HE", 61953, 17850373, "Famished Jagil", 385.131, -1.125, -395.05],
+    ["ulSL22sfU5HE", 50296, 17850374, "Delectable Orobon", 381.215, -0.826, -150.94]
+  ]
+}
