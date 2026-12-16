@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 4181fb453e | 2026-12-16 | 247 captures, listed in tools/mogsafe/changes/fishing_server_1216/citations.list at 4181fb453e | fishing server: arrow damage, stamina 95 to 105, too-soon refusal, area radius, Arrowwood Log delay and move, message offsets of 72 zones
 - 4616421ce9 | 2026-12-16 | ghbCzuRGtmAx, ulSL22sfU5HE, vtXgXfJqKEvN | Foret de Hennetiel fishing: skill and level from the exact stamina divisor, shellfish flags on Mussel and Ulbukan Lobster
 - 87e6b37dc3 | 2026-12-16 | ghbCzuRGtmAx, ulSL22sfU5HE, vtXgXfJqKEvN | Foret de Hennetiel fishing areas, catches, bait affinities and fishing monsters
 - a1641b1db5 | 2026-12-16 | Zzc3jMqCLiBh, L4N8tcvHTN-e | Mog Garden tests: Mog Dinghy 1015 option 2 and 1089 option 3 landing positions (tests only; scripts already matched)
