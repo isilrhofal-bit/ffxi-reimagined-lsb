@@ -51,6 +51,11 @@ xi.mog_garden.REARING_PATH_AREA = 1
 -- The capture's 0x00A after Mog Dinghy (rearing grounds) event 1089, option 2.
 xi.mog_garden.WESTERN_ADOULIN_DOCK = { x = 7.664, y = -0.750, z = -147.050, rot = 163 }
 
+-- The 0x00A after Mog Dinghy (garden dock) event 1015, option 3: Mogsafe captures WA0jIsIB7V3H
+-- (packets 3275 and 9900) and szpNtVsMOnhY (packet 10306) all put the character in the city here,
+-- outside the Mog House (MyroomMapNumber 724, not the house's 292).
+xi.mog_garden.EASTERN_ADOULIN_DOCK = { x = -56.006, y = -0.650, z = -136.429, rot = 193 }
+
 xi.mog_garden.getRank = function(player)
     local rank = player:getCharVar('[MogGarden]Rank')
     if rank < 1 or rank > #data.maxCharges then

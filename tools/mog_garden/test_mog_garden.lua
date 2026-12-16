@@ -601,6 +601,13 @@ do
 
     local dock = makePlayer()
     local dockScript, dockNpc = scriptOf(0x1E)
+
+    -- Option 3 to Eastern Adoulin: the 0x00A of Mogsafe captures WA0jIsIB7V3H (3275, 9900) and
+    -- szpNtVsMOnhY (10306).
+    local east = makePlayer()
+    dockScript.onEventFinish(east, 1015, 3, dockNpc)
+    check('1015 option 3 to Eastern Adoulin', { east.pos.x, east.pos.y, east.pos.z, east.pos.rot, east.pos.zone }, { -56.006, -0.650, -136.429, 193, 257 })
+
     dockScript.onTrigger(dock, dockNpc)
     check('dock dinghy start', dock.events[1].id, 1015)
 
