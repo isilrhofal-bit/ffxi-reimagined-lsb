@@ -1513,6 +1513,23 @@ INSERT INTO `fishing_group` VALUES (139,4472,1000);  -- Crayfish
 INSERT INTO `fishing_group` VALUES (139,5125,1000);  -- Phanauet Newt
 INSERT INTO `fishing_group` VALUES (139,5126,1000);  -- Muddy Siredont
 
+-- Foret de Hennetiel, Cast spot (381,-149)
+
+INSERT INTO `fishing_group` VALUES (4000,5952,1000); -- Ruddy Seema
+INSERT INTO `fishing_group` VALUES (4000,5960,1000); -- Ulbukan Lobster
+
+-- Foret de Hennetiel, Cast spots (383 to 386,-394 to -413)
+
+INSERT INTO `fishing_group` VALUES (4001,688,500);   -- Arrowwood Log
+INSERT INTO `fishing_group` VALUES (4001,5959,1000); -- Dragonfish
+INSERT INTO `fishing_group` VALUES (4001,5995,1000); -- Malicious Perch
+
+-- Foret de Hennetiel, Cast spot (452,-414)
+
+INSERT INTO `fishing_group` VALUES (4002,4443,1000); -- Cobalt Jellyfish
+INSERT INTO `fishing_group` VALUES (4002,5949,1000); -- Mussel
+INSERT INTO `fishing_group` VALUES (4002,5951,1000); -- Bloodblotch
+
 /*!40000 ALTER TABLE `fishing_group` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

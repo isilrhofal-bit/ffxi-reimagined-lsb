@@ -311,6 +311,12 @@ INSERT INTO `fishing_area` VALUES (249,1,'Whole Zone',0,0,0,NULL,0.000,0.000,0.0
 INSERT INTO `fishing_area` VALUES (250,1,'Whole Zone',0,0,0,NULL,0.000,0.000,0.000);
 -- Norg
 INSERT INTO `fishing_area` VALUES (252,1,'Whole Zone',0,0,0,NULL,0.000,0.000,0.000);
+-- Foret de Hennetiel
+INSERT INTO `fishing_area` VALUES (262,1,'Cast spot (381,-149)',1,20,20,'',380.876,0.000,-148.833);
+INSERT INTO `fishing_area` VALUES (262,2,'Cast spots (383 to 386,-394 to -413)',1,20,25,'',384.000,0.000,-403.000);
+INSERT INTO `fishing_area` VALUES (262,3,'Cast spot (452,-414)',1,20,20,'',452.176,0.000,-413.913);
+INSERT INTO `fishing_area` VALUES (262,4,'Cast spot (-194,-257)',1,20,20,'',-193.881,0.000,-257.197);
+INSERT INTO `fishing_area` VALUES (262,5,'Cast spot (23,-68)',1,20,20,'',22.550,0.000,-68.281);
 /*!40000 ALTER TABLE `fishing_area` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

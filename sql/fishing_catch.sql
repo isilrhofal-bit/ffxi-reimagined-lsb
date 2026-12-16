@@ -202,6 +202,9 @@ INSERT INTO `fishing_catch` VALUES (248,1,25);    -- Selbina, Whole Zone
 INSERT INTO `fishing_catch` VALUES (249,1,71);    -- Mhaura, Whole Zone
 INSERT INTO `fishing_catch` VALUES (250,1,94);    -- Kazham, Whole Zone
 INSERT INTO `fishing_catch` VALUES (252,1,95);    -- Norg, Whole Zone
+INSERT INTO `fishing_catch` VALUES (262,1,4000);  -- Foret de Hennetiel, Cast spot (381,-149)
+INSERT INTO `fishing_catch` VALUES (262,2,4001);  -- Foret de Hennetiel, Cast spots (383 to 386,-394 to -413)
+INSERT INTO `fishing_catch` VALUES (262,3,4002);  -- Foret de Hennetiel, Cast spot (452,-414)
 /*!40000 ALTER TABLE `fishing_catch` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

@@ -1,0 +1,25 @@
+# Foret de Hennetiel (zone 262) fishing, copied by hand into sql/fishing_area.sql,
+# fishing_catch.sql, fishing_group.sql, fishing_fish.sql, fishing_bait_affinity.sql and
+# fishing_mob.sql. test_fishing_hennetiel.py checks those rows against these snapshots.
+
+# Every retail cast in the zone, with the minigame (0x115) values of the ones that bit.
+# x and z are LSB's x and z; y is the height (Mogsafe's fishing table names them x, z, y).
+[queries.casts]
+sql = """
+SELECT capture_id, idx, x, z AS y, y AS z, rod_id, bait_id, hook, item_id, monster_id,
+       stamina, arrow_delay, move_frequency, arrow_damage, angler_sense, outcome, messages, lens_url
+FROM fishing
+WHERE zone_id = 262
+ORDER BY capture_id, idx
+"""
+
+# The fished-up monsters (entity ids 17850369 to 17850374) as they appeared in the casting
+# captures: each row is the first update that named one, with its position.
+[queries.hooked_mobs]
+sql = """
+SELECT capture_id, idx, entity_id, entity_name, x, z AS y, y AS z
+FROM named_entities
+WHERE entity_id BETWEEN 17850369 AND 17850374
+  AND capture_id IN (SELECT DISTINCT capture_id FROM fishing WHERE zone_id = 262)
+ORDER BY capture_id, idx
+"""
