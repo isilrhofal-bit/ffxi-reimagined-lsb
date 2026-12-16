@@ -125,6 +125,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17405,4290,3); -- Fly Lure,         
 INSERT INTO `fishing_bait_affinity` VALUES (17405,4579,2); -- Fly Lure,               Elshimo Newt,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17405,5471,2); -- Fly Lure,               Gerrothorax,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17405,4308,2); -- Fly Lure,               Giant Chirai,     Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (17405,6613,2); -- Fly Lure,               Hoptoad,          Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17405,5464,2); -- Fly Lure,               Kaplumbaga,       Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17405,2216,2); -- Fly Lure,               Lamp Marimo,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17405,5126,2); -- Fly Lure,               Muddy Siredon,    Power : 2
@@ -236,6 +237,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17000,4443,3); -- Meatball,         
 INSERT INTO `fishing_bait_affinity` VALUES (17000,4528,2); -- Meatball,               Crystal Bass,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17000,4428,2); -- Meatball,               Dark Bass,        Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17000,5447,3); -- Meatball,               Denizanasi,       Power : 3
+INSERT INTO `fishing_bait_affinity` VALUES (17000,9077,2); -- Meatball,               Duskcrawler,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17000,4579,2); -- Meatball,               Elshimo Newt,     Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17000,5472,2); -- Meatball,               Garpike,          Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17000,4477,3); -- Meatball,               Gavial Fish,      Power : 3

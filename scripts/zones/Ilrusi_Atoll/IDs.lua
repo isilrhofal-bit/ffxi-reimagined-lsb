@@ -15,6 +15,7 @@ zones[xi.zone.ILRUSI_ATOLL] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7069, -- You can't fish here.
         PLAYER_OBTAINS_ITEM           = 7332, -- <name> obtains <item>!
         ASSAULT_START_OFFSET          = 7467, -- Max MP Down removed for <name>.
         ASSAULT_41_START              = 7478, -- Commencing <assault>! Objective: Rescue the agent

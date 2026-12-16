@@ -1530,6 +1530,61 @@ INSERT INTO `fishing_group` VALUES (4002,4443,1000); -- Cobalt Jellyfish
 INSERT INTO `fishing_group` VALUES (4002,5949,1000); -- Mussel
 INSERT INTO `fishing_group` VALUES (4002,5951,1000); -- Bloodblotch
 
+-- Reisenjima, Cast spots (-422 to -421,98)
+
+INSERT INTO `fishing_group` VALUES (4003,6613,1000); -- Hoptoad
+
+-- Escha - Zi'Tah, Cast spot (-419,62)
+
+INSERT INTO `fishing_group` VALUES (4004,688,500);   -- Arrowwood Log
+INSERT INTO `fishing_group` VALUES (4004,4428,1000); -- Dark Bass
+
+-- Escha - Zi'Tah, Cast spots (-109 to -107,-222 to -221)
+
+INSERT INTO `fishing_group` VALUES (4005,688,500);   -- Arrowwood Log
+INSERT INTO `fishing_group` VALUES (4005,4428,1000); -- Dark Bass
+INSERT INTO `fishing_group` VALUES (4005,9077,1000); -- Duskcrawler
+
+-- Vunkerl Inlet [S], Cast spot (-398,14)
+
+INSERT INTO `fishing_group` VALUES (4006,688,500);   -- Arrowwood Log
+INSERT INTO `fishing_group` VALUES (4006,4360,1000); -- Bastore Sardine
+INSERT INTO `fishing_group` VALUES (4006,5473,1000); -- Bastore Sweeper
+INSERT INTO `fishing_group` VALUES (4006,4443,1000); -- Cobalt Jellyfish
+INSERT INTO `fishing_group` VALUES (4006,4481,1000); -- Ogre Eel
+INSERT INTO `fishing_group` VALUES (4006,14242,500); -- Rusty Subligar
+INSERT INTO `fishing_group` VALUES (4006,5466,1000); -- Trumpet Shell
+
+-- Vunkerl Inlet [S], Cast spot (-263,-370)
+
+INSERT INTO `fishing_group` VALUES (4007,688,500);   -- Arrowwood Log
+INSERT INTO `fishing_group` VALUES (4007,4428,1000); -- Dark Bass
+INSERT INTO `fishing_group` VALUES (4007,5472,1000); -- Garpike
+INSERT INTO `fishing_group` VALUES (4007,4469,1000); -- Giant Catfish
+INSERT INTO `fishing_group` VALUES (4007,14242,500); -- Rusty Subligar
+
+-- Vunkerl Inlet [S], Cast spots (-18,329 to 333)
+
+INSERT INTO `fishing_group` VALUES (4008,4481,1000); -- Ogre Eel
+INSERT INTO `fishing_group` VALUES (4008,14117,500); -- Rusty Leggings
+INSERT INTO `fishing_group` VALUES (4008,14242,500); -- Rusty Subligar
+
+-- Vunkerl Inlet [S], Cast spot (142,167)
+
+INSERT INTO `fishing_group` VALUES (4009,90,500);    -- Rusty Bucket
+INSERT INTO `fishing_group` VALUES (4009,14117,500); -- Rusty Leggings
+
+-- Everbloom Hollow, Cast spots (-290 to -287,-159 to -155)
+
+INSERT INTO `fishing_group` VALUES (4010,4429,1000); -- Black Eel
+INSERT INTO `fishing_group` VALUES (4010,4472,1000); -- Crayfish
+INSERT INTO `fishing_group` VALUES (4010,4401,1000); -- Moat Carp
+
+-- Everbloom Hollow, Cast spots (-314 to -308,-211 to -204)
+
+INSERT INTO `fishing_group` VALUES (4011,4429,1000); -- Black Eel
+INSERT INTO `fishing_group` VALUES (4011,4462,1000); -- Monke-Onke
+
 /*!40000 ALTER TABLE `fishing_group` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

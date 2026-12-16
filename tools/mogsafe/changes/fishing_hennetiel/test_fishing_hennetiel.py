@@ -29,10 +29,9 @@ SMALL = 0
 # The spot of the bug report, where retail also refuses fishing (tested by the user on 2026-12-10)
 REPORTED_SPOT = (439.4, 0.0, -276.4)
 
-# Existing rows whose delay and move LSB computes differently from retail. Arrowwood Log is
-# size_type 1, so Lu Shang's rod adds the large bonuses (delay 13+1, move 2+0) where retail
-# sent 15 and 3, the small bonuses. The row is shared with other zones and is left as it is.
-KNOWN_DELAY_MOVE_DIFFERENCES = {688}
+# Existing rows whose delay and move LSB computes differently from retail: none since
+# fishing_server_1216 gave Arrowwood Log base delay 14 and move 3.
+KNOWN_DELAY_MOVE_DIFFERENCES = set()
 
 
 def sql(name):
@@ -59,8 +58,8 @@ def fishing_area(areas, p):
         if area["bound_type"] == 0:
             return area
         center = (area["center_x"], area["center_y"], area["center_z"])
-        # LoadFishingAreas reads bound_radius as uint8
-        radius = area["bound_radius"] & 0xFF
+        # LoadFishingAreas reads bound_radius as uint16 (fishing_server_1216)
+        radius = area["bound_radius"]
         if area["bound_type"] == 1 and inside_cylinder(center, radius, area["bound_height"], p):
             return area
         if area["bound_type"] == 2:
@@ -68,12 +67,15 @@ def fishing_area(areas, p):
     return None
 
 
-# CalculateStamina draws GetRandomNumber(95, 105), which is [95, 105) since xirand's integer
-# overload returns min + bounded32(count). Retail sends multipliers 95 to 105 inclusive: 105
-# appears in 19 of these casts (for example Malicious Perch 5250 = 105 * 50). The row values are
-# checked against retail's range; LSB never draws 105, a separate, older difference.
+# Retail sends multipliers 95 to 105 inclusive: 105 appears in 19 of these casts (for example
+# Malicious Perch 5250 = 105 * 50). CalculateStamina draws the same range since
+# fishing_server_1216 (fishing_formulas.h RollStaminaMultiplier).
 RETAIL_MULTIPLIERS = range(95, 106)
-LSB_MULTIPLIERS = range(95, 105)
+_FORMULAS = (REPO / "src/map/utils/fishing_formulas.h").read_text()
+LSB_MULTIPLIERS = range(
+    int(re.search(r"StaminaMultiplierMin = (\d+);", _FORMULAS)[1]),
+    int(re.search(r"StaminaMultiplierMax = (\d+);", _FORMULAS)[1]) + 1,
+)
 
 
 def stamina_fits(skill, stamina, multipliers=RETAIL_MULTIPLIERS):
@@ -94,8 +96,8 @@ def delay_move(base_delay, base_move, size_type, rod):
 
 def retail_attack(difficulty, rod):
     """
-    The arrow damage retail sent: floor(difficulty * fish_attack / 100) * 20. LSB's CalculateAttack
-    floors after the * 20 and sends more for most difficulties (a separate, older difference).
+    The arrow damage retail sent: floor(difficulty * fish_attack / 100) * 20, as CalculateAttack
+    computes it since fishing_server_1216 (fishing_formulas.h ArrowDamage).
     """
     return (difficulty * rod["fish_attack"] // 100) * 20
 
@@ -158,7 +160,7 @@ class Areas(unittest.TestCase):
         for area in DATA.areas:
             with self.subTest(area=area["areaid"]):
                 self.assertLess(area["areaid"], 256)  # fishing_catch.areaid is tinyint
-                self.assertLess(area["bound_radius"], 256)  # read as uint8
+                self.assertLess(area["bound_radius"], 65536)  # read as uint16
                 self.assertLess(area["bound_height"], 256)
 
     def test_catch_groups_are_in_the_fork_block(self):
@@ -167,8 +169,11 @@ class Areas(unittest.TestCase):
                 self.assertIn(group, FORK_GROUPS)
                 self.assertIn(areaid, {a["areaid"] for a in DATA.areas})
                 self.assertIn(group, DATA.groups)
-        lsb_groups = [g for g in DATA.groups if g in FORK_GROUPS]
-        self.assertEqual(sorted(lsb_groups), sorted(DATA.catch.values()))
+        # Every fork group is some zone's catch group (other zones' are in fishing_zones_1216)
+        fork_groups = {g for g in DATA.groups if g in FORK_GROUPS}
+        used = {r["groupid"] for r in sql("fishing_catch").rows("fishing_catch")}
+        self.assertEqual(fork_groups - used, set())
+        self.assertEqual(set(DATA.catch.values()), {4000, 4001, 4002})
 
 
 class Catches(unittest.TestCase):
@@ -240,14 +245,14 @@ class Monsters(unittest.TestCase):
 
 
 class Stamina(unittest.TestCase):
-    def test_retail_draws_a_multiplier_that_lsb_does_not(self):
-        # Why the row checks use 95 to 105: retail sent multiplier 105, which LSB cannot draw
+    def test_retail_draws_105_and_lsb_does_too(self):
+        # Retail sent multiplier 105, which LSB draws since fishing_server_1216
         caught = [c for c in DATA.casts if c["item_id"] is not None]
         multipliers = {
             c["stamina"] // ((DATA.fish[c["item_id"]]["skill_level"] + 36) // 2) for c in caught
         }
         self.assertIn(105, multipliers)
-        self.assertNotIn(105, LSB_MULTIPLIERS)
+        self.assertIn(105, LSB_MULTIPLIERS)
 
 
 class Flags(unittest.TestCase):

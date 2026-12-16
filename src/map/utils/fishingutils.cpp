@@ -20,6 +20,7 @@
 */
 
 #include "fishingutils.h"
+#include "fishing_formulas.h"
 
 #include "common/database.h"
 #include "common/logging.h"
@@ -544,17 +545,14 @@ auto GetWeatherModifier(const CCharEntity* PChar) -> float
 
 auto CalculateStamina(int skill, uint8 count) -> uint16
 {
-    float multiplier = 1.0f + (0.1f * (count - 1));
-    int   modSkill   = (int)std::floor(multiplier * skill);
-
-    return (uint16)std::floor(xirand::GetRandomNumber(95, 105) * ((modSkill + 36) / 2));
+    return formula::Stamina(formula::RollStaminaMultiplier(), skill, count);
 }
 
 auto CalculateAttack(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16
 {
     uint8 bonusAdd = (legendary) ? rod->lgdBonusAtk : 0;
 
-    return (uint16)std::floor(difficulty * (((static_cast<float>(rod->fishAttack) + bonusAdd) / 100.0f)) * 20.0f);
+    return formula::ArrowDamage(difficulty, rod->fishAttack + bonusAdd);
 }
 
 auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16
@@ -2112,7 +2110,8 @@ void StartFishing(CCharEntity* PChar)
 
     if (PChar->nextFishTime > vanaTime)
     {
-        PChar->pushPacket<GP_SERV_COMMAND_TALKNUM>(PChar, MessageOffset + FISHMESSAGEOFFSET_CANNOTFISH_MOMENT);
+        // Retail refuses a cast too soon after the last with this system message, not the zone's text
+        PChar->pushPacket<GP_SERV_COMMAND_SYSTEMMES>(0, 0, MsgStd::WaitLonger);
         PChar->pushPacket<GP_SERV_COMMAND_EVENTUCOFF>(PChar, GP_SERV_COMMAND_EVENTUCOFF_MODE::Fishing);
         return;
     }
@@ -3287,7 +3286,7 @@ void LoadFishingAreas()
         fishingArea->center.x   = rset->get<float>("center_x");
         fishingArea->center.y   = rset->get<float>("center_y");
         fishingArea->center.z   = rset->get<float>("center_z");
-        fishingArea->radius     = rset->get<uint8>("bound_radius");
+        fishingArea->radius     = rset->get<uint16>("bound_radius");
         fishingArea->areaName   = rset->get<std::string>("name");
         fishingArea->zoneId     = rset->get<xi::ZoneId>("zoneid");
         fishingArea->difficulty = rset->get<uint8>("difficulty");

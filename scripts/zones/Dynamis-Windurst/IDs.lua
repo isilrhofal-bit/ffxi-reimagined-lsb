@@ -16,6 +16,7 @@ zones[xi.zone.DYNAMIS_WINDURST] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7079, -- You can't fish here.
         CONQUEST_BASE                 = 7180, -- Tallying conquest results...
         DYNAMIS_TIME_BEGIN            = 7339, -- The sands of the <item> have begun to fall. You have <number> minutes (Earth time) remaining in Dynamis.
         DYNAMIS_TIME_EXTEND           = 7340, -- Your stay in Dynamis has been extended by <number> minute[/s].

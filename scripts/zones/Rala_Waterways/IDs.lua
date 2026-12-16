@@ -18,6 +18,7 @@ zones[xi.zone.RALA_WATERWAYS] =
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         BAYLD_OBTAINED                = 7012, -- You have obtained <number> bayld!
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        FISHING_MESSAGE_OFFSET        = 7073, -- You can't fish here.
         NOTHING_HAPPENS               = 8089, -- Nothing happens.
         PERHAPS_THE_WISEST            = 8090, -- Perhaps the wisest approach would be to search for <keyitem> with which to open the decrepit sluice gate.
         A_QUICK_GLANCE_REVEALS        = 8712, -- A quick glance reveals spoiled water trickling from upstream, likely caused by effluvium from the recent destruction.

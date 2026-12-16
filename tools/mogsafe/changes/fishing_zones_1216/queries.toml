@@ -1,0 +1,61 @@
+# Fishing in seven zones that had no fishing_area rows: Dynamis - Buburimu (40), Ilrusi Atoll
+# (55), Vunkerl Inlet [S] (83), Everbloom Hollow (86), Beaucedine Glacier [S] (136),
+# Escha - Zi'Tah (288) and Reisenjima (291). Rows copied by hand into sql/fishing_area.sql,
+# fishing_catch.sql, fishing_group.sql, fishing_fish.sql, fishing_bait_affinity.sql and
+# fishing_mob.sql; test_fishing_zones.py checks them against these snapshots.
+
+# Every retail cast in the seven zones, with the minigame (0x115) values of the ones that bit.
+# x and z are LSB's x and z; y is the height (Mogsafe's fishing table names them x, z, y).
+[queries.casts]
+sql = """
+SELECT capture_id, idx, zone_id, x, z AS y, y AS z, rod_id, bait_id, hook, item_id, monster_id,
+       stamina, arrow_delay, move_frequency, arrow_damage, angler_sense, reel, outcome, messages,
+       lens_url
+FROM fishing
+WHERE zone_id IN (40, 55, 83, 86, 136, 288, 291)
+ORDER BY zone_id, capture_id, idx
+"""
+
+# The zone's own catch messages (0x027) in Everbloom Hollow (7318) and Beaucedine Glacier [S]
+# (7162), where Mogsafe could not read the catch into item_id: item is the item or key item
+# caught. who is a hash of the character's name (strings[1]), so the casting character's own
+# catches can be told from other anglers' without the name.
+[queries.catch_messages]
+sql = """
+SELECT capture_id, idx, zone_id, message, params[1] AS item, cityHash64(strings[1]) AS who, lens_url
+FROM events
+WHERE opcode = 39
+  AND (zone_id = 86 AND message = 7318 OR zone_id = 136 AND message = 7162)
+  AND capture_id IN (SELECT DISTINCT capture_id FROM fishing WHERE zone_id IN (86, 136))
+ORDER BY capture_id, idx
+"""
+
+# The fished-up monsters as they appeared in the casting captures: each row is an update that
+# named one, with its position. The id ranges are each zone's fishing monsters.
+[queries.hooked_mobs]
+sql = """
+SELECT capture_id, idx, entity_id, entity_name, x, z AS y, y AS z
+FROM named_entities
+WHERE (entity_id BETWEEN 17002615 AND 17002620
+    OR entity_id BETWEEN 17117185 AND 17117190
+    OR entity_id BETWEEN 17956865 AND 17956870
+    OR entity_id BETWEEN 17969153 AND 17969160)
+  AND capture_id IN (SELECT DISTINCT capture_id FROM fishing WHERE zone_id IN (55, 83, 288, 291))
+ORDER BY capture_id, idx
+"""
+
+# The bites at which the casting character wore a Penguin Ring (15553 to 15556), which adds 2
+# to the delay and move the minigame shows (CalculateDelay, CalculateMovement). A bite not
+# listed had none in either ring slot.
+[queries.penguin_ring]
+sql = """
+SELECT f.capture_id AS capture_id, f.idx AS idx, r1.item_id AS ring1, r2.item_id AS ring2, f.lens_url AS lens_url
+FROM (SELECT capture_id, idx, lens_url FROM fishing
+      WHERE zone_id IN (40, 55, 83, 86, 136, 288, 291) AND stamina IS NOT NULL) AS f
+ASOF LEFT JOIN (SELECT capture_id, idx, item_id FROM character_gear WHERE slot = 'ring1') AS r1
+  ON f.capture_id = r1.capture_id AND f.idx >= r1.idx
+ASOF LEFT JOIN (SELECT capture_id, idx, item_id FROM character_gear WHERE slot = 'ring2') AS r2
+  ON f.capture_id = r2.capture_id AND f.idx >= r2.idx
+WHERE r1.item_id IN (15553, 15554, 15555, 15556) OR r2.item_id IN (15553, 15554, 15555, 15556)
+ORDER BY capture_id, idx
+"""

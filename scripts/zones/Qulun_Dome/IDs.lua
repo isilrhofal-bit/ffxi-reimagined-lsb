@@ -26,6 +26,7 @@ zones[xi.zone.QULUN_DOME] =
         DIAMOND_QUADAV_DEATH                    = 7278, -- Glo-ory to the Adamantking!
         QUADAV_KING_ENGAGE                      = 7279, -- Childre-en of Altana? I will ba-athe in your blood as I did at the Ba-attle of Jeuno!
         QUADAV_KING_DEATH                       = 7280, -- I a-am fini-ished. Hear me, wa-arriors of the Quadav! The throne of the Adamantking and the line of Za'Dha pa-asses to my bro-other...
+        FISHING_MESSAGE_OFFSET                  = 7281, -- You can't fish here.
     },
     mob =
     {

@@ -205,6 +205,15 @@ INSERT INTO `fishing_catch` VALUES (252,1,95);    -- Norg, Whole Zone
 INSERT INTO `fishing_catch` VALUES (262,1,4000);  -- Foret de Hennetiel, Cast spot (381,-149)
 INSERT INTO `fishing_catch` VALUES (262,2,4001);  -- Foret de Hennetiel, Cast spots (383 to 386,-394 to -413)
 INSERT INTO `fishing_catch` VALUES (262,3,4002);  -- Foret de Hennetiel, Cast spot (452,-414)
+INSERT INTO `fishing_catch` VALUES (83,1,4006);   -- Vunkerl Inlet [S], Cast spot (-398,14)
+INSERT INTO `fishing_catch` VALUES (83,2,4007);   -- Vunkerl Inlet [S], Cast spot (-263,-370)
+INSERT INTO `fishing_catch` VALUES (83,3,4008);   -- Vunkerl Inlet [S], Cast spots (-18,329 to 333)
+INSERT INTO `fishing_catch` VALUES (83,4,4009);   -- Vunkerl Inlet [S], Cast spot (142,167)
+INSERT INTO `fishing_catch` VALUES (86,1,4010);   -- Everbloom Hollow, Cast spots (-290 to -287,-159 to -155)
+INSERT INTO `fishing_catch` VALUES (86,2,4011);   -- Everbloom Hollow, Cast spots (-314 to -308,-211 to -204)
+INSERT INTO `fishing_catch` VALUES (288,1,4004);  -- Escha - Zi'Tah, Cast spot (-419,62)
+INSERT INTO `fishing_catch` VALUES (288,2,4005);  -- Escha - Zi'Tah, Cast spots (-109 to -107,-222 to -221)
+INSERT INTO `fishing_catch` VALUES (291,1,4003);  -- Reisenjima, Cast spots (-422 to -421,98)
 /*!40000 ALTER TABLE `fishing_catch` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

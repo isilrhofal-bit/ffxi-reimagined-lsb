@@ -1,0 +1,33 @@
+{
+  "format": 2,
+  "query": "hooked_mobs",
+  "sql": "SELECT capture_id, idx, entity_id, entity_name, x, z AS y, y AS z\nFROM named_entities\nWHERE (entity_id BETWEEN 17002615 AND 17002620\n    OR entity_id BETWEEN 17117185 AND 17117190\n    OR entity_id BETWEEN 17956865 AND 17956870\n    OR entity_id BETWEEN 17969153 AND 17969160)\n  AND capture_id IN (SELECT DISTINCT capture_id FROM fishing WHERE zone_id IN (55, 83, 288, 291))\nORDER BY capture_id, idx",
+  "sql_sha256": "653ae433de465d2d00cfa8128b9154cb88fdbc653e39fcb35e24a1de6ace49c0",
+  "queried_at": "2026-12-16T22:54:12Z",
+  "mogsafe_version": {"captures": 9251, "last_capture_ms": 1797461401120, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9251, "last_capture_ms": 1797461401120, "latest_release": "30261204_0"}, "queried_at": "2026-12-16T22:54:12Z", "rows": 19}],
+  "complete": true,
+  "columns": ["capture_id", "idx", "entity_id", "entity_name", "x", "y", "z"],
+  "rows": [
+    ["5SKkVWGtGdog", 5839, 17002615, "Giant Pugil", 129.097, -2.584, 328.545],
+    ["5SKkVWGtGdog", 6194, 17002618, "Snipper", 128.899, -2.592, 328.838],
+    ["5SKkVWGtGdog", 8344, 17002620, "Orobon", 127.115, -2.792, 229.427],
+    ["5Mwjcud9Eufx", 1041, 17956865, "Eschan Pugil", -107.638, -0.796, -219.871],
+    ["5Mwjcud9Eufx", 6138, 17956866, "Eschan Pugil", -108.345, -0.589, -219.891],
+    ["5Mwjcud9Eufx", 7375, 17956867, "Eschan Crab", -109.166, -0.647, -220.182],
+    ["6vLqb7dY4eZj", 1447, 17956865, "Eschan Pugil", -417.825, -2.953, 63.469],
+    ["6vLqb7dY4eZj", 8403, 17956867, "Eschan Crab", -417.976, -2.948, 63.576],
+    ["6vLqb7dY4eZj", 3806, 17956868, "Eschan Crab", -417.964, -2.932, 63.689],
+    ["6vLqb7dY4eZj", 31, 17956869, "Eschan Crab", -418.273, -2.954, 63.671],
+    ["Hjdwk-1qoNAi", 454854, 17117189, "Bloodsucker", -19.636, -33.4, 314.058],
+    ["Y7yXOAXyXbiM", 2114, 17969153, "Lentic Toad", -420.609, -52.594, 99.598],
+    ["Y7yXOAXyXbiM", 8532, 17969156, "Lentic Toad", -421.088, -52.593, 99.496],
+    ["ht34Gep1b7uL", 22321, 17117185, "Submarine Nipper", 140.414, -33.4, 167.819],
+    ["ht34Gep1b7uL", 18670, 17117190, "Duriumshell", -43.994, -32.08, 250.168],
+    ["zkGw0duja_3C", 31191, 17117185, "Submarine Nipper", 140.587, -33.4, 166.548],
+    ["zkGw0duja_3C", 31193, 17117186, "Thalassic Pugil", 140.378, -33.4, 167.216],
+    ["zkGw0duja_3C", 31189, 17117188, "Bloodsucker", 139.99, -33.4, 167.194],
+    ["zkGw0duja_3C", 30435, 17117190, "Duriumshell", -44.066, -32.104, 249.541]
+  ]
+}

@@ -317,6 +317,20 @@ INSERT INTO `fishing_area` VALUES (262,2,'Cast spots (383 to 386,-394 to -413)',
 INSERT INTO `fishing_area` VALUES (262,3,'Cast spot (452,-414)',1,20,20,'',452.176,0.000,-413.913);
 INSERT INTO `fishing_area` VALUES (262,4,'Cast spot (-194,-257)',1,20,20,'',-193.881,0.000,-257.197);
 INSERT INTO `fishing_area` VALUES (262,5,'Cast spot (23,-68)',1,20,20,'',22.550,0.000,-68.281);
+-- Vunkerl Inlet [S]
+INSERT INTO `fishing_area` VALUES (83,1,'Cast spot (-398,14)',1,20,20,'',-397.600,-32.900,13.500);
+INSERT INTO `fishing_area` VALUES (83,2,'Cast spot (-263,-370)',1,20,20,'',-262.800,-38.900,-369.700);
+INSERT INTO `fishing_area` VALUES (83,3,'Cast spots (-18,329 to 333)',1,20,20,'',-17.600,-32.900,331.000);
+INSERT INTO `fishing_area` VALUES (83,4,'Cast spot (142,167)',1,20,20,'',142.300,-32.900,167.100);
+-- Everbloom Hollow
+INSERT INTO `fishing_area` VALUES (86,1,'Cast spots (-290 to -287,-159 to -155)',1,20,20,'',-289.500,20.600,-157.500);
+INSERT INTO `fishing_area` VALUES (86,2,'Cast spots (-314 to -308,-211 to -204)',1,20,20,'',-311.000,20.800,-207.500);
+INSERT INTO `fishing_area` VALUES (86,3,'Cast spot (-262,-113)',1,20,20,'',-262.200,11.500,-112.600);
+-- Escha - Zi'Tah
+INSERT INTO `fishing_area` VALUES (288,1,'Cast spot (-419,62)',1,20,20,'',-419.400,-2.700,62.100);
+INSERT INTO `fishing_area` VALUES (288,2,'Cast spots (-109 to -107,-222 to -221)',1,20,20,'',-108.000,-0.400,-221.500);
+-- Reisenjima
+INSERT INTO `fishing_area` VALUES (291,1,'Cast spots (-422 to -421,98)',1,20,20,'',-421.500,-52.100,97.800);
 /*!40000 ALTER TABLE `fishing_area` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
