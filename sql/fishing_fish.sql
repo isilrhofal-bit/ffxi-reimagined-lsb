@@ -69,7 +69,7 @@ INSERT INTO `fishing_fish` VALUES (4316,'Armored Pisces',108,22,9,12,50,125,19,1
 INSERT INTO `fishing_fish` VALUES (688,'Arrowwood Log',4,18,14,3,1,3,18,1,0,255,255,0,0,2,2,0,0,0,1,1,500,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4461,'Bastore Bream',86,31,7,9,1,1,22,0,0,255,255,0,0,3,1,0,0,0,0,1,250,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4360,'Bastore Sardine',9,21,11,6,1,1,10,0,0,255,255,0,1,2,2,3,0,0,0,3,500,0,'',0,0,0,0);
-INSERT INTO `fishing_fish` VALUES (5473,'Bastore Sweeper',12,17,4,2,1,1,99,0,0,255,255,0,0,0,2,3,0,0,0,1,950,0,'',0,0,0,0);
+INSERT INTO `fishing_fish` VALUES (5473,'Bastore Sweeper',12,17,4,2,1,1,10,0,0,255,255,0,0,0,2,3,0,0,0,1,950,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5139,'Betta',66,16,3,12,1,1,10,0,0,255,255,0,0,7,4,9,0,0,0,1,600,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4479,'Bhefhel Marlin',61,20,10,11,60,140,23,1,0,255,255,0,0,7,1,8,0,0,0,1,700,0,'',0,0,1,0);
 INSERT INTO `fishing_fish` VALUES (4318,'Bibiki Urchin',3,20,13,1,1,1,1,0,1,255,255,0,0,3,1,1,0,0,0,1,50,0,'',0,0,0,0);
@@ -104,7 +104,7 @@ INSERT INTO `fishing_fish` VALUES (4454,'Emperor Fish',91,36,4,13,60,180,23,1,0,
 INSERT INTO `fishing_fish` VALUES (4501,'Fat Greedie',24,30,10,8,1,1,11,0,1,255,255,0,0,1,4,4,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (12316,'Fish Scale Shield',7,15,13,2,1,1,13,0,0,255,255,0,0,0,0,0,0,0,1,1,500,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4289,'Forest Carp',20,11,9,11,1,1,14,0,0,255,255,0,0,3,2,1,0,0,0,1,1000,0,'',0,0,0,0);
-INSERT INTO `fishing_fish` VALUES (5472,'Garpike',83,24,3,10,1,1,99,0,0,255,255,0,0,0,4,4,0,0,0,1,1000,0,'',0,0,0,0);
+INSERT INTO `fishing_fish` VALUES (5472,'Garpike',83,24,3,10,1,1,18,0,0,255,255,0,0,0,4,4,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4477,'Gavial Fish',81,30,14,15,40,130,23,1,0,255,255,0,0,3,4,4,0,0,0,1,400,0,'',0,0,1,0);
 INSERT INTO `fishing_fish` VALUES (5471,'Gerrothorax',134,29,7,8,120,285,30,1,0,255,255,0,0,0,2,9,1,0,0,1,500,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4469,'Giant Catfish',31,13,6,12,40,130,19,1,0,255,255,0,0,4,1,6,0,0,0,1,900,0,'',0,0,1,0);
@@ -184,7 +184,7 @@ INSERT INTO `fishing_fish` VALUES (4476,'Titanictus',101,28,3,12,75,210,28,1,1,2
 INSERT INTO `fishing_fish` VALUES (4426,'Tricolored Carp',27,19,12,12,1,1,13,0,0,255,255,0,0,3,1,8,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (4319,'Tricorn',128,38,11,9,105,210,31,1,0,255,255,0,0,0,4,10,1,0,0,1,500,1976,'',0,0,1,0);
 INSERT INTO `fishing_fish` VALUES (4317,'Trilobite',59,27,5,6,1,1,14,0,1,255,255,0,0,3,2,10,0,0,0,1,1000,0,'',0,0,0,0);
-INSERT INTO `fishing_fish` VALUES (5466,'Trumpet Shell',63,18,10,5,1,1,99,0,0,255,255,0,0,0,1,3,0,0,0,1,550,0,'',0,0,0,0);
+INSERT INTO `fishing_fish` VALUES (5466,'Trumpet Shell',63,18,12,4,1,1,13,0,0,255,255,0,1,0,1,3,0,0,0,1,550,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5137,'Turnabaligi',105,30,7,12,65,175,24,1,0,255,255,0,16,6,1,7,0,0,0,1,450,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5452,'Uskumru',55,24,4,12,1,1,14,0,0,255,255,0,0,3,2,3,0,0,0,1,550,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5141,'Veydal Wrasse',37,13,11,5,40,125,25,1,0,255,255,0,0,6,4,3,0,0,0,1,400,0,'',0,0,0,0);
@@ -204,6 +204,8 @@ INSERT INTO `fishing_fish` VALUES (5995,'Malicious Perch',64,19,9,8,1,1,20,1,0,2
 INSERT INTO `fishing_fish` VALUES (5329,'Tarutaru Snare',30,22,13,2,1,1,1,0,0,255,255,0,0,0,0,0,0,0,1,1,1000,0,'',0,1,0,0);
 INSERT INTO `fishing_fish` VALUES (5330,'Mithra Snare',30,22,13,2,1,1,1,0,0,255,255,0,0,0,0,0,0,0,1,1,1000,0,'',0,1,0,0);
 INSERT INTO `fishing_fish` VALUES (5949,'Mussel',36,21,12,2,1,1,12,0,0,255,255,0,1,0,0,0,0,0,0,1,1000,0,'',0,0,0,0);
+INSERT INTO `fishing_fish` VALUES (6613,'Hoptoad',20,17,8,4,1,1,5,0,0,255,255,0,0,0,0,0,0,0,0,1,1000,0,'',0,0,0,0);
+INSERT INTO `fishing_fish` VALUES (9077,'Duskcrawler',50,9,7,8,1,1,13,0,0,255,255,0,0,0,0,0,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5952,'Ruddy Seema',44,22,4,6,1,1,14,0,0,255,255,0,0,0,0,0,0,0,0,1,1000,0,'',0,0,0,0);
 INSERT INTO `fishing_fish` VALUES (5960,'Ulbukan Lobster',6,24,13,6,1,1,6,0,0,255,255,0,1,0,0,0,0,0,0,1,1000,0,'',0,0,0,0);
 /*!40000 ALTER TABLE `fishing_fish` ENABLE KEYS */;

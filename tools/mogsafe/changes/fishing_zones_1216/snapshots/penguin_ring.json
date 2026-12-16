@@ -1,0 +1,29 @@
+{
+  "format": 2,
+  "query": "penguin_ring",
+  "sql": "SELECT f.capture_id AS capture_id, f.idx AS idx, r1.item_id AS ring1, r2.item_id AS ring2, f.lens_url AS lens_url\nFROM (SELECT capture_id, idx, lens_url FROM fishing\n      WHERE zone_id IN (40, 55, 83, 86, 136, 288, 291) AND stamina IS NOT NULL) AS f\nASOF LEFT JOIN (SELECT capture_id, idx, item_id FROM character_gear WHERE slot = 'ring1') AS r1\n  ON f.capture_id = r1.capture_id AND f.idx >= r1.idx\nASOF LEFT JOIN (SELECT capture_id, idx, item_id FROM character_gear WHERE slot = 'ring2') AS r2\n  ON f.capture_id = r2.capture_id AND f.idx >= r2.idx\nWHERE r1.item_id IN (15553, 15554, 15555, 15556) OR r2.item_id IN (15553, 15554, 15555, 15556)\nORDER BY capture_id, idx",
+  "sql_sha256": "bf4dac0af27314fb89c0b0fc14ea42f1d8af0aa2783a7be2e6438dbbf82141fa",
+  "queried_at": "2026-12-16T22:58:22Z",
+  "mogsafe_version": {"captures": 9252, "last_capture_ms": 1797461729606, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9252, "last_capture_ms": 1797461729606, "latest_release": "30261204_0"}, "queried_at": "2026-12-16T22:58:22Z", "rows": 15}],
+  "complete": true,
+  "columns": ["capture_id", "idx", "ring1", "ring2", "lens_url"],
+  "rows": [
+    ["ht34Gep1b7uL", 17814, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=17814"],
+    ["ht34Gep1b7uL", 17950, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=17950"],
+    ["ht34Gep1b7uL", 18076, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=18076"],
+    ["ht34Gep1b7uL", 18253, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=18253"],
+    ["ht34Gep1b7uL", 19376, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=19376"],
+    ["ht34Gep1b7uL", 19648, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=19648"],
+    ["ht34Gep1b7uL", 19885, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=19885"],
+    ["ht34Gep1b7uL", 20043, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=20043"],
+    ["ht34Gep1b7uL", 20478, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=20478"],
+    ["ht34Gep1b7uL", 20993, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=20993"],
+    ["ht34Gep1b7uL", 21118, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=21118"],
+    ["ht34Gep1b7uL", 21502, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=21502"],
+    ["ht34Gep1b7uL", 21688, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=21688"],
+    ["ht34Gep1b7uL", 22227, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=22227"],
+    ["ht34Gep1b7uL", 22719, 15556, 11654, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=22719"]
+  ]
+}

@@ -169,8 +169,11 @@ class Areas(unittest.TestCase):
                 self.assertIn(group, FORK_GROUPS)
                 self.assertIn(areaid, {a["areaid"] for a in DATA.areas})
                 self.assertIn(group, DATA.groups)
-        lsb_groups = [g for g in DATA.groups if g in FORK_GROUPS]
-        self.assertEqual(sorted(lsb_groups), sorted(DATA.catch.values()))
+        # Every fork group is some zone's catch group (other zones' are in fishing_zones_1216)
+        fork_groups = {g for g in DATA.groups if g in FORK_GROUPS}
+        used = {r["groupid"] for r in sql("fishing_catch").rows("fishing_catch")}
+        self.assertEqual(fork_groups - used, set())
+        self.assertEqual(set(DATA.catch.values()), {4000, 4001, 4002})
 
 
 class Catches(unittest.TestCase):
