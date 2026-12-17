@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- d034444486 | 2026-12-17 | 88 captures, listed in tools/mogsafe/changes/zone_visuals_1217/citations.list at d034444486 | zone-in visuals (0x039) on the character in Pso'Xja, The Shrouded Maw and Full Moon Fountain; 15 Pso'Xja visuals retail does not send removed
 - 056b5830a7 | 2026-12-17 | 2uqGQzDrFFuR, 5Mwjcud9Eufx, 5SKkVWGtGdog, 6vLqb7dY4eZj, 9DVR_pHBWBGL, BL2awP8BSNmR, FhjghXg75qEJ, G-XSsTLGYJUV, Hjdwk-1qoNAi, Q_ICegBn7nOq, Y7yXOAXyXbiM, ht34Gep1b7uL, zkGw0duja_3C | fishing areas, catches and fishing monsters for Vunkerl Inlet [S], Everbloom Hollow, Escha - Zi'Tah and Reisenjima
 - 4181fb453e | 2026-12-16 | 247 captures, listed in tools/mogsafe/changes/fishing_server_1216/citations.list at 4181fb453e | fishing server: arrow damage, stamina 95 to 105, too-soon refusal, area radius, Arrowwood Log delay and move, message offsets of 72 zones
 - 4616421ce9 | 2026-12-16 | ghbCzuRGtmAx, ulSL22sfU5HE, vtXgXfJqKEvN | Foret de Hennetiel fishing: skill and level from the exact stamina divisor, shellfish flags on Mussel and Ulbukan Lobster
