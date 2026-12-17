@@ -21,6 +21,12 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+zoneObject.afterZoneIn = function(player)
+    -- Retail sends this on the character at every zone-in (Mogsafe, see
+    -- tools/mogsafe/changes/zone_visuals_1217).
+    player:entityVisualPacket('kill', player)
+end
+
 zoneObject.onConquestUpdate = function(zone, updatetype, influence, owner, ranking, isConquestAlliance)
     xi.conquest.onConquestUpdate(zone, updatetype, influence, owner, ranking, isConquestAlliance)
 end

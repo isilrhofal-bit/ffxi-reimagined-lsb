@@ -1,0 +1,18 @@
+# Retail evidence for the zone-in visuals (0x039) of Pso'Xja (9), The Shrouded Maw (10) and
+# Full Moon Fountain (170): docs/bugs.md of the client repository, 2026-12-17 rows "LSB Pso'Xja
+# Zone.lua sends 17 entity visuals (0x039) with all ids 0 at zone-in" and "LSB does not send
+# 0x039 'kill' on the character at The Shrouded Maw entry".
+#
+# Mogsafe's tables do not hold 0x039, so this query lists the zone-ins and decode_visuals.mjs
+# reads each capture's 0x039 packets from its .xicap into evidence.jsonl. test_zone_visuals.py
+# checks the zone scripts against evidence.jsonl.
+#
+# yMnwHzatcDXv (six Pso'Xja zone-ins) is left out: its download returned HTTP 403 on
+# 2026-12-17, so its packets were not read.
+[queries.zone_ins]
+sql = """
+SELECT capture_id, idx, zone_id, ts_ms, lens_url
+FROM zones
+WHERE zone_id IN (9, 10, 170) AND capture_id != 'yMnwHzatcDXv'
+ORDER BY zone_id, capture_id, idx
+"""

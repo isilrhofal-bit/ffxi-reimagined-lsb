@@ -34,23 +34,10 @@ zoneObject.onZoneIn = function(player, prevZone)
 end
 
 zoneObject.afterZoneIn = function(player)
-    player:entityVisualPacket('brmp')
-    player:entityVisualPacket('lirp')
-    player:entityVisualPacket('kil1')
-    player:entityVisualPacket('kil2')
-    player:entityVisualPacket('kil3')
-    player:entityVisualPacket('saa1')
-    player:entityVisualPacket('saa2')
-    player:entityVisualPacket('saa3')
-    player:entityVisualPacket('byc1')
-    player:entityVisualPacket('byc2')
-    player:entityVisualPacket('byc3')
-    player:entityVisualPacket('byc4')
-    player:entityVisualPacket('byc5')
-    player:entityVisualPacket('byc6')
-    player:entityVisualPacket('byc7')
-    player:entityVisualPacket('byc8')
-    player:entityVisualPacket('s123')
+    -- Retail sends these two on the character at every zone-in, and no others (Mogsafe, see
+    -- tools/mogsafe/changes/zone_visuals_1217).
+    player:entityVisualPacket('brmp', player)
+    player:entityVisualPacket('lirp', player)
 
     -- ZONE WIDE LEVEL RESTRICTION
     if xi.settings.main.ENABLE_COP_ZONE_CAP == 1 then

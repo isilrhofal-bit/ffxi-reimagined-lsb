@@ -22,9 +22,11 @@ zoneObject.onZoneIn = function(player, prevZone)
 end
 
 zoneObject.afterZoneIn = function(player)
-    player:entityVisualPacket('kilk')
-    player:entityVisualPacket('izum')
-    player:entityVisualPacket('hast')
+    -- Retail sends these on the character at every zone-in since at least 2025 (Mogsafe, see
+    -- tools/mogsafe/changes/zone_visuals_1217).
+    player:entityVisualPacket('kilk', player)
+    player:entityVisualPacket('izum', player)
+    player:entityVisualPacket('hast', player)
 end
 
 zoneObject.onConquestUpdate = function(zone, updatetype, influence, owner, ranking, isConquestAlliance)
