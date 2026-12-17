@@ -67,11 +67,24 @@ def fixture(name):
 
 
 def changed_lines(before, after):
-    """The (old, new) line pairs a diff shows, ignoring context."""
-    diff = list(
-        difflib.unified_diff(before.splitlines(), after.splitlines(), n=0, lineterm="")
+    """
+    The removed and added lines of a minimal line diff, ignoring context.
+
+    autojunk is off: with it on, difflib ignores any line that makes up more than 1 % of a
+    file of 200 lines or more, so it cannot anchor on those lines and reports unchanged ones
+    as changed. Yahse Hunting Grounds ends in Reive entries whose lines ("attributes:",
+    "mob_mods:", "no_drops: 1", "no_kill_reward: 1") repeat that often, and a one-line edit
+    of its last spawn showed as five changed lines.
+    """
+    matcher = difflib.SequenceMatcher(
+        None, before.splitlines(), after.splitlines(), autojunk=False
     )
-    return [line for line in diff[2:] if not line.startswith("@@")]
+    lines = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag != "equal":
+            lines += ["-" + line for line in matcher.a[i1:i2]]
+            lines += ["+" + line for line in matcher.b[j1:j2]]
+    return lines
 
 
 def make_change(tmp, queries):
@@ -582,6 +595,15 @@ class MobsYamlEdits(unittest.TestCase):
         self.assertEqual(align(text), text)
         if format_text:
             self.assertEqual(format_text(text), text)
+
+    def test_changed_lines_with_repeated_lines(self):
+        """A one-line edit before 300 repeated lines (over 1 % of the file) is one pair."""
+        before = "head: 1\n" + "  x: 1\n" * 300
+        after = "head: 2\n" + "  x: 1\n" * 300
+        self.assertEqual(changed_lines(before, after), ["-head: 1", "+head: 2"])
+        before = "".join(f"line {n}\n" for n in range(300)) + "head: 1\n" + "  x: 1\n" * 10
+        after = before.replace("head: 1", "head: 2")
+        self.assertEqual(changed_lines(before, after), ["-head: 1", "+head: 2"])
 
     def test_set_existing_keeps_comment_and_realigns(self):
         doc = MobsYaml(MOBS)
