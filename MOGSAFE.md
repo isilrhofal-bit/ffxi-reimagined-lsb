@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- a504cad70e | 2026-12-17 | 268 captures, listed in tools/mogsafe/changes/fishing_regen_1217/citations.list at a504cad70e | Fishing regen gains for fish and monsters only, drains notorious monsters; the compiled formula is tested over the retail minigame set
 - a3d62743ce | 2026-12-17 | 268 captures, listed in tools/mogsafe/changes/fishing_regen_1217/citations.list at a3d62743ce | Fishing regen from the angler's skill against the catch's, keen sense on Cobalt Jellyfish, Tiger Shark and four fishing monsters; key items as catches for Songbirds in a Snowstorm (its 3 captures also in fishing_keyitems_1217/citations.list)
 - 758667efe6 | 2026-12-17 | 35 captures, listed in tools/mogsafe/changes/visual_timing_1217/citations.list at 758667efe6 | Character timers run on each client datagram; fust and tile timing modelled with the tick and the client's datagrams
 - 7e9fb174cf | 2026-12-17 | 1009 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at 7e9fb174cf | Doors loaded with retail's HideFlag kept apart from runtime Disappear; door looks, animation and entity_flags checked against retail
