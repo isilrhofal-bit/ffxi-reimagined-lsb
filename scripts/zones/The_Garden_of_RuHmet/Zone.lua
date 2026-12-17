@@ -70,19 +70,17 @@ zoneObject.onInitialize = function(zone)
     end
 end
 
+-- Retail sends these eight, in this order and with ids 0, at every zone-in. It sends no lop2,
+-- lop3, slp2 or slp3 (tools/mogsafe/changes/zone_visuals_all_1217).
 zoneObject.afterZoneIn = function(player)
     player:entityVisualPacket('door')
     player:entityVisualPacket('lst1')
     player:entityVisualPacket('lst2')
     player:entityVisualPacket('lst3')
     player:entityVisualPacket('lop1')
-    player:entityVisualPacket('lop2')
-    player:entityVisualPacket('lop3')
     player:entityVisualPacket('lpmy')
     player:entityVisualPacket('clop')
     player:entityVisualPacket('slp1')
-    player:entityVisualPacket('slp2')
-    player:entityVisualPacket('slp3')
 end
 
 zoneObject.onGameHour = function(zone)

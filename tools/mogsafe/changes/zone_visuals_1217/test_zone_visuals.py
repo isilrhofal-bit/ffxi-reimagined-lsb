@@ -43,14 +43,14 @@ ZONE_IN_WINDOW = 300
 FULL_MOON_FOUNTAIN_SINCE_MS = 1546300800000
 
 
-def zone_ins():
-    """Every evidence row, with ts_ms and lens_url from the snapshot."""
+def zone_ins(change_dir=HERE):
+    """Every evidence row of a change, with ts_ms and lens_url from its zone_ins snapshot."""
     snapshot = {
         (row["capture_id"], row["idx"]): row
-        for row in Change(HERE).load("zone_ins").records()
+        for row in Change(change_dir).load("zone_ins").records()
     }
     rows = []
-    with open(HERE / "evidence.jsonl") as file:
+    with open(change_dir / "evidence.jsonl") as file:
         for line in file:
             row = json.loads(line)
             known = snapshot.pop((row["capture_id"], row["idx"]))
@@ -62,11 +62,11 @@ def zone_ins():
     return rows
 
 
-def retail_visuals(row):
+def retail_visuals(row, window=ZONE_IN_WINDOW):
     """The zone-in's own visuals, in order, each id once: (id, 'player' or the caster id)."""
     seen = []
     for visual in row["visuals"]:
-        if visual["idx"] - row["idx"] > ZONE_IN_WINDOW:
+        if visual["idx"] - row["idx"] > window:
             break
         on_character = visual["caster"] == row["char_id"] and visual["target"] == row["char_id"]
         item = (visual["id"], "player" if on_character else visual["caster"])
@@ -75,13 +75,18 @@ def retail_visuals(row):
     return tuple(seen)
 
 
-def script_visuals():
-    """{zone id: ((visual id, entity), ...)} from the zone scripts' afterZoneIn."""
+def script_visuals(zone_scripts=()):
+    """
+    {zone id: ((visual id, entity), ...)} from the zone scripts' zone-in functions: those of
+    Pso'Xja, The Shrouded Maw and Full Moon Fountain, or of zone_scripts ({zone id: script}).
+    A zone id given as "<id>:moghouse" runs the zone-in into its Mog House and stays a string.
+    """
     luajit = shutil.which("luajit")
     if luajit is None:
         raise unittest.SkipTest("luajit is not installed")
     output = subprocess.run(
-        [luajit, str(HERE / "zone_in_visuals.lua")],
+        [luajit, str(HERE / "zone_in_visuals.lua")]
+        + [f"{zone}={script}" for zone, script in dict(zone_scripts).items()],
         cwd=REPO,
         check=True,
         capture_output=True,
@@ -90,7 +95,7 @@ def script_visuals():
     calls = {}
     for line in output.splitlines():
         zone, command, entity = line.split("\t")
-        calls.setdefault(int(zone), []).append((command, entity))
+        calls.setdefault(int(zone) if zone.isdigit() else zone, []).append((command, entity))
     return {zone: tuple(found) for zone, found in calls.items()}
 
 

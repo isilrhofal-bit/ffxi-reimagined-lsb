@@ -43,7 +43,13 @@ zoneObject.onZoneIn = function(player, prevZone)
     return xi.moghouse.onMoghouseZoneEvent(player, prevZone)
 end
 
+-- Retail sends 1pb1 with ids 0 at every zone-in except into the Mog House
+-- (tools/mogsafe/changes/zone_visuals_all_1217).
 zoneObject.afterZoneIn = function(player)
+    if player:inMogHouse() then
+        return
+    end
+
     player:entityVisualPacket('1pb1')
 end
 

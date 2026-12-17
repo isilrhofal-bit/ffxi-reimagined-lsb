@@ -1,0 +1,24 @@
+# Retail evidence for the zone-in visuals (0x039) of every zone script that sends them and that
+# zone_visuals_1217 did not check: Al'Taieu (33), Grand Palace of Hu'Xzoi (34), The Garden of
+# Ru'Hmet (35), Aht Urhgan Whitegate (50), Bhaflau Thickets (52), Arrapago Reef (54), Mount
+# Zhayolm (61), Alzadaal Undersea Ruins (72), Nyzul Isle (77) and Caedarva Mire (79).
+# docs/bugs.md of the client repository, 2026-12-17 row "LSB Ru'Hmet (The Garden of Ru'Hmet)
+# zone-in also sends lop2, lop3, slp2 and slp3, which did not appear in 9 sampled retail
+# zone-ins".
+#
+# Mogsafe's tables do not hold 0x039, so this query lists the zone-ins and
+# ../zone_visuals_1217/decode_visuals.mjs reads each capture's 0x039 packets from its .xicap
+# into evidence.jsonl. test_zone_visuals_all.py checks the zone scripts against evidence.jsonl.
+#
+# Six captures are left out: their downloads returned HTTP 403 on 2026-12-17, so their packets
+# were not read. They held 1,263 of the 9,286 zone-ins: 1mYjtPnbGCoT (711), A5bKFSY3It57
+# (367), Y9ewmBbTq8rl (91), yMnwHzatcDXv (53), Ktc5EOEKBJlv (37) and H_iSJcfyhoOe (4).
+[queries.zone_ins]
+sql = """
+SELECT capture_id, idx, zone_id, ts_ms, lens_url
+FROM zones
+WHERE zone_id IN (33, 34, 35, 50, 52, 54, 61, 72, 77, 79)
+  AND capture_id NOT IN ('1mYjtPnbGCoT', 'A5bKFSY3It57', 'H_iSJcfyhoOe', 'Ktc5EOEKBJlv',
+                         'Y9ewmBbTq8rl', 'yMnwHzatcDXv')
+ORDER BY zone_id, capture_id, idx
+"""

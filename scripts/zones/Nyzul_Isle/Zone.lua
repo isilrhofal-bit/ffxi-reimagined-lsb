@@ -26,9 +26,7 @@ zoneObject.onInstanceZoneIn = function(player, instance)
         player:setPos(entrypos.x, entrypos.y, entrypos.z, entrypos.rot)
     end
 
-    player:entityVisualPacket('1pa1')
-    player:entityVisualPacket('1pb1')
-    player:entityVisualPacket('2pb1')
+    -- Retail sends no zone-in visuals here (tools/mogsafe/changes/zone_visuals_all_1217).
 end
 
 -- NOTE: This is called after onInstanceZoneIn for the fade in cutscene.

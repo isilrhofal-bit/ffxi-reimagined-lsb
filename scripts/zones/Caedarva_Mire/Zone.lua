@@ -44,10 +44,11 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+-- Retail order, with ids 0 (tools/mogsafe/changes/zone_visuals_all_1217).
 zoneObject.afterZoneIn = function(player)
     player:entityVisualPacket('1pb1')
-    player:entityVisualPacket('2pb1')
     player:entityVisualPacket('1pd1')
+    player:entityVisualPacket('2pb1')
     player:entityVisualPacket('2pc1')
 end
 
