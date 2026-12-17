@@ -48,6 +48,9 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- a69656cac3 | 2026-12-17 | 963 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at a69656cac3 | Blue magic leftovers: learn-from reasons corrected, Mighty Guard defense evidence
+- c83a693a15 | 2026-12-17 | 961 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at c83a693a15 | Scripts for the 29 active blue magic spells that had none
+- 3e8c8e1d34 | 2026-12-17 | 942 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at 3e8c8e1d34 | mob_skills.sql: 180 animations stored as retail sends them, not retail minus 2048
 - 0334e6dce1 | 2026-12-17 | 200 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at 0334e6dce1 | blue magic fix round: skillchain enum, Doom duration, drain, Uproot, learn-from TP moves
 - 9b9cbf6cdd | 2026-12-17 | 146 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at 9b9cbf6cdd | Blue magic 700 to 751: 35 retail spells enabled with scripts, from the DAT and captures
 - a504cad70e | 2026-12-17 | 268 captures, listed in tools/mogsafe/changes/fishing_regen_1217/citations.list at a504cad70e | Fishing regen gains for fish and monsters only, drains notorious monsters; the compiled formula is tested over the retail minigame set
