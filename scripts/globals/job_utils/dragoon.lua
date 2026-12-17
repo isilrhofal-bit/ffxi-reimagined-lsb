@@ -56,14 +56,15 @@ local function performWSJump(player, target, action, params, abilityID)
     local damage, criticalHit, tpHits, extraHits = xi.weaponskills.doPhysicalWeaponskill(player, target, 0, params, 1000, action, true, taChar)
     local totalHits  = tpHits + extraHits
 
-    if totalHits > 0 then
-        if
-            abilityID == xi.jobAbility.SOUL_JUMP or
-            abilityID == xi.jobAbility.SPIRIT_JUMP
-        then
-            action:info(target:getID(), 4) -- Special info flag for these abilities.
-        end
+    -- Retail sets it on hits and misses alike.
+    if
+        abilityID == xi.jobAbility.SOUL_JUMP or
+        abilityID == xi.jobAbility.SPIRIT_JUMP
+    then
+        action:info(target:getID(), xi.action.info.ROUTINE_SWITCH)
+    end
 
+    if totalHits > 0 then
         -- TODO: process additional effects such as Delphinius, Pteroslaver Mail +2/3, Hebo's Spear, enspells, other weapon built-in add effects
 
         action:recordDamage(target, xi.attackType.PHYSICAL, damage, criticalHit)

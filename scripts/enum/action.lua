@@ -108,6 +108,11 @@ xi.action.info =
     CRITICAL_HIT       = 2,
     UNKNOWN_AOE        = 4,
 
+    -- Set on every result of Spirit Jump, Soul Jump and Last Stand, hit or miss, and on no other
+    -- weapon skill or damaging job ability (retail, tools/mogsafe/changes/info_bit4_1217).
+    -- The client's routines for animations 204, 209 and 241 switch on it (work value 0x2B).
+    ROUTINE_SWITCH     = 4,
+
     -- Dancer animations
     -- Only for action packets cmd_no 14
     -- Substract 4 for equivalent miss animation.
