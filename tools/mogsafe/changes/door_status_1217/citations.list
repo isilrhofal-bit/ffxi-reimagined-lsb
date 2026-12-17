@@ -1,4 +1,4 @@
-# Mogsafe captures behind the change door_status_1217: 1888.
+# Mogsafe captures behind the change door_status_1217: 1898.
 # Each is https://mogsafe.sruon.dev/c/<id>. Written by tools/mogsafe/cite.py; do not edit.
 # door_states: 160 rows, 1009 captures, queried 2026-12-17T08:40:53Z, archive 9256 captures to release 30261204_0
 # door_looks: 160 rows, 1009 captures, queried 2026-12-17T09:07:57Z, archive 9256 captures to release 30261204_0
@@ -7,6 +7,7 @@
 # instance_npcs: 4246 rows, 663 captures, queried 2026-12-17T16:03:06Z, archive 9258 captures to release 30261204_0
 # instance_door_flags: 6 rows, 80 captures, queried 2026-12-17T16:03:32Z, archive 9258 captures to release 30261204_0
 # zone_hidden_npcs: 64 rows, 83 captures, queried 2026-12-17T16:05:00Z, archive 9258 captures to release 30261204_0
+# instance_door_visits: 526 rows, 187 captures, queried 2026-12-17T16:16:24Z, archive 9258 captures to release 30261204_0
 -1VyFWIlB3Qq
 -1yOGuvplgco
 -2r3p-s9f0GK
@@ -258,10 +259,12 @@
 7P8Tuxs1UzCE
 7UMJJyADvoSb
 7VaG4hyLK3i3
+7VxJP3u4eU50
 7XOxUh8Gle2n
 7XvVdiZ7vY90
 7edGX62sI-hN
 7g3lpSCdKg7Y
+7gjj_yB7n7Yv
 7mByjblJ9Zgx
 7o8j_ahSQsrM
 7oF5utuNNZjh
@@ -528,6 +531,7 @@ GmHdb8FYEgvO
 GnS39GKGND-I
 GtGxXDIG_sVP
 GxHMZehvdtaR
+H0kTnb4ZnhZ1
 H11vHRqal1vD
 H2YMunTVp_-Y
 H2rHPA44DWfa
@@ -611,6 +615,7 @@ Jn1AdII250ZH
 JqJzPQS7pzDs
 JqLF_Wvt11LY
 Js0SkN2zlqmL
+K33_vWXz3DUm
 K4xR35wgD3jg
 KC-jMnvSGuCs
 KD-2cbtFFH02
@@ -704,6 +709,7 @@ N3jBlzlZopX6
 N484MzPER_Vt
 N4_YeL4Tn4hs
 N6jE5ouNeVfi
+N7xgM7CvUcjA
 NB7VOUc5Gliz
 NHtKilnyg3b-
 NIPkCiYG8I2p
@@ -828,6 +834,7 @@ RNUwBMGILffI
 RPNPADAYTdYj
 RQskoUYSYRrd
 RR3s_k6uVAcp
+RU1-Et4NcYyV
 RW-i_KX0fTay
 RZ-3nnyZIFtO
 Rdl7tqFNmr5X
@@ -861,6 +868,7 @@ SJV3aBnMw-Iy
 SKLjcCw7va4Y
 SLXwdQA0crtc
 SMNeVbLzvo-s
+SNOMgUktg2Cn
 SNhD8jMjC_Jk
 SOqf0ffV4TGy
 SPBJuydKc6dI
@@ -1098,6 +1106,7 @@ _c6DhYsIq8_M
 _iuux0_cNx5G
 _jc_ZdH56mHZ
 _lDKJZnH1HqH
+_mi7MzH4lngx
 _oM98OFMnF0_
 _og83M0o0eW0
 _sdBYEnG1Q_k
@@ -1276,6 +1285,7 @@ fl1lkkh81oOE
 flNgBHQNK9wp
 flot6ElsJ07x
 fnLlCqFLE4PT
+fnaX8b_0t-zD
 fpkjLgvoF4vx
 frmSGEVTM7gK
 fw6vgTwemeEh
@@ -1776,6 +1786,7 @@ wMeXIKuK_kbg
 wNf9mWFqQ2-x
 wOLbPGO09j-t
 wOh0xDyndd7I
+wPCLkLOHp51y
 wTrC86x1dR68
 wUcdjvZM2b7P
 wYJxn3xRNnRy

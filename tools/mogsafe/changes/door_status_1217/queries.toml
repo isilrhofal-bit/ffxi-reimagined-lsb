@@ -310,3 +310,39 @@ FROM ec JOIN entity_looks el ON el.capture_id = ec.capture_id AND el.entity_id =
 GROUP BY id, release, x, h, z, sub_kind, model_id, hidden
 ORDER BY id, release, x, h, z, sub_kind, model_id, hidden
 """
+
+# inst-doors-1217 review: the hidden instance doors, tied to an instance. One row per zone visit
+# (zone_visits) to The Ashu Talif, Zhayolm Remnants, Arrapago Remnants, Nyzul Isle and Rala
+# Waterways [U], with the monsters of that visit (their names tell which LSB instance it is: Gessho
+# The Black Coffin 6000, Gowam and Yazquhl Against All Odds 6001, Raubahn and Razfahd Nashmeira's
+# Plea 7701, Alexander Image Waking the Colossus 7702), and per door spot every entity retail sends
+# there in the visit (within 0.15 yalms, any id, as ids moved between client versions) with whether
+# its first update in the visit carries HideFlag. Nyzul Isle _250's spot also holds _k5y (17093424).
+[queries.instance_door_visits]
+sql = """
+WITH [(17023067, 17.971, -24.021, 3.625), (17076969, -340.048, -5.0, 588.136), (17080994, -339.9, -5.0, 491.713), (17093423, -508.762, -5.0, 420.034), (17838388, 360.0, -15.0, -380.5), (17838389, 360.0, -15.0, -419.5)] AS doors,
+v AS (SELECT capture_id, idx AS visit_idx, start_ms, end_ms, zone_id FROM zone_visits WHERE zone_id IN (60, 73, 74, 77, 259)),
+mons AS (
+  SELECT v.capture_id AS capture_id, v.visit_idx AS visit_idx, arraySort(groupUniqArray(ec.name)) AS monsters
+  FROM v JOIN entity_changes ec ON ec.capture_id = v.capture_id AND ec.zone_id = v.zone_id
+  WHERE ec.ts_ms >= v.start_ms AND ec.ts_ms <= v.end_ms AND ec.monster = 1 AND ec.entity_id >= 16777216 AND bitAnd(ec.entity_id, 4095) < 1024 AND ec.name IS NOT NULL
+  GROUP BY capture_id, visit_idx),
+pos AS (
+  SELECT capture_id, entity_id, argMin(x, idx) AS px, argMin(y, idx) AS py, argMin(z, idx) AS ph
+  FROM entity_changes WHERE zone_id IN (60, 73, 74, 77, 259) AND x IS NOT NULL AND entity_id >= 16777216
+  GROUP BY capture_id, entity_id),
+spot AS (
+  SELECT v.capture_id AS capture_id, v.visit_idx AS visit_idx, d.1 AS lsb_id, el.entity_id AS rid,
+         argMin(has(el.flags, 'Flags1.HideFlag=1'), el.idx) AS hidden, argMin(el.lens_url, el.idx) AS lens_url
+  FROM v ARRAY JOIN doors AS d
+  JOIN entity_looks el ON el.capture_id = v.capture_id AND el.zone_id = v.zone_id
+  JOIN pos ON pos.capture_id = el.capture_id AND pos.entity_id = el.entity_id
+  WHERE el.ts_ms >= v.start_ms AND el.ts_ms <= v.end_ms AND bitAnd(bitShiftRight(el.entity_id, 12), 4095) = v.zone_id
+    AND abs(pos.px - d.2) < 0.15 AND abs(pos.py - d.4) < 0.15 AND abs(pos.ph - d.3) < 0.15
+  GROUP BY capture_id, visit_idx, lsb_id, rid)
+SELECT v.zone_id AS zone, v.capture_id AS capture_id, v.visit_idx AS visit_idx, v.start_ms AS start_ms, mons.monsters AS monsters,
+       spot.lsb_id AS lsb_id, spot.rid AS rid, spot.hidden AS hidden, spot.lens_url AS lens_url
+FROM v LEFT JOIN mons ON mons.capture_id = v.capture_id AND mons.visit_idx = v.visit_idx
+LEFT JOIN spot ON spot.capture_id = v.capture_id AND spot.visit_idx = v.visit_idx
+ORDER BY zone, capture_id, visit_idx, lsb_id, rid
+"""

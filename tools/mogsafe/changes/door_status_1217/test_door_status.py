@@ -69,10 +69,13 @@ door with Disappear, Zhayolm Remnants _21j, stayed out of the world; it now call
 once the look is set, as zoneutils::InsertNPCs does. Of every door of an instanced zone in npc_list,
 retail sends six with HideFlag in its newest captures and the rest without it. Data that
 contradicted it: Arrapago Remnants _22j (status normal, TargetOffFlag missing, in no instance),
-The Ashu Talif _1o3 (status normal, in no instance; retail sends it hidden and closed in every
-capture of Against All Odds, 6001) and Nyzul Isle _250 (cutscene_only; retail sends it in the world
-with HideFlag and SleepFlag since 2025). Rala Waterways [U] _77x and _77y stay in no instance: no
-capture is of Behind the Sluices, LSB's only instance in that zone. The Moogles of Sih Gates and Moh
+The Ashu Talif _1o3 (status normal, in no instance) and Nyzul Isle _250 (cutscene_only, in one of
+the two instances whose visits hold it; retail sends it with HideFlag and SleepFlag, and the shown
+entity at its spot in older captures is _k5y under the older numbering). Each hidden door is tied
+to an instance by the zone visits that hold it (snapshot instance_door_visits): a visit belongs to
+the instance whose cast it holds (INSTANCE_CASTS), and an instance loads the door exactly when one
+of its visits holds it hidden. Rala Waterways [U] _77x and _77y stay in no instance: no visit holds
+the cast of Behind the Sluices, LSB's only instance in that zone. The Moogles of Sih Gates and Moh
 Gates and Rala Waterways NPC[12d] that retail sends hidden are at (0, 0, 0), as npcs.yaml leaves
 them; Bastok Markets [S] _6lg is sent without HideFlag wherever retail sends it.
 
@@ -143,9 +146,26 @@ DOOR_ANIMATIONS = {"open_door", "close_door"}
 HIDDEN_INSTANCE_DOORS = {17023067, 17076969, 17080994, 17093423, 17838388, 17838389}
 
 # Of those, the ones no instance loads, with the reason: Rala Waterways [U] has one LSB instance,
-# Behind the Sluices (25900, which loads no NPC at all), and no capture is of it, so whether retail
-# sends the two doors there is not known.
+# Behind the Sluices (25900, which loads no NPC at all), and no zone visit holds its cast, so whether
+# retail sends the two doors there is not known.
 HIDDEN_DOORS_IN_NO_INSTANCE = {17838388, 17838389}
+
+# The monsters by which a zone visit (Mogsafe's names, cut to 15 characters without spaces) is one
+# LSB instance's content: its cast. The Black Coffin 6000 is fought against Gessho, Against All Odds
+# 6001 against Gowam and Yazquhl. Zhayolm Remnants 7300 and Arrapago Remnants 7400 are the only LSB
+# instances of their zones, and their casts are their own mobs (mob_spawn_points through
+# instance_entities). Nyzul Isle: Path of Darkness 7700 Amnaf; Nashmeira's Plea 7701 Raubahn or
+# Razfahd; Waking the Colossus 7702 Alexander without either of those, or an Alexander Image. Rala
+# Waterways [U]: Behind the Sluices 25900 The Keeper, Mistdagger, The Briars (Arciela fights in other
+# content of that zone too). A visit that holds the casts of two instances is left out.
+INSTANCE_CASTS = {
+    6000: {"Gessho"},
+    6001: {"Gowam", "Yazquhl"},
+    7700: {"Amnaf"},
+    7701: {"Raubahn", "Razfahd"},
+    7702: {"AlexanderImage"},
+    25900: {"TheKeeper", "Mistdagger", "TheBriars"},
+}
 
 # Flags1 bits 8 to 31, which an NPC's entity_flags fill (entity_update.cpp writes them as a uint32
 # at 0x21; the bitfield flags1_t there names them). Each is (first bit, width, name).
@@ -712,8 +732,7 @@ class InstanceDoors(unittest.TestCase):
         """
         Every door an instance loads that retail hides in its newest captures has status Disappear
         in npc_list, so setLoadedStatus puts it in the world with HideFlag; every one retail shows
-        has status normal. Every door retail hides is loaded by an instance, except the two of
-        HIDDEN_DOORS_IN_NO_INSTANCE.
+        has status normal. Which instances load each hidden door, InstanceDoorVisits checks.
         """
         for npc_id, rows in sorted(self.instance_doors().items()):
             expected = {"hidden": "disappear", "shown": "normal"}[newest_state(rows)]
@@ -721,9 +740,6 @@ class InstanceDoors(unittest.TestCase):
             with self.subTest(npc=npc_id, script=row["script"]):
                 if npc_id in self.instance_entities:
                     self.assertEqual(row["status"], expected)
-                elif expected == "disappear":
-                    self.assertIn(npc_id, HIDDEN_DOORS_IN_NO_INSTANCE)
-        self.assertEqual(HIDDEN_DOORS_IN_NO_INSTANCE & self.instance_entities, set())
 
     def test_hidden_instance_doors_as_retail(self):
         """
@@ -756,6 +772,122 @@ class InstanceDoors(unittest.TestCase):
                 self.assertEqual(animations_by_name[npc["animation"]], row["animation"])
         nyzul = max(self.flags[17093423], key=lambda state: state["last_ms"])
         self.assertIn("Flags1.SleepFlag=1", nyzul["flags1"])
+
+
+def instance_mobs(instance):
+    """The names (no spaces, 15 characters) of the mobs instance_entities lists for the instance."""
+    listed = {
+        int(mob_id) for mob_id in re.findall(
+            rf"^INSERT INTO `instance_entities` VALUES \({instance},(\d+)\);",
+            (REPO / "sql/instance_entities.sql").read_text(encoding="utf-8"), re.M,
+        )
+    }
+    names = set()
+    for match in re.finditer(
+        r"^INSERT INTO `mob_spawn_points` VALUES \((\d+),\d+,'[^']*','((?:[^'\\]|\\.)*)'",
+        (REPO / "sql/mob_spawn_points.sql").read_text(encoding="utf-8"), re.M,
+    ):
+        if int(match.group(1)) in listed:
+            names.add(re.sub(r"\s", "", match.group(2))[:15])
+    return names
+
+
+def instance_entities_by_instance():
+    """{instance: ids} of sql/instance_entities.sql."""
+    found = defaultdict(set)
+    text = (REPO / "sql/instance_entities.sql").read_text(encoding="utf-8")
+    for instance, npc_id in re.findall(r"^INSERT INTO `instance_entities` VALUES \((\d+),(\d+)\);", text, re.M):
+        found[int(instance)].add(int(npc_id))
+    return found
+
+
+class InstanceDoorVisits(unittest.TestCase):
+    """
+    inst-doors-1217 review: each hidden instance door is loaded by exactly the instances whose zone
+    visits hold it hidden, not by any instance of its zone.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.casts = dict(INSTANCE_CASTS)
+        cls.casts[7300] = instance_mobs(7300)
+        cls.casts[7400] = instance_mobs(7400)
+        cls.by_instance = instance_entities_by_instance()
+        cls.npc_list = npc_list()
+        visits = defaultdict(lambda: {"zone": None, "monsters": set(), "spots": []})
+        for row in Change(HERE).load("instance_door_visits").records():
+            visit = visits[(row["capture_id"], row["visit_idx"])]
+            visit["zone"] = row["zone"]
+            visit["monsters"] |= set(row["monsters"] or [])
+            if row["lsb_id"] is not None:
+                visit["spots"].append(row)
+        cls.visits = defaultdict(list)
+        for key, visit in visits.items():
+            instances = cls.instances_of(visit["zone"], visit["monsters"])
+            if len(instances) == 1:
+                cls.visits[instances.pop()].append((key, visit))
+
+    @classmethod
+    def instances_of(cls, zone, monsters):
+        """The LSB instances of the zone whose cast the visit's monsters hold."""
+        found = {
+            instance for instance, cast in cls.casts.items()
+            if instance // 100 == zone and monsters & cast
+        }
+        # Waking the Colossus is fought against Alexander alone; Nashmeira's Plea has him with
+        # Raubahn and Razfahd.
+        if zone == 77 and "Alexander" in monsters and not monsters & INSTANCE_CASTS[7701]:
+            found.add(7702)
+        return found
+
+    def held(self, instance, door):
+        """The first HideFlag states of the entities at the door's spot in the instance's visits."""
+        return [
+            [row["hidden"] for row in visit["spots"] if row["lsb_id"] == door]
+            for _, visit in self.visits[instance]
+        ]
+
+    def test_visits_per_instance(self):
+        """The captures hold visits of every instance but Behind the Sluices."""
+        self.assertEqual(
+            {instance: len(self.visits[instance]) for instance in self.casts},
+            {6000: 8, 6001: 2, 7300: 27, 7400: 10, 7700: 28, 7701: 29, 7702: 10, 25900: 0},
+        )
+
+    def test_hidden_doors_loaded_by_the_instances_that_hold_them(self):
+        """
+        For each hidden door, the instances whose instance_entities rows list it are exactly those
+        of its zone with a visit that holds an entity at its spot with HideFlag. An instance with
+        visits but no hidden entity there, while one of its visits holds another entity at the spot
+        (so the client was in range), does not list it (Path of Darkness: _k5y only). An instance
+        without visits of its cast lists no hidden door.
+        """
+        expected = {
+            17023067: {6000, 6001},  # The Ashu Talif _1o3
+            17076969: {7300},  # Zhayolm Remnants _21j
+            17080994: {7400},  # Arrapago Remnants _22j
+            17093423: {7701, 7702},  # Nyzul Isle _250
+            17838388: set(),  # Rala Waterways [U] _77x
+            17838389: set(),  # Rala Waterways [U] _77y
+        }
+        self.assertEqual(set(expected), HIDDEN_INSTANCE_DOORS)
+        for door in sorted(HIDDEN_INSTANCE_DOORS):
+            zone = (door - 0x1000000) >> 12
+            instances = {instance for instance in self.by_instance if instance // 100 == zone}
+            with self.subTest(door=door, script=self.npc_list[door]["script"]):
+                evidenced = {
+                    instance for instance in self.casts if instance // 100 == zone
+                    and any(1 in states for states in self.held(instance, door))
+                }
+                self.assertEqual(evidenced, expected[door])
+                loading = {instance for instance in instances if door in self.by_instance[instance]}
+                self.assertEqual(loading, evidenced)
+                if not evidenced:
+                    self.assertIn(door, HIDDEN_DOORS_IN_NO_INSTANCE)
+        # Path of Darkness: its visits hold _k5y shown at _250's spot, never _250.
+        path = self.held(7700, 17093423)
+        self.assertTrue(any(0 in states for states in path))
+        self.assertFalse(any(1 in states for states in path))
 
 
 class ZoneHiddenNpcs(unittest.TestCase):
