@@ -283,8 +283,13 @@ local function npcEntity(prefix, id)
         return string.format('missing:%d', id)
     end
 
-    local hiddenDoor = data.door and data.status == xi.status.DISAPPEAR
-    if data.status ~= xi.status.NORMAL and data.status ~= xi.status.UPDATE and not hiddenDoor then
+    -- A door loaded with Disappear is put in the world with HideFlag (CNpcEntity::setLoadedStatus).
+    local hideFlagDoor = data.door and data.status == xi.status.DISAPPEAR
+    if
+        data.status ~= xi.status.NORMAL and
+        data.status ~= xi.status.UPDATE and
+        not hideFlagDoor
+    then
         return string.format('unspawned:%d', id)
     end
 
