@@ -131,14 +131,6 @@ xi.spells.blue.useBreathSpell = function(caster, target, spell, params)
     return 100
 end
 
--- Final Sting computes its own amount and hands it here.
-xi.spells.blue.applySpellDamage = function(caster, target, spell, damage, params)
-    out('kind', 'direct')
-    out('attackType', params.attackType)
-    out('damageType', params.damageType)
-    return damage
-end
-
 xi.spells.blue.useDrainSpell = function(caster, target, spell, params)
     out('kind', 'draining')
     out('attackType', params.attackType)
@@ -187,8 +179,21 @@ local function newEntity(id, role)
         out('steal', role)
     end
 
+    -- A player target with TP, so a TP reduction and Mortal Ray's Doom are reached.
+    entity.isMob = function()
+        return false
+    end
+
+    entity.getTP = function()
+        return 1000
+    end
+
     entity.setTP = function(self, value)
         out('setTP', role, value)
+    end
+
+    entity.delTP = function(self, value)
+        out('delTP', role, value)
     end
 
     entity.setHP = function(self, value)

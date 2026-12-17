@@ -12,8 +12,8 @@
 -- MP, cast and recast time, level, element, range, area and help text from the retail DAT
 -- (tools/mogsafe/changes/blue_spells_1217/dat_spells.json).
 -- Retail: 131 results, all message 75 (no effect) (snapshots/results_left.json, https://lens.sruon.dev/c/01YpYj8jfG7p#packet=2572): no
--- capture shows Doom landing.
--- Doom: the retail help text names it. Power, tick, duration and the gaze check: no retail evidence, LSB
+-- capture shows Doom landing. All 131 were on monsters (35 of them), so on a monster it has no effect.
+-- Doom on any other target: the retail help text names it. Power, tick, duration and the gaze check: no retail evidence, LSB
 -- convention (mobskills/mortal_ray.lua). A resist does not shorten Doom (fixedDuration, as cruel_joke.lua).
 -- Resist threshold: no retail evidence, LSB convention (sheep_song.lua, 0.5).
 -----------------------------------
@@ -25,6 +25,12 @@ spellObject.onMagicCastingCheck = function(caster, target, spell)
 end
 
 spellObject.onSpellCast = function(caster, target, spell, action)
+    if target:isMob() then
+        spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)
+
+        return xi.effect.DOOM
+    end
+
     local params           = {}
     params.ecosystem       = xi.ecosystem.DEMON
     params.effect          = xi.effect.DOOM

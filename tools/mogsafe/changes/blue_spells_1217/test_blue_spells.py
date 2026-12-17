@@ -32,22 +32,22 @@ LEFT_OUT = {
     750: "LSB has no status effect script for Mighty Guard (604); captures settle only its defense "
          "(+25%, snapshots/mighty_guard_defense.json), not its magic defense or haste",
     752: "no retail capture of its animation or its effect",
+    668: "Magic Barrier: LSB's Magic Shield power 1 nullifies all magic damage, a monster's potency; no "
+         "capture shows a player's shield (absorb amount or reduction), and it has no capture at all",
+    741: "Pyric Bulwark: LSB's Physical Shield power 1 nullifies all physical damage, a monster's potency; "
+         "retail names the effect (150, https://lens.sruon.dev/c/1cIYggNPQWAk#packet=30708) but no "
+         "capture shows what a player's shield absorbs or reduces",
     753: "no retail capture of its animation or its effect",
 }
 
 # blu-left-1217: the active blue magic spells that had no script. Retail captures exist for all but
-# 663, 668, 683, 684, 694 and 696, whose scripts follow the DAT and LSB convention only.
+# 663, 683, 684, 694 and 696, whose scripts follow the DAT and LSB convention only. Two more had
+# none, 668 and 741; they are disabled (LEFT_OUT).
 SCRIPTED = {
-    656, 657, 659, 663, 665, 667, 668, 670, 672, 674, 681, 683, 684, 685, 686, 687, 689, 694, 695, 696, 699,
-    736, 737, 738, 739, 740, 741, 742, 743,
+    656, 657, 659, 663, 665, 667, 670, 672, 674, 681, 683, 684, 685, 686, 687, 689, 694, 695, 696, 699,
+    736, 737, 738, 739, 740, 742, 743,
 }
 CHECKED = ENABLED | SCRIPTED
-
-# Spells whose script is not checked the way its DAT element would ask, and why.
-KIND_EXCEPTIONS = {
-    665: "Final Sting has no element but deals an amount from the caster's HP (LSB's mob skill), not physical "
-         "hits; its one retail result is 0 damage, without distortion",
-}
 
 # spell_list.sql column order.
 SPELL_COLUMNS = [
@@ -230,7 +230,8 @@ class Tables(unittest.TestCase):
     def test_every_active_blue_spell_has_a_script(self):
         """
         The server runs scripts/actions/spells/blue/<name>.lua for a spell; an active row without
-        one casts without effect. Before blu-left-1217, 29 active rows had none (SCRIPTED).
+        one casts without effect. Before blu-left-1217, 29 active rows had none: SCRIPTED, and
+        668 and 741, now disabled (LEFT_OUT).
         """
         active = {k: v for k, v in spell_list().items() if v["group"] == "3"}
         missing = {k for k, v in active.items() if not (REPO / f"scripts/actions/spells/blue/{v['name']}.lua").exists()}
@@ -242,7 +243,7 @@ class Tables(unittest.TestCase):
 
         for spell_id in sorted(CHECKED):
             if spell_id not in by_spell:
-                self.assertIn(spell_id, SCRIPTED)  # 663, 668, 683, 684, 694, 696: no capture
+                self.assertIn(spell_id, SCRIPTED)  # 663, 683, 684, 694, 696: no capture
                 continue
             rows = by_spell[spell_id]
             spell = spells[spell_id]
@@ -357,16 +358,13 @@ class Scripts(unittest.TestCase):
         A spell without an element in the DAT (its retail damage shows hit distortion) is
         physical, with as many hits as its help text says and the skillchain properties of its
         blue_spell_list row; any other damage spell deals damage of its DAT element.
-        KIND_EXCEPTIONS lists the exceptions.
         """
         for spell_id in sorted(CHECKED):
             facts = self.facts_of(spell_id)
             d = self.dat[spell_id]
             kind = facts.get("kind", [["buff"]])[0][0]
             with self.subTest(spell=spell_id, name=d["name"]):
-                if spell_id in KIND_EXCEPTIONS:
-                    self.assertEqual(kind, "direct", KIND_EXCEPTIONS[spell_id])
-                elif self.spells[spell_id]["element"] == "@ELEMENT_NONE":
+                if self.spells[spell_id]["element"] == "@ELEMENT_NONE":
                     self.assertEqual(kind, "physical")
                     words = [HITS[w] for w in HITS if w in d["help"]]
                     self.assertEqual(int(facts["numHits"][0][0]), words[0] if words else 1)
@@ -391,7 +389,8 @@ class Scripts(unittest.TestCase):
                 self.assertEqual("dispel" in facts, "Dispel" in d["help"])
                 self.assertEqual("steal" in facts, "beneficial status effect" in d["help"])
                 self.assertEqual("erase" in facts, "Removes one detrimental" in d["help"])
-                self.assertEqual(facts.get("setTP"), [["target", "0"]] if "Reduces TP" in d["help"] else None)
+                self.assertEqual("delTP" in facts, "Reduces TP" in d["help"])
+                self.assertNotIn("setTP", facts)
                 self.assertEqual("addHP" in facts, "HP Drain" in d["help"])
                 self.assertEqual(facts.get("setHP"), [["caster", "1"]] if "Reduces HP to 1" in d["help"] else None)
 
@@ -429,7 +428,7 @@ class Scripts(unittest.TestCase):
         for row in snapshot("results") + snapshot("results_left"):
             if row["message"] == 230 and row["spell_id"] in CHECKED:
                 named[row["spell_id"]] = row["value_max"]
-        self.assertEqual(set(named), {700, 710, 745, 674, 685, 737, 741})
+        self.assertEqual(set(named), {700, 710, 745, 674, 685, 737})
         for spell_id, status in named.items():
             facts = self.facts_of(spell_id)
             with self.subTest(spell=spell_id):
@@ -498,7 +497,7 @@ def element_ids():
     return ELEMENT_IDS
 
 
-def run_with_bluemagic(spell_ids, resist=1):
+def run_with_bluemagic(spell_ids, resist=1, **case):
     """{script name: [(fact, values...)]} from spell_damage.lua, which loads the real bluemagic.lua."""
     luajit = shutil.which("luajit")
     if luajit is None:
@@ -517,7 +516,7 @@ def run_with_bluemagic(spell_ids, resist=1):
         text=True,
         timeout=60,
         check=True,
-        env={"RESIST": str(resist), "PATH": "/usr/bin:/bin"},
+        env={"RESIST": str(resist), "PATH": "/usr/bin:/bin", **{k.upper(): str(v) for k, v in case.items()}},
     ).stdout
 
     facts = {}
@@ -525,6 +524,93 @@ def run_with_bluemagic(spell_ids, resist=1):
         script, fact, *values = line.split(" ")
         facts.setdefault(script, []).append((fact, *values))
     return facts
+
+
+def facts_of_case(spell_id, **case):
+    """{fact: [values]} of one spell run with the real bluemagic.lua in the given case."""
+    name = spell_list()[spell_id]["name"]
+    facts = {}
+    for fact, *values in run_with_bluemagic([spell_id], **case).get(name, []):
+        facts.setdefault(fact, []).append(values)
+    return facts
+
+
+class PlayerBounds(unittest.TestCase):
+    """
+    blu-left-1217 review: scripts that copied a monster's or another job's mechanics without the
+    bounds LSB's player spells keep. Each case runs the script with the real bluemagic.lua.
+    """
+
+    def test_mortal_ray_gives_no_effect_on_monsters(self):
+        """Retail: 131 of 131 Mortal Ray results on monsters are "no effect" (75)."""
+        facts = facts_of_case(686, target_mob=1)
+        self.assertNotIn("status", facts)
+        self.assertEqual(facts["msg"], [["MAGIC_NO_EFFECT"]], "https://lens.sruon.dev/c/01YpYj8jfG7p#packet=2572")
+
+    def test_shields_without_a_player_potency_are_left_out(self):
+        """
+        Pyric Bulwark (741) and Magic Barrier (668) had the monster power 1 (all physical or all
+        magic damage nullified). No capture shows a player's shield absorbing or reducing
+        damage, so both stay disabled with no script.
+        """
+        spells = spell_list()
+        for spell_id, name in ((741, "pyric_bulwark"), (668, "magic_barrier")):
+            with self.subTest(spell=spell_id):
+                self.assertIn(spell_id, LEFT_OUT)
+                self.assertNotIn(spell_id, spells)
+                self.assertFalse((REPO / f"scripts/actions/spells/blue/{name}.lua").exists())
+
+    def test_reaving_wind_rolls_a_resist_and_scales_the_reduction(self):
+        """As feather_tickle.lua: no effect at 0 TP, a resist below 0.5 does nothing, else TP falls by 1500 times the resist rate."""
+        zero = facts_of_case(684, target_tp=0)
+        self.assertEqual(zero["msg"], [["MAGIC_NO_EFFECT"]])
+        self.assertNotIn("setTP", zero)
+        self.assertNotIn("delTP", zero)
+
+        resisted = facts_of_case(684, resist=0.25, target_tp=2000)
+        self.assertEqual(resisted["msg"], [["MAGIC_RESIST"]])
+        self.assertNotIn("setTP", resisted)
+        self.assertNotIn("delTP", resisted)
+
+        half = facts_of_case(684, resist=0.5, target_tp=2000)
+        self.assertEqual(half["delTP"], [["750"]])
+        self.assertEqual(half["msg"], [["MAGIC_TP_REDUCE"]])
+        self.assertNotIn("setTP", half)
+
+    def test_bloodrake_drains_no_more_than_the_target_has(self):
+        """As useDrainSpell: the drain is between 0 and the target's HP."""
+        facts = facts_of_case(743, target_hp=5)
+        self.assertGreater(int(facts["amount"][0][0]), 5)
+        self.assertEqual(facts["addHP"], [["5"]])
+
+    def test_orcish_counterstance_does_not_halve_defense(self):
+        """
+        The core halves defense for Counterstance with sub id 0 (battle_entity.cpp, the monk
+        ability). Orcish Counterstance gives it with sub id 696 (xi.magic.spell.ORCISH_COUNTERSTANCE),
+        which keeps the counter rate (counterstance.lua) and not the defense loss, which no retail
+        capture shows.
+        """
+        core = (REPO / "src/map/entities/battle_entity.cpp").read_text()
+        self.assertIn("HasStatusEffect(xi::StatusEffect::Counterstance, 0)", core)
+        enum = (REPO / "scripts/enum/magic.lua").read_text()
+        self.assertRegex(enum, r"ORCISH_COUNTERSTANCE\s*=\s*696,")
+        facts = facts_of_case(696)
+        self.assertEqual(facts["status"][0][0], "COUNTERSTANCE")
+        self.assertEqual(facts["subType"], [["ORCISH_COUNTERSTANCE"]])
+
+    def test_final_sting_needs_a_hit(self):
+        """
+        A miss deals nothing and leaves the caster's HP; a hit deals half the caster's HP
+        (99999 here, pDIF 1) and sets it to 1.
+        """
+        missed = facts_of_case(665, hit_rate=0)
+        self.assertEqual(missed["amount"], [["0"]])
+        self.assertNotIn("setHP", missed)
+        self.assertEqual(missed["msg"], [["MAGIC_FAIL"]])
+
+        landed = facts_of_case(665, hit_rate=1)
+        self.assertEqual(landed["amount"], [["49999"]])
+        self.assertEqual(landed["setHP"], [["1"]])
 
 
 class RealBlueMagic(unittest.TestCase):

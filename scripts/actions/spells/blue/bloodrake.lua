@@ -17,7 +17,8 @@
 -- as well); damage type: LSB's mob skill script of the same name. The ecosystem is the family of LSB's
 -- mob skill lists that use the learn-from mob skill.
 -- HP drain: the retail help text names it; the caster recovers the damage dealt, as LSB's mob skill
--- (mobskills/bloodrake.lua) drains it.
+-- (mobskills/bloodrake.lua) drains it, but never more than the target's HP before the hit and never
+-- less than 0 (as useDrainSpell bounds a drain).
 -----------------------------------
 ---@type TSpell
 local spellObject = {}
@@ -46,14 +47,15 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.str_wsc = 0.2
     params.dex_wsc = 0.2
 
-    local damage = xi.spells.blue.usePhysicalSpell(caster, target, spell, params, action)
+    local targetHP = target:getHP()
+    local damage   = xi.spells.blue.usePhysicalSpell(caster, target, spell, params, action)
 
     if params.hitsLanded <= 0 then
         return damage
     end
 
     if not target:isUndead() then
-        caster:addHP(damage)
+        caster:addHP(utils.clamp(damage, 0, targetHP))
     end
 
     return damage

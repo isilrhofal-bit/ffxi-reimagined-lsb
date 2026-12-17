@@ -555,6 +555,7 @@ end
 ---@field ftpAzure         number
 ---@field azureBonus       number
 ---@field baseDamageCap    number
+---@field fixedBaseDamage  number? Replaces the base damage from skill, fSTR and WSC (Final Sting: the caster's HP)
 ---@field critChance       number
 ---@field bonusAcc         number
 ---@field bonusMacc        number
@@ -660,7 +661,7 @@ xi.spells.blue.usePhysicalSpell = function(caster, target, spell, params, action
     spell:setCritical(false)
 
     local isCannonball = spell:getID() == xi.magic.spell.CANNONBALL
-    local baseDamage   = getPhysicalBlueMagicBaseDamage(caster, target, spell, params, isCannonball)
+    local baseDamage   = params.fixedBaseDamage or getPhysicalBlueMagicBaseDamage(caster, target, spell, params, isCannonball)
     local ftp          = params.ftp0 or 1
     local tp           = getTPBonus(caster, params)
 

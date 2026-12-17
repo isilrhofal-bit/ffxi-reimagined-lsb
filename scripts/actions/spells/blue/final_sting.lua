@@ -12,8 +12,11 @@
 -- MP, cast and recast time, level, element, range, area and help text from the retail DAT
 -- (tools/mogsafe/changes/blue_spells_1217/dat_spells.json).
 -- Retail: damage message 2, one result, 0 damage (snapshots/results_left.json, https://lens.sruon.dev/c/lPWsZp1P6-6t#packet=10620).
--- No retail evidence: how the damage follows the caster's HP. LSB convention (mobskills/final_sting.lua): half
--- the caster's HP. The caster's HP is then 1, as the help text says. Skillchain properties of its
+-- No retail evidence: how the damage follows the caster's HP or TP. LSB convention (mobskills/final_sting.lua):
+-- half the caster's HP, as the base damage of one physical hit, so the hit can miss, meet shadows,
+-- be parried and has the target's defense applied, as every physical blue magic spell.
+-- The caster's HP is then 1, as the help text says. No capture holds the caster's HP, so whether a
+-- miss also costs the HP is not settled: here only a landed hit does. Skillchain properties of its
 -- blue_spell_list row.
 -----------------------------------
 ---@type TSpell
@@ -30,10 +33,17 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.damageType      = xi.damageType.NONE
     params.skillchainType  = xi.skillchainType.FUSION
 
-    local damage = math.floor(caster:getHP() * 0.5)
+    params.fixedBaseDamage = math.floor(caster:getHP() * 0.5)
+    params.ftp0            = 1
+    params.ftp1500         = 1
+    params.ftp3000         = 1
+    params.ftpAzure        = 1
 
-    damage = xi.spells.blue.applySpellDamage(caster, target, spell, damage, params, nil)
-    caster:setHP(1)
+    local damage = xi.spells.blue.usePhysicalSpell(caster, target, spell, params, action)
+
+    if params.hitsLanded > 0 then
+        caster:setHP(1)
+    end
 
     return damage
 end
