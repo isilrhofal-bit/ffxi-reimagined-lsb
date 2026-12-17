@@ -2,7 +2,8 @@
 
 This file lists every change in this repository that was made from
 [Mogsafe](https://mogsafe.sruon.dev) capture data, with the ids of the captures used. The
-commit of each change also carries a `Mogsafe-Captures: <ids>` trailer.
+commit of each change also carries a `Mogsafe-Captures: <ids>` trailer, in the last
+paragraph of its message with no blank line before Co-Authored-By and Claude-Session.
 
 ## Mogsafe's terms
 

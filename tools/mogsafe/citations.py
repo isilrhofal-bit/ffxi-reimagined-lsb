@@ -11,6 +11,7 @@ Mogsafe rows link to captures in these ways, and all of them are collected:
 A column such as `captures` that counts captures holds no ids and is ignored.
 """
 
+import datetime
 import re
 import subprocess
 from pathlib import Path
@@ -149,6 +150,38 @@ def trailer(change, repo=REPO_ROOT):
     )
 
 
+def message_with_trailer(message, line, repo=REPO_ROOT):
+    """
+    The commit message with the trailer line added to its last paragraph, beside
+    Co-Authored-By and Claude-Session (git interpret-trailers, which replaces an earlier
+    Mogsafe-Captures: trailer). Refused when the message holds a Mogsafe-Captures: line
+    that git would not read as a trailer, or when git would not read the result's.
+    """
+    value = line.partition(": ")[2]
+    result = _git_input(
+        repo, message, "interpret-trailers", "--if-exists", "replace", "--trailer", line
+    )
+    parsed = _git_input(repo, result, "interpret-trailers", "--parse", "--unfold")
+    read = [t for t in parsed.splitlines() if t.startswith("Mogsafe-Captures:")]
+    written = [t for t in result.splitlines() if t.startswith("Mogsafe-Captures:")]
+    if read != [f"Mogsafe-Captures: {value}"] or len(written) != 1:
+        raise MogsafeError(
+            f"the message holds a Mogsafe-Captures: line outside its last paragraph; "
+            f"remove it ({TRAILER_PLACE})"
+        )
+    return result
+
+
+def _git_input(repo, text, *args):
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo), *args],
+            input=text, check=True, capture_output=True, text=True,
+        ).stdout
+    except subprocess.CalledProcessError as exc:
+        raise MogsafeError(f"git {args[0]}: {exc.stderr.strip()}") from exc
+
+
 def _git(repo, *args):
     try:
         return subprocess.run(
@@ -188,20 +221,198 @@ def changes_line(change, rev, what, repo=REPO_ROOT):
         full,
     ).strip()
     if not trailers:
-        raise MogsafeError(f"commit {short} has no Mogsafe-Captures: trailer")
+        raise MogsafeError(
+            f"commit {short} has no Mogsafe-Captures: trailer ({TRAILER_PLACE})"
+        )
     path = _repo_path(change, repo)
     ids = _ids_in(_git(repo, "show", f"{full}:{path}"))
     return f"- {short} | {date} | {_cited(ids, f'{path} at {short}')} | {what}"
 
 
 NONE_YET = "None yet. No change in this repository has used Mogsafe data."
+CHANGES_HEADING = "## Changes"
+CHANGES_LINE = re.compile(
+    r"- (?P<commit>[0-9a-f]{10}) \| (?P<date>\d{4}-\d{2}-\d{2}) \| (?P<cited>[^|]+) \| (?P<what>[^|]+)"
+)
+SHORT_FORM = re.compile(
+    r"(?P<count>\d+) captures, listed in (?P<path>\S+) at (?P<at>[0-9a-f]{10})"
+)
+INLINE_IDS = re.compile(r"[A-Za-z0-9_-]+(?:, [A-Za-z0-9_-]+)*")
 
 
-def add_changes_line(mogsafe_md_text, line):
-    """MOGSAFE.md's text with the line added at the top of its Changes list (newest first)."""
-    head, sep, rest = mogsafe_md_text.partition("\n## Changes\n")
+# Published commits whose Mogsafe-Captures: line git does not read as a trailer. Each
+# message is already on the fork, so it cannot be corrected; its ids are still in the message.
+# No other commit is excused: a new commit with the same mistake is refused.
+NOT_A_GIT_TRAILER = {
+    "5cbffe9b452287f553194d97ae6f4d68f770306d": "its Mogsafe-Captures: line is in its own "
+    "paragraph above the Co-Authored-By / Claude-Session block, so git does not read it as "
+    "a trailer; the commit is already published",
+    "710edde347e1f82f07b59c4054e526067329b0b4": "its Mogsafe-Captures: line is in its own "
+    "paragraph above the Co-Authored-By / Claude-Session block, so git does not read it as "
+    "a trailer; the commit is already published",
+    "1ac0beca2b772304ffde651cc07f6a1ba0791fc8": "its Mogsafe-Captures: line is in its own "
+    "paragraph above the Co-Authored-By / Claude-Session block, so git does not read it as "
+    "a trailer; the commit is already published",
+}
+TRAILER_PLACE = (
+    "the Mogsafe-Captures: line must be in the message's last paragraph, with "
+    "Co-Authored-By and Claude-Session and no blank line between them"
+)
+
+
+def _line_problems(n, line):
+    """Problems of one Changes list line (n is its line number in the file), against changes_line's format."""
+    match = CHANGES_LINE.fullmatch(line)
+    if not match:
+        return None, [
+            f"line {n}: not a Changes line in the format "
+            f"'- <commit> | <YYYY-MM-DD> | <captures> | <what>': {line!r}"
+        ]
+    problems = []
+    commit, cited = match["commit"], match["cited"]
+    try:
+        datetime.date.fromisoformat(match["date"])
+    except ValueError:
+        problems.append(f"line {n}: {match['date']} is not a date")
+    short = SHORT_FORM.fullmatch(cited)
+    if short:
+        if short["at"] != commit:
+            problems.append(
+                f"line {n}: the citation file is named at {short['at']}, not at the line's commit {commit}"
+            )
+        if int(short["count"]) <= INLINE_MAX:
+            problems.append(
+                f"line {n}: {short['count']} captures are written inline, not in the short form"
+            )
+    elif INLINE_IDS.fullmatch(cited):
+        if len(cited.split(", ")) > INLINE_MAX:
+            problems.append(
+                f"line {n}: more than {INLINE_MAX} ids inline; use the short form"
+            )
+    else:
+        problems.append(
+            f"line {n}: the captures are neither comma-separated ids nor "
+            f"'<N> captures, listed in <path> at <commit>': {cited!r}"
+        )
+    return match, problems
+
+
+def _commit_problems(listed, repo):
+    """
+    Problems of the listed commits {abbreviated hash: (line number, author date on the
+    line)}: each must be a commit in the repository with a Mogsafe-Captures: trailer, and
+    the line's date its author date. Read-only: git cat-file and git log.
+    """
+    if not listed:
+        return []
+    names = list(listed)
+    found = _git_input(
+        repo, "".join(f"{name}^{{commit}}\n" for name in names), "cat-file", "--batch-check"
+    ).splitlines()
+    problems = []
+    full = {}
+    for name, answer in zip(names, found):
+        n = listed[name][0]
+        fields = answer.split()
+        if len(fields) == 3 and fields[1] == "commit":
+            full[fields[0]] = name
+        elif answer.endswith(" ambiguous"):
+            problems.append(f"line {n}: {name} names more than one object in the repository")
+        else:
+            problems.append(f"line {n}: commit {name} is not in the repository")
+    if full:
+        log = _git(
+            repo,
+            "log",
+            "--no-walk=unsorted",
+            "--format=%H %as %(trailers:key=Mogsafe-Captures,valueonly,unfold,separator=%x2C )",
+            "--end-of-options",
+            *full,
+        )
+        for entry in log.splitlines():
+            commit, date, trailers = (entry.split(" ", 2) + [""])[:3]
+            name = full[commit]
+            n, line_date = listed[name]
+            if not trailers.strip() and commit not in NOT_A_GIT_TRAILER:
+                problems.append(
+                    f"line {n}: commit {name} has no Mogsafe-Captures: trailer ({TRAILER_PLACE})"
+                )
+            if date != line_date:
+                problems.append(
+                    f"line {n}: dated {line_date}, but commit {name} was authored {date}"
+                )
+    return problems
+
+
+def mogsafe_md_problems(text, repo=REPO_ROOT):
+    """
+    Everything wrong with MOGSAFE.md's text that a merge can leave behind (MOGSAFE.md
+    merges by union, which keeps both sides of a conflict), as a list of messages; empty
+    when it is whole:
+    - one '## Changes' heading;
+    - below it NONE_YET alone, or list lines only, each in changes_line's format;
+    - no commit listed twice, and dates that do not increase down the list;
+    - every listed commit in the repository with a Mogsafe-Captures: trailer, dated on
+      its line with its author date;
+    - no paragraph repeated in the text above the list.
+    """
+    lines = text.splitlines()
+    headings = [n for n, line in enumerate(lines, 1) if line == CHANGES_HEADING]
+    if len(headings) != 1:
+        where = ", ".join(str(n) for n in headings)
+        return [f"{len(headings)} '{CHANGES_HEADING}' headings (lines {where or 'none'}); there must be one"]
+    start = headings[0]
+    problems = []
+
+    head = "\n".join(lines[: start - 1])
+    seen = {}
+    for paragraph in re.split(r"\n[ \t]*\n", head):
+        paragraph = paragraph.strip("\n")
+        if not paragraph.strip():
+            continue
+        if paragraph in seen:
+            first = paragraph.splitlines()[0]
+            problems.append(f"the paragraph starting {first!r} appears twice above the list")
+        seen[paragraph] = True
+
+    body = [(n, line) for n, line in enumerate(lines[start:], start + 1) if line.strip()]
+    if [line for _, line in body] == [NONE_YET]:
+        return problems
+    listed = {}
+    previous = None
+    for n, line in body:
+        match, line_problems = _line_problems(n, line)
+        problems += line_problems
+        if not match:
+            continue
+        commit, date = match["commit"], match["date"]
+        if commit in listed:
+            problems.append(f"line {n}: commit {commit} is listed twice (first on line {listed[commit][0]})")
+            continue
+        listed[commit] = (n, date)
+        if previous and date > previous[1]:
+            problems.append(
+                f"line {n}: dated {date}, after line {previous[0]}'s {previous[1]}; the list is newest first"
+            )
+        previous = (n, date)
+    return problems + _commit_problems(listed, repo)
+
+
+def check_mogsafe_md(text, repo=REPO_ROOT, what="MOGSAFE.md"):
+    problems = mogsafe_md_problems(text, repo)
+    if problems:
+        raise MogsafeError(f"{what} is damaged; repair it by hand first:\n  " + "\n  ".join(problems))
+
+
+def add_changes_line(mogsafe_md_text, line, repo=REPO_ROOT):
+    """
+    MOGSAFE.md's text with the line added at the top of its Changes list (newest first).
+    Refused when the text already fails mogsafe_md_problems, or would after the line is added.
+    """
+    check_mogsafe_md(mogsafe_md_text, repo)
+    head, sep, rest = mogsafe_md_text.partition(f"\n{CHANGES_HEADING}\n")
     if not sep:
-        raise MogsafeError("MOGSAFE.md has no '## Changes' section")
+        raise MogsafeError(f"MOGSAFE.md has no '{CHANGES_HEADING}' section")
     body = rest.lstrip("\n")
     commit = line.split(" | ", 1)[0]
     if commit in {existing.split(" | ", 1)[0] for existing in body.splitlines()}:
@@ -209,4 +420,6 @@ def add_changes_line(mogsafe_md_text, line):
     if body.startswith(NONE_YET):
         body = body[len(NONE_YET) :].lstrip("\n")
     body = line + "\n" + body
-    return head + sep + "\n" + body.rstrip("\n") + "\n"
+    added = head + sep + "\n" + body.rstrip("\n") + "\n"
+    check_mogsafe_md(added, repo, f"MOGSAFE.md with the line {line!r} added")
+    return added

@@ -24,6 +24,10 @@ commit message, with the ids of the captures it used:
 
     Mogsafe-Captures: <id>, <id>
 
+It goes in the message's last paragraph, with the Co-Authored-By and Claude-Session lines and
+no blank line between them; git reads only the last paragraph as trailers.
+`python3 -I tools/mogsafe/cite.py trailer <change dir> --message <draft>` puts it there.
+
 For more than 20 captures the trailer names the committed citation file instead, in the
 short form [MOGSAFE.md](MOGSAFE.md) describes.
 
