@@ -7,8 +7,8 @@
 -- Blue Magic Points: 3
 -- Stat Bonus: HP-5, MP+5
 -- Level: 70
--- Casting Time: 7 seconds
--- Recast Time: 120 seconds
+-- Casting Time: 3.5 seconds
+-- Recast Time: 56 seconds
 -- Duration: 90 seconds
 -----------------------------------
 -- Combos: None

@@ -7,8 +7,8 @@
 -- Blue Magic Points: 4
 -- Stat Bonus: VIT+1
 -- Level: 68
--- Casting Time: 7 seconds
--- Recast Time: 120 seconds
+-- Casting Time: 2.5 seconds
+-- Recast Time: 56 seconds
 -- Duration: 180 seconds
 -----------------------------------
 -- Combos: Clear Mind

@@ -1,14 +1,14 @@
 -----------------------------------
 -- Spell: Triumphant Roar
 -- Enhances Attack
--- Spell cost: 36 MP
+-- Spell cost: 24 MP
 -- Monster Type: Demon
 -- Spell Type: Magical (Fire)
 -- Blue Magic Points: 3
 -- Stat Bonus: STR+3
 -- Level: 71
--- Casting Time: 3 seconds
--- Recast Time: 90 seconds
+-- Casting Time: 0.5 seconds
+-- Recast Time: 26 seconds
 -----------------------------------
 -- Combos: None
 -----------------------------------

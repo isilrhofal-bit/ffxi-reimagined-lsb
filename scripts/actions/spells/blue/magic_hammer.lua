@@ -8,7 +8,7 @@
 -- Stat Bonus: MP-5, MND+2
 -- Level: 74
 -- Casting Time: 4 seconds
--- Recast Time: 180 seconds
+-- Recast Time: 52 seconds
 -- Magic Bursts on: Transfixion, Fusion, and Light
 -- Combos: Magic Attack Bonus
 -- Notes:

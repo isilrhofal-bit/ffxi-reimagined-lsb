@@ -176,6 +176,25 @@ class Tables(unittest.TestCase):
                 if d["targets"] != 1:
                     self.assertEqual(int(row["AOE"]), DAT_AOE[d["byte_47"]])
 
+    def test_every_active_blue_row_is_the_dat(self):
+        """
+        Every active blue magic row of sql/spell_list.sql, not only the ones this change enabled,
+        has the DAT's MP, cast and recast time, blue mage level and element. Before blu-left-1217
+        eight did not: Metallic Body (517), MP Drainkiss (521), Warm-Up (636), Amplification
+        (642), Magic Hammer (646), Zephyr Mantle (647), Triumphant Roar (655) and Benthic
+        Typhoon (670).
+        """
+        table = dat()
+        active = {k: v for k, v in spell_list().items() if v["group"] == "3"}
+        self.assertGreater(len(active), 180)
+        for spell_id, row in sorted(active.items()):
+            d = table[spell_id]
+            with self.subTest(spell=spell_id, name=d["name"]):
+                self.assertEqual(
+                    (int(row["mpCost"]), int(row["castTime"]), int(row["recastTime"]), int(row["jobs"][2:][30:32], 16), row["element"]),
+                    (d["mp"], d["cast_ms"], d["recast_ms"], d["blu_level"], f"@ELEMENT_{DAT_ELEMENT[d['element']]}"),
+                )
+
     def test_values_are_the_retail_results(self):
         spells, blue = spell_list(), blue_spell_list()
         by_spell = {}
