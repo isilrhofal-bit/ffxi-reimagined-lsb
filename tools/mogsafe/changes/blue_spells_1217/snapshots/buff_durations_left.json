@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "query": "buff_durations_left",
+  "sql": "WITH r AS (\n  SELECT r.capture_id AS capture_id, r.idx AS idx, r.ts_ms AS ts_ms, r.action_id AS spell_id, r.value AS status_id\n  FROM action_results AS r INNER JOIN captures AS c ON c.capture_id = r.capture_id\n  WHERE r.category = 4 AND r.action_id IN (674, 685, 737, 741, 668, 696) AND r.message IN (230, 266)\n    AND r.target_id = c.character_id AND r.actor_id = c.character_id)\nSELECT r.spell_id AS spell_id, r.status_id AS status_id, count() AS n,\n       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,\n       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url,\n       groupUniqArray(5)(e.capture_id) AS capture_ids\nFROM r INNER JOIN effects AS e ON e.capture_id = r.capture_id AND e.status_id = r.status_id\n  AND e.ts_ms BETWEEN r.ts_ms - 500 AND r.ts_ms + 3000\nGROUP BY spell_id, status_id\nORDER BY spell_id, status_id",
+  "sql_sha256": "7d426fb6a5c257c680a09ddf4baba63d5a32b22074a91a4cff43b868d32c6997",
+  "queried_at": "2026-12-17T12:33:07Z",
+  "mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T12:33:07Z", "rows": 2}],
+  "complete": true,
+  "columns": ["spell_id", "status_id", "n", "duration_ms", "lens_url", "capture_ids"],
+  "rows": [
+    [674, 45, 2, [180793, 181233, 181673], "https://lens.sruon.dev/c/gz1B9D3uvgqx#packet=26103", ["gz1B9D3uvgqx"]],
+    [685, 116, 9, [179636.4, 180000, 180456.6], "https://lens.sruon.dev/c/9Z_cI6LJJ8Yr#packet=265", ["T4R4b6cqF101", "AxA8QHIdw9CP", "9Z_cI6LJJ8Yr"]]
+  ]
+}

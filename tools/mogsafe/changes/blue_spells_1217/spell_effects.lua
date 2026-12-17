@@ -46,6 +46,13 @@ xi.ecosystem      = names()
 require = function()
 end
 
+utils =
+{
+    clamp = function(value, low, high)
+        return math.max(low, math.min(high, value))
+    end,
+}
+
 -- Blistering Roar draws its duration from math.randomInt (an LSB addition); the largest is enough here.
 math.randomInt = function(low, high)
     return high
@@ -117,11 +124,26 @@ xi.spells.blue.useCuringSpell = function()
     return 0
 end
 
+xi.spells.blue.useBreathSpell = function(caster, target, spell, params)
+    out('kind', 'breath')
+    out('attackType', params.attackType)
+    out('damageType', params.damageType)
+    return 100
+end
+
+-- Final Sting computes its own amount and hands it here.
+xi.spells.blue.applySpellDamage = function(caster, target, spell, damage, params)
+    out('kind', 'direct')
+    out('attackType', params.attackType)
+    out('damageType', params.damageType)
+    return damage
+end
+
 xi.spells.blue.useDrainSpell = function(caster, target, spell, params)
     out('kind', 'draining')
     out('attackType', params.attackType)
     out('damageType', params.damageType)
-    return 0
+    return 100
 end
 
 xi.combat = anything()
@@ -139,6 +161,10 @@ local function newEntity(id, role)
         return false
     end
 
+    entity.isUndead = function()
+        return false
+    end
+
     entity.addStatusEffect = function(self, effect, opts)
         out('status', effect, opts.duration)
         return true
@@ -150,6 +176,27 @@ local function newEntity(id, role)
 
     entity.eraseAllStatusEffect = function()
         out('eraseAll', role)
+    end
+
+    entity.eraseStatusEffect = function()
+        out('erase', role)
+        return 'ERASED'
+    end
+
+    entity.stealStatusEffect = function()
+        out('steal', role)
+    end
+
+    entity.setTP = function(self, value)
+        out('setTP', role, value)
+    end
+
+    entity.setHP = function(self, value)
+        out('setHP', role, value)
+    end
+
+    entity.addHP = function(self, value)
+        out('addHP', role, value)
     end
 
     return setmetatable(entity, {

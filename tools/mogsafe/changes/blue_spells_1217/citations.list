@@ -1,4 +1,4 @@
-# Mogsafe captures behind the change blue_spells_1217: 942.
+# Mogsafe captures behind the change blue_spells_1217: 961.
 # Each is https://mogsafe.sruon.dev/c/<id>. Written by tools/mogsafe/cite.py; do not edit.
 # results: 103 rows, 108 captures, queried 2026-12-17T11:04:13Z, archive 9257 captures to release 30261204_0
 # unbridled: 30 rows, 89 captures, queried 2026-12-17T11:04:58Z, archive 9257 captures to release 30261204_0
@@ -9,6 +9,9 @@
 # mob_skill_users: 39 rows, 42 captures, queried 2026-12-17T11:34:16Z, archive 9257 captures to release 30261204_0
 # mob_skill_results: 8 rows, 17 captures, queried 2026-12-17T11:33:37Z, archive 9257 captures to release 30261204_0
 # mob_skill_animations: 3058 rows, 813 captures, queried 2026-12-17T12:27:15Z, archive 9257 captures to release 30261204_0
+# results_left: 44 rows, 60 captures, queried 2026-12-17T12:32:45Z, archive 9257 captures to release 30261204_0
+# effects_left: 5 rows, 3 captures, queried 2026-12-17T12:32:57Z, archive 9257 captures to release 30261204_0
+# buff_durations_left: 2 rows, 4 captures, queried 2026-12-17T12:33:07Z, archive 9257 captures to release 30261204_0
 -1kQS3e13rsQ
 -1oC7QPr5P39
 -1yOGuvplgco
@@ -149,6 +152,7 @@
 1cIYggNPQWAk
 1eVb5J7AbyY-
 1gl3AmU_-K12
+1h7qaksYOBJG
 1k2-0d2NfYys
 1lOLPePuWkup
 1lg2QJ5QBG02
@@ -179,6 +183,7 @@
 2Nuw77C2OAPI
 2OlwehNJ75AE
 2PjNpxXqMEjb
+2S6Ng1Xffghz
 2Se_XXHspf9M
 2TVuIrIxigTU
 2UWNo-8xz-WU
@@ -198,6 +203,7 @@
 2uBdmr14Tn8G
 2uqGQzDrFFuR
 2v4Ca1boQ_YN
+2ywyBoXl-t7P
 2zomxAHtaTz8
 3-5B6JBDaHwN
 3-jpIHscDW-p
@@ -263,6 +269,7 @@
 53OesZDE7Zaj
 57gvPJU4_Qa7
 59wNEyafcG0F
+5DSHKfhYlb7v
 5E6NJ11OIt6k
 5FFhq-hRo43i
 5HA2A-7UaYLj
@@ -376,12 +383,14 @@
 9YRE23tAg3-P
 9Z_cI6LJJ8Yr
 9Zbt2FzU_Ndl
+9_09Cj8AUOap
 9asPLxLxeRC9
 9ctt2FBRMMp8
 9eLrP92no4LB
 9nEcn16LrmsK
 9nQyu5cyB0f-
 9pYJOXIbsQLJ
+9sW1y8MbGaf4
 9zdRIV4-IXt5
 A52Qp5O766p-
 A8JY5saEG80c
@@ -402,6 +411,7 @@ AsnyvmJnpJD5
 AwJ1rXuKhzWB
 AwhEVsSXOOBe
 Awl9JW2VhjA3
+AxA8QHIdw9CP
 AzEbH2rDtgAM
 B0PPtOeB8OEb
 B122SLKi8_Yc
@@ -494,6 +504,7 @@ FWH1ynWnatbr
 FbuVUHlDC401
 FhjghXg75qEJ
 FjrJx9BC2SRZ
+FjyQArOJc6Fx
 FnXjuJtITWu6
 Fnu_bJvx7yzv
 FsrZ76B8NCfo
@@ -553,6 +564,7 @@ JQQHEa0CmGja
 JSOcAH1HCkSh
 J_XKyhGUagnT
 JeYo2BxWz54H
+JtXtPMxlBK8D
 K33_vWXz3DUm
 KIYrq-UskYYY
 KKhtNek5dPJf
@@ -676,6 +688,7 @@ SxxwPieP25Ta
 T0t9NFZIXJXl
 T2CF32KJO5Zf
 T2CVt42SGUqU
+T4R4b6cqF101
 T9or3hcgynna
 TQK2qQZ_otnd
 TWMvF2go444x
@@ -705,10 +718,13 @@ VNPE1bQcbvi8
 VNVrMwLBrQlJ
 VYHFtAaYnrDa
 VevHoyf3xIgd
+VgwJ2cuK2cPj
 Vnm3ZYYpD9to
+Vu9buFn-zTBN
 VuVSku6cTxXu
 VxgrykpeCstF
 VySxFsdl7B4b
+VypewF3cdno_
 W4kPtmkhE7JN
 W5JeipRRHAcv
 WHkl5q01PHJp
@@ -721,6 +737,7 @@ WbPcvRCw68fQ
 WnsoAcKZTXOP
 WnsoJ_WtcQeG
 WsiAoI01esv_
+WvC-UXoklrXD
 WwED3gu_9ExM
 X3qPPHhluSpY
 XATBOPnFWp6m
@@ -770,6 +787,7 @@ b-S5NDmqO3tC
 b1xDyal_Df05
 b36BJFh3nn77
 b5kPaW8cKrjx
+b7ur4o01YJWR
 bDme23UB9m1x
 bJIF9elz7UaL
 bgP7Bkp4qSjf
@@ -818,6 +836,7 @@ gNzmrM3k_kG2
 gcQToZqQc1JJ
 gphA9bj0MwTB
 guSWLPl_10T6
+gz1B9D3uvgqx
 h4i3dG4vuG5V
 hAayiB07FiFa
 hEuGShHBzkrV
@@ -910,6 +929,7 @@ rruJScpOqz80
 rtNwaKwSBr3c
 ru7WDQuqX2NP
 rvx6VxXgJnka
+s1sKTqdfSDE9
 s64--k4PdMxp
 sDD6m8dQkIts
 sgInqZ8jEeKF
@@ -919,6 +939,7 @@ tS1r4HY5Hao3
 tchEHin_YxUW
 tk741AjIxMP9
 uMexZuPIW_xB
+uQFjs5m1XWhC
 uT9XwCTUIn3Z
 uWdL86IvjO6D
 ulxgJOTRtVq6
@@ -940,6 +961,7 @@ wNlsXzuWzXf0
 woBngCSdF784
 wuBos7RirT0o
 wxTgqauhVct5
+x-ca8mueTq1f
 x3ZpSZ3H9_W8
 xH0cJjI_U9M7
 xHnk7_3bYCy9

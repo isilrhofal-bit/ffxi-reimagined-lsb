@@ -34,6 +34,20 @@ LEFT_OUT = {
     753: "no retail capture of its animation or its effect",
 }
 
+# blu-left-1217: the active blue magic spells that had no script. Retail captures exist for all but
+# 663, 668, 683, 684, 694 and 696, whose scripts follow the DAT and LSB convention only.
+SCRIPTED = {
+    656, 657, 659, 663, 665, 667, 668, 670, 672, 674, 681, 683, 684, 685, 686, 687, 689, 694, 695, 696, 699,
+    736, 737, 738, 739, 740, 741, 742, 743,
+}
+CHECKED = ENABLED | SCRIPTED
+
+# Spells whose script is not checked the way its DAT element would ask, and why.
+KIND_EXCEPTIONS = {
+    665: "Final Sting has no element but deals an amount from the caster's HP (LSB's mob skill), not physical "
+         "hits; its one retail result is 0 damage, without distortion",
+}
+
 # spell_list.sql column order.
 SPELL_COLUMNS = [
     "spellid", "name", "jobs", "group", "family", "element", "zonemisc", "validTargets", "skill",
@@ -69,11 +83,18 @@ MAGIC_BURST = 252
 # The help text's word for the number of hits.
 HITS = {"twofold": 2, "threefold": 3, "fourfold": 4, "fivefold": 5}
 
-# The help text's added effect, as the status effect a script gives.
+# The help text's added effect, as the status effects a script gives.
 HELP_EFFECT = {
-    "Slow": "SLOW", "Paralysis": "PARALYSIS", "Drown": "DROWN", "Flash": "FLASH", "Weight": "WEIGHT",
-    "Poison": "POISON", "Decreases defense": "DEFENSE_DOWN", "Decreases attack": "ATTACK_DOWN", "Burn": "BURN",
-    "Terror": "TERROR", "Stun": "STUN", "Petrification": "PETRIFICATION", "Silence": "SILENCE", "Bind": "BIND",
+    "Slow": {"SLOW"}, "Paralysis": {"PARALYSIS"}, "Drown": {"DROWN"}, "Flash": {"FLASH"}, "Weight": {"WEIGHT"},
+    "Poison": {"POISON"}, "Decreases defense": {"DEFENSE_DOWN"}, "Decreases attack": {"ATTACK_DOWN"},
+    "Burn": {"BURN"}, "Terror": {"TERROR"}, "Stun": {"STUN"}, "Petrification": {"PETRIFICATION"},
+    "Silence": {"SILENCE"}, "Bind": {"BIND"}, "Lowers target's magic defense": {"MAGIC_DEF_DOWN"},
+    "Accuracy Down": {"ACCURACY_DOWN"}, "Weakens defense": {"DEFENSE_DOWN"},
+    "Lowers attack, defense, and accuracy": {"ATTACK_DOWN", "DEFENSE_DOWN", "ACCURACY_DOWN"},
+}
+# Effects a help text names outside an "Additional effect:" clause.
+HELP_PHRASE = {
+    "lowers enemies' defense and magic defense": {"DEFENSE_DOWN", "MAGIC_DEF_DOWN"},
 }
 
 
@@ -140,10 +161,20 @@ def run_scripts(names):
 
 def help_effects(text):
     found = set()
-    for phrase in re.findall(r"Additional effect: ([A-Za-z ]+?)(?:\.| Additional|$)", text):
-        if phrase in HELP_EFFECT:
-            found.add(HELP_EFFECT[phrase])
+    for phrase in re.findall(r"Additional effect: \"?([A-Za-z ,']+?)\.?\"?(?:\.| Additional|$)", text):
+        found |= HELP_EFFECT.get(phrase, set())
+    for phrase, effects in HELP_PHRASE.items():
+        if phrase in text:
+            found |= effects
     return found
+
+
+def retail_results():
+    """{spell id: [results.json and results_left.json rows]}."""
+    by_spell = {}
+    for row in snapshot("results") + snapshot("results_left"):
+        by_spell.setdefault(row["spell_id"], []).append(row)
+    return by_spell
 
 
 class Tables(unittest.TestCase):
@@ -161,7 +192,7 @@ class Tables(unittest.TestCase):
 
     def test_values_are_the_retail_dat(self):
         spells, table = spell_list(), dat()
-        for spell_id in sorted(ENABLED):
+        for spell_id in sorted(CHECKED):
             row, d = spells[spell_id], table[spell_id]
             with self.subTest(spell=spell_id, name=d["name"]):
                 self.assertEqual(int(row["mpCost"]), d["mp"])
@@ -195,13 +226,23 @@ class Tables(unittest.TestCase):
                     (d["mp"], d["cast_ms"], d["recast_ms"], d["blu_level"], f"@ELEMENT_{DAT_ELEMENT[d['element']]}"),
                 )
 
+    def test_every_active_blue_spell_has_a_script(self):
+        """
+        The server runs scripts/actions/spells/blue/<name>.lua for a spell; an active row without
+        one casts without effect. Before blu-left-1217, 29 active rows had none (SCRIPTED).
+        """
+        active = {k: v for k, v in spell_list().items() if v["group"] == "3"}
+        missing = {k for k, v in active.items() if not (REPO / f"scripts/actions/spells/blue/{v['name']}.lua").exists()}
+        self.assertEqual(missing, set())
+
     def test_values_are_the_retail_results(self):
         spells, blue = spell_list(), blue_spell_list()
-        by_spell = {}
-        for row in snapshot("results"):
-            by_spell.setdefault(row["spell_id"], []).append(row)
+        by_spell = retail_results()
 
-        for spell_id in sorted(ENABLED):
+        for spell_id in sorted(CHECKED):
+            if spell_id not in by_spell:
+                self.assertIn(spell_id, SCRIPTED)  # 663, 668, 683, 684, 694, 696: no capture
+                continue
             rows = by_spell[spell_id]
             spell = spells[spell_id]
             # Message 84 and 106 rows are interruptions with the generic animation 508.
@@ -209,14 +250,20 @@ class Tables(unittest.TestCase):
             messages = {r["message"] for r in cast}
             with self.subTest(spell=spell_id):
                 self.assertEqual({a for r in cast for a in r["animations"]}, {int(spell["animation"])}, rows[0]["lens_url"])
-                self.assertIn(int(spell["message"]), messages, rows[0]["lens_url"])
+                if spell_id == 686:
+                    # Mortal Ray: 131 results, all "no effect" (75); none shows Doom landing, whose
+                    # message is 237 as for every other blue magic enfeeble.
+                    self.assertEqual(messages, {75}, rows[0]["lens_url"])
+                    self.assertEqual(int(spell["message"]), 237)
+                else:
+                    self.assertIn(int(spell["message"]), messages, rows[0]["lens_url"])
                 if MAGIC_BURST in messages:
                     self.assertEqual(int(spell["magicBurstMessage"]), MAGIC_BURST)
                 # The server sends hit distortion for blue magic without an element (physical).
                 # Retail does not show it on every hit: Saurian Slide's one result has none.
                 if any(r["with_distortion"] for r in cast if r["message"] in DAMAGE):
                     self.assertEqual(spell["element"], "@ELEMENT_NONE")
-                # No retail damage result has a knockback.
+                # Retail damage results have no knockback, but Tourbillion's (7).
                 knockback = max(k for r in cast if r["message"] in DAMAGE for k in r["knockback_values"]) if messages & DAMAGE else 0
                 self.assertEqual(blue[spell_id]["knockback"], "NULL" if knockback == 0 else str(knockback))
                 # A self buff spreads with Diffusion (AOE 6) where retail shows it reaching others (266).
@@ -272,7 +319,7 @@ class Scripts(unittest.TestCase):
         cls.spells = spell_list()
         cls.blue = blue_spell_list()
         cls.dat = dat()
-        names = [cls.spells[s]["name"] for s in sorted(ENABLED) if s in cls.spells]
+        names = [cls.spells[s]["name"] for s in sorted(CHECKED) if s in cls.spells]
         missing = [n for n in names if not (REPO / f"scripts/actions/spells/blue/{n}.lua").exists()]
         cls.missing = missing
         cls.facts = run_scripts([n for n in names if n not in missing]) if names else {}
@@ -286,7 +333,7 @@ class Scripts(unittest.TestCase):
         return facts
 
     def test_every_enabled_spell_has_a_script_that_runs(self):
-        for spell_id in sorted(ENABLED):
+        for spell_id in sorted(CHECKED):
             with self.subTest(spell=spell_id):
                 self.assertIn(spell_id, self.spells)
                 self.assertIn("returned", self.facts_of(spell_id))
@@ -296,30 +343,43 @@ class Scripts(unittest.TestCase):
         A spell without an element in the DAT (its retail damage shows hit distortion) is
         physical, with as many hits as its help text says and the skillchain properties of its
         blue_spell_list row; any other damage spell deals damage of its DAT element.
+        KIND_EXCEPTIONS lists the exceptions.
         """
-        for spell_id in sorted(ENABLED):
+        for spell_id in sorted(CHECKED):
             facts = self.facts_of(spell_id)
             d = self.dat[spell_id]
             kind = facts.get("kind", [["buff"]])[0][0]
             with self.subTest(spell=spell_id, name=d["name"]):
-                if self.spells[spell_id]["element"] == "@ELEMENT_NONE":
+                if spell_id in KIND_EXCEPTIONS:
+                    self.assertEqual(kind, "direct", KIND_EXCEPTIONS[spell_id])
+                elif self.spells[spell_id]["element"] == "@ELEMENT_NONE":
                     self.assertEqual(kind, "physical")
                     words = [HITS[w] for w in HITS if w in d["help"]]
                     self.assertEqual(int(facts["numHits"][0][0]), words[0] if words else 1)
                     sc = [SKILLCHAIN[x] for x in facts["skillchain"][0]]
                     self.assertEqual(sc, [int(self.blue[spell_id]["primary_sc"]), int(self.blue[spell_id]["secondary_sc"])])
-                elif kind in ("magical", "draining"):
+                elif kind in ("magical", "draining", "breath"):
                     element = DAT_ELEMENT[d["element"]]
                     self.assertEqual(facts["damageType"][0][0], element)
 
     def test_added_effects_are_the_help_texts(self):
-        for spell_id in sorted(ENABLED):
+        """
+        The added effects a script gives are those its help text names; so are a dispel, a steal
+        (Osmosis), the removal of an ailment (Winds of Promyvion), a TP reduction (Reaving Wind),
+        an HP drain to the caster (Bloodrake) and the caster's HP set to 1 (Final Sting).
+        """
+        for spell_id in sorted(CHECKED):
             facts = self.facts_of(spell_id)
             d = self.dat[spell_id]
             given = {v[0] for v in facts.get("addedEffect", [])}
             with self.subTest(spell=spell_id, name=d["name"]):
                 self.assertEqual(given, help_effects(d["help"]))
                 self.assertEqual("dispel" in facts, "Dispel" in d["help"])
+                self.assertEqual("steal" in facts, "beneficial status effect" in d["help"])
+                self.assertEqual("erase" in facts, "Removes one detrimental" in d["help"])
+                self.assertEqual(facts.get("setTP"), [["target", "0"]] if "Reduces TP" in d["help"] else None)
+                self.assertEqual("addHP" in facts, "HP Drain" in d["help"])
+                self.assertEqual(facts.get("setHP"), [["caster", "1"]] if "Reduces HP to 1" in d["help"] else None)
 
     def test_effects_last_as_long_as_in_retail(self):
         """
@@ -329,9 +389,9 @@ class Scripts(unittest.TestCase):
         """
         ids = status_ids()
         checked = 0
-        for row in snapshot("effects"):
+        for row in snapshot("effects") + snapshot("effects_left") + snapshot("buff_durations_left"):
             spell_id = row["spell_id"]
-            if spell_id not in ENABLED or (row["named"] and not row["own_cast"] and spell_id == 710):
+            if spell_id not in CHECKED or (row.get("named") and not row.get("own_cast") and spell_id == 710):
                 continue  # Erratic Flutter cast by someone else carries their duration gear.
             if spell_id == 722 and row["status_id"] == 404:
                 continue  # once, 3.8 s: not the spell's own effect (Petrification is 7)
@@ -346,21 +406,33 @@ class Scripts(unittest.TestCase):
                 self.assertGreaterEqual(given[row["status_id"]], low - 1, row["lens_url"])
                 self.assertLessEqual(given[row["status_id"]], high + 1, row["lens_url"])
             checked += 1
-        self.assertGreaterEqual(checked, 11)
+        self.assertGreaterEqual(checked, 18)
 
     def test_buff_status_effect_column(self):
         """spell_list.status_effect of a buff is what its script returns, the effect retail names (230)."""
         ids = status_ids()
         named = {}
-        for row in snapshot("results"):
-            if row["message"] == 230 and row["spell_id"] in ENABLED:
+        for row in snapshot("results") + snapshot("results_left"):
+            if row["message"] == 230 and row["spell_id"] in CHECKED:
                 named[row["spell_id"]] = row["value_max"]
-        self.assertEqual(set(named), {700, 710, 745})
+        self.assertEqual(set(named), {700, 710, 745, 674, 685, 737, 741})
         for spell_id, status in named.items():
             facts = self.facts_of(spell_id)
             with self.subTest(spell=spell_id):
                 self.assertEqual(ids[facts["returned"][0][0]], status)
                 self.assertEqual(self.spells[spell_id]["status_effect"], f"@EFFECT_{facts['returned'][0][0]}")
+
+    def test_enfeebles_are_the_retail_effect(self):
+        """An enfeeble retail names (237) is the effect the script gives: Demoralizing Roar, Absolute Terror."""
+        ids = status_ids()
+        named = {}
+        for row in snapshot("results") + snapshot("results_left"):
+            if row["message"] == 237 and row["spell_id"] in SCRIPTED:
+                named[row["spell_id"]] = (row["value_max"], row["lens_url"])
+        self.assertEqual(set(named), {659, 738})
+        for spell_id, (status, lens_url) in named.items():
+            with self.subTest(spell=spell_id):
+                self.assertEqual(ids[self.facts_of(spell_id)["enfeeble"][0][0]], status, lens_url)
 
 
 
@@ -457,6 +529,20 @@ class RealBlueMagic(unittest.TestCase):
         self.assertNotIn(718, outside)
         self.assertGreater(compared, 20)
 
+    def test_new_damage_scripts_run_with_the_real_helpers(self):
+        """
+        Each damage script of SCRIPTED runs with LSB's own bluemagic.lua and deals damage at the
+        reference caster: the parameters it hands the real helpers are complete.
+        """
+        spells = spell_list()
+        damage = [s for s in sorted(SCRIPTED) if int(spells[s]["message"]) in (2, 227)]
+        self.assertEqual(len(damage), 18)
+        facts = run_with_bluemagic(damage)
+        for spell_id in damage:
+            with self.subTest(spell=spell_id):
+                amounts = [v[0] for f, *v in facts[spells[spell_id]["name"]] if f == "amount"]
+                self.assertGreater(int(amounts[0]), 0)
+
     def test_drain_is_the_fitted_amount(self):
         """Atramentous Libations: 46 (floor(424 * 0.11)) times dmgMultiplier 15, inside 657 to 723."""
         facts = run_with_bluemagic([718])
@@ -473,13 +559,17 @@ class RealBlueMagic(unittest.TestCase):
         self.assertEqual(statuses["blistering_roar"], [["TERROR", "22"]])
 
     def test_no_other_new_script_gives_a_harmful_ending_effect(self):
-        """Doom is the only effect whose end harms its target; only Cruel Joke gives it."""
+        """
+        Doom is the only effect whose end harms its target; only Cruel Joke and Mortal Ray give
+        it, and both keep its full duration (fixedDuration).
+        """
         givers = set()
-        for spell_id in ENABLED:
+        for spell_id in CHECKED:
             text = (REPO / f"scripts/actions/spells/blue/{spell_list()[spell_id]['name']}.lua").read_text()
             if "xi.effect.DOOM" in text:
                 givers.add(spell_id)
-        self.assertEqual(givers, {751})
+                self.assertIn("params.fixedDuration   = true", text)
+        self.assertEqual(givers, {751, 686})
 
     def test_uproot_removes_erasable_effects_and_the_na_ailments(self):
         """
