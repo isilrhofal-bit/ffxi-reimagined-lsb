@@ -10348,8 +10348,8 @@ npcs:
     at:           [486.000, -227.600, -20.000]
     render:
       look:
-        type:  standard
-        model: 52
+        type: door
+      door_id:      808858207
       entity_flags: 6147
       animation:    close_door
       moving:       1

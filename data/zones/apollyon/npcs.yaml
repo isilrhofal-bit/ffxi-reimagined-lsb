@@ -515,8 +515,8 @@ npcs:
     at:           [280.000, -0.500, 360.000]
     render:
       look:
-        type:  standard
-        model: 2326
+        type: door
+      door_id:      1664233823
       entity_flags: 4099
       animation:    open_door
       moving:       1
@@ -529,8 +529,8 @@ npcs:
     at:           [520.000, -0.500, 640.000]
     render:
       look:
-        type:  standard
-        model: 969
+        type: door
+      door_id:      1714565471
       entity_flags: 4099
       animation:    open_door
       moving:       1
@@ -543,8 +543,8 @@ npcs:
     at:           [240.000, -0.500, 520.000]
     render:
       look:
-        type:  standard
-        model: 969
+        type: door
+      door_id:      1647456607
       entity_flags: 4099
       animation:    open_door
       moving:       1
@@ -557,8 +557,8 @@ npcs:
     at:           [400.000, -0.500, -520.000]
     render:
       look:
-        type:  standard
-        model: 969
+        type: door
+      door_id:      1748119903
       entity_flags: 4099
       animation:    open_door
       moving:       1
@@ -571,8 +571,8 @@ npcs:
     at:           [520.000, -0.500, -320.000]
     render:
       look:
-        type:  standard
-        model: 969
+        type: door
+      door_id:      1781674335
       entity_flags: 4099
       animation:    open_door
       moving:       1
@@ -585,8 +585,8 @@ npcs:
     at:           [280.000, -0.500, -280.000]
     render:
       look:
-        type:  standard
-        model: 315
+        type: door
+      door_id:      1798451551
       entity_flags: 4099
       animation:    open_door
       moving:       1
@@ -599,8 +599,8 @@ npcs:
     at:           [120.000, -0.500, -440.000]
     render:
       look:
-        type:  standard
-        model: 315
+        type: door
+      door_id:      1731342687
       entity_flags: 4099
       animation:    open_door
       moving:       1

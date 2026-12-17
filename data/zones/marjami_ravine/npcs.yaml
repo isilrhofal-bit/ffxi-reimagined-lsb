@@ -1124,8 +1124,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1137,8 +1136,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1150,8 +1148,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1163,8 +1160,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1176,8 +1172,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1189,8 +1184,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1202,8 +1196,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa
@@ -1215,8 +1208,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
     content:         soa

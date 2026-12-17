@@ -307,7 +307,6 @@ npcs:
       animation:     close_door
       animation_sub: 16
       moving:        1
-    status:          normal
     speed:           40
     animation_speed: 40
 

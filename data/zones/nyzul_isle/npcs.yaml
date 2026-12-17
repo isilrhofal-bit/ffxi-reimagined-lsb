@@ -1906,7 +1906,6 @@ npcs:
         type:  standard
         model: 74
       entity_flags: 27
-      animation:    close_door
       name_prefix:  32
       moving:       32768
     status:  cutscene_only

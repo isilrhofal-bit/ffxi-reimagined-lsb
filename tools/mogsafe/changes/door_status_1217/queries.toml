@@ -128,3 +128,112 @@ FROM m JOIN el ON el.capture_id = m.capture_id AND el.entity_id = m.rid
 GROUP BY lsb_id, rid, flags, sub_kind, model_id
 ORDER BY lsb_id, rid, flags, sub_kind, model_id
 """
+
+# npc-left-1217 (docs/bugs.md of the client repository, 2026-12-17 row "LSB door and NPC data left
+# after door-status-1217"): every NPC of data/zones/*/npcs.yaml whose animation is a door's
+# (open_door or close_door) but whose look is not a door (67 on 2026-12-17, 44 of them with no
+# status line), with Bastok Markets [S] _6lc (17134145 and 17134235) and Bhaflau Thickets' door _1g2
+# (16990631), each matched as door_states does: zone and position within 0.06 yalms, or by id for
+# the ones without an at:. Mogsafe's SubKind is NULL for a door: its 0x00E carries SubKind 2 and the
+# door's name at 0x34 (yQEMNiImShG- packets 55552 and 55842, "_6lc"), which Mogsafe does not decode.
+[queries.npc_looks]
+sql = """
+WITH [
+        (16806326, 344.885, 9.062, -110.361), (16929326, -420, -80, -184), (16929327, -620, 80, -184),
+        (16929328, 540, 0, -544), (16929329, 300, -160, -504), (16929330, -20, 0, -544), (16929331, -580, 0,
+        -584), (16933535, -600, -0.5, -600), (16933536, 600, -0.5, -600), (16933537, -400, -0.5, 80),
+        (16933538, -560, -0.5, 360), (16933539, -280, -0.5, 360), (16933540, -520, -0.5, 640), (16933541,
+        -240, -0.5, 520), (16933555, 280, -0.5, 360), (16933556, 520, -0.5, 640), (16933557, 240, -0.5,
+        520), (16933558, 400, -0.5, -520), (16933559, 520, -0.5, -320), (16933560, 280, -0.5, -280),
+        (16933561, 120, -0.5, -440), (16933562, 0, 0, 200), (16982627, 486, -227.6, -20), (16986643, 693.46,
+        -20.5, 220), (16986644, -64.683, -11.55, -641.69), (16986645, 233.372, -9.318, -634.349), (16990625,
+        573.625, -12.5, 140), (16990626, -180, -12.372, -761.482), (16990627, -180, -6.8, -833.921),
+        (16990631, -180, -6.8, -833.921), (17072300, 640, -2, 500), (17072301, 300, -2, 640), (17072361,
+        -508.762, -5, 420.034), (17084688, 236, 15.5, -460), (17084689, 315, -4.5, 260), (17084690, -183,
+        -4.9, -420), (17084691, -340, 0, 154), (17093446, 0, 0, 0), (17134145, 88.74, -21.698, 6.9),
+        (17134235, 88.74, -21.698, 6.9), (17175409, -100.003, -61.618, 85.805), (17834289, 0, 0, 0),
+        (17855000, -180.259, -2.654, -399.969), (17867165, 0, 0, 0), (17867166, 0, 0, 0), (17867167, 0, 0,
+        0), (17867168, 0, 0, 0), (17867169, 0, 0, 0), (17867170, 0, 0, 0), (17867171, 0, 0, 0), (17867172,
+        0, 0, 0), (17875352, 0, 0, 0), (17875353, 0, 0, 0), (17875354, 0, 0, 0), (17875355, 0, 0, 0),
+        (17875356, 0, 0, 0), (17875357, 0, 0, 0), (17875358, 0, 0, 0), (17875359, 0, 0, 0), (17879428, 0, 0,
+        0), (17879429, 0, 0, 0), (17879430, 0, 0, 0), (17879431, 0, 0, 0), (17879432, 0, 0, 0), (17879433,
+        0, 0, 0), (17879434, 0, 0, 0), (17879435, 0, 0, 0)
+     ] AS npcs,
+m AS (
+  SELECT d.1 AS lsb_id, ec.capture_id AS capture_id, ec.entity_id AS rid
+  FROM entity_changes ec ARRAY JOIN npcs AS d
+  WHERE ec.x IS NOT NULL AND ec.entity_id >= 16777216
+    AND ec.zone_id IN (7, 37, 38, 50, 51, 52, 72, 75, 77, 87, 97, 258, 263, 266, 268, 269)
+    AND bitAnd(bitShiftRight(ec.entity_id, 12), 4095) = bitAnd(bitShiftRight(d.1, 12), 4095)
+    AND abs(ec.x - d.2) < 0.06 AND abs(ec.y - d.4) < 0.06 AND abs(ec.z - d.3) < 0.06
+    AND (d.2 != 0 OR d.3 != 0 OR d.4 != 0 OR ec.entity_id = d.1)
+  GROUP BY lsb_id, capture_id, rid),
+el AS (
+  SELECT capture_id, entity_id, ts_ms, lens_url, updates, animation, sub_kind, model_id,
+         arraySort(flags) AS flags
+  FROM entity_looks
+  WHERE zone_id IN (7, 37, 38, 50, 51, 52, 72, 75, 77, 87, 97, 258, 263, 266, 268, 269)
+    AND (capture_id, entity_id) IN (SELECT capture_id, rid FROM m))
+SELECT m.lsb_id AS lsb_id, m.rid AS rid, el.flags AS flags, el.sub_kind AS sub_kind, el.model_id AS model_id,
+       arraySort(groupUniqArray(el.animation)) AS animations, sum(el.updates) AS updates,
+       arraySort(groupUniqArray(el.capture_id)) AS capture_ids,
+       argMax(el.lens_url, el.ts_ms) AS last_lens_url
+FROM m JOIN el ON el.capture_id = m.capture_id AND el.entity_id = m.rid
+GROUP BY lsb_id, rid, flags, sub_kind, model_id
+ORDER BY lsb_id, rid, flags, sub_kind, model_id
+"""
+
+# The spots where npcs.yaml puts two or more NPCs of one name in one zone that LSB all puts in the
+# world (status normal or update, or a door with no status line): 54 on 2026-12-17, each given as
+# its lowest id and the position. For each capture that holds an entity there (matched as above),
+# the number of entities retail sends at the spot without HideFlag in any update (shown) and with
+# it in every update (hidden).
+[queries.same_spot]
+sql = """
+WITH [
+        (16806370, -328.481, -12, 68.2), (16806371, -343.76, -12.232, 66.061), (16822526, -29.411, 13.201,
+        -15.271), (16822529, -98.912, 7.446, 98.006), (16826624, 64.517, 14.841, -135.909), (16826626,
+        69.433, 19.221, 185.247), (16875886, -453.739, -7.93, 74.015), (16879974, 269.598, 23.605,
+        -336.797), (16962161, -430.459, 16.043, 432.71), (16990627, -180, -6.8, -833.921), (16990649,
+        98.557, -20.249, 344.977), (17031716, 139.606, 10.292, 15.05), (17031718, 170.745, 3.442, 91.99),
+        (17092609, 1, 1, 1), (17092613, 1, 1, 1), (17109783, 443.466, -20.4, -182.392), (17134145, 88.74,
+        -21.698, 6.9), (17142548, 416.035, 34.106, -397.583), (17171240, -213.754, -68.425, 200.175),
+        (17248847, -78.247, -20.478, 131.623), (17261176, 398.1, 0.188, 310.974), (17281631, -219.063,
+        1.344, -140.994), (17281632, -302.016, 8.147, 6.905), (17363370, 22.911, -32.471, -109.982),
+        (17371616, 70.37, 0.915, -125.264), (17580401, 72.036, -60.708, -173.626), (17588776, 405.577,
+        -0.284, -44.539), (17658651, -545.851, -3.629, -7.521), (17662717, 294.401, 23.769, -382.707),
+        (17662719, -323.737, -32.938, 203.954), (17780947, -46.763, 5.899, -112.031), (17842651, -199.5, 0,
+        -211.1), (17842653, 158.7, 0, 78), (17842657, -10.8, 0, 202.6), (17846728, 128.77, 0.1, -253.67),
+        (17846729, -122, 0, -371.09), (17846731, 195.43, 0, 77.8), (17846734, -472.54, -0.2, -86.14),
+        (17854917, -40.588, 0.5, 381.176), (17854919, -181.225, 1.2, 56.337), (17863354, 206.8, -17.2,
+        98.97), (17867119, -22.346, 37.589, -166.238), (17883804, 135.5, 7.5, 66.5), (17899910, -151.028,
+        -160.5, -231.02), (17899919, -111.016, -170.5, 88.952), (17957425, -393.96, 0.76, -135.93),
+        (17961660, -107.94, -24.2, -407.93), (17961661, -278.96, -40.2, 232.74), (17961663, -364.43, -8.2,
+        -99.2), (17969893, -609.55, -52.18, -211.96), (17969895, -389.37, -59.09, 139.01), (17969900,
+        245.75, -73.74, 192.39), (17970042, 289, -101.738, 309), (17970043, -461.227, -50.444, 598.653)
+     ] AS spots,
+m AS (
+  SELECT s.1 AS spot, ec.capture_id AS capture_id, ec.entity_id AS rid
+  FROM entity_changes ec ARRAY JOIN spots AS s
+  WHERE ec.x IS NOT NULL AND ec.entity_id >= 16777216
+    AND ec.zone_id IN (7, 11, 12, 24, 25, 45, 52, 62, 77, 81, 87, 89, 96, 115, 118, 123, 143, 145, 196, 198, 215, 216, 245, 260, 261, 263, 265, 266, 270, 274, 288, 289, 291)
+    AND bitAnd(bitShiftRight(ec.entity_id, 12), 4095) = bitAnd(bitShiftRight(s.1, 12), 4095)
+    AND abs(ec.x - s.2) < 0.06 AND abs(ec.y - s.4) < 0.06 AND abs(ec.z - s.3) < 0.06
+  GROUP BY spot, capture_id, rid),
+h AS (
+  SELECT capture_id, entity_id, min(has(flags, 'Flags1.HideFlag=1')) AS hidden, min(lens_url) AS lens_url
+  FROM entity_looks
+  WHERE zone_id IN (7, 11, 12, 24, 25, 45, 52, 62, 77, 81, 87, 89, 96, 115, 118, 123, 143, 145, 196, 198, 215, 216, 245, 260, 261, 263, 265, 266, 270, 274, 288, 289, 291)
+    AND (capture_id, entity_id) IN (SELECT capture_id, rid FROM m)
+  GROUP BY capture_id, entity_id),
+per AS (
+  SELECT m.spot AS spot, m.capture_id AS capture_id, countIf(h.hidden = 0) AS shown,
+         countIf(h.hidden = 1) AS hidden, min(h.lens_url) AS lens_url
+  FROM m JOIN h ON h.capture_id = m.capture_id AND h.entity_id = m.rid
+  GROUP BY spot, capture_id)
+SELECT spot, shown, hidden, count() AS captures, arraySort(groupArray(capture_id)) AS capture_ids,
+       min(lens_url) AS first_lens_url
+FROM per
+GROUP BY spot, shown, hidden
+ORDER BY spot, shown, hidden
+"""

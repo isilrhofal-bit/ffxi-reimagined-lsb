@@ -160,8 +160,7 @@ npcs:
       look:
         type:  standard
         model: 1818
-      entity_flags: 4099
-      animation:    close_door
+      entity_flags: 2177
       moving:       1
     widescan: true
     content:  toau
@@ -174,8 +173,7 @@ npcs:
       look:
         type:  standard
         model: 1818
-      entity_flags: 4099
-      animation:    close_door
+      entity_flags: 2177
       moving:       1
     widescan: true
     content:  toau
@@ -188,8 +186,7 @@ npcs:
       look:
         type:  standard
         model: 1818
-      entity_flags: 4099
-      animation:    close_door
+      entity_flags: 2177
       moving:       1
     widescan: true
     content:  toau
