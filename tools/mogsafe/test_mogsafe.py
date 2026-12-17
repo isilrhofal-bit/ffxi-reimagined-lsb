@@ -615,6 +615,58 @@ class MogsafeMd(unittest.TestCase):
             with self.assertRaisesRegex(MogsafeError, "(?s)MOGSAFE.md is damaged.*listed twice"):
                 citations.add_changes_line(damaged, "- x", repo)
 
+    def test_trailer_outside_the_last_paragraph(self):
+        """
+        The excused published commits really have the mistake; a new commit with it is refused,
+        and the same commit with the line in the last paragraph is accepted.
+        """
+        for commit in citations.NOT_A_GIT_TRAILER:
+            message = git(REPO_ROOT, "log", "-1", "--format=%B", commit)
+            self.assertIn("\nMogsafe-Captures: ", message, commit)
+            self.assertEqual(
+                git(REPO_ROOT, "log", "-1", "--format=%(trailers:key=Mogsafe-Captures)", commit).strip(),
+                "",
+                commit,
+            )
+        attribution = "Co-Authored-By: A <a@example.invalid>\nClaude-Session: https://example.invalid/s"
+        with tempfile.TemporaryDirectory() as repo:
+            git(repo, "init", "-q")
+            commits = {}
+            for name, message in [
+                ("wrong", f"wrong\n\nBody.\n\nMogsafe-Captures: AAAAAAAAAAAA\n\n{attribution}\n"),
+                (
+                    "right",
+                    citations.message_with_trailer(
+                        f"right\n\nBody.\n\n{attribution}\n", "Mogsafe-Captures: AAAAAAAAAAAA", repo
+                    ),
+                ),
+            ]:
+                git(repo, "commit", "-q", "--allow-empty", "--date=2026-12-08T12:00:00", "-m", message)
+                commits[name] = git(repo, "rev-parse", "HEAD").strip()[:10]
+            self.assertEqual(
+                git(repo, "log", "-1", "--format=%B"),
+                f"right\n\nBody.\n\n{attribution}\nMogsafe-Captures: AAAAAAAAAAAA\n\n",
+            )
+            wrong = f"- {commits['wrong']} | 2026-12-08 | AAAAAAAAAAAA | wrong"
+            md = changes_md([f"- {commits['right']} | 2026-12-08 | AAAAAAAAAAAA | right", wrong])
+            self.assertEqual(
+                citations.mogsafe_md_problems(md, repo),
+                [
+                    f"line {md.splitlines().index(wrong) + 1}: commit {commits['wrong']} has no "
+                    f"Mogsafe-Captures: trailer ({citations.TRAILER_PLACE})"
+                ],
+            )
+            # message_with_trailer refuses a draft that already holds the line in the wrong place,
+            # and replaces a trailer that is in the right place
+            with self.assertRaisesRegex(MogsafeError, "outside its last paragraph"):
+                citations.message_with_trailer(
+                    f"x\n\nMogsafe-Captures: B\n\n{attribution}\n", "Mogsafe-Captures: C", repo
+                )
+            again = citations.message_with_trailer(
+                f"x\n\n{attribution}\nMogsafe-Captures: B\n", "Mogsafe-Captures: C", repo
+            )
+            self.assertEqual(again, f"x\n\n{attribution}\nMogsafe-Captures: C\n")
+
     def test_union_keeps_a_corrected_line_and_its_original(self):
         """One branch corrects the top line, another adds its own line above it."""
         with tempfile.TemporaryDirectory() as repo:

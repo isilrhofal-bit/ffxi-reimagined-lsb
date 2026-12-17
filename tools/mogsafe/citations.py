@@ -150,6 +150,38 @@ def trailer(change, repo=REPO_ROOT):
     )
 
 
+def message_with_trailer(message, line, repo=REPO_ROOT):
+    """
+    The commit message with the trailer line added to its last paragraph, beside
+    Co-Authored-By and Claude-Session (git interpret-trailers, which replaces an earlier
+    Mogsafe-Captures: trailer). Refused when the message holds a Mogsafe-Captures: line
+    that git would not read as a trailer, or when git would not read the result's.
+    """
+    value = line.partition(": ")[2]
+    result = _git_input(
+        repo, message, "interpret-trailers", "--if-exists", "replace", "--trailer", line
+    )
+    parsed = _git_input(repo, result, "interpret-trailers", "--parse", "--unfold")
+    read = [t for t in parsed.splitlines() if t.startswith("Mogsafe-Captures:")]
+    written = [t for t in result.splitlines() if t.startswith("Mogsafe-Captures:")]
+    if read != [f"Mogsafe-Captures: {value}"] or len(written) != 1:
+        raise MogsafeError(
+            f"the message holds a Mogsafe-Captures: line outside its last paragraph; "
+            f"remove it ({TRAILER_PLACE})"
+        )
+    return result
+
+
+def _git_input(repo, text, *args):
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo), *args],
+            input=text, check=True, capture_output=True, text=True,
+        ).stdout
+    except subprocess.CalledProcessError as exc:
+        raise MogsafeError(f"git {args[0]}: {exc.stderr.strip()}") from exc
+
+
 def _git(repo, *args):
     try:
         return subprocess.run(
@@ -189,7 +221,9 @@ def changes_line(change, rev, what, repo=REPO_ROOT):
         full,
     ).strip()
     if not trailers:
-        raise MogsafeError(f"commit {short} has no Mogsafe-Captures: trailer")
+        raise MogsafeError(
+            f"commit {short} has no Mogsafe-Captures: trailer ({TRAILER_PLACE})"
+        )
     path = _repo_path(change, repo)
     ids = _ids_in(_git(repo, "show", f"{full}:{path}"))
     return f"- {short} | {date} | {_cited(ids, f'{path} at {short}')} | {what}"
@@ -204,6 +238,26 @@ SHORT_FORM = re.compile(
     r"(?P<count>\d+) captures, listed in (?P<path>\S+) at (?P<at>[0-9a-f]{10})"
 )
 INLINE_IDS = re.compile(r"[A-Za-z0-9_-]+(?:, [A-Za-z0-9_-]+)*")
+
+
+# Published commits whose Mogsafe-Captures: line git does not read as a trailer. Each
+# message is already on the fork, so it cannot be corrected; its ids are still in the message.
+# No other commit is excused: a new commit with the same mistake is refused.
+NOT_A_GIT_TRAILER = {
+    "5cbffe9b452287f553194d97ae6f4d68f770306d": "its Mogsafe-Captures: line is in its own "
+    "paragraph above the Co-Authored-By / Claude-Session block, so git does not read it as "
+    "a trailer; the commit is already published",
+    "710edde347e1f82f07b59c4054e526067329b0b4": "its Mogsafe-Captures: line is in its own "
+    "paragraph above the Co-Authored-By / Claude-Session block, so git does not read it as "
+    "a trailer; the commit is already published",
+    "1ac0beca2b772304ffde651cc07f6a1ba0791fc8": "its Mogsafe-Captures: line is in its own "
+    "paragraph above the Co-Authored-By / Claude-Session block, so git does not read it as "
+    "a trailer; the commit is already published",
+}
+TRAILER_PLACE = (
+    "the Mogsafe-Captures: line must be in the message's last paragraph, with "
+    "Co-Authored-By and Claude-Session and no blank line between them"
+)
 
 
 def _line_problems(n, line):
@@ -252,16 +306,9 @@ def _commit_problems(listed, repo):
     if not listed:
         return []
     names = list(listed)
-    try:
-        found = subprocess.run(
-            ["git", "-C", str(repo), "cat-file", "--batch-check"],
-            input="".join(f"{name}^{{commit}}\n" for name in names),
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-    except subprocess.CalledProcessError as exc:
-        raise MogsafeError(f"git cat-file: {exc.stderr.strip()}") from exc
+    found = _git_input(
+        repo, "".join(f"{name}^{{commit}}\n" for name in names), "cat-file", "--batch-check"
+    ).splitlines()
     problems = []
     full = {}
     for name, answer in zip(names, found):
@@ -286,8 +333,10 @@ def _commit_problems(listed, repo):
             commit, date, trailers = (entry.split(" ", 2) + [""])[:3]
             name = full[commit]
             n, line_date = listed[name]
-            if not trailers.strip():
-                problems.append(f"line {n}: commit {name} has no Mogsafe-Captures: trailer")
+            if not trailers.strip() and commit not in NOT_A_GIT_TRAILER:
+                problems.append(
+                    f"line {n}: commit {name} has no Mogsafe-Captures: trailer ({TRAILER_PLACE})"
+                )
             if date != line_date:
                 problems.append(
                     f"line {n}: dated {line_date}, but commit {name} was authored {date}"

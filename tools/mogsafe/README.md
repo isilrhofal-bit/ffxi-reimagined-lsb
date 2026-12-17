@@ -142,11 +142,29 @@ ORDER BY __q.mogsafe_row
 
    ```sh
    python3 -I tools/mogsafe/cite.py citations <change dir>   # writes citations.list
-   python3 -I tools/mogsafe/cite.py trailer <change dir>     # prints the trailer line
+   python3 -I tools/mogsafe/cite.py trailer <change dir> --message <draft> > <message>
    ```
 
-   Commit the change with its snapshots and `citations.list`, and put the trailer at the end
-   of the commit message. Then add the MOGSAFE.md line in a follow-up commit:
+   Commit the change with its snapshots and `citations.list`, with `git commit -F <message>`.
+   `--message` takes the draft commit message, ending with its Co-Authored-By and
+   Claude-Session lines, and prints it with the trailer added to that last paragraph by
+   `git interpret-trailers`. Without `--message`, `trailer` prints the trailer line alone.
+
+   The `Mogsafe-Captures:` line must be in the message's last paragraph, together with
+   Co-Authored-By and Claude-Session, with no blank line between them:
+
+   ```text
+   Mogsafe-Captures: <ids>
+   Co-Authored-By: ...
+   Claude-Session: ...
+   ```
+
+   Git reads only the last paragraph as trailers. A `Mogsafe-Captures:` line followed by a
+   blank line is not a trailer: changes-line refuses the commit, the MOGSAFE.md check fails,
+   and `tools/lsb-local/lsb-update.sh` does not warn about it. Three published commits have
+   that mistake (`citations.NOT_A_GIT_TRAILER`); no other commit is excused.
+
+   Then add the MOGSAFE.md line in a follow-up commit:
 
    ```sh
    python3 -I tools/mogsafe/cite.py changes-line <change dir> --commit <hash> --what "Mob levels from retail" --write
