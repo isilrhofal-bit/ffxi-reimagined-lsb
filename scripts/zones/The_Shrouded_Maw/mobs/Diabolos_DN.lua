@@ -93,7 +93,9 @@ entity.onMobSpawn = function(mob)
                 if tile and tile:getAnimation() == xi.animation.CLOSE_DOOR then
                     SendEntityVisualPacket(tileId, tileDropAnimations[index + 1][instance + 1])
                     SendEntityVisualPacket(tileId, 's123')
-                    -- Retail opens a tile a median 3170 ms after its visual (tools/mogsafe/changes/visual_timing_1217).
+                    -- Retail opens a tile a median 3170.5 ms after its visual (tools/mogsafe/changes/visual_timing_1217).
+                    -- The timer runs on the zone tick, every 400 ms from this one, so any delay from 2801 to
+                    -- 3199 ms opens it 3200 ms after the visual, the tick nearest retail's median.
                     tile:timer(3170, function(tileArg)
                         tileArg:setAnimation(xi.animation.OPEN_DOOR)
                     end)

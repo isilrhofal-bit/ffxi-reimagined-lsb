@@ -13,7 +13,16 @@ the older recorders) are left out of every median.
 
 The scripts' side comes from ../zone_visuals_1217/zone_in_visuals.lua: its timing mode for the
 zone-in (with the packet each delay counts from), its mob mode for Diabolos's tile drop and its
-area mode for the holes.
+area mode for the holes. A script's delay is not when the client sees the packet, so the tests
+model the map server:
+- It runs an entity's timers on the zone tick (CZone::createZoneTimers, kLogicUpdateInterval,
+  400 ms; CAIActionQueue::checkAction runs a timer at the first tick after its deadline).
+- It sends only in reply to a client datagram (MapNetworking::handle_incoming_packet), and runs a
+  character's due timers when one arrives (MapNetworking::parse), so what a character's timer
+  sends goes in the reply to the first datagram after its deadline.
+For the fust the model takes, from each retail zone-in, when the client sent its datagrams after
+its 0x00C and the round trip (the server's first packet after the 0x00C), and gives the time the
+fust would reach that client from LSB.
 
     python3 -I tools/mogsafe/changes/visual_timing_1217/test_visual_timing.py
 """
@@ -36,9 +45,17 @@ RANGUEMONT_PASS = 166
 QUICKSAND_CAVES = 208
 NPC_ID_MIN = 0x1000000
 
-# A script's delay may differ from the retail median by this much: the map server runs timers
-# on its tick, and the medians are of times seen by the recorder.
+# A modelled median may differ from the retail median by this much.
 TOLERANCE_MS = 50
+
+# The zone tick, on which the map server runs an entity's timers (kLogicUpdateInterval).
+TICK_MS = 400
+
+# Client packets less than this apart are taken as one datagram (the recorder times each packet).
+DATAGRAM_MS = 5
+
+# Share of retail's zone-ins whose modelled fust must fall within retail's range.
+FUST_IN_RANGE = 0.95
 
 # A zone-in's own fust comes 44 to 61 packets after its 0x00A (../zone_visuals_ranguemont_1217).
 ZONE_IN_WINDOW = 300
@@ -108,6 +125,39 @@ def fust_delays(rows):
                 row["ms"],
             ))
     return found
+
+
+def datagrams_and_round_trip(row):
+    """For a zone-in: the times the client sent a datagram after its 0x00C, and the round trip, in ms from the 0x00C."""
+    gameok = row["gameok"]["ts"]
+    sent = []
+    for ts in row["after_gameok"]["c2s"]:
+        if ts - gameok > DATAGRAM_MS and (not sent or ts - gameok - sent[-1] > DATAGRAM_MS):
+            sent.append(ts - gameok)
+    return sent, row["after_gameok"]["first_s2c"] - gameok
+
+
+def modelled_fust(rows, delay):
+    """
+    For each timed Ranguemont zone-in with its own fust: when LSB's fust, sent by a character's
+    timer of this delay started at the 0x00C, would reach the client. The timer is due delay after
+    the 0x00C reaches the server; the first datagram the client sends after delay reaches the server
+    after that and runs it, and the reply takes the rest of the round trip.
+    """
+    found = []
+    for row in rows:
+        if row["zone_id"] != RANGUEMONT_PASS or not row["zone_in"] or not row["gameok"] or not row["ms"]:
+            continue
+        if not [v for v in row["visuals"] if v["id"] == "fust" and v["caster"] == row["char_id"]]:
+            continue
+        sent, round_trip = datagrams_and_round_trip(row)
+        found.append(next(ts for ts in sent if ts > delay) + round_trip)
+    return found
+
+
+def tick_after(delay):
+    """When a timer of this delay, started on a zone tick, runs: the first later tick past its deadline."""
+    return (delay // TICK_MS + 1) * TICK_MS
 
 
 def tile_drops(rows):
@@ -186,7 +236,22 @@ class VisualTiming(unittest.TestCase):
         script = script_visuals({f"{RANGUEMONT_PASS}:timing": "scripts/zones/Ranguemont_Pass/Zone.lua"})
         calls = script[f"{RANGUEMONT_PASS}:timing"]
         self.assertEqual([call[:2] + call[3:] for call in calls], [("fust", "player+near", "0x00C")])
-        self.assertLessEqual(abs(calls[0][2] - median), TOLERANCE_MS)
+
+        # The map server runs a character's due timers on each datagram, not only on the tick.
+        parse = (REPO / "src/map/map_networking.cpp").read_text(encoding="utf-8")
+        self.assertIn("PChar->PAI->checkTimers(arrival);", parse)
+
+        modelled = sorted(modelled_fust(self.rows, calls[0][2]))
+        self.assertEqual(len(modelled), 70)
+        in_range = sum(min(from_gameok) <= ms <= max(from_gameok) for ms in modelled)
+        self.assertGreaterEqual(in_range / len(modelled), FUST_IN_RANGE, modelled)
+
+        # No other delay brings LSB's fusts closer to retail's median on average.
+        def mean_distance(delay):
+            return statistics.mean(abs(ms - median) for ms in modelled_fust(self.rows, delay))
+
+        best = min(mean_distance(delay) for delay in range(0, 1000, 10))
+        self.assertEqual(mean_distance(calls[0][2]), best)
 
     def test_shrouded_maw_tiles_open(self):
         drops = tile_drops(self.rows)
@@ -205,8 +270,13 @@ class VisualTiming(unittest.TestCase):
                 self.assertEqual([call[:2] for call in visuals], [(f"byc{n}", f"near:{16818259 + n}") for n in range(1, 9)])
                 self.assertEqual({call[2] for call in visuals}, {0})
                 self.assertEqual(len(opens), 8)
+                # The tiles' timers start on the tick that runs Diabolos's weapon skill, so each
+                # opens on a later tick; both packets wait for the client's next datagram, the same
+                # wait. That tick is within TOLERANCE_MS of retail's median, and no other is closer.
                 for call in opens:
-                    self.assertLessEqual(abs(call[2] - median), TOLERANCE_MS)
+                    opened = tick_after(call[2])
+                    self.assertLessEqual(abs(opened - median), TOLERANCE_MS)
+                    self.assertLessEqual(abs(opened - median), TICK_MS / 2)
 
     def test_quicksand_fall_by_the_client(self):
         found = falls(self.rows)

@@ -659,6 +659,11 @@ void CAIContainer::ClearTimerQueue()
     ActionQueue.clearTimerQueue();
 }
 
+void CAIContainer::checkTimers(timer::time_point now)
+{
+    ActionQueue.checkTimers(now);
+}
+
 void CAIContainer::checkQueueImmediately()
 {
     ActionQueue.checkAction(timer::now());

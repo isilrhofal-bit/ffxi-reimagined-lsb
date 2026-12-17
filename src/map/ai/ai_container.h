@@ -120,6 +120,7 @@ public:
     void QueueAction(queueAction_t&&);
     auto QueueEmpty() const -> bool;
     void ClearActionQueue();
+    void checkTimers(timer::time_point now);
     void ClearTimerQueue();
     void checkQueueImmediately();
 

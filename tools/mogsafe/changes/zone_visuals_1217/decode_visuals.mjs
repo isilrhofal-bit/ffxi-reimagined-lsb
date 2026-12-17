@@ -47,7 +47,9 @@
 // mode, every s2c 0x05B (WPOS, src/map/packets/s2c/0x05b_wpos.h: 0x04 x, 0x08 y, 0x0C z, 0x10
 // UniqueNo, 0x16 Mode) on the character, and every jump of the character's own position: a c2s
 // 0x015 (src/map/packets/c2s/0x015_pos.h: 0x04 x, 0x08 z, 0x0C y, the height last) more than
-// JUMP_YALMS from the one before it. Each carries ts, the capture's time in milliseconds:
+// JUMP_YALMS from the one before it. Each carries ts, the capture's time in milliseconds. After
+// the 0x00C it also keeps the times the client sent anything (after_gameok.c2s) and when the server
+// first sent anything (after_gameok.first_s2c), for AFTER_GAMEOK_MS:
 //   node decode_visuals.mjs timing <node_modules/@ffxi-dev/xicap> <capture dir> snapshots/visits.json > evidence.jsonl
 //
 // Each .xicap is the download_url of its captures row: https://mogsafe.sruon.dev/c/<capture_id>.
@@ -70,6 +72,8 @@ const arrivals = process.argv[2] === 'arrivals';
 const timing = process.argv[2] === 'timing';
 const [readerDir, captureDir, snapshotPath] = process.argv.slice(events || doors || arrivals || timing ? 3 : 2);
 const JUMP_YALMS = 3;
+// How long after the client's 0x00C the timing mode keeps when each side sent (after_gameok).
+const AFTER_GAMEOK_MS = 1500;
 const ARRIVAL_YALMS = 4;
 const PRESENT_PACKETS = 300;
 const ARRIVAL_WINDOW = 400;
@@ -191,6 +195,7 @@ if (timing) {
             changes: [],
             wpos: [],
             jumps: [],
+            after_gameok: null,
         });
     }
 
@@ -225,9 +230,18 @@ if (timing) {
             }
 
             visit.char_id = visit.char_id ?? charId;
+            if (visit.after_gameok && ts - visit.gameok.ts <= AFTER_GAMEOK_MS) {
+                if (c2s) {
+                    visit.after_gameok.c2s.push(ts);
+                } else {
+                    visit.after_gameok.first_s2c = visit.after_gameok.first_s2c ?? ts;
+                }
+            }
+
             if (c2s) {
                 if (packet.opcode === 0x00C && visit.zone_in && !visit.gameok) {
                     visit.gameok = { idx: index, ts };
+                    visit.after_gameok = { c2s: [], first_s2c: null };
                 } else if (packet.opcode === 0x015 && d.byteLength >= 0x10) {
                     const now = [view.getFloat32(0x04, true), view.getFloat32(0x0C, true), view.getFloat32(0x08, true)];
                     if (last && Math.hypot(now[0] - last[0], now[1] - last[1], now[2] - last[2]) > JUMP_YALMS) {

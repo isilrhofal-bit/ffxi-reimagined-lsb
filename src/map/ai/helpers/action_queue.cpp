@@ -43,15 +43,21 @@ void CAIActionQueue::pushAction(queueAction_t&& action)
 
 void CAIActionQueue::checkAction(timer::time_point tick)
 {
-    while (!timerQueue.empty() && tick > timerQueue.top().deadline)
-    {
-        queueAction_t action = timerQueue.pop();
-        handleAction(action);
-    }
+    checkTimers(tick);
 
     while (!actionQueue.empty() && tick > actionQueue.top().deadline && PEntity->PAI->CanChangeState())
     {
         queueAction_t action = actionQueue.pop();
+        handleAction(action);
+    }
+}
+
+// Runs the timers (queueAction_t with checkState false) whose deadline is before now.
+void CAIActionQueue::checkTimers(timer::time_point now)
+{
+    while (!timerQueue.empty() && now > timerQueue.top().deadline)
+    {
+        queueAction_t action = timerQueue.pop();
         handleAction(action);
     }
 }
