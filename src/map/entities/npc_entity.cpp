@@ -22,6 +22,7 @@
 #include "npc_entity.h"
 
 #include "ai/ai_container.h"
+#include "packets/entity_update.h"
 #include "zone.h"
 
 /************************************************************************
@@ -130,10 +131,20 @@ auto CNpcEntity::isWideScannable() -> bool
     return widescan_ == 1 && status == xi::Status::Normal && CBaseEntity::isWideScannable();
 }
 
+// LSB writes the status into the byte at 0x20 of 0x00E as it is (entity_update.cpp), where status 2,
+// Disappear, is Flags1.HideFlag: the client draws no name, no compass dot and no target for the entity.
+// Retail sends every door with it but a few, and the client still opens and closes the zone's door by
+// the animation (tools/mogsafe/changes/door_status_1217). So a door with Disappear stays in the world,
+// spawned and updated, while any other NPC with it is kept out.
+auto CNpcEntity::isHiddenDoor() const -> bool
+{
+    return status == xi::Status::Disappear && look.size == MODEL_DOOR;
+}
+
 void CNpcEntity::PostTick()
 {
     timer::time_point now = timer::now();
-    if (loc.zone && updatemask && status != xi::Status::Disappear && now > m_nextUpdateTimer)
+    if (loc.zone && updatemask && (status != xi::Status::Disappear || isHiddenDoor()) && now > m_nextUpdateTimer)
     {
         m_nextUpdateTimer = now + 250ms;
         loc.zone->UpdateEntityPacket(this, ENTITY_UPDATE, updatemask);

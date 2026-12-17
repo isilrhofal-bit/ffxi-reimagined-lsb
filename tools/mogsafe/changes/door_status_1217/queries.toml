@@ -1,0 +1,71 @@
+# Retail evidence for the status of door NPCs: docs/bugs.md of the client repository, 2026-12-17 row
+# "81 door NPCs across all zones have no status line in npcs.yaml, so LSB treats them as Disappear
+# and never spawns them; not yet checked against retail".
+#
+# The doors are the NPCs of data/zones/*/npcs.yaml with look type door and no status line (76 on
+# 2026-12-17), and the five holes in the sand of Quicksand Caves (17629728 to 17629732), which the
+# 81 counted before d0ef02458c gave them status normal. Each is given as (id, x, height, z), its
+# npcs.yaml at: (0, 0, 0 for the four without one).
+#
+# Retail renumbers NPC ids between client versions, so a retail entity is matched by its zone (bits
+# 12 to 23 of the id) and its position within 0.06 yalms on every axis, from its first update
+# (entity_changes; Mogsafe's x and y are npcs.yaml's x and z, its z the height). Paired doors stand
+# 0.14 yalms apart (Yahse Hunting Grounds _780 and _781), so a wider match mixes them. A door
+# without an at: is matched by its id as well. For each match the rows give the states that its
+# updates (0x00E) put it in (entity_looks): HideFlag is bit 1 of the byte at 0x20 (Flags1), which
+# LSB writes from the NPC's status (src/map/packets/entity_update.cpp), so HideFlag set is status 2.
+# test_door_status.py checks npcs.yaml and the spawn rule against them.
+[queries.door_states]
+sql = """
+WITH [
+        (16921075, -420, -1.75, -420), (16929275, 340, 72, 400), (16929277, 20, 72, 400),
+        (16982355, 99.129, 0, 120), (16999041, 0, -24.152, -38), (17076969, -340.048, -5, 588.136),
+        (17105564, 0, 0, 0), (17105583, -19.451, -1.203, -3.997), (17105647, 96.643, -1.498, 107.33),
+        (17134073, -35.764, -11.618, -1.641), (17134235, 88.74, -21.698, 6.9), (17138563, 152, -25.5, 55.962),
+        (17162911, 15.2, -62.984, 68.746), (17162912, 149.647, 8.083, -16.999), (17179459, 24.991, 0.503, 64),
+        (17179489, 0, -6.748, 71.001), (17179504, -24.974, 0.502, 64), (17179511, -35.144, -3.573, 23.11),
+        (17335151, -700, -20.25, -303.399), (17490273, 0, 0, 0), (17494627, 0, 0, 0),
+        (17506820, 0, 0, 0), (17523215, -742.5, -20, -140), (17523216, -657.5, -20, -140),
+        (17523218, -703, -12.5, -114.5), (17523219, -701, -12.5, -114.5), (17523220, -699, -12.5, -114.5),
+        (17523221, -697, -12.5, -114.5), (17629728, -296.75, 7.711, 416.75), (17629729, -136.75, 7.71, -176.75),
+        (17629730, 216.75, 7.708, -16.75), (17629731, 496.75, -8.307, -816.75), (17629732, 816.75, -8.312, -743.25),
+        (17826002, -58.406, -2.048, -3.598), (17826003, -7.999, -0.595, -92.022), (17829973, -92.102, -4.189, -82.102),
+        (17834270, 360, -15, -380.5), (17834271, 360, -15, -419.5), (17838388, 360, -15, -380.5),
+        (17838389, 360, -15, -419.5), (17842686, 160.641, -3.455, -18.398), (17842688, 120.612, -2.189, -178.441),
+        (17842690, -101.549, -3.215, -39.333), (17842692, -320.668, -3.01, -221.729), (17842694, -159.358, -3.034, 141.661),
+        (17846764, 120.641, -2.156, -58.1), (17846766, -138.391, -2.248, 39.38), (17846768, -239.364, -2.164, -178.299),
+        (17846770, -280.626, -2.294, 178.278), (17850882, -418.89, -4.392, -0.243), (17850884, -380.965, -4.021, -0.032),
+        (17850886, -39.756, -3.731, 419.067), (17850888, -40.093, -3.633, 381.121), (17850890, 160.345, -3.334, 259.049),
+        (17850892, 160.089, -3.631, 220.873), (17850894, -39.748, -4.37, -180.884), (17850896, -39.898, -3.959, -219.048),
+        (17850898, 319.881, -3.587, -260.809), (17850900, 320.417, -3.638, -299.029), (17863380, -240, -50, 340),
+        (17863382, 0, -2, 60), (17863384, 120, -2, -60), (17863386, -360, -34, -139.999),
+        (17863388, -240, -34, -220), (17863390, -60, -18, -280), (17863392, -120, -18, -420),
+        (17875316, -120, -13, -100), (17875318, -80, -12.5, -260), (17879400, 100, 27, -160),
+        (17879402, 240, 17, -60), (17883890, 440.088, 16.899, 139.97), (17883892, 219.928, 16.964, 40.144),
+        (17883894, 160.088, 16.763, 300.179), (17883896, 140.006, 6.846, 200.126), (17883898, 100.129, 16.786, -39.81),
+        (17883900, -59.956, 16.478, 160.206), (17883902, -119.912, 16.215, 19.98), (17891705, -60.99, -12.467, 79.911),
+        (17891707, -159.911, -22.467, 299.009), (17895864, 280, 27, 100), (17895866, 280, 27, 260)
+     ] AS doors,
+m AS (
+  SELECT d.1 AS lsb_id, ec.capture_id AS capture_id, ec.entity_id AS rid
+  FROM entity_changes ec ARRAY JOIN doors AS d
+  WHERE ec.x IS NOT NULL AND ec.entity_id >= 16777216
+    AND ec.zone_id IN (35, 37, 50, 54, 73, 80, 87, 88, 94, 98, 136, 174, 175, 178, 182, 208, 256, 257, 258, 259, 260, 261, 262, 265, 268, 269, 270, 272, 273)
+    AND bitAnd(bitShiftRight(ec.entity_id, 12), 4095) = bitAnd(bitShiftRight(d.1, 12), 4095)
+    AND abs(ec.x - d.2) < 0.06 AND abs(ec.y - d.4) < 0.06 AND abs(ec.z - d.3) < 0.06
+    AND (d.2 != 0 OR d.3 != 0 OR d.4 != 0 OR ec.entity_id = d.1)
+  GROUP BY lsb_id, capture_id, rid),
+el AS (
+  SELECT capture_id, entity_id, ts_ms, lens_url, updates, animation, sub_kind,
+         has(flags, 'Flags1.HideFlag=1') AS hide
+  FROM entity_looks
+  WHERE zone_id IN (35, 37, 50, 54, 73, 80, 87, 88, 94, 98, 136, 174, 175, 178, 182, 208, 256, 257, 258, 259, 260, 261, 262, 265, 268, 269, 270, 272, 273)
+    AND (capture_id, entity_id) IN (SELECT capture_id, rid FROM m))
+SELECT m.lsb_id AS lsb_id, m.rid AS rid, el.hide AS hide, el.sub_kind AS sub_kind,
+       arraySort(groupUniqArray(el.animation)) AS animations, sum(el.updates) AS updates,
+       arraySort(groupUniqArray(el.capture_id)) AS capture_ids,
+       argMax(el.lens_url, el.ts_ms) AS last_lens_url, argMax(el.animation, el.ts_ms) AS last_animation
+FROM m JOIN el ON el.capture_id = m.capture_id AND el.entity_id = m.rid
+GROUP BY lsb_id, rid, hide, sub_kind
+ORDER BY lsb_id, rid, hide, sub_kind
+"""

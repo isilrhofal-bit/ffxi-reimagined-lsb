@@ -69,6 +69,7 @@ npcs:
       entity_flags: 6147
       animation:    open_door
       moving:       1
+    status: normal
 
   16929276:
     script: NPC[325]
@@ -90,6 +91,7 @@ npcs:
         type: door
       door_id:  1531138126
       name_vis:          4
+    status: normal
 
   16929278:
     script:       Matter_Diffusion_Module

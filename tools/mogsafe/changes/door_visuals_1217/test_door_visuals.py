@@ -184,20 +184,22 @@ class DoorVisuals(unittest.TestCase):
         opening), and the scripts open only a closed hole, so npcs.yaml must start them closed.
 
         Retail also sends entity updates for all five holes, so characters have them spawned.
-        Their status byte (0x00E offset 0x20) is 2 in every one of those updates, in all 25
-        captures that hold any (ids 17629728 to 17629732; 17629719 to 17629723 in f3mV-xvnQTZ9
-        and MfwVDeOsha3O, which number them 9 lower). LSB reads 2 as Disappear and spawns no NPC with it
-        (SpawnNPCs, src/map/zone_entities.cpp:1045), and an NPC without a status line is
-        Disappear (src/map/data/datasets/zones/npcs/dataset.cpp:43). So they carry status normal,
-        the status LSB spawns, and the harness prints a visual or animation on an NPC it does not
-        spawn as unspawned:<id>, which test_holes_script_as_retail rejects.
+        Their status byte (0x00E offset 0x20) is 2, HideFlag, in every one of those updates, in
+        all 25 captures that hold any (ids 17629728 to 17629732; 17629719 to 17629723 in
+        f3mV-xvnQTZ9 and MfwVDeOsha3O, which number them 9 lower). An NPC without a status line
+        is Disappear (src/map/data/datasets/zones/npcs/dataset.cpp), which LSB writes as that
+        byte, and a door with Disappear is spawned and updated (CNpcEntity::isHiddenDoor,
+        ../door_status_1217). So they carry no status line and their look is a door; the harness
+        prints a visual or animation on an NPC it does not spawn as unspawned:<id>, which
+        test_holes_script_as_retail rejects.
         """
         text = QUICKSAND_NPCS.read_text(encoding="utf-8")
         for hole in (SAND_HOLE_5SL, *SAND_HOLES):
             with self.subTest(hole=hole):
                 entry = text.split(f"\n  {hole}:\n", 1)[1].split("\n\n", 1)[0]
                 self.assertIn("animation:    close_door", entry)
-                self.assertIn("\n    status: normal", entry)
+                self.assertIn("\n        type: door\n", entry)
+                self.assertNotIn("\n    status:", entry)
 
     def test_holes_script_as_retail(self):
         for hole, (_, _, area, visual) in SAND_HOLES.items():

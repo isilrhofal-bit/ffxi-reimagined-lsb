@@ -234,13 +234,15 @@ end
 local npcs = {}
 
 -- The zone's NPCs as the map server loads them from data/zones/<zone>/npcs.yaml
--- (src/map/data/datasets/zones/npcs/dataset.cpp, decode): id to { script, animation, status }.
+-- (src/map/data/datasets/zones/npcs/dataset.cpp, decode): id to { script, animation, status, door }.
 -- An NPC without animation: has none (0), one without status: is Disappear (kDefaultStatus,
--- dataset.cpp:43).
+-- dataset.cpp:43). door is whether its look is a door (look: type: door, MODEL_DOOR).
 local zoneNpcs = {}
 
 -- Whether characters see an NPC at all. SpawnNPCs spawns an NPC for a character only when its
--- status is Normal or Update (src/map/zone_entities.cpp:1045), and an entity update goes only to
+-- status is Normal or Update, or when it is a door with Disappear (CNpcEntity::isHiddenDoor,
+-- src/map/entities/npc_entity.cpp, which also lets PostTick send its updates; retail sends such a
+-- door with HideFlag, ../door_status_1217), and an entity update goes only to
 -- characters that have the entity spawned (hasEntitySpawned, zone_entities.cpp:1529). A 0x039
 -- on an NPC that is not spawned names an entity the client does not have. So a visual or an
 -- animation change on such an NPC prints its entity as "unspawned:<id>", and one on an id the
@@ -251,7 +253,8 @@ local function npcEntity(prefix, id)
         return string.format('missing:%d', id)
     end
 
-    if data.status ~= xi.status.NORMAL and data.status ~= xi.status.UPDATE then
+    local hiddenDoor = data.door and data.status == xi.status.DISAPPEAR
+    if data.status ~= xi.status.NORMAL and data.status ~= xi.status.UPDATE and not hiddenDoor then
         return string.format('unspawned:%d', id)
     end
 
@@ -357,6 +360,10 @@ local function readZoneNpcs(script)
         local status = line:match('^    status:%s+(%S+)%s*$')
         if status and id then
             zoneNpcs[id].status = xi.status[status:upper()]
+        end
+
+        if id and line:match('^        type:%s+door%s*$') then
+            zoneNpcs[id].door = true
         end
     end
 end

@@ -55,6 +55,9 @@ public:
     auto contentDisabled() const -> bool;
     void setContentDisabled(bool contentDisabled);
 
+    // A door with status Disappear, which characters in range are still sent (see the definition)
+    auto isHiddenDoor() const -> bool;
+
     //
     // CBaseEntity
     //
