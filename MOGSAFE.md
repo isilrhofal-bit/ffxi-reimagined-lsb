@@ -47,6 +47,10 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 758667efe6 | 2026-12-17 | 35 captures, listed in tools/mogsafe/changes/visual_timing_1217/citations.list at 758667efe6 | Character timers run on each client datagram; fust and tile timing modelled with the tick and the client's datagrams
+- 7e9fb174cf | 2026-12-17 | 1009 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at 7e9fb174cf | Doors loaded with retail's HideFlag kept apart from runtime Disappear; door looks, animation and entity_flags checked against retail
+- c361ccd32d | 2026-12-17 | 35 captures, listed in tools/mogsafe/changes/visual_timing_1217/citations.list at c361ccd32d | Retail timing: Ranguemont fust 490 ms after GAMEOK (onGameOk), Shrouded Maw tiles open 3170 ms after their visual, no setPos at Quicksand holes
+- 26c75f8d3c | 2026-12-17 | 1009 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at 26c75f8d3c | Door NPCs with status Disappear spawned and sent with HideFlag (CNpcEntity::isHiddenDoor); Quicksand holes back to no status, Temenos NPC[324] and NPC[326] status normal
 - 06df0d0534 | 2026-12-17 | 268 captures, listed in tools/mogsafe/changes/fishing_data_1217/citations.list at 06df0d0534 | Fishing wrong-arrow heal (legendary recovery), multi-fish scaling and 29 fishing_fish rows from every retail cast
 - 366d82b42e | 2026-12-17 | 434 captures, listed in tools/mogsafe/changes/action_result_fields_1217/citations.list at 366d82b42e | Action results: defeated bit for spells and job abilities, BLU AoE hit distortion and knockback, Corsair bust die face
 - 708e1247b6 | 2026-12-17 | 3542 captures, listed in tools/mogsafe/changes/info_bit4_1217/citations.list at 708e1247b6 | result.info value 4 on every Spirit Jump, Soul Jump and Last Stand result, hit or miss

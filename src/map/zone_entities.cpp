@@ -1042,7 +1042,7 @@ void CZoneEntities::SpawnNPCs(CCharEntity* PChar)
                        isWithinDistance(PChar->loc.p, PEntity->loc.p, ENTITY_RENDER_DISTANCE);
             }
 
-            const bool visibleStatus = PEntity->status == xi::Status::Normal || PEntity->status == xi::Status::Update;
+            const bool visibleStatus = static_cast<CNpcEntity*>(PEntity)->spawnable();
             const bool inRange       = isWithinDistance(PChar->loc.p, PEntity->loc.p, ENTITY_RENDER_DISTANCE);
             const bool alwaysRel     = static_cast<CNpcEntity*>(PEntity)->alwaysRelevant();
             return visibleStatus && (inRange || alwaysRel);

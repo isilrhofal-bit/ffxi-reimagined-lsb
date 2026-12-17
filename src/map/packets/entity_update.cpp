@@ -342,6 +342,12 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
         ref<uint8>(0x20) = static_cast<uint8>(PEntity->status);
     }
 
+    // HideFlag, for an NPC loaded with it (CNpcEntity::hideFlag)
+    if (PEntity->objtype == TYPE_NPC && static_cast<CNpcEntity*>(PEntity)->hideFlag())
+    {
+        ref<uint8>(0x20) |= 0x02;
+    }
+
     // General flags and data
     switch (PEntity->objtype)
     {

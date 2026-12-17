@@ -24,6 +24,7 @@
 #include "data/enums/zone_misc.h"
 #include "entities/char_entity.h"
 #include "gmcall_container.h"
+#include "lua/luautils.h"
 #include "monstrosity.h"
 #include "packets/c2s/validation.h"
 #include "packets/char_status.h"
@@ -128,4 +129,7 @@ void GP_CLI_COMMAND_GAMEOK::process(MapSession* PSession, CCharEntity* PChar) co
 
         PChar->resetPetZoningInfo();
     }
+
+    // Last, so that what the zone sends follows the client's initialization above
+    luautils::OnGameOk(PChar);
 }

@@ -2749,6 +2749,32 @@ void AfterZoneIn(CBaseEntity* PChar)
     }
 }
 
+// The zone's onGameOk(player), when the client's 0x00C (GAMEOK) says it has loaded the zone. Retail
+// times some zone-in visuals from it, such as Ranguemont Pass's fust.
+void OnGameOk(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    auto name     = PChar->loc.zone->getName();
+    auto filename = fmt::format("./scripts/zones/{}/Zone.lua", name);
+
+    ShowTraceFmt("luautils::OnGameOk: {} ({})", PChar->getName(), name);
+
+    auto onGameOk = getCachedFileFunction(filename, "onGameOk");
+    if (!onGameOk.valid())
+    {
+        return;
+    }
+
+    auto result = onGameOk(PChar);
+    if (!result.valid())
+    {
+        sol::error err = result;
+        ShowError("luautils::onGameOk: %s", err.what());
+        ReportErrorToPlayer(PChar, err.what());
+    }
+}
+
 void OnZoneOut(CCharEntity* PChar)
 {
     TracyZoneScoped;

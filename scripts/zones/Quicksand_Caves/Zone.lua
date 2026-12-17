@@ -100,28 +100,9 @@ zoneObject.onTriggerAreaEnter = function(player, triggerArea)
             end)
         end
 
-        switch (triggerAreaID): caseof
-        {
-            [30] = function()
-                player:setPos(496, -6, -816)
-            end,
-
-            [31] = function()
-                player:setPos(816, -6, -743)
-            end,
-
-            [32] = function()
-                player:setPos(216, 9, -16)
-            end,
-
-            [33] = function()
-                player:setPos(-296, 9, 416)
-            end,
-
-            [34] = function()
-                player:setPos(-136, 9, -176)
-            end,
-        }
+        -- The server moves no one: retail sends no position (0x05B) to a character on a hole. The
+        -- client falls through the hole by itself once the hole opens, and its next position
+        -- (c2s 0x015) is 14 yalms lower (tools/mogsafe/changes/visual_timing_1217).
 
     -- ornate door pressure plates
     else

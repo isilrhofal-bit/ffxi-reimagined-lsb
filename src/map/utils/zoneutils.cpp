@@ -191,10 +191,10 @@ void InsertNPCs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Npcs& npc
         PNpc->animationsub = entry.AnimationSub;
 
         PNpc->namevis = entry.NameVis;
-        PNpc->status  = entry.Status;
         PNpc->m_flags = entry.EntityFlags;
 
         PNpc->look = look_t(entry.Look.data());
+        PNpc->setLoadedStatus(entry.Status);
 
         PNpc->name_prefix     = entry.NamePrefix;
         PNpc->door_id         = entry.DoorId;

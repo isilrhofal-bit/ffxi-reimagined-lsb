@@ -85,6 +85,23 @@
 -- at once and closes it after the seconds (7 when none), as CLuaBaseEntity::openDoor queues it
 -- (src/map/lua/lua_base_entity.cpp:2485). Lines of these two modes carry the delay column.
 --
+-- In the trigger and area modes, a player:setPos() without a zone, which sends the character its
+-- new position at once (GP_SERV_COMMAND_WPOS, src/map/lua/lua_base_entity.cpp, setPos), prints as
+-- a line "wpos" with entity "player" and its delay.
+--
+-- An argument <zone id>:timing=<Zone.lua> runs a zone-in as the default mode does, and its lines
+-- carry two more columns: the delay in milliseconds and the packet it counts from. onZoneIn and
+-- onInstanceZoneIn run at the client's 0x00A ("0x00A", delay 0); afterZoneIn runs 4000 ms after it
+-- (0x00a_login.cpp queues it with queueAction_t(4000ms)); onGameOk runs when the client's 0x00C
+-- (GAMEOK) arrives (GP_CLI_COMMAND_GAMEOK::process calls luautils::OnGameOk), so its lines count
+-- from "0x00C". Timers of the player (player:timer) add their delay in every mode.
+--
+-- An argument <zone id>:mob=<Zone.lua>@<mob script>@<mob id> runs a mob's onMobSpawn, then the
+-- WEAPONSKILL_STATE_EXIT listeners it added, with the mob's local variable specialNightmare set to
+-- 1 and the skill NIGHTMARE_1 (The Shrouded Maw's Diabolos, whose tiles drop after it). The
+-- zone's IDs.lua runs first as in the trigger mode; GetFirstID answers mob names too, from the
+-- spawns of data/zones/<zone>/mobs.yaml (script, else template). Lines carry the delay column.
+--
 -- test_zone_visuals.py (and ../zone_visuals_all_1217/test_zone_visuals_all.py) run it from the
 -- repository root and compare the lines with the retail zone-ins of their evidence.jsonl;
 -- ../event_visuals_1217/test_event_visuals.py does the same for event ends.
@@ -204,6 +221,16 @@ else
             target.trigger = { npcScript = npcScript, npcId = tonumber(npcId) }
         end
 
+        if id:find(':timing$') then
+            target.timing = true
+        end
+
+        if id:find(':mob$') then
+            local zoneScript, mobScript, mobId = script:match('^([^@]+)@([^@]+)@(%d+)$')
+            target.script = zoneScript
+            target.mob    = { script = mobScript, id = tonumber(mobId) }
+        end
+
         local area = id:match(':area:(%d+)$')
         if area then
             target.area = tonumber(area)
@@ -218,9 +245,12 @@ end
 -- delays the call runs in.
 local current = nil
 local delay = 0
+local origin = '0x00A'
 
 local function emit(command, who)
-    if current.event or current.trigger or current.area then
+    if current.timing then
+        print(string.format('%s\t%s\t%s\t%d\t%s', current.id, command, who, delay, origin))
+    elseif current.event or current.trigger or current.area or current.mob then
         print(string.format('%s\t%s\t%s\t%d', current.id, command, who, delay))
     else
         print(string.format('%s\t%s\t%s', current.id, command, who))
@@ -234,13 +264,15 @@ end
 local npcs = {}
 
 -- The zone's NPCs as the map server loads them from data/zones/<zone>/npcs.yaml
--- (src/map/data/datasets/zones/npcs/dataset.cpp, decode): id to { script, animation, status }.
+-- (src/map/data/datasets/zones/npcs/dataset.cpp, decode): id to { script, animation, status, door }.
 -- An NPC without animation: has none (0), one without status: is Disappear (kDefaultStatus,
--- dataset.cpp:43).
+-- dataset.cpp:43). door is whether its look is a door (look: type: door, MODEL_DOOR).
 local zoneNpcs = {}
 
 -- Whether characters see an NPC at all. SpawnNPCs spawns an NPC for a character only when its
--- status is Normal or Update (src/map/zone_entities.cpp:1045), and an entity update goes only to
+-- status is Normal or Update (CNpcEntity::spawnable). A door that npcs.yaml leaves at Disappear
+-- is loaded Normal with HideFlag (CNpcEntity::setLoadedStatus, src/map/entities/npc_entity.cpp;
+-- retail sends such a door with HideFlag, ../door_status_1217), and an entity update goes only to
 -- characters that have the entity spawned (hasEntitySpawned, zone_entities.cpp:1529). A 0x039
 -- on an NPC that is not spawned names an entity the client does not have. So a visual or an
 -- animation change on such an NPC prints its entity as "unspawned:<id>", and one on an id the
@@ -251,7 +283,13 @@ local function npcEntity(prefix, id)
         return string.format('missing:%d', id)
     end
 
-    if data.status ~= xi.status.NORMAL and data.status ~= xi.status.UPDATE then
+    -- A door loaded with Disappear is put in the world with HideFlag (CNpcEntity::setLoadedStatus).
+    local hideFlagDoor = data.door and data.status == xi.status.DISAPPEAR
+    if
+        data.status ~= xi.status.NORMAL and
+        data.status ~= xi.status.UPDATE and
+        not hideFlagDoor
+    then
         return string.format('unspawned:%d', id)
     end
 
@@ -275,7 +313,7 @@ local function makeNpc(id)
         delay = delay - ms
     end
 
-    if current and (current.trigger or current.area) then
+    if current and (current.trigger or current.area or current.mob) then
         function npc:getAnimation()
             return self.animation
         end
@@ -358,6 +396,10 @@ local function readZoneNpcs(script)
         if status and id then
             zoneNpcs[id].status = xi.status[status:upper()]
         end
+
+        if id and line:match('^        type:%s+door%s*$') then
+            zoneNpcs[id].door = true
+        end
     end
 end
 
@@ -369,9 +411,44 @@ local function loadZoneIds(script)
         table.insert(ids, npcId)
     end
 
+    -- Mob spawns of mobs.yaml: an entry "  <id>:" under spawns:, named by its script: or, without
+    -- one, its template:.
+    local mobPath = string.format('data/%s/mobs.yaml', zoneDir:gsub('^scripts/', ''):lower())
+    local mobFile = io.open(mobPath, 'r')
+    local mobNames = {}
+    if mobFile then
+        mobFile:close()
+        local inSpawns = false
+        local mobId = nil
+        for line in io.lines(mobPath) do
+            if line:match('^%S') then
+                inSpawns = line:match('^spawns:') ~= nil
+            end
+
+            local entry = inSpawns and line:match('^  (%d+):%s*$')
+            if entry then
+                mobId = tonumber(entry)
+            end
+
+            local template = inSpawns and mobId and line:match('^    template:%s+(%S+)%s*$')
+            if template then
+                mobNames[mobId] = mobNames[mobId] or template
+            end
+
+            local mobScript = inSpawns and mobId and line:match('^    script:%s+(%S+)%s*$')
+            if mobScript then
+                mobNames[mobId] = mobScript
+            end
+        end
+    end
+
+    for mobId in pairs(mobNames) do
+        table.insert(ids, mobId)
+    end
+
     table.sort(ids)
     for _, npcId in ipairs(ids) do
-        local npcScript = zoneNpcs[npcId].script
+        local npcScript = zoneNpcs[npcId] and zoneNpcs[npcId].script or mobNames[npcId]
         if npcScript then
             lookup[npcScript] = lookup[npcScript] or {}
             table.insert(lookup[npcScript], npcId)
@@ -401,9 +478,12 @@ for _, zone in ipairs(targets) do
     current = zone
     npcs = {}
     readZoneNpcs(zone.script)
-    if zone.trigger or zone.area then
+    if zone.trigger or zone.area or zone.mob then
         loadZoneIds(zone.script)
     end
+
+    origin = '0x00A'
+    delay = 0
 
     local zoneObject = dofile(zone.script)
     -- Methods a zone-in function calls that no test needs answered return nil.
@@ -453,11 +533,62 @@ for _, zone in ipairs(targets) do
         return { x = 1, y = 1, z = 1, rot = 0 }
     end
 
-    -- A fifth argument asks for a zone change (step 4).
+    -- A fifth argument asks for a zone change (step 4). Without one, the trigger and area modes
+    -- print the position sent to the character (wpos).
     function player:setPos(x, y, z, rot, zoneId)
         if type(zoneId) == 'number' then
             emit(string.format('zone:%d', zoneId), 'player')
+        elseif zone.trigger or zone.area then
+            emit('wpos', 'player')
         end
+    end
+
+    -- CLuaBaseEntity::timer: the function after the milliseconds, run here at once with the delay
+    -- added, as for an NPC.
+    function player:timer(ms, func)
+        delay = delay + ms
+        func(self)
+        delay = delay - ms
+    end
+
+    -- A mob's spawn, then its listeners for the end of a weapon skill (Nightmare).
+    if zone.mob then
+        local listeners = {}
+        local mob = setmetatable({ vars = {} }, { __index = function(t, key)
+            return function()
+            end
+        end })
+
+        function mob:getID()
+            return zone.mob.id
+        end
+
+        function mob:getLocalVar(name)
+            return self.vars[name] or 0
+        end
+
+        function mob:setLocalVar(name, value)
+            self.vars[name] = value
+        end
+
+        function mob:addListener(event, name, func)
+            if event == 'WEAPONSKILL_STATE_EXIT' then
+                table.insert(listeners, func)
+            end
+        end
+
+        math.randomInt = math.randomInt or function(low, high)
+            return low
+        end
+
+        local entity = dofile(zone.mob.script)
+        entity.onMobSpawn(mob)
+        mob:setLocalVar('specialNightmare', 1)
+        for _, listener in ipairs(listeners) do
+            listener(mob, xi.mobSkill.NIGHTMARE_1, true)
+        end
+
+        goto continue
     end
 
     -- A talk to an NPC: its script's onTrigger; -1 opens it as a plain door.
@@ -551,7 +682,14 @@ for _, zone in ipairs(targets) do
     end
 
     if zoneObject.afterZoneIn then
+        delay = 4000
         zoneObject.afterZoneIn(player)
+        delay = 0
+    end
+
+    if zoneObject.onGameOk then
+        origin = '0x00C'
+        zoneObject.onGameOk(player)
     end
 
     ::continue::

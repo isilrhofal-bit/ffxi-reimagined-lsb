@@ -25,6 +25,7 @@
 #include <common/md52.h>
 #include <common/tracy.h>
 
+#include "ai/ai_container.h"
 #include "entities/char_entity.h"
 #include "enums/packet_s2c.h"
 
@@ -532,6 +533,9 @@ auto MapNetworking::parse(uint8* buff, size_t* buffsize, MapSession* PSession) -
 
     TracyZoneString(PChar->getName());
 
+    // When this datagram arrived, for the character's timers below
+    const auto arrival = timer::now();
+
     uint16 SmallPD_Size = 0;
     uint16 SmallPD_Type = 0;
     uint16 SmallPD_Code = ref<uint16>(buff, 0);
@@ -617,6 +621,21 @@ auto MapNetworking::parse(uint8* buff, size_t* buffsize, MapSession* PSession) -
 
         // Flush any batched equip changes after processing all incoming packets
         PChar->flushEquipChanges();
+    }
+
+    {
+        TracyZoneNamed(timerZone, "parse: character timers");
+
+        // The server sends only in reply to the client's datagrams, so a character's timer that
+        // waited for the zone tick (400 ms) went out up to 400 ms and a datagram after its
+        // deadline. Running the timers that were due when this datagram arrived puts what they
+        // send in this reply. Timers queued while parsing it are not due yet, so they still run
+        // after it. Ranguemont Pass's fust needs this to come when retail sends it
+        // (tools/mogsafe/changes/visual_timing_1217).
+        if (PChar->loc.zone != nullptr && PChar->status != xi::Status::Shutdown)
+        {
+            PChar->PAI->checkTimers(arrival);
+        }
     }
 
     PSession->client_packet_id = SmallPD_Code;

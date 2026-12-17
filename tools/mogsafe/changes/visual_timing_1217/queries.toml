@@ -1,0 +1,26 @@
+# Retail evidence for when three zone visuals happen: docs/bugs.md of the client repository,
+# 2026-12-17 row "LSB timing and audience of visuals that retail sends sooner or to more
+# characters": the Ranguemont Pass fust after a zone-in, The Shrouded Maw tiles after their
+# byc/bya visuals, and the fall through a Quicksand Caves hole in the sand.
+#
+# Each row is a visit to Ranguemont Pass (166), The Shrouded Maw (10) or Quicksand Caves (208) in
+# the captures that ../zone_visuals_ranguemont_1217 (its zone-ins), the ranguemont agent's tile
+# reading (The Shrouded Maw visits with byc/bya) and ../door_visuals_1217 (the hole openings) read.
+# Mogsafe's tables hold neither 0x039 nor the character's own positions, so
+# ../zone_visuals_1217/decode_visuals.mjs (timing mode) reads each visit's packets with their times
+# from the capture's .xicap into evidence.jsonl. test_visual_timing.py checks the scripts' delays
+# against it.
+[queries.visits]
+sql = """
+SELECT capture_id, idx, end_idx, zone_id, start_ms, zoned_in
+FROM zone_visits
+WHERE zone_id IN (10, 166, 208)
+  AND capture_id IN ('0kKZ67cNO0cU', '0uRPBDBQLBQC', '133dpEGMCUg7', '1BqD_8h03mOF', '45ILhBEnStk1',
+                     'AiCXOvPYeWem', 'BQHyzoHqtKJz', 'DMvm06Zg4027', 'FhjghXg75qEJ', 'HiesQZ4MQLhY',
+                     'J6YKsmPKPdV-', 'JhRiHLlDfQKL', 'KDRkBynUt6A_', 'KiNdGODBpW6w', 'NqDCaTgGx_da',
+                     'QpT9nhiuWg5O', 'RlhmATq8Xdul', 'SL1HajH-m2j_', 'V93n6d-eg_FC', 'bh6Xe6G56amd',
+                     'cALrWqO4ETyY', 'f3mV-xvnQTZ9', 'fIfZEeH5bAQg', 'gTUh-n5OFrbC', 'k-AIj_7DrlP1',
+                     'kb4Yckiw69Mj', 'mcFV8UvFevEz', 'nbRqdtxrnCqa', 'o_-ibuUszeym', 's9EYPpQ9RkhQ',
+                     'tE1kScG0GGeK', 'uYHq5l2RI2K8', 'wT4MMl5rxOyo', 'xzqq22vkqEgI', 'zDRWQzmA5qjk')
+ORDER BY capture_id, idx
+"""

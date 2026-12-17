@@ -62,6 +62,7 @@ public:
 
     void pushAction(queueAction_t&&);
     void checkAction(timer::time_point tick);
+    void checkTimers(timer::time_point now);
 
     void clearActionQueue();
     void clearTimerQueue();

@@ -22,6 +22,7 @@
 #include "npc_entity.h"
 
 #include "ai/ai_container.h"
+#include "packets/entity_update.h"
 #include "zone.h"
 
 /************************************************************************
@@ -127,7 +128,37 @@ void CNpcEntity::setContentDisabled(bool contentDisabled)
 
 auto CNpcEntity::isWideScannable() -> bool
 {
-    return widescan_ == 1 && status == xi::Status::Normal && CBaseEntity::isWideScannable();
+    // Retail leaves an entity with HideFlag out of wide scan, as it leaves it out of targeting
+    return widescan_ == 1 && status == xi::Status::Normal && !hideFlag_ && CBaseEntity::isWideScannable();
+}
+
+// npcs.yaml's status is retail's status byte (0x00E offset 0x20), where 2, Disappear, is HideFlag:
+// the client draws no name and no compass dot and gives no target, and still opens and closes a
+// door by its animation. Retail sends doors with it in the world (tools/mogsafe/changes/
+// door_status_1217), so a door with Disappear is loaded Normal and keeps the flag apart from its
+// status. Disappear then means only what LSB means by it, not in the world, so hiding the door at
+// runtime (hideNPC, battlefield cleanup) despawns it and showing it spawns it again. Any other
+// NPC with Disappear stays out of the world: the evidence covers doors only.
+void CNpcEntity::setLoadedStatus(xi::Status loadedStatus)
+{
+    hideFlag_ = loadedStatus == xi::Status::Disappear && look.size == MODEL_DOOR;
+    if (hideFlag_)
+    {
+        status = xi::Status::Normal;
+        return;
+    }
+
+    status = loadedStatus;
+}
+
+auto CNpcEntity::hideFlag() const -> bool
+{
+    return hideFlag_;
+}
+
+auto CNpcEntity::spawnable() const -> bool
+{
+    return status == xi::Status::Normal || status == xi::Status::Update;
 }
 
 void CNpcEntity::PostTick()

@@ -55,6 +55,15 @@ public:
     auto contentDisabled() const -> bool;
     void setContentDisabled(bool contentDisabled);
 
+    // The status npcs.yaml gives, set at load once the look is set (see the definition)
+    void setLoadedStatus(xi::Status loadedStatus);
+
+    // Retail's HideFlag (bit 1 of Flags1 in 0x00E), sent with the NPC while it is in the world
+    auto hideFlag() const -> bool;
+
+    // Whether SpawnNPCs sends this NPC to characters in range: its status is Normal or Update
+    auto spawnable() const -> bool;
+
     //
     // CBaseEntity
     //
@@ -85,4 +94,7 @@ private:
 
     // Content tag is disabled by settings, the NPC is loaded hidden and cannot be interacted with.
     bool contentDisabled_ = false;
+
+    // Set at load for a door that npcs.yaml gives no status (setLoadedStatus)
+    bool hideFlag_ = false;
 };
