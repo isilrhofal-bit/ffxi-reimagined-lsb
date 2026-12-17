@@ -21,6 +21,7 @@
 
 #include "fishingutils.h"
 #include "fishing_formulas.h"
+#include "fishing_keyitem.h"
 
 #include "common/database.h"
 #include "common/logging.h"
@@ -40,6 +41,7 @@
 #include "packets/s2c/0x043_talknumname.h"
 #include "packets/s2c/0x052_eventucoff.h"
 #include "packets/s2c/0x053_systemmes.h"
+#include "packets/s2c/0x055_scenarioitem.h"
 #include "packets/s2c/0x062_clistatus2.h"
 #include "packets/s2c/0x115_fish.h"
 
@@ -85,6 +87,7 @@ std::map<xi::ZoneId, std::map<uint32, fishmob_t*>>    FishZoneMobList;       // 
 std::map<xi::ZoneId, std::map<uint8, fishingarea_t*>> FishingAreaList;       // zoneid, areaid, area
 std::map<xi::ZoneId, std::map<uint8, uint16>>         FishingCatchLists;     // zoneid, areaid, groupid
 std::map<uint16, std::map<uint32, uint16>>            FishingGroups;         // groupid, fishid, rarity
+std::vector<keyitem::Catch>                           FishingKeyItems;       // fishing_keyitem rows
 std::map<uint16, std::map<uint32, uint8>>             FishingBaitAffinities; // baitid, fishid, power
 
 constexpr auto superLegendaryFish = std::array<uint16, 4>{ ITEMID::GUGRUSAURUS, ITEMID::LIK, ITEMID::MATSYA, ITEMID::ABAIA };
@@ -543,9 +546,9 @@ auto GetWeatherModifier(const CCharEntity* PChar) -> float
     return weatherMod;
 }
 
-auto CalculateStamina(int skill, uint8 count) -> uint16
+auto CalculateStamina(int staminaMultiplier, int skill, uint8 count) -> uint16
 {
-    return formula::Stamina(formula::RollStaminaMultiplier(), skill, count);
+    return formula::Stamina(staminaMultiplier, skill, count);
 }
 
 auto CalculateAttack(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16
@@ -570,79 +573,41 @@ auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod, KeenSense 
     return formula::ArrowHeal(CalculateAttack(legendary, difficulty, rod), recovery, keenSense);
 }
 
-auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, Legendary legendaryCatch, IsNM NM) -> uint8
+auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, int staminaMultiplier, Legendary legendaryCatch) -> uint8
 {
-    uint8 regen     = 128;
-    uint8 drainDiff = 12;
-    uint8 regenDiff = 24;
-    uint8 regenMod  = 0;
-
-    if (rod->rodID == EBISU)
+    const auto regenRod = [&]
     {
-        regenMod = 11;
-    }
-
-    // +1 for large fish/items/mobs if not using Ebisu
-    regen += (sizeType > FISHINGSIZETYPE_SMALL && rod->rodID != EBISU) ? 1 : 0;
-
-    // legendary rod bonuses
-    if (rod->rodID == LU_SHANG || rod->rodID == EBISU || rod->rodID == LU_SHANG_1 || rod->rodID == EBISU_1)
-    {
-        if (legendaryCatch)
+        if (rod->rodID == LU_SHANG || rod->rodID == LU_SHANG_1)
         {
-            regen -= (rod->rodID == LU_SHANG || rod->rodID == LU_SHANG_1) ? 1 : 2;
+            return formula::RegenRod::LuShang;
         }
 
-        regen -= (catchType == FISHINGCATCHTYPE_MOB) ? 3 : 0;
-    }
+        if (rod->rodID == EBISU || rod->rodID == EBISU_1)
+        {
+            return formula::RegenRod::Ebisu;
+        }
 
-    // skill bonus/penalty
-    if (catchType <= FISHINGCATCHTYPE_MOB && !NM)
+        return formula::RegenRod::Other;
+    }();
+
+    const auto regenCatch = [&]
     {
-        if (catchSkill <= (fishingSkill + regenMod - drainDiff))
+        switch (catchType)
         {
-            float divMod = 1.5f;
-
-            if (rod->rodID == LU_SHANG || rod->rodID == LU_SHANG_1)
-            {
-                divMod = 1.4f;
-            }
-
-            if (rod->rodID == EBISU || rod->rodID == EBISU_1)
-            {
-                divMod = 1.3f;
-            }
-
-            regen -= std::min<uint8>((1 + (uint8)std::floor(((fishingSkill + regenMod) - drainDiff - catchSkill) / divMod)), regen);
+            case FISHINGCATCHTYPE_ITEM:
+                return formula::RegenCatch::Item;
+            case FISHINGCATCHTYPE_MOB:
+                return formula::RegenCatch::Monster;
+            case FISHINGCATCHTYPE_CHEST:
+                return formula::RegenCatch::Chest;
+            case FISHINGCATCHTYPE_KEYITEM:
+                return formula::RegenCatch::KeyItem;
+            default:
+                return formula::RegenCatch::Fish;
         }
+    }();
 
-        if (catchType < FISHINGCATCHTYPE_ITEM && catchSkill - regenMod >= (fishingSkill + regenDiff))
-        {
-            float multMod = 0.5f;
-
-            if (rod->rodID == LU_SHANG || rod->rodID == LU_SHANG_1)
-            {
-                multMod = 0.45f;
-            }
-
-            if (rod->rodID == EBISU || rod->rodID == EBISU_1)
-            {
-                multMod = 0.4f;
-            }
-
-            regen += (1 + (uint8)std::floor((catchSkill - regenMod - (fishingSkill + regenDiff)) * multMod));
-        }
-    }
-
-    if (catchType == FISHINGCATCHTYPE_CHEST)
-    {
-        if (fishingSkill > catchSkill)
-        {
-            regen -= (uint8)std::floor((fishingSkill - catchSkill) / 5);
-        }
-    }
-
-    return std::clamp<uint8>(regen, 0, 182);
+    return formula::Regen(regenRod, regenCatch, sizeType > FISHINGSIZETYPE_SMALL, static_cast<bool>(legendaryCatch), fishingSkill, catchSkill, staminaMultiplier);
 }
 
 auto CalculateHookTime(CCharEntity* PChar, Legendary legendary, uint32 legendary_flags, uint8 sizeType, rod_t* rod, bait_t* bait) -> uint8
@@ -1707,6 +1672,23 @@ auto CatchFish(CCharEntity* PChar, uint16 FishID, BigFish bigFish, uint16 length
     return 0;
 }
 
+// The key item's table packet (0x055) follows the bait loss, as in retail; FishingAction sends it
+void CatchKeyItem(CCharEntity* PChar, const xi::KeyItem keyItem)
+{
+    const uint16 MessageOffset = GetMessageOffset(PChar->getZone());
+    PChar->animation           = xi::Animation::NewFishingCaught;
+    PChar->updatemask |= UPDATE_HP;
+
+    charutils::addKeyItem(PChar, keyItem);
+    charutils::SaveKeyItems(PChar);
+
+    // "<player> obtained a <key item>!": chat type 4, the key item in the first number.
+    // Retail fills the other three numbers with values that differ by character and that nothing here
+    // explains (5, 2, 76 for one, 2, 1, 440 for another), so they stay 0.
+    // https://lens.sruon.dev/c/BL2awP8BSNmR#packet=130080
+    PChar->loc.zone->PushPacket(PChar, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_TALKNUMWORK2>(PChar, MessageOffset + keyitem::CatchMessageOffset, PChar, static_cast<int32>(keyItem), 0, 0, 0, keyitem::CatchMessageType, false));
+}
+
 auto CatchItem(CCharEntity* PChar, uint16 ItemID, uint8 Count = 1) -> int32
 {
     uint16 MessageOffset = GetMessageOffset(PChar->getZone());
@@ -1937,6 +1919,17 @@ auto SendHookResponse(CCharEntity* PChar, fishresponse_t* response, CancelOnMobL
         break;
         case FISHINGCATCHTYPE_CHEST:
             PChar->pushPacket<GP_SERV_COMMAND_TALKNUM>(PChar, MessageOffset + FISHMESSAGEOFFSET_HOOKED_ITEM);
+            break;
+        case FISHINGCATCHTYPE_KEYITEM:
+            // Retail sends the fish message of the key item's size: https://lens.sruon.dev/c/BL2awP8BSNmR#packet=129977
+            if (response->catchsizeType == FISHINGSIZETYPE_SMALL)
+            {
+                PChar->pushPacket<GP_SERV_COMMAND_TALKNUM>(PChar, MessageOffset + FISHMESSAGEOFFSET_HOOKED_SMALL_FISH);
+            }
+            else
+            {
+                PChar->pushPacket<GP_SERV_COMMAND_TALKNUM>(PChar, MessageOffset + FISHMESSAGEOFFSET_HOOKED_LARGE_FISH);
+            }
             break;
     }
     return true;
@@ -2231,6 +2224,11 @@ void ReelInCatch(CCharEntity* PChar)
                 PChar->hookedFish->successtype = FISHINGSUCCESSTYPE_CATCHCHEST;
                 CatchChest(PChar, PChar->hookedFish->catchid, PChar->hookedFish->distance, PChar->hookedFish->angle);
                 break;
+            case FISHINGCATCHTYPE_KEYITEM:
+                // Retail sends no skill-up message after a key item, and it counts as no catch
+                PChar->hookedFish->successtype = FISHINGSUCCESSTYPE_NONE;
+                CatchKeyItem(PChar, static_cast<xi::KeyItem>(PChar->hookedFish->catchid));
+                break;
         }
 
         // No fatigue or skillup for a catch that didn't reach the inventory
@@ -2453,7 +2451,8 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
     }
 
     // Catches offered by interaction framework quests, as fishing_fish item ids or fishing_mob mob ids
-    for (const auto catchId : luautils::OnFishingCheck(PChar, area->areaId))
+    const auto offers = luautils::OnFishingCheck(PChar, area->areaId);
+    for (const auto catchId : offers.catchIds)
     {
         if (auto* mob = findFishMob(PChar->getZone(), catchId))
         {
@@ -2492,6 +2491,48 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
                 ItemHookChanceTotal += hookChance;
             }
         }
+    }
+
+    // A key item a quest offers bites at its spot on its bait every cast: retail hooked one in 10 of
+    // 10 casts with Goliath Worm in Beaucedine Glacier [S] (tools/mogsafe/changes/fishing_keyitems_1217)
+    const auto* keyItemCatch = keyitem::Select(std::span<const keyitem::Catch>(FishingKeyItems), static_cast<uint16>(PChar->getZone()), area->areaId, bait->baitID, std::span<const uint16>(offers.keyItems), [PChar](const uint16 keyItem) -> bool
+                                               {
+                                                   return charutils::hasKeyItem(PChar, static_cast<xi::KeyItem>(keyItem));
+                                               });
+    if (keyItemCatch != nullptr)
+    {
+        const int staminaMultiplier = formula::RollStaminaMultiplier();
+
+        response->hooked          = true;
+        response->catchid         = keyItemCatch->keyItem;
+        response->catchtype       = FISHINGCATCHTYPE_KEYITEM;
+        response->catchlevel      = keyItemCatch->skill;
+        response->catchdifficulty = keyItemCatch->difficulty;
+        response->catchsizeType   = keyItemCatch->sizeType;
+        response->legendary       = 0;
+        response->count           = 1;
+        response->stamina         = CalculateStamina(staminaMultiplier, keyItemCatch->skill, 1);
+        response->delay           = CalculateDelay(PChar, keyItemCatch->baseDelay, keyItemCatch->sizeType, rod, 1);
+        response->regen           = CalculateRegen(fishingSkill, rod, FISHINGCATCHTYPE_KEYITEM, keyItemCatch->sizeType, keyItemCatch->skill, staminaMultiplier, Legendary::No);
+        response->response        = CalculateMovement(PChar, keyItemCatch->baseMove, keyItemCatch->sizeType, rod, 1);
+        response->attackdmg       = CalculateAttack(Legendary::No, keyItemCatch->difficulty, rod);
+        response->heal            = CalculateHeal(Legendary::No, keyItemCatch->difficulty, rod);
+        response->timelimit       = CalculateHookTime(PChar, Legendary::No, 0, keyItemCatch->sizeType, rod, bait);
+        response->sense           = CalculateFishSense(PChar, response, fishingSkill, FISHINGCATCHTYPE_KEYITEM, keyItemCatch->sizeType, keyItemCatch->skill, Legendary::No, 1, 1, 1, rod);
+        response->hooksense       = [&]
+        {
+            if (keyItemCatch->sizeType == FISHINGSIZETYPE_SMALL)
+            {
+                return FISHINGHOOKSENSETYPE_SMALL;
+            }
+
+            return FISHINGHOOKSENSETYPE_LARGE;
+        }();
+        response->special      = CalculateLuckyTiming(PChar, fishingSkill, keyItemCatch->skill, keyItemCatch->sizeType, rod, bait, Legendary::No);
+        response->areaid       = area->areaId;
+        response->fishingToken = PChar->fishingToken;
+
+        return response;
     }
 
     FishPoolWeight = (uint16)std::floor(FishPoolWeight * GetWeatherModifier(PChar));
@@ -2710,15 +2751,16 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
             response->count = 1;
         }
 
-        response->stamina   = CalculateStamina(FishSelection->maxSkill, response->count);
-        response->delay     = CalculateDelay(PChar, FishSelection->baseDelay, FishSelection->sizeType, rod, response->count);
-        response->regen     = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, FishSelection->sizeType, FishSelection->maxSkill, Legendary{ FishSelection->legendary }, IsNM::No);
-        response->response  = CalculateMovement(PChar, FishSelection->baseMove, FishSelection->sizeType, rod, response->count);
-        response->attackdmg = CalculateAttack(FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->difficulty, rod);
-        response->heal      = CalculateHeal(FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->difficulty, rod);
-        response->timelimit = CalculateHookTime(PChar, FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->legendary_flags, FishSelection->sizeType, rod, bait);
-        response->sense     = CalculateFishSense(PChar, response, fishingSkill, (FISHINGCATCHTYPE)response->catchtype, FishSelection->sizeType, FishSelection->maxSkill, FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->minLength, FishSelection->maxLength, FishSelection->ranking, rod);
-        response->hooksense = FishSelection->sizeType == FISHINGSIZETYPE_SMALL ? FISHINGHOOKSENSETYPE_SMALL : FISHINGHOOKSENSETYPE_LARGE;
+        const int staminaMultiplier = formula::RollStaminaMultiplier();
+        response->stamina           = CalculateStamina(staminaMultiplier, FishSelection->maxSkill, response->count);
+        response->delay             = CalculateDelay(PChar, FishSelection->baseDelay, FishSelection->sizeType, rod, response->count);
+        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, FishSelection->sizeType, FishSelection->maxSkill, staminaMultiplier, Legendary{ FishSelection->legendary });
+        response->response          = CalculateMovement(PChar, FishSelection->baseMove, FishSelection->sizeType, rod, response->count);
+        response->attackdmg         = CalculateAttack(FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->difficulty, rod);
+        response->heal              = CalculateHeal(FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->difficulty, rod);
+        response->timelimit         = CalculateHookTime(PChar, FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->legendary_flags, FishSelection->sizeType, rod, bait);
+        response->sense             = CalculateFishSense(PChar, response, fishingSkill, (FISHINGCATCHTYPE)response->catchtype, FishSelection->sizeType, FishSelection->maxSkill, FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->minLength, FishSelection->maxLength, FishSelection->ranking, rod);
+        response->hooksense         = FishSelection->sizeType == FISHINGSIZETYPE_SMALL ? FISHINGHOOKSENSETYPE_SMALL : FISHINGHOOKSENSETYPE_LARGE;
 
         if (response->catchsizeType == FISHINGSIZETYPE_LARGE)
         {
@@ -2751,24 +2793,38 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
     }
     else if (ItemSelection != nullptr && selector < ItemPoolWeight + FishPoolWeight)
     { // Hooked item
-        response->hooked          = true;
-        response->catchid         = ItemSelection->fishID;
-        response->catchtype       = FISHINGCATCHTYPE_ITEM;
-        response->catchlevel      = ItemSelection->maxSkill;
-        response->catchdifficulty = ItemSelection->difficulty;
-        response->catchsizeType   = ItemSelection->sizeType;
-        response->legendary       = 0;
-        response->count           = 1;
-        response->stamina         = CalculateStamina(ItemSelection->maxSkill, 1);
-        response->delay           = CalculateDelay(PChar, ItemSelection->baseDelay, ItemSelection->sizeType, rod, 1);
-        response->regen           = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, ItemSelection->sizeType, ItemSelection->maxSkill, Legendary::No, IsNM::No);
-        response->response        = CalculateMovement(PChar, ItemSelection->baseMove, ItemSelection->sizeType, rod, 1);
-        response->attackdmg       = CalculateAttack(ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->difficulty, rod);
-        response->heal            = CalculateHeal(ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->difficulty, rod);
-        response->timelimit       = CalculateHookTime(PChar, ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->legendary_flags, ItemSelection->sizeType, rod, bait);
-        response->sense           = CalculateFishSense(PChar, response, fishingSkill, (FISHINGCATCHTYPE)response->catchtype, ItemSelection->sizeType, ItemSelection->maxSkill, Legendary::No, ItemSelection->minLength, ItemSelection->maxLength, ItemSelection->ranking, rod);
-        response->hooksense       = ItemSelection->sizeType == FISHINGSIZETYPE_SMALL ? FISHINGHOOKSENSETYPE_SMALL : FISHINGHOOKSENSETYPE_LARGE;
-        response->special         = CalculateLuckyTiming(PChar, fishingSkill, ItemSelection->maxSkill, ItemSelection->sizeType, rod, bait, Legendary::No);
+        response->hooked            = true;
+        response->catchid           = ItemSelection->fishID;
+        response->catchtype         = FISHINGCATCHTYPE_ITEM;
+        response->catchlevel        = ItemSelection->maxSkill;
+        response->catchdifficulty   = ItemSelection->difficulty;
+        response->catchsizeType     = ItemSelection->sizeType;
+        response->legendary         = 0;
+        response->count             = 1;
+        const int staminaMultiplier = formula::RollStaminaMultiplier();
+        response->stamina           = CalculateStamina(staminaMultiplier, ItemSelection->maxSkill, 1);
+        response->delay             = CalculateDelay(PChar, ItemSelection->baseDelay, ItemSelection->sizeType, rod, 1);
+        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, ItemSelection->sizeType, ItemSelection->maxSkill, staminaMultiplier, Legendary::No);
+        response->response          = CalculateMovement(PChar, ItemSelection->baseMove, ItemSelection->sizeType, rod, 1);
+        response->attackdmg         = CalculateAttack(ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->difficulty, rod);
+        response->heal              = CalculateHeal(ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->difficulty, rod);
+        response->timelimit         = CalculateHookTime(PChar, ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->legendary_flags, ItemSelection->sizeType, rod, bait);
+        response->sense             = CalculateFishSense(PChar, response, fishingSkill, (FISHINGCATCHTYPE)response->catchtype, ItemSelection->sizeType, ItemSelection->maxSkill, Legendary::No, ItemSelection->minLength, ItemSelection->maxLength, ItemSelection->ranking, rod);
+        response->hooksense         = ItemSelection->sizeType == FISHINGSIZETYPE_SMALL ? FISHINGHOOKSENSETYPE_SMALL : FISHINGHOOKSENSETYPE_LARGE;
+        response->special           = CalculateLuckyTiming(PChar, fishingSkill, ItemSelection->maxSkill, ItemSelection->sizeType, rod, bait, Legendary::No);
+
+        // Retail names a Cobalt Jellyfish with a keen angler's sense as it names a fish, with the same
+        // +50 intuition and seven-step heal. 98 retail item hooks have angler_sense 2; the 94 keen messages
+        // found after them all name 4443 (https://lens.sruon.dev/c/4zACXyjaJ8_y#packet=49787), and
+        // 9,282 item hooks with a good feeling had none (tools/mogsafe/changes/fishing_regen_1217)
+        if (response->sense == FISHINGSENSETYPE_GOOD && (ItemSelection->fishFlags & FISHFLAG_KEEN_ITEM) &&
+            xirand::GetRandomNumber<uint16>(100) < CalculateCriticalBite(fishingSkill, ItemSelection->maxSkill, rod))
+        {
+            response->hooksense += 2;
+            response->sense = FISHINGSENSETYPE_KEEN_ANGLERS_SENSE;
+            response->special += 50;
+            response->heal = CalculateHeal(Legendary::No, ItemSelection->difficulty, rod, KeenSense::Yes);
+        }
     }
     else if (MobSelection != nullptr && selector < ItemPoolWeight + FishPoolWeight + MobPoolWeight)
     { // Hooked mob
@@ -2788,9 +2844,10 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
             response->catchsizeType       = FISHINGSIZETYPE_LARGE;
             response->legendary           = 0;
             response->count               = 1;
-            response->stamina             = CalculateStamina(MobSelection->level, 1);
+            const int staminaMultiplier   = formula::RollStaminaMultiplier();
+            response->stamina             = CalculateStamina(staminaMultiplier, MobSelection->level, 1);
             response->delay               = CalculateDelay(PChar, MobSelection->baseDelay, response->catchsizeType, rod, 1);
-            response->regen               = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, MobSelection->level, Legendary::No, IsNM{ MobSelection->nm });
+            response->regen               = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, MobSelection->level, staminaMultiplier, Legendary::No);
             response->response            = CalculateMovement(PChar, MobSelection->baseMove, response->catchsizeType, rod, 1);
             response->attackdmg           = CalculateAttack(Legendary::No, MobSelection->difficulty, rod);
             response->heal                = CalculateHeal(Legendary::No, MobSelection->difficulty, rod);
@@ -2813,25 +2870,26 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
     }
     else if (ChestSelection > 0 && selector < ItemPoolWeight + FishPoolWeight + MobPoolWeight + ChestPoolWeight)
     { // Hooked chest
-        response->hooked          = true;
-        response->catchid         = ChestSelection;
-        response->catchtype       = FISHINGCATCHTYPE_CHEST;
-        response->catchlevel      = 1;
-        response->catchdifficulty = 1;
-        response->catchsizeType   = FISHINGSIZETYPE_LARGE;
-        response->legendary       = 0;
-        response->count           = 1;
-        response->stamina         = CalculateStamina(-14, 1);
-        response->delay           = CalculateDelay(PChar, 10, response->catchsizeType, rod, 1);
-        response->regen           = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, 1, Legendary::No, IsNM::No);
-        response->response        = CalculateMovement(PChar, 15, response->catchsizeType, rod, 1);
-        response->attackdmg       = CalculateAttack(Legendary::No, 16, rod);
-        response->heal            = CalculateHeal(Legendary::No, 16, rod);
-        response->timelimit       = CalculateHookTime(PChar, Legendary::No, 0, response->catchsizeType, rod, bait);
-        response->sense           = CalculateFishSense(PChar, response, fishingSkill, FISHINGCATCHTYPE_CHEST, FISHINGSIZETYPE_LARGE, 1, Legendary::No, 1, 1, 1, rod);
-        response->angle           = ChestAngle;
-        response->hooksense       = FISHINGHOOKSENSETYPE_LARGE;
-        response->special         = CalculateLuckyTiming(PChar, fishingSkill, 16, FISHINGSIZETYPE_LARGE, rod, bait, Legendary::No);
+        response->hooked            = true;
+        response->catchid           = ChestSelection;
+        response->catchtype         = FISHINGCATCHTYPE_CHEST;
+        response->catchlevel        = 1;
+        response->catchdifficulty   = 1;
+        response->catchsizeType     = FISHINGSIZETYPE_LARGE;
+        response->legendary         = 0;
+        response->count             = 1;
+        const int staminaMultiplier = formula::RollStaminaMultiplier();
+        response->stamina           = CalculateStamina(staminaMultiplier, -14, 1);
+        response->delay             = CalculateDelay(PChar, 10, response->catchsizeType, rod, 1);
+        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, 1, staminaMultiplier, Legendary::No);
+        response->response          = CalculateMovement(PChar, 15, response->catchsizeType, rod, 1);
+        response->attackdmg         = CalculateAttack(Legendary::No, 16, rod);
+        response->heal              = CalculateHeal(Legendary::No, 16, rod);
+        response->timelimit         = CalculateHookTime(PChar, Legendary::No, 0, response->catchsizeType, rod, bait);
+        response->sense             = CalculateFishSense(PChar, response, fishingSkill, FISHINGCATCHTYPE_CHEST, FISHINGSIZETYPE_LARGE, 1, Legendary::No, 1, 1, 1, rod);
+        response->angle             = ChestAngle;
+        response->hooksense         = FISHINGHOOKSENSETYPE_LARGE;
+        response->special           = CalculateLuckyTiming(PChar, fishingSkill, 16, FISHINGSIZETYPE_LARGE, rod, bait, Legendary::No);
     }
     else
     { // Hooked nothing
@@ -3081,6 +3139,13 @@ void FishingAction(CCharEntity* PChar, const GP_CLI_COMMAND_FISHING_2_MODE mode,
                         PChar->fishingToken = 0;
                         ReelInCatch(PChar);
                         BaitLoss(PChar, RemoveFly::No, SendUpdate::Yes);
+
+                        // Retail: 0x027, the bait's 0x01F and 0x01D, then the key item table
+                        // https://lens.sruon.dev/c/BL2awP8BSNmR#packet=130085
+                        if (PChar->hookedFish->catchtype == FISHINGCATCHTYPE_KEYITEM)
+                        {
+                            PChar->pushPacket<GP_SERV_COMMAND_SCENARIOITEM>(PChar, static_cast<uint8>(PChar->hookedFish->catchid >> 9));
+                        }
                     }
                     else
                     {
@@ -3504,6 +3569,30 @@ void LoadFishingCatchLists()
     }
 }
 
+void LoadFishingKeyItems()
+{
+    FishingKeyItems.clear();
+
+    const auto rset = db::preparedStmt("SELECT keyitem, zoneid, areaid, baitid, size_type, "
+                                       "skill_level, difficulty, base_delay, base_move "
+                                       "FROM fishing_keyitem "
+                                       "ORDER BY zoneid, areaid, keyitem");
+    FOR_DB_MULTIPLE_RESULTS(rset)
+    {
+        FishingKeyItems.emplace_back(keyitem::Catch{
+            .zoneId     = rset->get<uint16>("zoneid"),
+            .areaId     = rset->get<uint8>("areaid"),
+            .keyItem    = rset->get<uint16>("keyitem"),
+            .baitId     = rset->get<uint16>("baitid"),
+            .sizeType   = rset->get<uint8>("size_type"),
+            .skill      = rset->get<uint8>("skill_level"),
+            .difficulty = rset->get<uint8>("difficulty"),
+            .baseDelay  = rset->get<uint8>("base_delay"),
+            .baseMove   = rset->get<uint8>("base_move"),
+        });
+    }
+}
+
 void InitializeFishingSystem()
 {
     LoadFishingMessages();
@@ -3516,10 +3605,13 @@ void InitializeFishingSystem()
     LoadFishingAreas();
     LoadFishGroups();
     LoadFishingCatchLists();
+    LoadFishingKeyItems();
 }
 
 void CleanupFishing()
 {
+    FishingKeyItems.clear();
+
     for (auto fish : FishList)
     {
         destroy(fish.second->reqFish);

@@ -147,7 +147,9 @@ class Rows(Base):
                 self.assertIn(row["stamina"], fd.staminas(skill, row["n_caught"]))
 
     def test_the_server_scales_the_result(self):
-        self.assertIn("return formula::Stamina(formula::RollStaminaMultiplier(), skill, count);", FISHINGUTILS)
+        self.assertIn("return formula::Stamina(staminaMultiplier, skill, count);", FISHINGUTILS)
+        # fishing_regen_1217: each catch draws one multiplier for its stamina and its regen
+        self.assertEqual(FISHINGUTILS.count("= formula::RollStaminaMultiplier();"), FISHINGUTILS.count("CalculateStamina(staminaMultiplier,"))
         self.assertEqual(FISHINGUTILS.count("return formula::DelayOrMove("), 2)
 
 

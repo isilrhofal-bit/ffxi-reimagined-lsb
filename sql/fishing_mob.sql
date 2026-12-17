@@ -258,6 +258,7 @@ INSERT INTO `fishing_mob` VALUES (17289219,'Bigclaw',125,20,1,1,10,16,10,15,255,
 INSERT INTO `fishing_mob` VALUES (17289220,'Bigclaw',125,20,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17289221,'Razorjaw_Pugil',125,40,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17293313,'Qufim_Pugil',126,10,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
+INSERT INTO `fishing_mob` VALUES (17293314,'Greater_Pugil',126,20,1,1,10,15,11,15,255,255,0,0,0,1000,0,0,0,0,0,0,0); -- https://lens.sruon.dev/c/Us8zkmec5PI4#packet=26851
 INSERT INTO `fishing_mob` VALUES (17293315,'Sea_Bishop',126,10,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17293316,'Vepar',126,10,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17293317,'Kraken',126,10,1,1,10,16,10,15,3,71,1,0,0,1000,0,0,0,0,0,1,0); -- Capture needed
@@ -322,6 +323,8 @@ INSERT INTO `fishing_mob` VALUES (17489924,'Stygian Pugil',174,30,1,1,10,16,10,1
 INSERT INTO `fishing_mob` VALUES (17489925,'Devil Manta',174,50,1,1,1,19,8,15,255,255,1,106,1,1000,600,600,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17498113,'Big_Jaw',176,40,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17498114,'Big_Jaw',176,40,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
+INSERT INTO `fishing_mob` VALUES (17498115,'Bigclaw',176,30,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0); -- https://lens.sruon.dev/c/2fYVqjX6YmWo#packet=8086
+INSERT INTO `fishing_mob` VALUES (17498116,'Rock_Crab',176,40,1,1,10,17,9,15,255,255,0,0,0,1000,0,0,0,0,0,0,0); -- https://lens.sruon.dev/c/4zACXyjaJ8_y#packet=14387
 INSERT INTO `fishing_mob` VALUES (17498117,'Stygian_Pugil',176,50,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17559553,'Land_Crab',191,10,1,1,10,15,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17559554,'Land_Crab',191,10,1,1,10,15,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
@@ -346,6 +349,7 @@ INSERT INTO `fishing_mob` VALUES (17682433,'Sea Pugil',221,10,1,1,10,16,14,15,25
 INSERT INTO `fishing_mob` VALUES (17682434,'Ocean Crab',221,40,1,1,10,17,9,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17682435,'Ocean Pugil',221,30,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17682436,'Pirate Pugil',221,40,1,1,10,17,9,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
+INSERT INTO `fishing_mob` VALUES (17711106,'Ocean Crab',228,20,1,1,10,15,11,15,255,255,0,0,0,1000,0,0,0,0,0,0,0); -- https://lens.sruon.dev/c/xf7JUDvcdAn-#packet=1791
 INSERT INTO `fishing_mob` VALUES (17850369,'Gurgling Crab',262,10,1,1,10,16,14,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17850370,'Gurgling Crab',262,20,1,1,10,15,11,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);
 INSERT INTO `fishing_mob` VALUES (17850371,'Gurgling Crab',262,30,1,1,10,16,10,15,255,255,0,0,0,1000,0,0,0,0,0,0,0);

@@ -289,6 +289,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (17407,5134,2); -- Minnow,           
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4464,3); -- Minnow,                 Pipira,           Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5470,2); -- Minnow,                 Pirarucu,         Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4305,2); -- Minnow,                 Ryugu Titan,      Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (17407,5817,2); -- Minnow,                 Tiger Shark,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4354,3); -- Minnow,                 Shining Trout,    Power : 3
 INSERT INTO `fishing_bait_affinity` VALUES (17407,4463,2); -- Minnow,                 Takitaro,         Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17407,5130,3); -- Minnow,                 Tavnazian Goby,   Power : 3
@@ -614,6 +615,7 @@ INSERT INTO `fishing_bait_affinity` VALUES (16994,4454,2); -- Slice Of Carp,    
 INSERT INTO `fishing_bait_affinity` VALUES (16994,4477,2); -- Slice Of Carp,          Gavial Fish,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (16994,4306,2); -- Slice Of Carp,          Giant Donko,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (16994,4464,2); -- Slice Of Carp,          Pipira,           Power : 2
+INSERT INTO `fishing_bait_affinity` VALUES (16994,5817,2); -- Slice Of Carp,          Tiger Shark,      Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17392,4461,2); -- Slice of Sardine,       Bastore Bream,    Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17392,4471,2); -- Slice of Sardine,       Bladefish,        Power : 2
 INSERT INTO `fishing_bait_affinity` VALUES (17392,4399,2); -- Slice of Sardine,       Bluetail,         Power : 2

@@ -1470,6 +1470,7 @@ INSERT INTO `fishing_group` VALUES (136,4480,900);   -- Gugru Tuna
 INSERT INTO `fishing_group` VALUES (136,4485,700);   -- Noble Lady
 INSERT INTO `fishing_group` VALUES (136,4514,1000);  -- Quus
 INSERT INTO `fishing_group` VALUES (136,5128,850);   -- Cone Calamary
+INSERT INTO `fishing_group` VALUES (136,5817,1000);  -- Tiger Shark
 INSERT INTO `fishing_group` VALUES (136,14242,500);  -- Rusty Subligar
 
 -- Ship bound for Selbina (with Pirates), Whole Zone / Ship bound for Mhaura (with Pirates), Whole Zone

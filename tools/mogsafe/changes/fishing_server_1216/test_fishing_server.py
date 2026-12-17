@@ -153,7 +153,9 @@ class Stamina(unittest.TestCase):
         self.assertIn("constexpr int StaminaMultiplierMin = 95;", FORMULAS)
         self.assertIn("constexpr int StaminaMultiplierMax = 105;", FORMULAS)
         self.assertIn("xirand::GetRandomNumber(StaminaMultiplierMin, StaminaMultiplierMax + 1)", FORMULAS)
-        self.assertIn("return formula::Stamina(formula::RollStaminaMultiplier(), skill, count);", FISHINGUTILS)
+        self.assertIn("return formula::Stamina(staminaMultiplier, skill, count);", FISHINGUTILS)
+        # fishing_regen_1217: each catch draws one multiplier for its stamina and its regen
+        self.assertEqual(FISHINGUTILS.count("= formula::RollStaminaMultiplier();"), FISHINGUTILS.count("CalculateStamina(staminaMultiplier,"))
         self.assertNotIn("GetRandomNumber(95, 105)", FISHINGUTILS)
 
 

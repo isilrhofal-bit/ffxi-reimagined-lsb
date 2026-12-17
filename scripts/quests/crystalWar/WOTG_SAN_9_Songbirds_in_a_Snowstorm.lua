@@ -19,12 +19,10 @@ quest.reward =
     item = xi.item.ICARUS_WING,
 }
 
--- NOTE: For fishing up the required Key Items, capture was accomplished with 0 skill, and the
--- award message follows the format: <playername> obtained a <keyitem>!
-
--- During capture, a Lu Shang rod was used with 0 skill at the specific ponds.  All three key
--- items were obtained on the first attempt.  Minigame acted like a small fish (highly active),
--- and depleted stamina within ~5 seconds of playing.
+-- The three key items are fished up with the Goliath Worm from the Rocky Perch, one at each of
+-- three spots (sql/fishing_keyitem.sql). Retail hooked the spot's key item on every cast and gave
+-- it with "<player> obtained a <key item>!", like a small fish
+-- (tools/mogsafe/changes/fishing_keyitems_1217).
 
 quest.sections =
 {
@@ -170,6 +168,16 @@ quest.sections =
                 end,
             },
 
+            onFishingCheck = function(player, areaId)
+                if quest:getVar(player, 'Prog') == 3 then
+                    return {
+                        { keyItem = xi.keyItem.LANCE_FISH },
+                        { keyItem = xi.keyItem.PALADIN_LOBSTER },
+                        { keyItem = xi.keyItem.SCUTUM_CRAB },
+                    }
+                end
+            end,
+
             onZoneIn = function(player, prevZone)
                 if quest:getVar(player, 'Prog') == 1 then
                     return 1
@@ -200,6 +208,11 @@ quest.sections =
                 end,
 
                 [4] = function(player, csid, option, npc)
+                    -- Retail takes the three key items when this event ends:
+                    -- https://lens.sruon.dev/c/BL2awP8BSNmR#packet=135821
+                    player:delKeyItem(xi.keyItem.LANCE_FISH)
+                    player:delKeyItem(xi.keyItem.PALADIN_LOBSTER)
+                    player:delKeyItem(xi.keyItem.SCUTUM_CRAB)
                     quest:setVar(player, 'Prog', 5)
                 end,
 

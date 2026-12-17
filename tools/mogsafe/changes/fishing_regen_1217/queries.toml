@@ -1,0 +1,32 @@
+# Retail evidence for the fishing changes of 2026-12-17 (docs/bugs.md of the client repository,
+# "LSB fishing differences left after fish-data-1217"): the minigame's regen value, the keen
+# angler's sense on item catches, Tiger Shark (5817) and the fishing monsters LSB lacked.
+# test_fishing_regen.py checks fishing_formulas.h, fishingutils.cpp and sql/fishing_*.sql against
+# these snapshots. The angler's fishing skill is not a Mogsafe column: skills.json holds it, read
+# from each capture's 0x062 by skills.py.
+
+# Every minigame (0x115) with the values regen is checked against. sensed_id is the fish a keen
+# angler's sense named; monster_id the monster reeled in.
+[queries.casts]
+sql = """
+SELECT capture_id, idx, zone_id, rod_id, bait_id, hook, item_id, sensed_id, monster_id,
+       coalesce(count, 1) AS n_caught, angler_sense, feeling, intuition, stamina, regen,
+       arrow_delay, move_frequency, arrow_damage, arrow_regen, outcome, lens_url
+FROM fishing
+WHERE regen IS NOT NULL
+ORDER BY capture_id, idx
+"""
+page_size = 9000
+
+# Each 0x02A message after an item hook with a keen angler's sense (angler_sense 2), grouped by
+# message and the id it names. The fishing table names only fish in sensed_id; the keen message
+# (the zone's offset + 0x35) names the item.
+[queries.keen_messages]
+sql = """
+SELECT f.zone_id AS zone, e.message AS message, e.params[1] AS named, count() AS n, any(e.lens_url) AS lens_url
+FROM (SELECT capture_id, idx, message, params, lens_url FROM events WHERE opcode = 42 AND capture_id IN (SELECT capture_id FROM fishing WHERE hook = 'item' AND angler_sense = 2)) AS e
+ASOF JOIN (SELECT capture_id, idx, zone_id, hook, angler_sense FROM fishing WHERE capture_id IN (SELECT capture_id FROM fishing WHERE hook = 'item' AND angler_sense = 2)) AS f
+ON e.capture_id = f.capture_id AND e.idx >= f.idx
+WHERE f.hook = 'item' AND f.angler_sense = 2 AND e.idx - f.idx < 400
+GROUP BY zone, message, named ORDER BY n DESC, zone, message
+"""
