@@ -37,9 +37,12 @@ zoneObject.onZoneIn = function(player, prevZone)
 end
 
 -- Retail sends fust on the character at every zone-in, from every entry, to the character and
--- to the characters near it (tools/mogsafe/changes/zone_visuals_ranguemont_1217).
-zoneObject.afterZoneIn = function(player)
-    player:entityVisualPacketInRange('fust')
+-- to the characters near it (tools/mogsafe/changes/zone_visuals_ranguemont_1217), a median 490 ms
+-- after the client's 0x00C (GAMEOK) (tools/mogsafe/changes/visual_timing_1217).
+zoneObject.onGameOk = function(player)
+    player:timer(490, function(playerArg)
+        playerArg:entityVisualPacketInRange('fust')
+    end)
 end
 
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)

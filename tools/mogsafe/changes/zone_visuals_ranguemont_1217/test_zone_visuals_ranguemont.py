@@ -11,7 +11,8 @@ Retail sends fust 44 to 61 packets (0.7 to 1.3 s; 3 to 4 s in captures with whol
 timestamps) after the 0x00A, in the server's next packets after the client's zone-in replies
 (0x00C, 0x05A). The packet count is smaller than in other zones because Ranguemont Pass sends fewer
 packets in between; it is the zone-in's visual, as zone_visuals_1217 found for Pso'Xja. LSB sends
-it from afterZoneIn, 4 s after the zone-in, as it sends the other zones' zone-in visuals.
+it from the zone's onGameOk, 490 ms after the client's 0x00C, the median retail delay
+(../visual_timing_1217 checks that timing).
 
 Retail sends it to the characters near the one zoning in as well: arrivals.jsonl (decode_visuals.mjs,
 arrivals mode) holds the other characters who zoned in near the recorder, and the recorder got fust

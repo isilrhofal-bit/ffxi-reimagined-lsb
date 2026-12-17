@@ -395,6 +395,7 @@ void OnGameIn(CCharEntity* PChar, bool zoning);
 void OnZoneIn(CCharEntity* PChar);
 void OnZoneOut(CCharEntity* PChar);
 void AfterZoneIn(CBaseEntity* PChar);
+void OnGameOk(CCharEntity* PChar);
 void OnZoneInitialize(xi::ZoneId ZoneID);
 void OnZoneTick(CZone* PZone);
 

@@ -41,6 +41,15 @@
 // c2s 0x01A (src/map/packets/c2s/0x01a_action.h): 0x04 UniqueNo, 0x08 ActIndex, 0x0A ActionID.
 // An NPC's id is 0x1000000 or more.
 //
+// With "timing" as first argument it reads, for the same kind of snapshot as doors (zone visits), when
+// things happen (../visual_timing_1217): each line holds the visit's 0x00A and the client's first
+// c2s 0x00C (GAMEOK) after it, every 0x039, every NPC animation change between 8 and 9 as in doors
+// mode, every s2c 0x05B (WPOS, src/map/packets/s2c/0x05b_wpos.h: 0x04 x, 0x08 y, 0x0C z, 0x10
+// UniqueNo, 0x16 Mode) on the character, and every jump of the character's own position: a c2s
+// 0x015 (src/map/packets/c2s/0x015_pos.h: 0x04 x, 0x08 z, 0x0C y, the height last) more than
+// JUMP_YALMS from the one before it. Each carries ts, the capture's time in milliseconds:
+//   node decode_visuals.mjs timing <node_modules/@ffxi-dev/xicap> <capture dir> snapshots/visits.json > evidence.jsonl
+//
 // Each .xicap is the download_url of its captures row: https://mogsafe.sruon.dev/c/<capture_id>.
 // Packet indexes count from 0, as Mogsafe's idx and Lens's #packet= count.
 // Offsets include the 4-byte packet header:
@@ -58,7 +67,9 @@ import { join } from 'node:path';
 const events = process.argv[2] === 'events';
 const doors = process.argv[2] === 'doors';
 const arrivals = process.argv[2] === 'arrivals';
-const [readerDir, captureDir, snapshotPath] = process.argv.slice(events || doors || arrivals ? 3 : 2);
+const timing = process.argv[2] === 'timing';
+const [readerDir, captureDir, snapshotPath] = process.argv.slice(events || doors || arrivals || timing ? 3 : 2);
+const JUMP_YALMS = 3;
 const ARRIVAL_YALMS = 4;
 const PRESENT_PACKETS = 300;
 const ARRIVAL_WINDOW = 400;
@@ -157,6 +168,119 @@ if (arrivals) {
         .filter((arrival) => arrival.since_own_zone_in > PRESENT_PACKETS)
         .filter((arrival) => (entries.get(arrival.zone_id) ?? []).some(([x, z]) => Math.hypot(x - arrival.x, z - arrival.z) <= ARRIVAL_YALMS))
         .map((arrival) => JSON.stringify(arrival));
+    writeSync(1, lines.join('\n') + '\n');
+    process.exit(0);
+}
+
+if (timing) {
+    const visits = new Map();
+    for (const row of snapshot.rows) {
+        const id = row[col.capture_id];
+        if (!visits.has(id)) {
+            visits.set(id, []);
+        }
+        visits.get(id).push({
+            capture_id: id,
+            idx: row[col.idx],
+            end_idx: row[col.end_idx],
+            zone_id: row[col.zone_id],
+            char_id: null,
+            zone_in: null,
+            gameok: null,
+            visuals: [],
+            changes: [],
+            wpos: [],
+            jumps: [],
+        });
+    }
+
+    const lines = [];
+    for (const captureId of [...visits.keys()].sort()) {
+        const rows = visits.get(captureId);
+        const reader = await Reader.open(readFileSync(join(captureDir, `${captureId}.xicap`)));
+        let index = -1;
+        let charId = null;
+        let animation = new Map();
+        let last = null;
+        const lastIndex = Math.max(...rows.map((row) => row.end_idx));
+        for (const packet of reader) {
+            index += 1;
+            if (index > lastIndex) {
+                break;
+            }
+
+            const d = packet.data;
+            const view = new DataView(d.buffer, d.byteOffset, d.byteLength);
+            const c2s = (packet.flags & PacketFlag.ClientToServer) !== 0;
+            const ts = Math.round(packet.timestamp);
+            if (!c2s && packet.opcode === 0x00A) {
+                charId = view.getUint32(0x04, true);
+                animation = new Map();
+                last = null;
+            }
+
+            const visit = rows.find((row) => row.idx <= index && index <= row.end_idx);
+            if (!visit) {
+                continue;
+            }
+
+            visit.char_id = visit.char_id ?? charId;
+            if (c2s) {
+                if (packet.opcode === 0x00C && visit.zone_in && !visit.gameok) {
+                    visit.gameok = { idx: index, ts };
+                } else if (packet.opcode === 0x015 && d.byteLength >= 0x10) {
+                    const now = [view.getFloat32(0x04, true), view.getFloat32(0x0C, true), view.getFloat32(0x08, true)];
+                    if (last && Math.hypot(now[0] - last[0], now[1] - last[1], now[2] - last[2]) > JUMP_YALMS) {
+                        visit.jumps.push({ idx: index, ts, from: last.map((v) => Math.round(v * 1000) / 1000), to: now.map((v) => Math.round(v * 1000) / 1000) });
+                    }
+
+                    last = now;
+                }
+
+                continue;
+            }
+
+            if (packet.opcode === 0x00A && index === visit.idx) {
+                visit.zone_in = { idx: index, ts };
+            } else if (packet.opcode === 0x039) {
+                visit.visuals.push({
+                    idx: index,
+                    ts,
+                    id: String.fromCharCode(...d.subarray(0x0C, 0x10)),
+                    caster: view.getUint32(0x04, true),
+                    target: view.getUint32(0x08, true),
+                });
+            } else if (packet.opcode === 0x05B && d.byteLength >= 0x18 && view.getUint32(0x10, true) === charId) {
+                visit.wpos.push({ idx: index, ts, x: view.getFloat32(0x04, true), y: view.getFloat32(0x08, true), z: view.getFloat32(0x0C, true), mode: d[0x16] });
+            } else if (packet.opcode === 0x00E && d.byteLength >= 0x20) {
+                const entity = view.getUint32(0x04, true);
+                const flags = d[0x0A];
+                if (entity < NPC_ID_MIN) {
+                    continue;
+                }
+
+                if (flags & 0x20) {
+                    animation.delete(entity);
+                    continue;
+                }
+
+                if (flags & 0x04) {
+                    const now = d[0x1F];
+                    const before = animation.get(entity);
+                    animation.set(entity, now);
+                    if (before !== undefined && before !== now && [8, 9].includes(before) && [8, 9].includes(now)) {
+                        visit.changes.push({ idx: index, ts, entity, from: before, to: now });
+                    }
+                }
+            }
+        }
+
+        reader.close();
+        for (const row of rows) {
+            lines.push(JSON.stringify(row));
+        }
+    }
+
     writeSync(1, lines.join('\n') + '\n');
     process.exit(0);
 }

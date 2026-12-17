@@ -111,7 +111,7 @@ def script_visuals(zone_scripts=()):
     calls = {}
     for line in output.splitlines():
         zone, command, entity, *delay = line.split("\t")
-        call = (command, entity) + tuple(int(ms) for ms in delay)
+        call = (command, entity) + tuple(int(ms) if ms.isdigit() else ms for ms in delay)
         calls.setdefault(int(zone) if zone.isdigit() else zone, []).append(call)
     return {zone: tuple(found) for zone, found in calls.items()}
 

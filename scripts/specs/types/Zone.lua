@@ -3,6 +3,7 @@
 ---@class TZone
 ---@field onZoneIn? fun(player: CBaseEntity, prevZone: xi.zone): integer|table<integer>?
 ---@field afterZoneIn? fun(player: CBaseEntity)
+---@field onGameOk? fun(player: CBaseEntity)
 ---@field onZoneOut? fun(player: CBaseEntity)
 ---@field onTriggerAreaEnter? fun(player: CBaseEntity, triggerArea: ITriggerArea, optInstance: CInstance?)
 ---@field onTriggerAreaLeave? fun(player: CBaseEntity, triggerArea: ITriggerArea, optInstance: CInstance?)
