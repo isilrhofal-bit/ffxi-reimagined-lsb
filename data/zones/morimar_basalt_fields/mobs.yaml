@@ -566,7 +566,7 @@ templates:
   Sinewy_Matamata:
     id:            5104
     species:       matamata
-    skill_list_id: 275
+    skill_list_id: 60275
     attributes:
       combat:
         skill: great_axe

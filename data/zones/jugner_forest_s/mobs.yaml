@@ -2587,7 +2587,7 @@ templates:
     id:            7273
     display_name:  Orcish_Dragonbrander
     species:       orc_s
-    skill_list_id: 60294
+    skill_list_id: 60299
     attributes:
       combat:
         skill: polearm

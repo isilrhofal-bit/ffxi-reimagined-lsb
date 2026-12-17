@@ -114,7 +114,7 @@ templates:
   Ameretat:
     id:            106
     species:       ameretat
-    skill_list_id: 60300
+    skill_list_id: 60305
     attributes:
       combat:
         skill: scythe

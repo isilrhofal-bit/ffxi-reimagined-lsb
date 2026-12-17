@@ -1500,7 +1500,7 @@ templates:
     id:            2123
     species:       ameretat
     type:          [notorious]
-    skill_list_id: 60301
+    skill_list_id: 60306
     attributes:
       combat:
         skill: scythe

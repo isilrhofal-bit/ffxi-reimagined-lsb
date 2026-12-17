@@ -97,3 +97,45 @@ FROM sc INNER JOIN prev AS p ON p.capture_id = sc.capture_id AND p.target_id = s
 GROUP BY sc.capture_id, sc.idx, sc.action_id, sc.proc_message, sc.lens_url
 ORDER BY spell_id, closed, capture_id
 """
+
+# The amounts players and trusts dealt (not a zone mob; resends left out) with these spells, by
+# spell and message: damage (2, 264, magic burst 252), healing (7) and drain (227).
+[queries.magnitudes]
+sql = """
+SELECT r.action_id AS spell_id, r.message AS message, count() AS n,
+       min(r.value) AS value_min, quantiles(0.1, 0.5, 0.9)(r.value) AS value_q, max(r.value) AS value_max,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 4 AND r.action_id BETWEEN 700 AND 753 AND NOT a.resend AND NOT a.actor_is_mob
+  AND r.message IN (2, 7, 227, 252, 264)
+GROUP BY spell_id, message ORDER BY spell_id, message
+"""
+
+# Which monsters used the TP moves these spells are learned from (category 11, resends left
+# out), by move, monster name (its 0x00E name) and zone.
+[queries.mob_skill_users]
+sql = """
+SELECT a.action_id AS skill_id, e.name AS mob_name, a.zone_id AS zone_id, count() AS n,
+       argMin(a.lens_url, (a.capture_id, a.idx)) AS lens_url, groupUniqArray(5)(a.capture_id) AS capture_ids
+FROM actions AS a
+LEFT JOIN (SELECT capture_id, entity_id, any(name) AS name FROM entity_changes WHERE monster GROUP BY capture_id, entity_id) AS e
+  ON e.capture_id = a.capture_id AND e.entity_id = a.actor_id
+WHERE a.category = 11 AND NOT a.resend AND a.action_id IN (2916, 3131, 2735, 2736, 2737, 2738, 2739, 2740, 2741, 2742, 3072, 3304)
+GROUP BY skill_id, mob_name, zone_id
+ORDER BY skill_id, n DESC, mob_name, zone_id
+"""
+
+# The results of the TP moves this change enables in sql/mob_skills.sql: animation (sub_kind),
+# targets, hit distortion and knockback, and the ready time (ms from its start).
+[queries.mob_skill_results]
+sql = """
+SELECT r.action_id AS skill_id, r.message AS message, count() AS n,
+       arraySort(groupUniqArray(r.sub_kind)) AS animations, max(r.target_index) + 1 AS max_targets,
+       countIf(bitAnd(r.scale, 3) != 0) AS with_distortion,
+       arraySort(groupUniqArray(bitShiftRight(r.scale, 2))) AS knockback_values,
+       quantile(0.5)(a.ready_ms) AS ready_ms_median,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 11 AND NOT a.resend AND r.action_id IN (2916, 3131, 3072)
+GROUP BY skill_id, message ORDER BY skill_id, message
+"""

@@ -14,8 +14,8 @@
 -- the retail DAT (tools/mogsafe/changes/blue_spells_1217/dat_spells.json); 5 hit(s) as the
 -- help text says; hit distortion on its damage results, no knockback (snapshots/results.json).
 -- Skillchain: retail closed Reverberation after Evisceration (Gravitation, Transfixion) and Darkness
--- after Chant du Cygne (Light, Distortion) with it (snapshots/skillchains.json): Gravitation,
--- Reverberation.
+-- after Chant du Cygne (Light, Distortion) with it (snapshots/skillchains.json): Gravitation and
+-- Reverberation, as LSB's commented blue_spell_list row had them.
 -- No retail evidence: damage type, ecosystem, fTP, WSC and damage cap. fTP, WSC and cap are those of
 -- amorphic_spikes.lua (LSB, 5 hit(s) as well); the ecosystem is the family of LSB's mob skill list
 -- that uses the learn-from mob skill, or unclassified where LSB has none.

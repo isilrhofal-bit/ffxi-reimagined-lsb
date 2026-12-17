@@ -180,12 +180,12 @@ INSERT INTO `blue_spell_list` VALUES (705,2974,4,29,8,0,0,0,NULL); -- Foul Water
 INSERT INTO `blue_spell_list` VALUES (706,2988,2,15,8,12,0,0,NULL); -- Glutinous Dart
 INSERT INTO `blue_spell_list` VALUES (707,3030,5,17,8,0,0,0,NULL); -- Retinal Glare
 INSERT INTO `blue_spell_list` VALUES (708,2930,6,24,8,0,0,0,NULL); -- Subduction
-INSERT INTO `blue_spell_list` VALUES (709,2916,7,24,3,6,11,0,NULL); -- Thrashing Assault
+INSERT INTO `blue_spell_list` VALUES (709,2916,7,24,3,11,0,0,NULL); -- Thrashing Assault
 INSERT INTO `blue_spell_list` VALUES (710,1952,4,17,2,0,0,0,NULL); -- Erratic Flutter
 INSERT INTO `blue_spell_list` VALUES (711,2041,7,0,0,0,0,0,NULL); -- Restoral
 INSERT INTO `blue_spell_list` VALUES (712,2051,6,0,0,0,0,0,NULL); -- Rail Cannon
 INSERT INTO `blue_spell_list` VALUES (713,2054,6,0,0,0,0,0,NULL); -- Diffusion Ray
-INSERT INTO `blue_spell_list` VALUES (714,2073,6,0,0,3,10,0,NULL); -- Sinker Drill
+INSERT INTO `blue_spell_list` VALUES (714,2073,6,0,0,9,5,0,NULL); -- Sinker Drill
 INSERT INTO `blue_spell_list` VALUES (715,3063,6,0,0,0,0,0,NULL); -- Molting Plumage
 INSERT INTO `blue_spell_list` VALUES (716,3099,6,0,0,0,0,0,NULL); -- Nectarous Deluge
 INSERT INTO `blue_spell_list` VALUES (717,3131,6,0,0,0,0,0,NULL); -- Sweeping Gouge

@@ -244,7 +244,7 @@ templates:
     species:       yellow_bee
     type:          [notorious]
     spell_list_id: 98
-    skill_list_id: 60291
+    skill_list_id: 60296
     attributes:
       combat:
         skill: club

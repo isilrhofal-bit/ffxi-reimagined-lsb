@@ -1468,7 +1468,7 @@ templates:
     species:       crab
     type:          [notorious]
     spell_list_id: 151
-    skill_list_id: 60295
+    skill_list_id: 60300
     attributes:
       combat:
         skill: great_sword

@@ -1169,7 +1169,7 @@ templates:
     species:       warrior
     type:          [notorious]
     spell_list_id: 4046
-    skill_list_id: 60278
+    skill_list_id: 60279
     attributes:
       combat:
         skill:    sword

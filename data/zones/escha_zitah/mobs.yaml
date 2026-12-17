@@ -484,7 +484,7 @@ templates:
   Eschan_Shadow_Dragon:
     id:            5541
     species:       dragon
-    skill_list_id: 60304
+    skill_list_id: 60309
     attributes:
       combat:
         skill: staff
@@ -669,7 +669,7 @@ templates:
   Eschan_Yztarg:
     id:            5365
     species:       yztarg
-    skill_list_id: 60288
+    skill_list_id: 60291
     attributes:
       combat:
         skill: scythe
@@ -711,7 +711,7 @@ templates:
   Fleetstalker:
     id:            5720
     species:       red_yztarg
-    skill_list_id: 60289
+    skill_list_id: 60292
     attributes:
       combat:
         skill: scythe

@@ -786,7 +786,7 @@ templates:
     id:            1056
     species:       yagudo_s
     spell_list_id: 7
-    skill_list_id: 60283
+    skill_list_id: 60284
     attributes:
       combat:
         skill: dagger

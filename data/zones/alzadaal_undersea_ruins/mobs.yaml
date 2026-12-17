@@ -8,7 +8,7 @@ templates:
     species:       alexander
     type:          [notorious]
     spell_list_id: 214
-    skill_list_id: 60296
+    skill_list_id: 60301
     attributes:
       combat:
         skill: club

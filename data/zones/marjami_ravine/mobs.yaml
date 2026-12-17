@@ -279,7 +279,7 @@ templates:
   Hurkan:
     id:            4678
     species:       waktza
-    skill_list_id: 460
+    skill_list_id: 60293
     attributes:
       combat:
         skill: scythe

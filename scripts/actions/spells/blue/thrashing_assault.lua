@@ -8,13 +8,13 @@
 -- Level: 99
 -- Casting Time: 0.5 seconds
 -- Recast Time: 60 seconds
--- Skillchain Element(s): Fusion, Transfixion
+-- Skillchain Element(s): Fusion
 -----------------------------------
 -- Retail: MP, cast and recast time, level, element (none: physical), range and help text from
 -- the retail DAT (tools/mogsafe/changes/blue_spells_1217/dat_spells.json); 4 hit(s) as the
 -- help text says; hit distortion on its damage results, no knockback (snapshots/results.json).
--- Skillchain: retail closed Fusion and Light with it (snapshots/skillchains.json), so it has Fusion;
--- the second property, Transfixion, is LSB's commented row's, without retail evidence.
+-- Skillchain: retail closed Fusion and Light with it (snapshots/skillchains.json): Fusion, as LSB's
+-- commented blue_spell_list row had it.
 -- No retail evidence: damage type, ecosystem, fTP, WSC and damage cap. fTP, WSC and cap are those of
 -- quadrastrike.lua (LSB, 4 hit(s) as well); the ecosystem is the family of LSB's mob skill list
 -- that uses the learn-from mob skill, or unclassified where LSB has none.
@@ -33,7 +33,6 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.attackType      = xi.attackType.PHYSICAL
     params.damageType      = xi.damageType.SLASHING
     params.skillchainType  = xi.skillchainType.FUSION
-    params.skillchainType2 = xi.skillchainType.TRANSFIXION
 
     params.numHits       = 4
     params.ftp0          = 1.1875

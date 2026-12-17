@@ -8,7 +8,7 @@
 -- Level: 99
 -- Casting Time: 0.5 seconds
 -- Recast Time: 35 seconds
--- Skillchain Element(s): Scission, Reverberation
+-- Skillchain Element(s): Fragmentation, Distortion
 -----------------------------------
 -- Retail: MP, cast and recast time, level, element (none: physical), range and help text from
 -- the retail DAT (tools/mogsafe/changes/blue_spells_1217/dat_spells.json); 1 hit(s) as the
@@ -33,8 +33,8 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.tpModifier      = xi.spells.blue.tpMod.DAMAGE
     params.attackType      = xi.attackType.PHYSICAL
     params.damageType      = xi.damageType.BLUNT
-    params.skillchainType  = xi.skillchainType.SCISSION
-    params.skillchainType2 = xi.skillchainType.REVERBERATION
+    params.skillchainType  = xi.skillchainType.FRAGMENTATION
+    params.skillchainType2 = xi.skillchainType.DISTORTION
 
     params.numHits       = 1
     params.ftp0          = 1.5

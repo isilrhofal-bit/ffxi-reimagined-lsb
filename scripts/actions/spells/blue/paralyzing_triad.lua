@@ -8,7 +8,7 @@
 -- Level: 99
 -- Casting Time: 0.5 seconds
 -- Recast Time: 15 seconds
--- Skillchain Element(s): Induration
+-- Skillchain Element(s): Gravitation
 -----------------------------------
 -- Retail: MP, cast and recast time, level, element (none: physical), range and help text from
 -- the retail DAT (tools/mogsafe/changes/blue_spells_1217/dat_spells.json); 3 hit(s) as the
@@ -33,7 +33,7 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.tpModifier      = xi.spells.blue.tpMod.DAMAGE
     params.attackType      = xi.attackType.PHYSICAL
     params.damageType      = xi.damageType.SLASHING
-    params.skillchainType  = xi.skillchainType.INDURATION
+    params.skillchainType  = xi.skillchainType.GRAVITATION
 
     params.numHits       = 3
     params.ftp0          = 1.359375

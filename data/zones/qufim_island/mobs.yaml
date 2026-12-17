@@ -97,7 +97,7 @@ templates:
     species:       dragon
     type:          [notorious]
     spell_list_id: 1
-    skill_list_id: 60302
+    skill_list_id: 60307
     attributes:
       combat:
         skill: staff

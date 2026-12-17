@@ -6,7 +6,7 @@ templates:
     id:            265
     species:       dragon
     type:          [notorious]
-    skill_list_id: 60303
+    skill_list_id: 60308
     title:         dragon_asher
     attributes:
       combat:

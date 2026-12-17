@@ -15,8 +15,10 @@
 -- No retail evidence: ecosystem, fTP, D multiplier, damage cap and WSC, which are those of
 -- rending_deluge.lua (LSB, the level 99 magical spell that has a script); the ecosystem is the family
 -- of LSB's mob skill list that uses the learn-from mob skill, or unclassified where LSB has none.
--- The retail help text: it also removes status ailments from the caster; done once per cast, on the
--- primary target's turn, with eraseAllStatusEffect (no retail evidence of how many it removes).
+-- The retail help text: it also removes status ailments from the caster. Retail captures cannot settle
+-- which: the only Uproot casts in them are a monster's, whose status list no capture shows. Done once
+-- per cast, on the primary target's turn: every erasable effect (eraseAllStatusEffect) and every
+-- ailment a -na spell removes (poisona.lua to cursna.lua), which Erase leaves; not Doom.
 -----------------------------------
 ---@type TSpell
 local spellObject = {}
@@ -45,8 +47,27 @@ spellObject.onSpellCast = function(caster, target, spell, action)
     params.str_wsc = 0.2
     params.vit_wsc = 0.2
 
+    -- The ailments of Poisona, Paralyna, Blindna, Silena, Stona, Viruna and Cursna (not Doom).
+    local naAilments =
+    {
+        xi.effect.POISON,
+        xi.effect.PARALYSIS,
+        xi.effect.BLINDNESS,
+        xi.effect.SILENCE,
+        xi.effect.PETRIFICATION,
+        xi.effect.DISEASE,
+        xi.effect.PLAGUE,
+        xi.effect.CURSE_I,
+        xi.effect.CURSE_II,
+        xi.effect.BANE,
+    }
+
     if target:getID() == spell:getPrimaryTargetID() then
         caster:eraseAllStatusEffect()
+
+        for _, ailment in ipairs(naAilments) do
+            caster:delStatusEffect(ailment)
+        end
     end
 
     return xi.spells.blue.useMagicalSpell(caster, target, spell, params, action)

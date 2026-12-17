@@ -422,7 +422,7 @@ templates:
   Great_Ameretat:
     id:            1809
     species:       ameretat
-    skill_list_id: 60299
+    skill_list_id: 60304
     attributes:
       combat:
         skill: scythe

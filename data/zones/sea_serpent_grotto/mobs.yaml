@@ -242,7 +242,7 @@ templates:
   Brook_Sahagin:
     id:            541
     species:       blue_sahagin
-    skill_list_id: 60293
+    skill_list_id: 60298
     attributes:
       combat:
         skill: polearm

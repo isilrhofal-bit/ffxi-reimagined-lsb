@@ -199,7 +199,7 @@ templates:
     id:            2255
     species:       behemoth
     type:          [notorious]
-    skill_list_id: 60290
+    skill_list_id: 60295
     title:         behemoth_dethroner
     attributes:
       combat:
