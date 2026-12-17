@@ -78,9 +78,10 @@ templates:
         type: [scripted]
 
   Dazbog:
-    id:      6118
-    species: meeble
-    type:    [battlefield]
+    id:            6118
+    species:       meeble
+    type:          [battlefield]
+    skill_list_id: 60905
     attributes:
       combat:
         skill: hand_to_hand

@@ -4463,6 +4463,21 @@ INSERT INTO `mob_skill_lists` VALUES ('Bozzetto_Breadwinner',30000,3975); -- dri
 -- End of Ambuscade section
 -- ------------------------------------------------------------
 
+-- blu-learn-1217: the learn-from moves of blue magic 709 and 719 to 728, given only to the monsters
+-- retail captures show using them (tools/mogsafe/changes/blue_learn_1217). Fork ids 60900 to 60905,
+-- outside the generator's region below, which skips them. The Yanthu, Staumarth, Wooded Ungeweder and
+-- Ancestral Rage had the elemental species lists 100 to 105, which have no rows and stay so.
+INSERT INTO `mob_skill_lists` VALUES ('Scorched_Yanthu',60900,2735);  -- searing_tempest, retail (Mogsafe)
+INSERT INTO `mob_skill_lists` VALUES ('Scorched_Yanthu',60900,2736);  -- blinding_fulgor
+INSERT INTO `mob_skill_lists` VALUES ('Glaciated_Yanthu',60901,2737); -- spectral_floe, also Staumarth
+INSERT INTO `mob_skill_lists` VALUES ('Glaciated_Yanthu',60901,2738); -- scouring_spate
+INSERT INTO `mob_skill_lists` VALUES ('Electrified_Yanthu',60902,2739); -- anvil_lightning, also Wooded Ungeweder
+INSERT INTO `mob_skill_lists` VALUES ('Electrified_Yanthu',60902,2740); -- silent_storm
+INSERT INTO `mob_skill_lists` VALUES ('Entombed_Yanthu',60903,2741);  -- entomb
+INSERT INTO `mob_skill_lists` VALUES ('Ancestral_Rage',60904,2741);   -- entomb
+INSERT INTO `mob_skill_lists` VALUES ('Ancestral_Rage',60904,2742);   -- tenebral_crush
+INSERT INTO `mob_skill_lists` VALUES ('Dazbog',60905,2916);           -- thrashing_assault, also Temenos and Harried Meeble
+
 -- Lists made from Mogsafe retail captures: fork ids 60000 to 60999, see FORK.md
 
 -- 60000: copy of list 0 + 1752,1758,1761 for 289/Naga_Rajas_Lamia_2

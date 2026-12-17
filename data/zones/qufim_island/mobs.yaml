@@ -234,10 +234,11 @@ templates:
         bat_wing: 0
 
   Dazbog_Qufim:
-    id:           6146
-    display_name: Dazbog
-    species:      meeble
-    type:         [notorious]
+    id:            6146
+    display_name:  Dazbog
+    species:       meeble
+    type:          [notorious]
+    skill_list_id: 60905
     attributes:
       combat:
         skill: hand_to_hand

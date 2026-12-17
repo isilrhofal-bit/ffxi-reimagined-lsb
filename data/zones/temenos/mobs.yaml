@@ -774,8 +774,9 @@ templates:
         type: [scripted]
 
   Temenos_Meeble:
-    id:      7383
-    species: meeble
+    id:            7383
+    species:       meeble
+    skill_list_id: 60905
     attributes:
       combat:
         skill: hand_to_hand

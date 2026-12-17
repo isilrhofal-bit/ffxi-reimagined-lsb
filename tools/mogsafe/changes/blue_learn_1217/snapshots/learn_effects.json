@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "query": "learn_effects",
+  "sql": "SELECT e.action_id AS skill_id, e.status_id AS status_id, e.named AS named, count() AS n,\n       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,\n       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url, groupUniqArray(5)(e.capture_id) AS capture_ids\nFROM effects AS e\nWHERE e.category = 11 AND e.action_id IN (2735, 2736, 2737, 2738, 2739, 2740, 2741, 2742, 2916)\nGROUP BY skill_id, status_id, named\nORDER BY skill_id, status_id, named",
+  "sql_sha256": "5d5891ef504a0b2a942fa34730e209f47e74b6e962e3fd3523a3fa5eb442eb85",
+  "queried_at": "2026-12-17T17:16:47Z",
+  "mogsafe_version": {"captures": 9258, "last_capture_ms": 1797526132657, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9258, "last_capture_ms": 1797526132657, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T17:16:47Z", "rows": 10}],
+  "complete": true,
+  "columns": ["skill_id", "status_id", "named", "n", "duration_ms", "lens_url", "capture_ids"],
+  "rows": [
+    [2735, 128, false, 7, [17999.600000000002, 38016, 44526.4], "https://lens.sruon.dev/c/PWhclc1tNFPH#packet=2217", ["tk741AjIxMP9", "PWhclc1tNFPH"]],
+    [2736, 156, false, 5, [14166.400000000001, 16666, 17069.6], "https://lens.sruon.dev/c/PWhclc1tNFPH#packet=3251", ["tk741AjIxMP9", "PWhclc1tNFPH"]],
+    [2737, 28, false, 36, [17500, 21483, 28699.5], "https://lens.sruon.dev/c/EVvlsvGea1KV#packet=63650", ["EVvlsvGea1KV", "wuBos7RirT0o", "tk741AjIxMP9", "yh5IdIH9dF78", "PWhclc1tNFPH"]],
+    [2739, 16, false, 7, [21489.8, 39233, 42299.8], "https://lens.sruon.dev/c/PWhclc1tNFPH#packet=9844", ["TQK2qQZ_otnd", "PWhclc1tNFPH", "c0EbHeQq9Q7K"]],
+    [2740, 6, false, 11, [35200, 43833, 49450], "https://lens.sruon.dev/c/1vilgdrIZXGx#packet=1408892", ["TQK2qQZ_otnd", "CW8O1J_mKmMZ", "tk741AjIxMP9", "s64--k4PdMxp", "PWhclc1tNFPH"]],
+    [2740, 28, false, 1, [20066, 20066, 20066], "https://lens.sruon.dev/c/PWhclc1tNFPH#packet=10980", ["PWhclc1tNFPH"]],
+    [2741, 4, false, 1, [57116, 57116, 57116], "https://lens.sruon.dev/c/PWhclc1tNFPH#packet=45085", ["PWhclc1tNFPH"]],
+    [2741, 7, false, 6, [20350, 38566.5, 43233], "https://lens.sruon.dev/c/PWhclc1tNFPH#packet=43217", ["UH3CF6rrZgm2", "PWhclc1tNFPH"]],
+    [2742, 149, false, 1, [11166, 11166, 11166], "https://lens.sruon.dev/c/tk741AjIxMP9#packet=567394", ["tk741AjIxMP9"]],
+    [2916, 149, false, 3, [34073, 50033, 51953], "https://lens.sruon.dev/c/jOmkQLuCiDkF#packet=29623", ["jOmkQLuCiDkF"]]
+  ]
+}

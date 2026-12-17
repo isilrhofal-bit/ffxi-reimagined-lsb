@@ -1,0 +1,133 @@
+# Retail evidence for blu-learn-1217 (docs/bugs.md of the client repository, 2026-12-17 row "Blue
+# magic left after blu-left-1217"): the learn-from TP moves of blue magic 709 and 719 to 728, the
+# active spells of other groups that had no script, and the mob_skills animations that differ from
+# retail by something other than 2048. test_blue_learn.py checks the tree against these snapshots.
+
+# Every TP move (category 11, resends left out) the retail users of the learn-from moves used, by
+# monster name (its 0x00E name, cut to 15 characters) and zone.
+[queries.learn_users]
+sql = """
+SELECT e.name AS mob_name, a.zone_id AS zone_id, a.action_id AS skill_id, count() AS n,
+       argMin(a.lens_url, (a.capture_id, a.idx)) AS lens_url, groupUniqArray(5)(a.capture_id) AS capture_ids
+FROM actions AS a
+INNER JOIN (SELECT capture_id, entity_id, any(name) AS name FROM entity_changes WHERE monster GROUP BY capture_id, entity_id) AS e
+  ON e.capture_id = a.capture_id AND e.entity_id = a.actor_id
+WHERE a.category = 11 AND NOT a.resend
+  AND e.name IN ('Escalent', 'ScorchedYanthu', 'GlaciatedYanth', 'ElectrifiedYan', 'EntombedYanthu', 'Staumarth',
+                 'WoodedUngewede', 'AncestralRage', 'Dazbog', 'TemenosMeeble', 'HarriedMeeble')
+GROUP BY mob_name, zone_id, skill_id
+ORDER BY mob_name, zone_id, skill_id
+"""
+
+# The results of the learn-from moves: animation (sub_kind), targets, hit distortion, knockback,
+# ready time (ms from its start), how far the farthest target stood from the monster and how far
+# apart the targets stood, the amounts, and the added effect messages.
+[queries.learn_results]
+sql = """
+SELECT r.action_id AS skill_id, r.message AS message, count() AS n,
+       arraySort(groupUniqArray(r.sub_kind)) AS animations, max(r.target_index) + 1 AS max_targets,
+       countIf(bitAnd(r.scale, 3) != 0) AS with_distortion,
+       arraySort(groupUniqArray(bitShiftRight(r.scale, 2))) AS knockback_values,
+       quantile(0.5)(a.ready_ms) AS ready_ms_median, max(a.max_range) AS max_range, max(a.max_spread) AS max_spread,
+       min(r.value) AS value_min, max(r.value) AS value_max,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 11 AND NOT a.resend AND r.action_id IN (2735, 2736, 2737, 2738, 2739, 2740, 2741, 2742, 2916)
+GROUP BY skill_id, message
+ORDER BY skill_id, message
+"""
+
+# Status effects the learn-from moves put on a recording character (0x063), and how long they lasted.
+[queries.learn_effects]
+sql = """
+SELECT e.action_id AS skill_id, e.status_id AS status_id, e.named AS named, count() AS n,
+       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,
+       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url, groupUniqArray(5)(e.capture_id) AS capture_ids
+FROM effects AS e
+WHERE e.category = 11 AND e.action_id IN (2735, 2736, 2737, 2738, 2739, 2740, 2741, 2742, 2916)
+GROUP BY skill_id, status_id, named
+ORDER BY skill_id, status_id, named
+"""
+
+# The animation (sub_kind of the first result) of each captured TP move whose sql/mob_skills.sql row
+# held another value than retail's most frequent one, and not that value less 2048
+# (blue_spells_1217/snapshots/mob_skill_animations.json), by monster name: whether retail sends one
+# animation for the move or one per user.
+[queries.animations_by_user]
+sql = """
+SELECT r.action_id AS skill_id, e.name AS mob_name, r.sub_kind AS anim, count() AS n,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+LEFT JOIN (SELECT capture_id, entity_id, any(name) AS name FROM entity_changes WHERE monster GROUP BY capture_id, entity_id) AS e
+  ON e.capture_id = a.capture_id AND e.entity_id = a.actor_id
+WHERE r.category = 11 AND NOT a.resend AND r.result_index = 0 AND r.target_index = 0
+  AND r.action_id IN (598, 624, 625, 869, 871, 1002, 1149, 1176, 1415, 1426, 1545, 1546, 1548, 1549, 1551, 1552, 1553,
+                      1776, 1901, 1904, 1906, 1907, 1908, 2053, 2060, 2100, 2269, 2337, 2369, 2388, 2410, 2411, 2412,
+                      2413, 2414, 2516, 2517, 2549, 2745, 2874, 2875, 2895, 3078, 3149, 3151, 3276, 3277, 3278, 3539,
+                      3716, 3952, 3968, 3969, 3970, 3971, 3972, 3973, 3974, 3975, 4233)
+GROUP BY r.action_id, e.name, r.sub_kind
+ORDER BY skill_id, n DESC, mob_name, anim
+"""
+
+# Every result of the active sql/spell_list.sql spells outside blue magic that had no script, by
+# spell and message: how many, how many a zone mob cast, animation, targets and values.
+[queries.other_spell_results]
+sql = """
+SELECT r.action_id AS spell_id, r.message AS message, count() AS n, countIf(a.actor_is_mob) AS by_mob,
+       arraySort(groupUniqArray(r.sub_kind)) AS animations, max(r.target_index) + 1 AS max_targets,
+       min(r.value) AS value_min, max(r.value) AS value_max,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 4 AND NOT a.resend
+  AND r.action_id IN (32, 42, 223, 224, 228, 229, 244, 265, 308, 309, 375, 384, 385, 411, 413, 416, 417, 418,
+                      446, 447, 448, 449, 450, 451, 452, 453, 495, 856)
+GROUP BY spell_id, message
+ORDER BY spell_id, message
+"""
+
+# Status effects those spells put on a recording character, by whether it cast the spell itself.
+[queries.other_spell_effects]
+sql = """
+SELECT e.action_id AS spell_id, e.status_id AS status_id, e.named AS named,
+       e.actor_id = c.character_id AS own_cast, count() AS n,
+       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,
+       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url, groupUniqArray(5)(e.capture_id) AS capture_ids
+FROM effects AS e INNER JOIN captures AS c ON c.capture_id = e.capture_id
+WHERE e.category = 4
+  AND e.action_id IN (32, 42, 223, 224, 228, 229, 244, 265, 308, 309, 375, 384, 385, 411, 413, 416, 417, 418,
+                      446, 447, 448, 449, 450, 451, 452, 453, 495, 856)
+GROUP BY spell_id, status_id, named, own_cast
+ORDER BY spell_id, status_id, named, own_cast
+"""
+
+# blu-learn-1217 review: every mob TP move (category 11) by who sent it. actor_is_mob is true for
+# the zone's own monsters (enemies, and the pets enemies call), false for players' pets and trusts.
+# mob_skill_animations.py takes a row's animation only from the kind of user the row serves here.
+[queries.animations_by_kind]
+sql = """
+SELECT r.action_id AS skill_id, a.actor_is_mob AS enemy, r.sub_kind AS anim, count() AS n,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 11 AND NOT a.resend AND r.result_index = 0 AND r.target_index = 0
+GROUP BY skill_id, enemy, anim
+ORDER BY skill_id, enemy, n DESC, anim
+"""
+
+# blu-learn-1217 review: Carol I and Carol II of one element on the recording character at once.
+# Each pair is a Carol I (438 to 445) or Carol II (446 to 453) landing while the other of the same
+# element is on the character. first_ended_ms - second_ms near 0 means the second replaced the first;
+# a first that lasted past the second means both stayed.
+[queries.carol_overlap]
+sql = """
+SELECT f.capture_id AS capture_id, f.action_id AS first_spell, s.action_id AS second_spell,
+       f.ts_ms AS first_ms, s.ts_ms AS second_ms, f.ended_ms AS first_ended_ms,
+       f.expires_ms AS first_expires_ms, s.renewed AS second_renewed,
+       f.lens_url AS first_lens_url, s.lens_url AS second_lens_url
+FROM effects AS f INNER JOIN effects AS s ON s.capture_id = f.capture_id
+WHERE f.status_id = 216 AND s.status_id = 216 AND f.category = 4 AND s.category = 4
+  AND f.action_id BETWEEN 438 AND 453 AND s.action_id BETWEEN 438 AND 453
+  AND abs(s.action_id - f.action_id) = 8
+  AND s.ts_ms > f.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 1000)
+  AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms)
+ORDER BY capture_id, second_ms
+"""

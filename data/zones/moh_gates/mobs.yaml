@@ -704,7 +704,7 @@ templates:
     species:       gefyrst
     type:          [notorious]
     spell_list_id: 4056
-    skill_list_id: 103
+    skill_list_id: 60901
     attributes:
       combat:
         skill: staff

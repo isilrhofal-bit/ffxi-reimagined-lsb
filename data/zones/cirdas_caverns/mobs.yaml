@@ -29,7 +29,7 @@ templates:
     species:       byrgen
     type:          [notorious]
     spell_list_id: 21
-    skill_list_id: 100
+    skill_list_id: 60904
     attributes:
       combat:
         skill: club

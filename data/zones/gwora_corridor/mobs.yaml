@@ -22,10 +22,11 @@ templates:
         type: [scripted]
 
   Dazbog_Gwora_Corridor:
-    id:           6693
-    display_name: Dazbog
-    species:      meeble
-    type:         [notorious]
+    id:            6693
+    display_name:  Dazbog
+    species:       meeble
+    type:          [notorious]
+    skill_list_id: 60905
     attributes:
       combat:
         skill: sword

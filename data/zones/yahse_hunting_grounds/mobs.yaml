@@ -703,7 +703,7 @@ templates:
     id:            4738
     species:       ungeweder
     spell_list_id: 3
-    skill_list_id: 101
+    skill_list_id: 60902
     attributes:
       combat:
         skill: club
