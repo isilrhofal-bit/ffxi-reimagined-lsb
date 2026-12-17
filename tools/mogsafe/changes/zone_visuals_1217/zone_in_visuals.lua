@@ -4,7 +4,8 @@
 --   <zone id> <visual id> <entity>
 -- where <entity> is "player" when the call passes the player, "none" when it passes nothing
 -- (the packet's caster and target ids are then 0, see 0x039_mapschedulor.cpp), and "other"
--- for anything else.
+-- for anything else. player:entityVisualPacketInRange(), which sends the visual on the player
+-- to the player and to every character in range, prints "player+near".
 --
 -- It calls the zone script functions that the map server calls at a zone-in, in its order:
 -- 1. onInstanceZoneIn(player, instance), in an instance zone only: the client's 0x00A
@@ -162,6 +163,15 @@ for line in io.lines('data/enums/animation.yaml') do
     end
 end
 
+-- xi.status from data/enums/status.yaml the same way (normal 0, update 1, disappear 2).
+xi.status = {}
+for line in io.lines('data/enums/status.yaml') do
+    local name, value = line:match('^%s+([%w_]+):%s+(%d+)%s*$')
+    if name then
+        xi.status[name:upper()] = tonumber(value)
+    end
+end
+
 xi.settings = { main = { ENABLE_COP_ZONE_CAP = 0 } }
 xi.effect = { LEVEL_RESTRICTION = 143 }
 zones = anything()
@@ -222,10 +232,35 @@ end
 -- animation and local variables, prints each change of animation, and is the same object for
 -- every GetNPCByID() of its id within one run.
 local npcs = {}
-local startAnimation = {}
+
+-- The zone's NPCs as the map server loads them from data/zones/<zone>/npcs.yaml
+-- (src/map/data/datasets/zones/npcs/dataset.cpp, decode): id to { script, animation, status }.
+-- An NPC without animation: has none (0), one without status: is Disappear (kDefaultStatus,
+-- dataset.cpp:43).
+local zoneNpcs = {}
+
+-- Whether characters see an NPC at all. SpawnNPCs spawns an NPC for a character only when its
+-- status is Normal or Update (src/map/zone_entities.cpp:1045), and an entity update goes only to
+-- characters that have the entity spawned (hasEntitySpawned, zone_entities.cpp:1529). A 0x039
+-- on an NPC that is not spawned names an entity the client does not have. So a visual or an
+-- animation change on such an NPC prints its entity as "unspawned:<id>", and one on an id the
+-- zone has no NPC for (zoneutils::GetEntity finds nothing, luautils.cpp:1566) as "missing:<id>".
+local function npcEntity(prefix, id)
+    local data = zoneNpcs[id]
+    if not data then
+        return string.format('missing:%d', id)
+    end
+
+    if data.status ~= xi.status.NORMAL and data.status ~= xi.status.UPDATE then
+        return string.format('unspawned:%d', id)
+    end
+
+    return string.format('%s:%d', prefix, id)
+end
 
 local function makeNpc(id)
-    local npc = setmetatable({ npcId = id, animation = startAnimation[id] or xi.animation.CLOSE_DOOR, vars = {} }, { __index = function(t, key)
+    local data = zoneNpcs[id] or {}
+    local npc = setmetatable({ npcId = id, animation = data.animation or xi.animation.CLOSE_DOOR, vars = {} }, { __index = function(t, key)
         return function()
         end
     end })
@@ -248,7 +283,7 @@ local function makeNpc(id)
         function npc:setAnimation(animation)
             if animation ~= self.animation then
                 self.animation = animation
-                emit(string.format('anim:%d', animation), string.format('npc:%d', self.npcId))
+                emit(string.format('anim:%d', animation), npcEntity('npc', self.npcId))
             end
         end
 
@@ -284,32 +319,62 @@ end
 -- luautils::SendEntityVisualPacket (src/map/lua/luautils.cpp:1562): the 0x039 with the NPC as
 -- caster and target, to every character in range of the NPC.
 function SendEntityVisualPacket(npcId, command)
-    emit(command, string.format('near:%d', npcId))
+    emit(command, npcEntity('near', npcId))
 end
 
 -- GetFirstID and GetTableOfIDs for a zone's IDs.lua: the ids of the NPCs of
--- data/zones/<zone>/npcs.yaml whose script has the name, in file order, as the map server's
+-- data/zones/<zone>/npcs.yaml whose script has the name, in id order, as the map server's
 -- lookup lists them (PopulateIDLookups, luautils.cpp:1300). Mobs are not read.
-local function loadZoneIds(script)
-    local zoneDir = script:match('^(.+)/Zone%.lua$')
-    local name = zoneDir:match('([^/]+)$'):lower()
-    local lookup = {}
+local function readZoneNpcs(script)
+    local name = script:match('^(.+)/Zone%.lua$'):match('([^/]+)$'):lower()
+    local path = string.format('data/zones/%s/npcs.yaml', name)
+    zoneNpcs = {}
+    local file = io.open(path, 'r')
+    if not file then
+        return
+    end
+
+    file:close()
+
     local id = nil
-    for line in io.lines(string.format('data/zones/%s/npcs.yaml', name)) do
+    for line in io.lines(path) do
         local entry = line:match('^  (%d+):%s*$')
         if entry then
             id = tonumber(entry)
+            zoneNpcs[id] = { animation = xi.animation.NONE, status = xi.status.DISAPPEAR }
         end
 
         local npcScript = line:match('^    script:%s+(%S+)%s*$')
         if npcScript and id then
-            lookup[npcScript] = lookup[npcScript] or {}
-            table.insert(lookup[npcScript], id)
+            zoneNpcs[id].script = npcScript
         end
 
         local animation = line:match('^      animation:%s+(%S+)%s*$')
         if animation and id then
-            startAnimation[id] = xi.animation[animation:upper()]
+            zoneNpcs[id].animation = xi.animation[animation:upper()]
+        end
+
+        local status = line:match('^    status:%s+(%S+)%s*$')
+        if status and id then
+            zoneNpcs[id].status = xi.status[status:upper()]
+        end
+    end
+end
+
+local function loadZoneIds(script)
+    local zoneDir = script:match('^(.+)/Zone%.lua$')
+    local lookup = {}
+    local ids = {}
+    for npcId in pairs(zoneNpcs) do
+        table.insert(ids, npcId)
+    end
+
+    table.sort(ids)
+    for _, npcId in ipairs(ids) do
+        local npcScript = zoneNpcs[npcId].script
+        if npcScript then
+            lookup[npcScript] = lookup[npcScript] or {}
+            table.insert(lookup[npcScript], npcId)
         end
     end
 
@@ -335,6 +400,7 @@ end
 for _, zone in ipairs(targets) do
     current = zone
     npcs = {}
+    readZoneNpcs(zone.script)
     if zone.trigger or zone.area then
         loadZoneIds(zone.script)
     end
@@ -345,6 +411,12 @@ for _, zone in ipairs(targets) do
         return function()
         end
     end })
+
+    -- CLuaBaseEntity::entityVisualPacketInRange (src/map/lua/lua_base_entity.cpp): the 0x039 on
+    -- the player to the player and to every character in range (CHAR_INRANGE_SELF).
+    function player:entityVisualPacketInRange(command)
+        emit(command, 'player+near')
+    end
 
     function player:entityVisualPacket(command, entity)
         local who = 'other'

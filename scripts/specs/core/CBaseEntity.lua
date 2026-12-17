@@ -219,6 +219,11 @@ function CBaseEntity:entityVisualPacket(command, entity)
 end
 
 ---@param command string
+---@return nil
+function CBaseEntity:entityVisualPacketInRange(command)
+end
+
+---@param command string
 ---@param target CBaseEntity?
 ---@return nil
 function CBaseEntity:entityAnimationPacket(command, target)

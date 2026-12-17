@@ -53,6 +53,7 @@ SAND_HOLES = {
     17629731: (496.75, -816.75, 30, "sc04"),  # _5so
     17629732: (816.75, -743.25, 31, "sc05"),  # _5sp
 }
+SAND_HOLE_5SL = 17629728
 SAND_HOLE_5SL_POS = (-296.75, 416.75)
 QUICKSAND_NPCS = REPO / "data/zones/quicksand_caves/npcs.yaml"
 
@@ -176,17 +177,27 @@ class DoorVisuals(unittest.TestCase):
         opened = [c for row in self.rows for c in row["changes"] if near(c, SAND_HOLE_5SL_POS, 1.0)]
         self.assertEqual(opened, [])
 
-    def test_holes_start_closed(self):
+    def test_holes_spawned_and_closed(self):
         """
         Retail sends every hole closed except while it is open (_5sp: 9 in all 872 updates of
         BQHyzoHqtKJz, QpT9nhiuWg5O, lcuTa1IumJmZ, q9i7PY-G33s5 and jrlNIx0NiNxP outside its one
         opening), and the scripts open only a closed hole, so npcs.yaml must start them closed.
+
+        Retail also sends entity updates for all five holes, so characters have them spawned.
+        Their status byte (0x00E offset 0x20) is 2 in every one of those updates, in all 25
+        captures that hold any (ids 17629728 to 17629732; 17629719 to 17629723 in f3mV-xvnQTZ9
+        and MfwVDeOsha3O, which number them 9 lower). LSB reads 2 as Disappear and spawns no NPC with it
+        (SpawnNPCs, src/map/zone_entities.cpp:1045), and an NPC without a status line is
+        Disappear (src/map/data/datasets/zones/npcs/dataset.cpp:43). So they carry status normal,
+        the status LSB spawns, and the harness prints a visual or animation on an NPC it does not
+        spawn as unspawned:<id>, which test_holes_script_as_retail rejects.
         """
         text = QUICKSAND_NPCS.read_text(encoding="utf-8")
-        for hole in SAND_HOLES:
+        for hole in (SAND_HOLE_5SL, *SAND_HOLES):
             with self.subTest(hole=hole):
                 entry = text.split(f"\n  {hole}:\n", 1)[1].split("\n\n", 1)[0]
                 self.assertIn("animation:    close_door", entry)
+                self.assertIn("\n    status: normal", entry)
 
     def test_holes_script_as_retail(self):
         for hole, (_, _, area, visual) in SAND_HOLES.items():

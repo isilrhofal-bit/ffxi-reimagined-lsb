@@ -16,6 +16,17 @@
 // 0x05B (c2s, src/map/packets/c2s/0x05b_eventend.h), with the header: 0x04 UniqueNo, 0x08 EndPara
 // (the option), 0x0C ActIndex, 0x0E Mode, 0x10 EventNum, 0x12 EventPara (the event id).
 //
+// With "arrivals" as first argument it reads, from the captures of a zone-in snapshot (capture_id,
+// idx, zone_id), the other characters who zone in near the recorder, to tell who retail sends a
+// character's zone-in visuals to:
+//   node decode_visuals.mjs arrivals <node_modules/@ffxi-dev/xicap> <capture dir> snapshots/zone_ins.json > arrivals.jsonl
+// An arrival is another character's first 0x00D with a position (bit 0 of SendFlg; 0x04
+// UniqueNo, 0x0C x, 0x14 z) in a zone of the snapshot, within ARRIVAL_YALMS of a spot where the
+// recorder itself zoned in to that zone in these captures (the 0x00A's position), and more than
+// PRESENT_PACKETS after the recorder's own zone-in, so not someone already standing there. Its line
+// holds the 0x039s with that character as caster from ARRIVAL_WINDOW packets before to
+// ARRIVAL_WINDOW after.
+//
 // With "doors" as first argument it reads door visits instead (../door_visuals_1217): each row of
 // the snapshot is a zone visit (zone_visits: capture_id, idx, end_idx, zone_id), and its line holds,
 // for the packets idx to end_idx, every change of an NPC's animation between open_door (8) and
@@ -46,7 +57,11 @@ import { join } from 'node:path';
 
 const events = process.argv[2] === 'events';
 const doors = process.argv[2] === 'doors';
-const [readerDir, captureDir, snapshotPath] = process.argv.slice(events || doors ? 3 : 2);
+const arrivals = process.argv[2] === 'arrivals';
+const [readerDir, captureDir, snapshotPath] = process.argv.slice(events || doors || arrivals ? 3 : 2);
+const ARRIVAL_YALMS = 4;
+const PRESENT_PACKETS = 300;
+const ARRIVAL_WINDOW = 400;
 const NPC_ID_MIN = 0x1000000;
 const EVENT_WINDOW_MS = 15000;
 const { Reader, PacketFlag } = await import(pathToFileURL(join(readerDir, 'dist/index.js')).href);
@@ -60,6 +75,90 @@ for (const row of snapshot.rows) {
         wanted.set(id, new Set());
     }
     wanted.get(id).add(row[col.idx]);
+}
+
+if (arrivals) {
+    const zones = new Set(snapshot.rows.map((row) => row[col.zone_id]));
+    const ids = [...new Set(snapshot.rows.map((row) => row[col.capture_id]))].sort();
+    const entries = new Map();
+    const found = [];
+    for (const captureId of ids) {
+        const reader = await Reader.open(readFileSync(join(captureDir, `${captureId}.xicap`)));
+        let index = -1;
+        let zone = null;
+        let charId = null;
+        let zoneIndex = 0;
+        let seen = new Set();
+        let recent = [];
+        const pending = [];
+        for (const packet of reader) {
+            index += 1;
+            if ((packet.flags & PacketFlag.ClientToServer) !== 0) {
+                continue;
+            }
+
+            const d = packet.data;
+            const view = new DataView(d.buffer, d.byteOffset, d.byteLength);
+            if (packet.opcode === 0x00A) {
+                zone = view.getUint32(0x30, true);
+                charId = view.getUint32(0x04, true);
+                zoneIndex = index;
+                seen = new Set();
+                recent = [];
+                if (zones.has(zone)) {
+                    if (!entries.has(zone)) {
+                        entries.set(zone, []);
+                    }
+
+                    entries.get(zone).push([view.getFloat32(0x0C, true), view.getFloat32(0x14, true)]);
+                }
+
+                continue;
+            }
+
+            if (!zones.has(zone)) {
+                continue;
+            }
+
+            if (packet.opcode === 0x039) {
+                const visual = { idx: index, id: String.fromCharCode(...d.subarray(0x0C, 0x10)), caster: view.getUint32(0x04, true), target: view.getUint32(0x08, true) };
+                recent.push(visual);
+                for (const arrival of pending) {
+                    if (arrival.char_id === visual.caster && arrival.zone_index === zoneIndex && index - arrival.idx <= ARRIVAL_WINDOW) {
+                        arrival.visuals.push(visual);
+                    }
+                }
+            } else if (packet.opcode === 0x00D && d.byteLength >= 0x18 && (d[0x0A] & 0x01)) {
+                const other = view.getUint32(0x04, true);
+                if (other === charId || seen.has(other)) {
+                    continue;
+                }
+
+                seen.add(other);
+                pending.push({
+                    capture_id: captureId,
+                    idx: index,
+                    zone_id: zone,
+                    zone_index: zoneIndex,
+                    char_id: other,
+                    since_own_zone_in: index - zoneIndex,
+                    x: view.getFloat32(0x0C, true),
+                    z: view.getFloat32(0x14, true),
+                    visuals: recent.filter((visual) => visual.caster === other && index - visual.idx <= ARRIVAL_WINDOW),
+                });
+            }
+        }
+
+        reader.close();
+        found.push(...pending);
+    }
+
+    const lines = found
+        .filter((arrival) => arrival.since_own_zone_in > PRESENT_PACKETS)
+        .filter((arrival) => (entries.get(arrival.zone_id) ?? []).some(([x, z]) => Math.hypot(x - arrival.x, z - arrival.z) <= ARRIVAL_YALMS))
+        .map((arrival) => JSON.stringify(arrival));
+    writeSync(1, lines.join('\n') + '\n');
+    process.exit(0);
 }
 
 if (doors) {
