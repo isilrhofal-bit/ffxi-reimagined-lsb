@@ -48,6 +48,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- c2a3f830ea | 2026-12-17 | 1469 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at c2a3f830ea | Dormant Ramparts and Ajido-Marujido in npc_list as retail (instance NPCs load from it); Rampart 3 targetable when it wakes
 - 125f51b6e4 | 2026-12-17 | 1469 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at 125f51b6e4 | Bastok Markets [S] _6lc sent once (17134235 cutscene_only), Bhaflau Thickets _1g2 model out of the world; 18 NPCs given retail's door look, door animations of 21 models set to retail's
 - a2ae8d07d3 | 2026-12-17 | 963 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at a2ae8d07d3 | Blue magic review fixes: player bounds for Mortal Ray, Reaving Wind, Bloodrake, Orcish Counterstance, Final Sting; 668 and 741 disabled
 - a69656cac3 | 2026-12-17 | 963 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at a69656cac3 | Blue magic leftovers: learn-from reasons corrected, Mighty Guard defense evidence
