@@ -165,3 +165,55 @@ TEST_CASE("Fishing stamina draws every multiplier from 95 to 105, both included"
     }
     CHECK(seen[StaminaMultiplierMax + 1] == 0);
 }
+
+TEST_CASE("Fishing regen follows the angler's skill against the catch's as retail sends it", "[fishing][formula]")
+{
+    struct RegenCase
+    {
+        RegenRod   rod;
+        RegenCatch kind;
+        bool       large;
+        int        fishingSkill; // the angler's, from the capture's 0x062
+        int        catchSkill;   // fishing_fish.skill_level or fishing_mob.level
+        int        multiplier;   // the minigame's stamina / ((catchSkill + 36) / 2)
+        uint8_t    retail;       // 0x115 regen
+    };
+
+    // The formula this replaces drained too little at high skill: 66 for the Lu Shang's item at
+    // skill 102 (retail 36), and 117 for the fish at skill 45 (retail 121).
+    constexpr std::array cases = {
+        RegenCase{ RegenRod::LuShang, RegenCatch::Item, false, 0, 3, 101, 128 },   // https://lens.sruon.dev/c/NZlAAFDTRYzV#packet=4404
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 5, 33, 101, 129 },  // https://lens.sruon.dev/c/6vLqb7dY4eZj#packet=2760
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 20, 56, 95, 130 },  // https://lens.sruon.dev/c/7LYsw5hgB8f3#packet=2549
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 47, 86, 104, 131 }, // https://lens.sruon.dev/c/Kq66UIblcT4k#packet=1457
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 45, 18, 102, 121 }, // https://lens.sruon.dev/c/MMTvdVvY-jYR#packet=828
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 67, 46, 99, 124 },  // https://lens.sruon.dev/c/wdW_doesiT9S#packet=851
+        RegenCase{ RegenRod::LuShang, RegenCatch::Item, false, 70, 5, 98, 90 },    // Lu Shang's +1: https://lens.sruon.dev/c/JJ980EyigfBP#packet=32965
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, true, 70, 73, 103, 129 },  // https://lens.sruon.dev/c/JJ980EyigfBP#packet=7637
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 94, 1, 101, 49 },   // https://lens.sruon.dev/c/9DoEz0lKARPP#packet=5286
+        RegenCase{ RegenRod::LuShang, RegenCatch::Monster, true, 95, 10, 99, 48 }, // https://lens.sruon.dev/c/f2EaO8GT1izl#packet=12620
+        RegenCase{ RegenRod::LuShang, RegenCatch::Item, false, 102, 4, 99, 36 },   // https://lens.sruon.dev/c/ulSL22sfU5HE#packet=15145
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 102, 18, 95, 40 },  // https://lens.sruon.dev/c/ulSL22sfU5HE#packet=14383
+        RegenCase{ RegenRod::LuShang, RegenCatch::Fish, false, 110, 27, 95, 31 },  // https://lens.sruon.dev/c/4zACXyjaJ8_y#packet=23269
+        RegenCase{ RegenRod::Ebisu, RegenCatch::Item, false, 110, 1, 98, 7 },      // https://lens.sruon.dev/c/dJM9lPKrUYAV#packet=3552
+        RegenCase{ RegenRod::Ebisu, RegenCatch::Monster, true, 110, 10, 104, 0 },  // https://lens.sruon.dev/c/ht34Gep1b7uL#packet=22227
+        RegenCase{ RegenRod::Ebisu, RegenCatch::Fish, true, 110, 71, 95, 84 },     // https://lens.sruon.dev/c/_ITMADQhXWTQ#packet=9397
+        RegenCase{ RegenRod::Other, RegenCatch::Item, false, 15, 1, 101, 128 },    // Halcyon: https://lens.sruon.dev/c/o50gbmyTs8Zm#packet=2160
+    };
+
+    for (const auto& [rod, kind, large, fishingSkill, catchSkill, multiplier, retail] : cases)
+    {
+        CAPTURE(fishingSkill, catchSkill, multiplier, large);
+        CHECK(Regen(rod, kind, large, false, false, fishingSkill, catchSkill, multiplier) == retail);
+    }
+}
+
+TEST_CASE("Fishing regen drains a stronger fish multiplier more, as it does the stamina", "[fishing][formula]")
+{
+    // Cobalt Jellyfish (skill 5) at skill 110 with Lu Shang's: multiplier 95 gave 31, 105 gave 20
+    // https://lens.sruon.dev/c/4zACXyjaJ8_y (tools/mogsafe/changes/fishing_regen_1217, casts)
+    CHECK(Regen(RegenRod::LuShang, RegenCatch::Item, false, false, false, 110, 5, 95) > Regen(RegenRod::LuShang, RegenCatch::Item, false, false, false, 110, 5, 105));
+
+    // A notorious monster keeps the base: no skill change
+    CHECK(Regen(RegenRod::Other, RegenCatch::Monster, true, false, true, 110, 10, 100) == 129);
+}

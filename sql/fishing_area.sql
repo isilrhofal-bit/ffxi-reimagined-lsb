@@ -188,6 +188,10 @@ INSERT INTO `fishing_area` VALUES (126,2,'Southwest Seaside',1,20,90,'',15.000,-
 INSERT INTO `fishing_area` VALUES (126,3,'Other Seaside',0,0,0,NULL,0.000,0.000,0.000);
 -- Ru Aun Gardens
 INSERT INTO `fishing_area` VALUES (130,1,'Whole Zone',0,0,0,NULL,0.000,0.000,0.000);
+-- Beaucedine Glacier [S]: the three spots of Songbirds in a Snowstorm, where retail hooks a key item
+INSERT INTO `fishing_area` VALUES (136,1,'Cast spot (-96,-367)',1,20,20,'',-96.020,0.930,-366.580);
+INSERT INTO `fishing_area` VALUES (136,2,'Cast spot (24,-86)',1,20,20,'',23.950,-59.120,-86.400);
+INSERT INTO `fishing_area` VALUES (136,3,'Cast spot (264,234)',1,20,20,'',264.240,0.760,234.040);
 -- Ghelsba Outpost
 INSERT INTO `fishing_area` VALUES (140,1,'Pond North',1,20,12,'',-174.165,-21.000,414.486);
 INSERT INTO `fishing_area` VALUES (140,2,'Pond South',1,20,15,'',-215.293,-10.000,25.168);

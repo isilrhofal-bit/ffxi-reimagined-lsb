@@ -1,0 +1,28 @@
+{
+  "format": 2,
+  "query": "keen_messages",
+  "sql": "SELECT f.zone_id AS zone, e.message AS message, e.params[1] AS named, count() AS n, any(e.lens_url) AS lens_url\nFROM (SELECT capture_id, idx, message, params, lens_url FROM events WHERE opcode = 42 AND capture_id IN (SELECT capture_id FROM fishing WHERE hook = 'item' AND angler_sense = 2)) AS e\nASOF JOIN (SELECT capture_id, idx, zone_id, hook, angler_sense FROM fishing WHERE capture_id IN (SELECT capture_id FROM fishing WHERE hook = 'item' AND angler_sense = 2)) AS f\nON e.capture_id = f.capture_id AND e.idx >= f.idx\nWHERE f.hook = 'item' AND f.angler_sense = 2 AND e.idx - f.idx < 400\nGROUP BY zone, message, named ORDER BY n DESC, zone, message",
+  "sql_sha256": "92221ef7bf68e6388bff619be438c4aeb0d8160d87f7ae97b725b9001741139a",
+  "queried_at": "2026-12-17T11:25:31Z",
+  "mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T11:25:31Z", "rows": 14}],
+  "complete": true,
+  "columns": ["zone", "message", "named", "n", "lens_url"],
+  "rows": [
+    [176, 7281, 4443, 44, "https://lens.sruon.dev/c/vwspMWxmNwPx#packet=39523"],
+    [46, 7122, 4443, 12, "https://lens.sruon.dev/c/epXBcI8pHYSX#packet=116"],
+    [4, 7317, 4443, 8, "https://lens.sruon.dev/c/jYsYAcTvifIT#packet=71565"],
+    [103, 7303, 4443, 8, "https://lens.sruon.dev/c/wE872S2EyKhX#packet=62225"],
+    [113, 7615, 4443, 5, "https://lens.sruon.dev/c/ufJxfDze2DP4#packet=1328"],
+    [47, 7122, 4443, 4, "https://lens.sruon.dev/c/epXBcI8pHYSX#packet=9151"],
+    [4, 7341, 4443, 3, "https://lens.sruon.dev/c/MXNRqlPxpIzY#packet=38487"],
+    [46, 7102, 4443, 2, "https://lens.sruon.dev/c/D5Gja4T9LVsP#packet=2450"],
+    [47, 7102, 4443, 2, "https://lens.sruon.dev/c/2JxWpiRxmIll#packet=28248"],
+    [176, 7261, 4443, 2, "https://lens.sruon.dev/c/4zACXyjaJ8_y#packet=49787"],
+    [3, 7272, 4443, 1, "https://lens.sruon.dev/c/_ITMADQhXWTQ#packet=4548"],
+    [3, 7291, 4443, 1, "https://lens.sruon.dev/c/KPnN11Max344#packet=464"],
+    [83, 7102, 4443, 1, "https://lens.sruon.dev/c/ht34Gep1b7uL#packet=18008"],
+    [248, 6607, 4443, 1, "https://lens.sruon.dev/c/v86RfSRjBmTg#packet=60049"]
+  ]
+}

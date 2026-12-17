@@ -5164,15 +5164,15 @@ auto OnSteal(CBattleEntity* PChar, CBattleEntity* PMob, CAbility* PAbility, acti
     return 0;
 }
 
-auto OnFishingCheck(CCharEntity* PChar, const uint8 areaId) -> std::vector<uint32>
+auto OnFishingCheck(CCharEntity* PChar, const uint8 areaId) -> FishingCheckOffers
 {
     TracyZoneScoped;
 
-    std::vector<uint32> catchIds;
+    FishingCheckOffers offers;
 
     if (PChar == nullptr)
     {
-        return catchIds;
+        return offers;
     }
 
     auto onFishingCheckFramework = lua["InteractionGlobal"]["onFishingCheck"];
@@ -5182,15 +5182,15 @@ auto OnFishingCheck(CCharEntity* PChar, const uint8 areaId) -> std::vector<uint3
     {
         sol::error err = result;
         ShowError("luautils::onFishingCheck: %s", err.what());
-        return catchIds;
+        return offers;
     }
 
     if (result.get_type(0) != sol::type::table)
     {
-        return catchIds;
+        return offers;
     }
 
-    // Each handler returns a list of catch ids, which may be empty
+    // Each handler returns a list of catch ids and { keyItem = id } entries, which may be empty
     for (const auto& [key, answer] : result.get<sol::table>(0))
     {
         if (answer.get_type() != sol::type::table)
@@ -5198,16 +5198,24 @@ auto OnFishingCheck(CCharEntity* PChar, const uint8 areaId) -> std::vector<uint3
             continue;
         }
 
-        for (const auto& [index, catchId] : answer.as<sol::table>())
+        for (const auto& [index, offer] : answer.as<sol::table>())
         {
-            if (catchId.get_type() == sol::type::number)
+            if (offer.get_type() == sol::type::number)
             {
-                catchIds.emplace_back(catchId.as<uint32>());
+                offers.catchIds.emplace_back(offer.as<uint32>());
+            }
+            else if (offer.get_type() == sol::type::table)
+            {
+                const auto keyItem = offer.as<sol::table>().get<sol::optional<uint16>>("keyItem");
+                if (keyItem)
+                {
+                    offers.keyItems.emplace_back(*keyItem);
+                }
             }
         }
     }
 
-    return catchIds;
+    return offers;
 }
 
 auto OnCanUseSpell(CBattleEntity* PChar, CSpell* PSpell) -> bool // triggers when CanUseSpell is invoked on spell.cpp for PCs only

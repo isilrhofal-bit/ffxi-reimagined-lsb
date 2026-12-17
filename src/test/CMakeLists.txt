@@ -49,7 +49,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND NOT CMAKE_CXX_COMPILER_ID MATCHES "
     )
 endif()
 
-# Catch2 test TUs live in the executable, the only target that links Catch2.
+# Catch2 test TUs live in this executable, which CI runs. Those that need no database are also
+# built into xi_test_standalone below.
 xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/action_result_defeat_tests.cpp
@@ -74,6 +75,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/settings_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/entity_list_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_formulas_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_keyitem_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_respawn_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/huffman_tests.cpp
@@ -117,3 +119,21 @@ add_test(NAME xi_test
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 )
 set_tests_properties(xi_test PROPERTIES LABELS "needs-db")
+
+# Tests that need no database, settings or entities, also run on their own with Catch2's own main:
+# xi_test's main constructs TestApplication (settings, Lua, database) before any test runs, and
+# this executable never does. Add a test here only if it includes no map entity, zone or database
+# code. `ctest -L no-db` runs it.
+add_executable(xi_test_standalone
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_formulas_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_keyitem_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_respawn_tests.cpp
+)
+target_include_directories(xi_test_standalone PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(xi_test_standalone PRIVATE xi_common Catch2::Catch2WithMain)
+
+add_test(NAME xi_test_standalone
+    COMMAND xi_test_standalone
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+set_tests_properties(xi_test_standalone PROPERTIES LABELS "no-db")

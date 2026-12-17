@@ -488,6 +488,7 @@ enum FISHMESSAGEOFFSET : uint8
     FISHMESSAGEOFFSET_GIVEUP_BAITLOSS          = 0x24, // You give up and reel in your line.
     FISHMESSAGEOFFSET_GIVEUP                   = 0x25, // You give up.
     FISHMESSAGEOFFSET_CATCH_GIL                = 0x26, // <Player> obtains <number> gil.
+    FISHMESSAGEOFFSET_CATCH_KEYITEM            = 0x59, // <Player> obtained a <key item>! (fishing_keyitem.h)
     FISHMESSAGEOFFSET_CATCH                    = 0x27, // <Player> caught <Fish>
     FISHMESSAGEOFFSET_CATCH_MULTI              = 0x0E, // <Player> caught X <Fish>
     FISHMESSAGEOFFSET_CATCH_INV_FULL           = 0x0A, // <Player> caught <Fish>, but cannot carry any more items. ≺Player≻ regretfully releases the <Fish>
@@ -582,7 +583,8 @@ enum FISHINGCATCHTYPE : uint8
     FISHINGCATCHTYPE_CHEST        = 5,
     FISHINGCATCHTYPE_SMALL_CUSTOM = 6,
     FISHINGCATCHTYPE_LARGE_CUSTOM = 7,
-    FISHINGCATCHTYPE_MOB_CUSTOM   = 8
+    FISHINGCATCHTYPE_MOB_CUSTOM   = 8,
+    FISHINGCATCHTYPE_KEYITEM      = 9, // a fishing_keyitem row a quest offers
 };
 
 enum FISHINGSUCCESSTYPE : uint8
@@ -647,7 +649,8 @@ enum FISHINGBOUNDTYPE : uint8
 enum FISHFLAG : uint32
 {
     FISHFLAG_NORMAL    = 0x00,
-    FISHFLAG_SHELLFISH = 0x01
+    FISHFLAG_SHELLFISH = 0x01,
+    FISHFLAG_KEEN_ITEM = 0x02, // an item a keen angler's sense can name, as it names fish (Cobalt Jellyfish)
 };
 
 enum RODFLAG : uint32
@@ -890,10 +893,10 @@ auto GetHourlyModifier(fish_t* fish) -> float;
 auto GetMoonModifier(fish_t* fish) -> float;
 auto GetLuckyMoonModifier() -> uint8;
 auto GetWeatherModifier(const CCharEntity* PChar) -> float;
-auto CalculateStamina(int skill, uint8 count) -> uint16;
+auto CalculateStamina(int staminaMultiplier, int skill, uint8 count) -> uint16;
 auto CalculateAttack(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16;
 auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod, KeenSense keenSense = KeenSense::No) -> uint16;
-auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, Legendary legendaryCatch, IsNM NM) -> uint8;
+auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, int staminaMultiplier, Legendary legendaryCatch, IsNM NM) -> uint8;
 auto CalculateHookTime(CCharEntity* PChar, Legendary legendary, uint32 legendary_flags, uint8 sizeType, rod_t* rod, bait_t* bait) -> uint8;
 auto CalculateLuckyTiming(CCharEntity* PChar, uint8 fishingSkill, uint8 catchSkill, uint8 sizeType, rod_t* rod, bait_t* bait, Legendary legendary) -> uint8;
 auto CalculateHookChance(uint8 fishingSkill, fish_t* fish, bait_t* bait, rod_t* rod) -> uint16;
@@ -935,6 +938,7 @@ auto LoseCatch(CCharEntity* PChar, uint8 FailType) -> int32;
 auto CatchNothing(CCharEntity* PChar, uint8 FailType) -> int32;
 auto CatchFish(CCharEntity* PChar, uint16 FishID, BigFish bigFish, uint16 length, uint16 weight, uint8 Count) -> int32;
 auto CatchItem(CCharEntity* PChar, uint16 ItemID, uint8 Count) -> int32;
+void CatchKeyItem(CCharEntity* PChar, xi::KeyItem keyItem);
 auto CatchMonster(CCharEntity* PChar, uint32 MobID) -> int32;
 auto CatchChest(CCharEntity* PChar, uint32 NpcID, uint8 distance, int8 angle) -> int32;
 

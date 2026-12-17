@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "query": "casts",
+  "sql": "SELECT capture_id, idx, zone_id, x, y, z, rod_id, bait_id, hook, feeling, angler_sense, intuition,\n       stamina, regen, arrow_delay, move_frequency, arrow_damage, arrow_regen, outcome, lens_url\nFROM fishing\nWHERE zone_id = 136\nORDER BY capture_id, idx",
+  "sql_sha256": "96cc0119b7ea6966db99a9b3e5abd9b6f4068d7d8f8e146593d982b613e7c148",
+  "queried_at": "2026-12-17T11:23:46Z",
+  "mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T11:23:46Z", "rows": 11}],
+  "complete": true,
+  "columns": ["capture_id", "idx", "zone_id", "x", "y", "z", "rod_id", "bait_id", "hook", "feeling", "angler_sense", "intuition", "stamina", "regen", "arrow_delay", "move_frequency", "arrow_damage", "arrow_regen", "outcome", "lens_url"],
+  "rows": [
+    ["2uqGQzDrFFuR", 202098, 136, -96.04586, -366.34543, 0.8587831, 17391, 17010, "small fish", "good", 0, 10, 3920, 128, 10, 7, 900, 220, "caught", "https://lens.sruon.dev/c/2uqGQzDrFFuR#packet=202098"],
+    ["2uqGQzDrFFuR", 202712, 136, 23.977854, -86.35096, -59.13687, 17391, 17010, "small fish", "good", 0, 10, 2178, 128, 5, 10, 900, 220, "caught", "https://lens.sruon.dev/c/2uqGQzDrFFuR#packet=202712"],
+    ["2uqGQzDrFFuR", 203584, 136, 264.17453, 234.29459, 0.7779584, 17391, 17010, "small fish", "good", 0, 10, 6060, 128, 15, 15, 740, 180, "caught", "https://lens.sruon.dev/c/2uqGQzDrFFuR#packet=203584"],
+    ["BL2awP8BSNmR", 129977, 136, -96, -367, 1.0577018, 17391, 17010, "small fish", "good", 0, 10, 3800, 128, 10, 7, 900, 220, "caught", "https://lens.sruon.dev/c/BL2awP8BSNmR#packet=129977"],
+    ["BL2awP8BSNmR", 132485, 136, 23.915257, -86.50786, -59.089622, 17391, 17010, "small fish", "bad", 0, 10, 2156, 128, 5, 10, 900, 220, "caught", "https://lens.sruon.dev/c/BL2awP8BSNmR#packet=132485"],
+    ["BL2awP8BSNmR", 134545, 136, 264.09073, 233.69037, 0.78702724, 17391, 17010, "small fish", "good", 0, 10, 5700, 128, 15, 15, 740, 180, "gave up", "https://lens.sruon.dev/c/BL2awP8BSNmR#packet=134545"],
+    ["BL2awP8BSNmR", 134880, 136, 264.09073, 233.69037, 0.78702724, 17391, null, null, null, null, null, null, null, null, null, null, null, "nothing", "https://lens.sruon.dev/c/BL2awP8BSNmR#packet=134880"],
+    ["BL2awP8BSNmR", 135331, 136, 264.5252, 234.02396, 0.6738728, 17391, 17010, "small fish", "good", 0, 10, 6180, 128, 15, 15, 740, 180, "caught", "https://lens.sruon.dev/c/BL2awP8BSNmR#packet=135331"],
+    ["FhjghXg75qEJ", 6308025, 136, -95.99792, -366.38602, 0.8718906, 17391, 17010, "small fish", "good", 0, 37, 4000, 0, 10, 7, 900, 220, "caught", "https://lens.sruon.dev/c/FhjghXg75qEJ#packet=6308025"],
+    ["FhjghXg75qEJ", 6308647, 136, 23.961206, -86.33772, -59.143448, 17391, 17010, "small fish", "good", 0, 37, 2244, 28, 5, 10, 900, 220, "caught", "https://lens.sruon.dev/c/FhjghXg75qEJ#packet=6308647"],
+    ["FhjghXg75qEJ", 6309688, 136, 264.19907, 234.49374, 0.7755116, 17391, 17010, "small fish", "good", 0, 37, 6120, 0, 15, 15, 740, 180, "caught", "https://lens.sruon.dev/c/FhjghXg75qEJ#packet=6309688"]
+  ]
+}

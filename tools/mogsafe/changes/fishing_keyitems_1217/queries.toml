@@ -1,0 +1,25 @@
+# Retail evidence for the key items fished up in Beaucedine Glacier [S] for the quest Songbirds in a
+# Snowstorm (docs/bugs.md of the client repository, 2026-12-17). test_fishing_keyitems.py checks
+# sql/fishing_keyitem.sql, the zone's fishing_area rows, fishing_keyitem.h and the quest script
+# against these snapshots.
+
+# Every minigame and cast in the zone, with where it was cast (mogsafe y is LSB z, mogsafe z is
+# LSB's height y)
+[queries.casts]
+sql = """
+SELECT capture_id, idx, zone_id, x, y, z, rod_id, bait_id, hook, feeling, angler_sense, intuition,
+       stamina, regen, arrow_delay, move_frequency, arrow_damage, arrow_regen, outcome, lens_url
+FROM fishing
+WHERE zone_id = 136
+ORDER BY capture_id, idx
+"""
+
+# The catch message (0x027): the zone's fishing message offset 7073 + 0x59, the key item first
+[queries.catch_messages]
+sql = """
+SELECT capture_id, idx, zone_id, opcode, message, params, lens_url
+FROM events
+WHERE capture_id IN (SELECT capture_id FROM fishing WHERE zone_id = 136)
+  AND opcode = 39 AND message = 7162
+ORDER BY capture_id, idx
+"""

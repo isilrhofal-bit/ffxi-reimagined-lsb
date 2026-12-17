@@ -54,10 +54,9 @@ WITHOUT_AREAS = {
     # Only monsters bit, during the assault Desperately Seeking Cephalopods, which LSB does not
     # script; the monsters are instance mobs, which fishingutils cannot hook.
     ILRUSI_ATOLL,
-    # Every catch is a quest key item (Lance Fish, Paladin Lobster, Scutum Crab); LSB fishing
-    # can only give items and monsters.
-    BEAUCEDINE_GLACIER_S,
 }
+# Beaucedine Glacier [S] gets its three spots in fishing_keyitems_1217: every catch there is a
+# quest key item (Lance Fish, Paladin Lobster, Scutum Crab), which LSB fishing can give since then.
 
 # Everbloom Hollow casts in 9DVR_pHBWBGL (2020 client) at (-154,-167): no bite, and message
 # 7053 can be "You can't fish here." or "You didn't catch anything." in that client, so the spot
@@ -450,9 +449,20 @@ class Monsters(unittest.TestCase):
 
 
 class KeyItemCatches(unittest.TestCase):
-    """Beaucedine Glacier [S]: what retail gives at its three spots, left out (see WITHOUT_AREAS)."""
+    """Beaucedine Glacier [S]: what retail gives at its three spots (rows in fishing_keyitems_1217)."""
 
     SPOTS = {(-96, -366): 1182, (24, -86): 1181, (264, 234): 1183}
+
+    def test_each_spot_has_its_own_area_whose_row_gives_its_key_item(self):
+        self.assertEqual(len(DATA.areas.get(BEAUCEDINE_GLACIER_S, [])), len(self.SPOTS))
+        rows = list(sql("fishing_keyitem").rows("fishing_keyitem"))
+        for cast in DATA.zone(BEAUCEDINE_GLACIER_S):
+            spot = min(self.SPOTS, key=lambda s: (s[0] - cast["x"]) ** 2 + (s[1] - cast["z"]) ** 2)
+            with self.subTest(cast=cast["lens_url"]):
+                area = DATA.area_of(cast)
+                self.assertIsNotNone(area)
+                given = {r["keyitem"] for r in rows if r["zoneid"] == BEAUCEDINE_GLACIER_S and r["areaid"] == area["areaid"]}
+                self.assertEqual(given, {self.SPOTS[spot]})
 
     def test_each_spot_gives_one_key_item_of_songbirds_in_a_snowstorm(self):
         seen = {}

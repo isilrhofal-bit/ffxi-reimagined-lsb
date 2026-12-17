@@ -103,4 +103,126 @@ constexpr int KeenSenseHealStep = 7;
     return static_cast<uint16_t>(steps * HealStep);
 }
 
+// How the angler's skill against the catch's moves the fish's stamina regeneration (0x115 regen,
+// 128 when the two are close). Fitted to the 7,346 retail minigames whose angler skill is known
+// from the capture's 0x062 (tools/mogsafe/changes/fishing_regen_1217): 85 percent match exactly
+// and 93 percent within 2, where the formula this replaces matched 77 and 83 percent. Where the
+// angler is more than 16 above the catch (1,070 minigames) 63 percent fit within 2, against 7.
+// - Drain: when the angler is more than 16 above the catch, regen falls by
+//   (gap - 16) * fishingSkill / 72, the gap counted up to 81 percent of fishingSkill, and scaled by
+//   the fish's stamina multiplier like its stamina. At skill 95 everything at skill 18 and below
+//   drains alike (about 80), at skill 110 about 112.
+// - Gain: when the catch is more than 23 above the angler, regen rises by 23 percent of the excess.
+constexpr int RegenDrainThreshold  = 16;
+constexpr int RegenDrainGapPercent = 81;
+constexpr int RegenDrainDivisor    = 72;
+constexpr int RegenGainThreshold   = 23;
+constexpr int RegenGainPercent     = 23;
+constexpr int EbisuRegenSkillBonus = 6; // Ebisu drains as if the angler had 6 more skill (174 minigames, a loose fit)
+
+[[nodiscard]] constexpr auto RegenSkillChange(int fishingSkill, int catchSkill, int staminaMultiplier) -> int
+{
+    const int gap = std::min(fishingSkill - catchSkill, fishingSkill * RegenDrainGapPercent / 100);
+    if (gap > RegenDrainThreshold)
+    {
+        return -((gap - RegenDrainThreshold) * fishingSkill * staminaMultiplier / (RegenDrainDivisor * 100));
+    }
+
+    const int excess = catchSkill - fishingSkill - RegenGainThreshold;
+    if (excess > 0)
+    {
+        return excess * RegenGainPercent / 100;
+    }
+
+    return 0;
+}
+
+enum class RegenRod : uint8_t
+{
+    Other,
+    LuShang, // Lu Shang's Fishing Rod and its +1
+    Ebisu,   // Ebisu Fishing Rod and its +1
+};
+
+enum class RegenCatch : uint8_t
+{
+    Fish,
+    Item,
+    Monster,
+    KeyItem,
+    Chest,
+};
+
+// The whole 0x115 regen. The base, the large-catch point and the legendary-rod adjustments are
+// LSB's and agree with retail where the captures show them (128 for a small catch near the
+// angler's skill, 129 for a large one with any rod but Ebisu); the skill change is
+// RegenSkillChange. A notorious monster and a chest keep LSB's rules: no skill change, and a chest
+// loses a fifth of the skill difference.
+[[nodiscard]] constexpr auto Regen(RegenRod rod, RegenCatch kind, bool large, bool legendaryCatch, bool notorious, int fishingSkill, int catchSkill, int staminaMultiplier) -> uint8_t
+{
+    constexpr int RegenBase = 128;
+    constexpr int RegenMax  = 182;
+
+    int regen = RegenBase;
+
+    if (large && rod != RegenRod::Ebisu)
+    {
+        regen += 1;
+    }
+
+    if (rod != RegenRod::Other)
+    {
+        if (legendaryCatch && rod == RegenRod::LuShang)
+        {
+            regen -= 1;
+        }
+        else if (legendaryCatch)
+        {
+            regen -= 2;
+        }
+
+        if (kind == RegenCatch::Monster)
+        {
+            regen -= 3;
+        }
+    }
+
+    if (kind == RegenCatch::Chest)
+    {
+        if (fishingSkill > catchSkill)
+        {
+            regen -= (fishingSkill - catchSkill) / 5;
+        }
+    }
+    else if (!notorious)
+    {
+        const int skill = [&]
+        {
+            if (rod == RegenRod::Ebisu)
+            {
+                return fishingSkill + EbisuRegenSkillBonus;
+            }
+
+            return fishingSkill;
+        }();
+
+        const int change = RegenSkillChange(skill, catchSkill, staminaMultiplier);
+
+        // A key item never gains: both retail anglers at skill 0 saw 128 for key items of skill 8,
+        // 44 and 84 (https://lens.sruon.dev/c/BL2awP8BSNmR#packet=135331). The drain of the one
+        // angler at skill 96 does not fit the formula (0, 28 and 0 where it gives 80, 46 and 128,
+        // https://lens.sruon.dev/c/FhjghXg75qEJ#packet=6308025); three casts do not settle it.
+        if (kind == RegenCatch::KeyItem)
+        {
+            regen += std::min(change, 0);
+        }
+        else
+        {
+            regen += change;
+        }
+    }
+
+    return static_cast<uint8_t>(std::clamp(regen, 0, RegenMax));
+}
+
 } // namespace fishingutils::formula
