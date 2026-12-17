@@ -541,6 +541,42 @@ class MobSkills(unittest.TestCase):
                 self.assertEqual(aoe > 0, targets > 1)
                 self.assertEqual(row_knockback, knockback)
 
+    def test_animations_are_stored_as_retail_sends_them(self):
+        """
+        The server packs mob_anim_id unchanged into the 12-bit animation field of 0x028
+        (src/map/packets/s2c/0x028_battle2.cpp, packBitsBE(..., result.animation, ..., 12)), so
+        a row must hold what retail sends. Before blu-left-1217, 168 captured moves were stored as
+        retail less 2048 (Subduction 2930: 41, retail 2089), and 12 more without a capture in
+        the same runs (2983 to 2985, 3283, 3284, 3286, 3631, 3635, 3636,
+        3666, 3676, 3680).
+
+        - No captured move (snapshots/mob_skill_animations.json: retail's most frequent animation
+          of each move) is stored as that value less 2048.
+        - No move without a capture is stored 2048 off the run of its neighbours: rows at most two
+          ids apart whose id less animation differs by exactly 2048. A captured move is left out
+          of this rule (Meeble Warble 3974, stored 35, retail 467, sits beside 2048-off rows).
+        """
+        rows = {}
+        for line in (REPO / "sql/mob_skills.sql").read_text().splitlines():
+            match = re.match(r"^INSERT INTO `mob_skills` VALUES \((\d+),(\d+),'([^']+)'", line)
+            if match:
+                rows[int(match.group(1))] = (int(match.group(2)), match.group(3))
+        self.assertGreater(len(rows), 2600)
+
+        retail = snapshot("mob_skill_animations")
+        captured = {row["skill_id"] for row in retail}
+        self.assertGreater(len([r for r in retail if r["animation"] >= 2048]), 600)
+        for row in retail:
+            if row["skill_id"] in rows:
+                with self.subTest(skill=row["skill_id"], name=rows[row["skill_id"]][1]):
+                    self.assertNotEqual(rows[row["skill_id"]][0], row["animation"] - 2048, row["lens_url"])
+
+        ids = sorted(rows)
+        for a, b in zip(ids, ids[1:]):
+            if b - a <= 2 and not ({a, b} <= captured):
+                with self.subTest(skills=(a, b)):
+                    self.assertNotEqual(abs((a - rows[a][0]) - (b - rows[b][0])), 2048, (rows[a], rows[b]))
+
     def test_retail_users_of_the_exceptions(self):
         """The TP moves of NO_MOB_USER have retail users (snapshots/mob_skill_users.json)."""
         users = {row["skill_id"] for row in snapshot("mob_skill_users")}

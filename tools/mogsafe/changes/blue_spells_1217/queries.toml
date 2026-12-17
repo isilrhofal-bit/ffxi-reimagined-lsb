@@ -139,3 +139,19 @@ FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id 
 WHERE r.category = 11 AND NOT a.resend AND r.action_id IN (2916, 3131, 3072)
 GROUP BY skill_id, message ORDER BY skill_id, message
 """
+
+# blu-left-1217. The animation (sub_kind) retail sends most often with each TP move (category 11,
+# resends left out), for every captured move: sql/mob_skills.sql must store that value where it is
+# 2048 or more, since the server packs mob_anim_id unchanged into the 12-bit animation field of 0x028.
+[queries.mob_skill_animations]
+sql = """
+SELECT skill_id, sum(cnt) AS n, argMax(sub_kind, cnt) AS animation, max(cnt) AS n_animation,
+       argMax(first_url, cnt) AS lens_url
+FROM (SELECT r.action_id AS skill_id, r.sub_kind AS sub_kind, count() AS cnt,
+             argMin(r.lens_url, (r.capture_id, r.idx)) AS first_url
+      FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+      WHERE r.category = 11 AND NOT a.resend
+      GROUP BY skill_id, sub_kind)
+GROUP BY skill_id
+ORDER BY skill_id
+"""
