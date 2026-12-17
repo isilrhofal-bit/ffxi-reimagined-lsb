@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 366d82b42e | 2026-12-17 | 434 captures, listed in tools/mogsafe/changes/action_result_fields_1217/citations.list at 366d82b42e | Action results: defeated bit for spells and job abilities, BLU AoE hit distortion and knockback, Corsair bust die face
 - d0ef02458c | 2026-12-17 | 77 captures, listed in tools/mogsafe/changes/door_visuals_1217/citations.list at d0ef02458c | Quicksand Caves sand holes _5sl to _5sp spawned (status normal); Ranguemont Pass fust sent to characters in range (entityVisualPacketInRange); recipients of Pso'Xja, Shrouded Maw and Full Moon Fountain zone-in visuals checked
 - c12bfbedf2 | 2026-12-17 | 76 captures, listed in tools/mogsafe/changes/door_visuals_1217/citations.list at c12bfbedf2 | Cermet Portal (_iy9) crki/cryq on talk; Quicksand Caves sand holes sc02-sc05 and opening; _5sp starts closed
 - 179cadd518 | 2026-12-17 | 0uRPBDBQLBQC, 133dpEGMCUg7, 45ILhBEnStk1, AiCXOvPYeWem, DMvm06Zg4027, J6YKsmPKPdV-, KDRkBynUt6A_, NqDCaTgGx_da, V93n6d-eg_FC, bh6Xe6G56amd, cALrWqO4ETyY, k-AIj_7DrlP1, kb4Yckiw69Mj, mcFV8UvFevEz, nbRqdtxrnCqa, uYHq5l2RI2K8, xzqq22vkqEgI | Ranguemont Pass: fust on the character at every zone-in
