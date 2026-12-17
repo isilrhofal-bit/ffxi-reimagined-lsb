@@ -3286,7 +3286,7 @@ templates:
   Vaa_Oozu_the_Redolent:
     id:            4115
     species:       yagudo_s
-    skill_list_id: 60281
+    skill_list_id: 60282
     attributes:
       combat:
         skill: katana

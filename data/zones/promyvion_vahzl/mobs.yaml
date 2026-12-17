@@ -359,7 +359,7 @@ templates:
     id:            3699
     species:       craver
     type:          [notorious]
-    skill_list_id: 60292
+    skill_list_id: 60297
     attributes:
       combat:
         skill: polearm

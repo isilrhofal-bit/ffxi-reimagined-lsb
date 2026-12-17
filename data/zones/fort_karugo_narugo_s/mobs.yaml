@@ -3240,7 +3240,7 @@ templates:
     species:       yagudo_s
     type:          [notorious]
     spell_list_id: 4059
-    skill_list_id: 60282
+    skill_list_id: 60283
     attributes:
       combat:
         skill: sword

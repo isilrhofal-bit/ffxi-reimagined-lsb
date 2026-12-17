@@ -2944,7 +2944,7 @@ INSERT INTO `mob_skills` VALUES (2895,2639,'knuckle_sandwich',0,0.0,7.0,2000,150
 -- INSERT INTO `mob_skills` VALUES (2913,2657,'electrocharge',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2914,2658,'rear_lasers',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2915,2659,'meeble_warble',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (2916,2660,'thrashing_assault',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2916,2083,'thrashing_assault',0,0.0,7.0,2000,2000,4,0,0,0,0,0,0); -- animation and ready time: retail (Mogsafe, blue_spells_1217)
 -- INSERT INTO `mob_skills` VALUES (2917,2661,'drill_claw',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2918,2662,'puncturing_frenzy',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2919,2091,'yztarg_skillattack_01',0,0.0,7.0,2000,0,4,4,0,3,0,0,0);
@@ -3100,7 +3100,7 @@ INSERT INTO `mob_skills` VALUES (3066,2236,'from_the_skies',1,0.0,18.0,2000,1000
 -- INSERT INTO `mob_skills` VALUES (3069,166,'',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (3070,167,'',4,0.0,7.0,2000,0,4,4,0,0,0,0,0); -- hurkan and cailimh melee specials
 -- INSERT INTO `mob_skills` VALUES (3071,168,'',1,0.0,7.0,2000,0,4,4,0,0,0,0,0); -- hurkan and cailimh melee specials
--- INSERT INTO `mob_skills` VALUES (3072,169,'crashing_thunder',0,0.0,7.0,2000,0,4,4,0,0,0,0,0); -- hurkan and cailimh melee specials
+INSERT INTO `mob_skills` VALUES (3072,2217,'crashing_thunder',1,0.0,10.0,2000,2000,4,4,0,1,0,0,0); -- hurkan and cailimh melee specials; animation, area, ready time and knockback: retail (Mogsafe, blue_spells_1217)
 INSERT INTO `mob_skills` VALUES (3073,170,'reverberating_cry',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (3074,171,'brownout',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (3075,172,'reverse_current',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
@@ -3159,7 +3159,7 @@ INSERT INTO `mob_skills` VALUES (3127,2267,'frizz',0,0.0,10.0,2000,1500,4,0,0,0,
 -- INSERT INTO `mob_skills` VALUES (3128,2268,'astoltian_slime_hit',0,0.0,5.0,2000,0,4,0,0,0,0,0,0); -- not a melee sub exactly, rather a mobskill with no message
 -- INSERT INTO `mob_skills` VALUES (3129,2269,'astoltian_slime_run',0,0.0,7.0,2000,0,4,0,0,0,0,0,0); -- depops mob
 -- INSERT INTO `mob_skills` VALUES (3130,2874,'barreling_smash',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (3131,227,'sweeping_gouge',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (3131,2275,'sweeping_gouge',1,0.0,10.0,2000,2000,4,0,0,0,0,0,0); -- animation, area and ready time: retail (Mogsafe, blue_spells_1217)
 -- INSERT INTO `mob_skills` VALUES (3132,228,'zealous_snort',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (3133,2877,'terrifying_snap',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (3134,2258,'cehuetzi_melee_left',0,0.0,7.0,2000,0,4,4,0,0,0,0,0);  -- kumhau and utkux melee specials

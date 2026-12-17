@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "query": "mob_skill_results",
+  "sql": "SELECT r.action_id AS skill_id, r.message AS message, count() AS n,\n       arraySort(groupUniqArray(r.sub_kind)) AS animations, max(r.target_index) + 1 AS max_targets,\n       countIf(bitAnd(r.scale, 3) != 0) AS with_distortion,\n       arraySort(groupUniqArray(bitShiftRight(r.scale, 2))) AS knockback_values,\n       quantile(0.5)(a.ready_ms) AS ready_ms_median,\n       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids\nFROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx\nWHERE r.category = 11 AND NOT a.resend AND r.action_id IN (2916, 3131, 3072)\nGROUP BY skill_id, message ORDER BY skill_id, message",
+  "sql_sha256": "ebefd53e76f07ab6226a026b8d4cde17314977637a35da3b10e804be3c2d792f",
+  "queried_at": "2026-12-17T11:33:37Z",
+  "mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T11:33:37Z", "rows": 8}],
+  "complete": true,
+  "columns": ["skill_id", "message", "n", "animations", "max_targets", "with_distortion", "knockback_values", "ready_ms_median", "lens_url", "capture_ids"],
+  "rows": [
+    [2916, 185, 22, [2083], 1, 21, [0], 2001, "https://lens.sruon.dev/c/78510DhkwR0n#packet=57251", ["78510DhkwR0n", "Q5HmlnhPzePB", "fj5WOfIpSpRQ", "jOmkQLuCiDkF", "hODltUUrpRFS"]],
+    [2916, 188, 1, [2083], 1, 0, [0], 0, "https://lens.sruon.dev/c/jOmkQLuCiDkF#packet=33382", ["jOmkQLuCiDkF"]],
+    [3072, 185, 34, [2217], 1, 0, [0, 1], 2000, "https://lens.sruon.dev/c/4GChzjoBNkz5#packet=1701", ["C9nkc1fbPVbY", "FWH1ynWnatbr", "LIPn_KImF82p", "aYzEw0ami-nU", "4GChzjoBNkz5"]],
+    [3072, 264, 169, [2217], 10, 0, [0, 1], 2000, "https://lens.sruon.dev/c/4GChzjoBNkz5#packet=1701", ["C9nkc1fbPVbY", "FWH1ynWnatbr", "LIPn_KImF82p", "aYzEw0ami-nU", "4GChzjoBNkz5"]],
+    [3131, 185, 36, [2275], 1, 31, [0], 2000, "https://lens.sruon.dev/c/4RccdX_URW4v#packet=90475", ["T2CF32KJO5Zf", "MT-EL7CijDUi", "_dpk1rmouUBV", "Sg8AOiIAip8R", "4RccdX_URW4v"]],
+    [3131, 188, 6, [2275], 1, 0, [0], 2000, "https://lens.sruon.dev/c/0IZTzNOhWK7D#packet=731270", ["iWy5eJJ9g655", "MT-EL7CijDUi", "4RccdX_URW4v", "0IZTzNOhWK7D"]],
+    [3131, 264, 26, [2275], 3, 26, [0], 2000, "https://lens.sruon.dev/c/0IZTzNOhWK7D#packet=731270", ["MT-EL7CijDUi", "iWy5eJJ9g655", "_dpk1rmouUBV", "Sg8AOiIAip8R", "4RccdX_URW4v"]],
+    [3131, 282, 2, [2275], 3, 0, [0], 2071, "https://lens.sruon.dev/c/4RccdX_URW4v#packet=147662", ["4RccdX_URW4v"]]
+  ]
+}

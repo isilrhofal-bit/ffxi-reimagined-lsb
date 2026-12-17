@@ -103,7 +103,7 @@ templates:
     species:       legendary_tigers
     type:          [notorious]
     spell_list_id: 26
-    skill_list_id: 60277
+    skill_list_id: 60278
     attributes:
       combat:
         skill:    scythe

@@ -1270,7 +1270,7 @@ templates:
     id:            4253
     species:       morbol
     type:          [notorious]
-    skill_list_id: 60285
+    skill_list_id: 60286
     title:         the_vivisector
     attributes:
       combat:

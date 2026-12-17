@@ -5026,7 +5026,6 @@ tp_move/260/Burning_Mantis/2748,weak,"4 fights, 1 captures; needs 3 fights from 
 tp_move/260/Burning_Mantis/2749,no_move,move 2749 is not in sql/mob_skills.sql
 tp_move/260/Burning_Mantis/2750,no_move,move 2750 is not in sql/mob_skills.sql
 tp_move/260/Burning_Mantis/2753,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/260/Calfcleaving_Chapuli/2945,no_script,no scripts/actions/mobskills/natures_meditation.lua
 tp_move/260/Calfcleaving_Chapuli/2946,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/260/Calfcleaving_Chapuli/2948,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/260/Edacious_Orobon/1693,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -5063,7 +5062,6 @@ tp_move/261/Bight_Uragnite/506,unknown,"LSB's Lua sets or uses the moves, or its
 tp_move/261/Bight_Uragnite/507,unknown,"LSB's Lua sets or uses the moves, or its spawns differ"
 tp_move/261/Bight_Uragnite/508,unknown,"LSB's Lua sets or uses the moves, or its spawns differ"
 tp_move/261/Blanched_Mandragora/304,name_differs,"LSB's move 304 is photosynthesis_mandragora, retail's is Photosynthesis"
-tp_move/261/Bounding_Chapuli/2945,no_script,no scripts/actions/mobskills/natures_meditation.lua
 tp_move/261/Bounding_Chapuli/2946,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/261/Careening_Twitherym/2950,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/261/Colkhab/2999,no_move,move 2999 is not in sql/mob_skills.sql
@@ -5072,7 +5070,6 @@ tp_move/261/Colkhab/3001,no_move,move 3001 is not in sql/mob_skills.sql
 tp_move/261/Colkhab/3002,no_script,no scripts/actions/mobskills/mandibular_lashing.lua
 tp_move/261/Colkhab/3003,no_script,no scripts/actions/mobskills/vespine_hurricane.lua
 tp_move/261/Colkhab/3004,no_script,no scripts/actions/mobskills/stinger_volley.lua
-tp_move/261/Colkhab/3005,no_script,no scripts/actions/mobskills/droning_whirlwind.lua
 tp_move/261/Colkhab/3006,no_script,no scripts/actions/mobskills/incisive_denouement.lua
 tp_move/261/Colkhab/3007,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/261/Colossal_Spider/810,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -5208,7 +5205,6 @@ tp_move/263/Yumcax/3055,no_move,move 3055 is not in sql/mob_skills.sql
 tp_move/263/Yumcax/3056,no_move,move 3056 is not in sql/mob_skills.sql
 tp_move/263/Yumcax/3057,no_script,no scripts/actions/mobskills/root_of_the_problem.lua
 tp_move/263/Yumcax/3058,no_script,no scripts/actions/mobskills/potted_plant.lua
-tp_move/263/Yumcax/3059,no_script,no scripts/actions/mobskills/uproot.lua
 tp_move/263/Yumcax/3060,no_script,no scripts/actions/mobskills/canopierce.lua
 tp_move/263/Yumcax/3061,no_script,no scripts/actions/mobskills/firefly_fandango.lua
 tp_move/263/Yumcax/3062,no_script,no scripts/actions/mobskills/tiiimbeeer.lua
@@ -5337,7 +5333,6 @@ tp_move/265/Sinewy_Matamata/2963,no_move,move 2963 is not in sql/mob_skills.sql
 tp_move/265/Sinewy_Matamata/2964,no_move,move 2964 is not in sql/mob_skills.sql
 tp_move/265/Sinewy_Matamata/2965,no_script,no scripts/actions/mobskills/cranial_thrust.lua
 tp_move/265/Sinewy_Matamata/2966,no_script,no scripts/actions/mobskills/tail_thwack.lua
-tp_move/265/Sinewy_Matamata/2967,no_script,no scripts/actions/mobskills/embalming_earth.lua
 tp_move/265/Sinewy_Matamata/2968,no_script,no scripts/actions/mobskills/scalding_breath.lua
 tp_move/265/Snaggletooth_Raptor/376,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/265/Steam_Spout/3029,no_move,move 3029 is not in sql/mob_skills.sql
@@ -5358,14 +5353,12 @@ tp_move/266/Gramk-Droog/3079,weak,"1 fights, 1 captures; needs 3 fights from 2 c
 tp_move/266/Gramk-Droog/3080,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/266/Gramk-Droog/3823,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/266/Gramk-Droog/688,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/266/Hakawai/3063,no_script,no scripts/actions/mobskills/molting_plumage.lua
 tp_move/266/Hakawai/3064,no_script,no scripts/actions/mobskills/pentapeck.lua
 tp_move/266/Hakawai/3065,no_script,no scripts/actions/mobskills/swooping_frenzy.lua
 tp_move/266/Hakawai/3066,no_script,no scripts/actions/mobskills/from_the_skies.lua
 tp_move/266/Hurkan/3069,no_move,move 3069 is not in sql/mob_skills.sql
 tp_move/266/Hurkan/3070,no_move,move 3070 is not in sql/mob_skills.sql
 tp_move/266/Hurkan/3071,no_move,move 3071 is not in sql/mob_skills.sql
-tp_move/266/Hurkan/3072,no_move,move 3072 is not in sql/mob_skills.sql
 tp_move/266/Hurkan/3073,no_script,no scripts/actions/mobskills/reverberating_cry.lua
 tp_move/266/Hurkan/3074,no_script,no scripts/actions/mobskills/brownout.lua
 tp_move/266/Hurkan/3075,no_script,no scripts/actions/mobskills/reverse_current.lua
@@ -5404,7 +5397,6 @@ tp_move/267/Azeman/627,moved,no template Azeman in data/zones/kamihr_drifts/mobs
 tp_move/267/Bedraggled_Lucerewe/261,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/267/Bedraggled_Lucerewe/262,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/267/Cicatricose_Raaz/3130,no_move,move 3130 is not in sql/mob_skills.sql
-tp_move/267/Cicatricose_Raaz/3131,no_move,move 3131 is not in sql/mob_skills.sql
 tp_move/267/Cicatricose_Raaz/3132,no_move,move 3132 is not in sql/mob_skills.sql
 tp_move/267/Cyanotic_Raptor/379,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/267/Gnarring_Yztarg/2919,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -5414,7 +5406,6 @@ tp_move/267/Graupel_Formation/3151,unnamed,retail gives move 3151 no name to che
 tp_move/267/Kumhau/3134,no_move,move 3134 is not in sql/mob_skills.sql
 tp_move/267/Kumhau/3135,no_move,move 3135 is not in sql/mob_skills.sql
 tp_move/267/Kumhau/3136,no_move,move 3136 is not in sql/mob_skills.sql
-tp_move/267/Kumhau/3137,no_script,no scripts/actions/mobskills/polar_roar.lua
 tp_move/267/Kumhau/3138,no_script,no scripts/actions/mobskills/brain_freeze.lua
 tp_move/267/Kumhau/3139,no_script,no scripts/actions/mobskills/biting_abrogation.lua
 tp_move/267/Kumhau/3140,no_script,no scripts/actions/mobskills/permafrost_requiem.lua
@@ -5783,7 +5774,6 @@ tp_move/273/Serac_Rabbit/661,weak,"2 fights, 1 captures; needs 3 fights from 2 c
 tp_move/273/Stonesoftener_Acuex/2974,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/273/Stonesoftener_Acuex/2975,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/273/Stonesoftener_Acuex/2976,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/273/Wheezing_Acuex/2974,no_script,no scripts/actions/mobskills/foul_waters.lua
 tp_move/273/Wheezing_Acuex/2975,no_script,no scripts/actions/mobskills/pestilent_plume.lua
 tp_move/273/Wheezing_Acuex/2976,no_script,no scripts/actions/mobskills/deadening_haze.lua
 tp_move/273/moved/17895709,moved,"the captured id is another LSB mob, or none"
@@ -6125,7 +6115,6 @@ tp_move/288/Eschan_Opo-Opo/294,weak,"3 fights, 1 captures; needs 3 fights from 2
 tp_move/288/Eschan_Opo-Opo/295,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/288/Eschan_Snapweed/3097,no_script,no scripts/actions/mobskills/tickling_tendrils.lua
 tp_move/288/Eschan_Snapweed/3098,no_script,no scripts/actions/mobskills/stink_bomb.lua
-tp_move/288/Eschan_Snapweed/3099,no_script,no scripts/actions/mobskills/nectarous_deluge.lua
 tp_move/288/Eschan_Snapweed/3100,no_script,no scripts/actions/mobskills/nepenthic_plunge.lua
 tp_move/288/Eschan_Sorcerer/478,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/288/Eschan_Sorcerer/479,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -6496,7 +6485,6 @@ tp_move/290/Sempurne/2667,no_script,no scripts/actions/mobskills/mighty_guard.lu
 tp_move/290/Sempurne/2668,no_script,no scripts/actions/mobskills/atomic_ray.lua
 tp_move/290/Sempurne/2670,no_script,no scripts/actions/mobskills/protostar.lua
 tp_move/290/Sempurne/3744,no_move,move 3744 is not in sql/mob_skills.sql
-tp_move/291/Agitated_Chapuli/2945,no_script,no scripts/actions/mobskills/natures_meditation.lua
 tp_move/291/Agitated_Chapuli/2946,no_script,no scripts/actions/mobskills/sensilla_blades.lua
 tp_move/291/Agitated_Chapuli/2947,no_script,no scripts/actions/mobskills/tegmina_buffet.lua
 tp_move/291/Agitated_Chapuli/2948,no_script,no scripts/actions/mobskills/sanguinary_slash.lua
@@ -6559,7 +6547,6 @@ tp_move/291/Golden_Kist/654,weak,"2 fights, 2 captures; needs 3 fights from 2 ca
 tp_move/291/Golden_Kist/691,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/291/Heavenly_Veela/2197,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/291/Indomitable_Faaz/3130,no_move,move 3130 is not in sql/mob_skills.sql
-tp_move/291/Indomitable_Faaz/3131,no_move,move 3131 is not in sql/mob_skills.sql
 tp_move/291/Indomitable_Faaz/3132,no_move,move 3132 is not in sql/mob_skills.sql
 tp_move/291/Jeering_Pixie/2193,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/291/Kabandha/1141,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -6587,7 +6574,6 @@ tp_move/291/Neak/1169,weak,"1 fights, 1 captures; needs 3 fights from 2 captures
 tp_move/291/Neak/1171,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/291/Neak/1173,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/291/Neak/692,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/291/Obstreperous_Panopt/3030,no_script,no scripts/actions/mobskills/retinal_glare.lua
 tp_move/291/Obstreperous_Panopt/3031,no_script,no scripts/actions/mobskills/sylvan_slumber.lua
 tp_move/291/Obstreperous_Panopt/3032,no_script,no scripts/actions/mobskills/crushing_gaze.lua
 tp_move/291/Officious_Unseelie/2194,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"

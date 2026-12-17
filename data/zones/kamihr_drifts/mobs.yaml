@@ -355,7 +355,7 @@ templates:
     id:            4799
     species:       cehuetzi
     type:          [notorious]
-    skill_list_id: 457
+    skill_list_id: 60290
     attributes:
       combat:
         skill: scythe

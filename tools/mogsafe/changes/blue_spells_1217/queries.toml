@@ -1,0 +1,141 @@
+# Retail evidence for the blue magic spells 700 to 753 that sql/spell_list.sql had commented out
+# or did not have: docs/bugs.md of the client repository, 2026-12-17 row "34 retail blue magic
+# spells with hit distortion are commented out or missing in LSB's spell tables".
+# test_blue_spells.py checks sql/spell_list.sql, sql/blue_spell_list.sql and the scripts in
+# scripts/actions/spells/blue/ against these snapshots and against dat_spells.json (the retail
+# client's own spell table, read from the DAT; dat_spells.json says how).
+
+# Every spell result of these spells (category 4), by anyone, by spell and message: how many,
+# the animation (sub_kind), how many targets one cast reached, the value range, the hit
+# distortion (scale & 3) and the knockback (scale >> 2).
+[queries.results]
+sql = """
+SELECT action_id AS spell_id, message, count() AS n,
+       arraySort(groupUniqArray(sub_kind)) AS animations,
+       max(target_index) + 1 AS max_targets,
+       max(result_index) + 1 AS max_results,
+       min(value) AS value_min, max(value) AS value_max,
+       countIf(bitAnd(scale, 3) != 0) AS with_distortion,
+       arraySort(groupUniqArray(bitShiftRight(scale, 2))) AS knockback_values,
+       argMin(lens_url, (capture_id, idx)) AS lens_url,
+       groupUniqArray(5)(capture_id) AS capture_ids
+FROM action_results
+WHERE category = 4 AND action_id BETWEEN 700 AND 753
+GROUP BY spell_id, message
+ORDER BY spell_id, message
+"""
+
+# Every cast of these spells by a player or trust (category 4, not a zone mob, resends left
+# out): how many the same actor cast within 70 s after its own Unbridled Learning (job ability
+# 298 in the action packet) or Unbridled Wisdom (338). Unbridled Learning lasts 60 s.
+[queries.unbridled]
+sql = """
+WITH c AS (SELECT capture_id, idx, ts_ms, actor_id, action_id FROM actions
+           WHERE category = 4 AND action_id BETWEEN 700 AND 753 AND NOT resend AND NOT actor_is_mob),
+j AS (SELECT capture_id, idx, ts_ms, actor_id FROM actions
+      WHERE category = 6 AND NOT resend AND action_id IN (298, 338))
+SELECT action_id AS spell_id, count() AS casts, countIf(n > 0) AS after_unbridled,
+       groupUniqArray(5)(capture_id) AS capture_ids,
+       argMin(lens_url, (capture_id, idx)) AS lens_url
+FROM (
+  SELECT c.capture_id AS capture_id, c.idx AS idx, c.action_id AS action_id,
+         countIf(j.idx > 0) AS n,
+         concat('https://lens.sruon.dev/c/', c.capture_id, '#packet=', toString(c.idx)) AS lens_url
+  FROM c LEFT JOIN j ON j.capture_id = c.capture_id AND j.actor_id = c.actor_id
+    AND j.ts_ms BETWEEN c.ts_ms - 70000 AND c.ts_ms
+  GROUP BY c.capture_id, c.idx, c.action_id
+)
+GROUP BY spell_id
+ORDER BY spell_id
+"""
+
+# Status effects these spells put on a recording character (0x063), by spell, status and
+# whether the result named it: the effect a buff gives, or the added effect a damage spell
+# gives silently, and the duration retail gave it.
+[queries.effects]
+sql = """
+SELECT e.action_id AS spell_id, e.status_id AS status_id, e.named AS named,
+       e.actor_id = c.character_id AS own_cast, count() AS n,
+       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,
+       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url,
+       groupUniqArray(5)(e.capture_id) AS capture_ids
+FROM effects AS e INNER JOIN captures AS c ON c.capture_id = e.capture_id
+WHERE e.category = 4 AND e.action_id BETWEEN 700 AND 753
+GROUP BY spell_id, status_id, named, own_cast
+ORDER BY spell_id, status_id, named, own_cast
+"""
+
+# Blue magic learned (0x029 419) of these spells, with the mob defeated before it and the TP
+# move it used whose name is the spell's.
+[queries.learned]
+sql = """
+SELECT e.spell_id AS spell_id, e.mob_name AS mob_name, e.skill_id AS skill_id, e.zone_id AS zone_id,
+       count() AS n,
+       argMin(m.lens_url, (m.capture_id, m.idx)) AS lens_url,
+       groupUniqArray(5)(e.capture_id) AS capture_ids
+FROM mob_events AS e LEFT JOIN mob_messages AS m ON m.capture_id = e.capture_id AND m.idx = e.idx
+WHERE e.kind = 'learned' AND e.spell_id BETWEEN 700 AND 753
+GROUP BY spell_id, mob_name, skill_id, zone_id
+ORDER BY spell_id, mob_name, skill_id, zone_id
+"""
+
+# Skillchains these physical spells closed (proc_message 288 to 302), with the last weapon
+# skill, spell or TP move on the same target in the 10 s before: the opener when it is a
+# weapon skill (category 3).
+[queries.skillchains]
+sql = """
+WITH sc AS (SELECT capture_id, idx, ts_ms, action_id, target_id, proc_message, lens_url
+            FROM action_results
+            WHERE category = 4 AND action_id BETWEEN 700 AND 753 AND proc_message BETWEEN 288 AND 302),
+prev AS (SELECT capture_id, idx, ts_ms, category, action_id, target_id
+         FROM action_results WHERE category IN (3, 4, 11, 13) AND result_index = 0)
+SELECT sc.action_id AS spell_id, sc.proc_message AS closed,
+       argMax(p.category, p.idx) AS opener_category, argMax(p.action_id, p.idx) AS opener_id,
+       sc.lens_url AS lens_url, sc.capture_id AS capture_id
+FROM sc INNER JOIN prev AS p ON p.capture_id = sc.capture_id AND p.target_id = sc.target_id
+  AND p.idx < sc.idx AND p.ts_ms BETWEEN sc.ts_ms - 10000 AND sc.ts_ms
+GROUP BY sc.capture_id, sc.idx, sc.action_id, sc.proc_message, sc.lens_url
+ORDER BY spell_id, closed, capture_id
+"""
+
+# The amounts players and trusts dealt (not a zone mob; resends left out) with these spells, by
+# spell and message: damage (2, 264, magic burst 252), healing (7) and drain (227).
+[queries.magnitudes]
+sql = """
+SELECT r.action_id AS spell_id, r.message AS message, count() AS n,
+       min(r.value) AS value_min, quantiles(0.1, 0.5, 0.9)(r.value) AS value_q, max(r.value) AS value_max,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 4 AND r.action_id BETWEEN 700 AND 753 AND NOT a.resend AND NOT a.actor_is_mob
+  AND r.message IN (2, 7, 227, 252, 264)
+GROUP BY spell_id, message ORDER BY spell_id, message
+"""
+
+# Which monsters used the TP moves these spells are learned from (category 11, resends left
+# out), by move, monster name (its 0x00E name) and zone.
+[queries.mob_skill_users]
+sql = """
+SELECT a.action_id AS skill_id, e.name AS mob_name, a.zone_id AS zone_id, count() AS n,
+       argMin(a.lens_url, (a.capture_id, a.idx)) AS lens_url, groupUniqArray(5)(a.capture_id) AS capture_ids
+FROM actions AS a
+LEFT JOIN (SELECT capture_id, entity_id, any(name) AS name FROM entity_changes WHERE monster GROUP BY capture_id, entity_id) AS e
+  ON e.capture_id = a.capture_id AND e.entity_id = a.actor_id
+WHERE a.category = 11 AND NOT a.resend AND a.action_id IN (2916, 3131, 2735, 2736, 2737, 2738, 2739, 2740, 2741, 2742, 3072, 3304)
+GROUP BY skill_id, mob_name, zone_id
+ORDER BY skill_id, n DESC, mob_name, zone_id
+"""
+
+# The results of the TP moves this change enables in sql/mob_skills.sql: animation (sub_kind),
+# targets, hit distortion and knockback, and the ready time (ms from its start).
+[queries.mob_skill_results]
+sql = """
+SELECT r.action_id AS skill_id, r.message AS message, count() AS n,
+       arraySort(groupUniqArray(r.sub_kind)) AS animations, max(r.target_index) + 1 AS max_targets,
+       countIf(bitAnd(r.scale, 3) != 0) AS with_distortion,
+       arraySort(groupUniqArray(bitShiftRight(r.scale, 2))) AS knockback_values,
+       quantile(0.5)(a.ready_ms) AS ready_ms_median,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url, groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 11 AND NOT a.resend AND r.action_id IN (2916, 3131, 3072)
+GROUP BY skill_id, message ORDER BY skill_id, message
+"""

@@ -349,6 +349,10 @@ def plan(change=None, tree=None):
         reasons = []
         if old == 0:
             reasons.append("no skill list")
+        elif not tree.list_rows(old):
+            # A template can name a list id no row has: it has no skill list either, and a
+            # row added "to" that list would have no row to be written after.
+            reasons.append(f"no skill list (list {old} has no rows)")
         else:
             supporter_keys = {(z, s) for z, s, _ in supporters}
             for row in users_by_list.get(old, []):

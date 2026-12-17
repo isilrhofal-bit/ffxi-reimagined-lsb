@@ -722,7 +722,7 @@ templates:
   Count_Halphas:
     id:            815
     species:       kindred
-    skill_list_id: 60280
+    skill_list_id: 60281
     attributes:
       combat:
         delay: 0

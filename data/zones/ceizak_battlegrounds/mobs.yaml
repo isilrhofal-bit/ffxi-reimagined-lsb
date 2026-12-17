@@ -182,7 +182,7 @@ templates:
     id:            4927
     species:       bztavian
     type:          [notorious]
-    skill_list_id: 456
+    skill_list_id: 60289
     attributes:
       combat:
         skill: dagger

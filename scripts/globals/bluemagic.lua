@@ -1278,7 +1278,13 @@ xi.spells.blue.useEnfeeblingSpell = function(caster, target, spell, params)
         return effect
     end
 
-    if target:addStatusEffect(effect, { power = params.power, duration = math.floor(params.duration * resist), origin = caster, tick = params.tick }) then
+    -- A resist shortens the effect, except one whose end harms the target (Doom), set fixedDuration.
+    local duration = math.floor(params.duration * resist)
+    if params.fixedDuration then
+        duration = params.duration
+    end
+
+    if target:addStatusEffect(effect, { power = params.power, duration = duration, origin = caster, tick = params.tick }) then
         -- Add "Magic Burst!" message
         if skillchainCount > 0 then
             spell:setMsg(xi.msg.basic.MAGIC_BURST_ENFEEB_IS)
