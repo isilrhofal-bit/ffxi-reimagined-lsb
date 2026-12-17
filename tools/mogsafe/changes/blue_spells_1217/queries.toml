@@ -139,3 +139,90 @@ FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id 
 WHERE r.category = 11 AND NOT a.resend AND r.action_id IN (2916, 3131, 3072)
 GROUP BY skill_id, message ORDER BY skill_id, message
 """
+
+# blu-left-1217. The animation (sub_kind) retail sends most often with each TP move (category 11,
+# resends left out), for every captured move: sql/mob_skills.sql must store that value where it is
+# 2048 or more, since the server packs mob_anim_id unchanged into the 12-bit animation field of 0x028.
+[queries.mob_skill_animations]
+sql = """
+SELECT skill_id, sum(cnt) AS n, argMax(sub_kind, cnt) AS animation, max(cnt) AS n_animation,
+       argMax(first_url, cnt) AS lens_url
+FROM (SELECT r.action_id AS skill_id, r.sub_kind AS sub_kind, count() AS cnt,
+             argMin(r.lens_url, (r.capture_id, r.idx)) AS first_url
+      FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+      WHERE r.category = 11 AND NOT a.resend
+      GROUP BY skill_id, sub_kind)
+GROUP BY skill_id
+ORDER BY skill_id
+"""
+
+# blu-left-1217. The active blue magic spells that had no script (656 to 699 and 736 to 743): the
+# same columns as results, effects and unbridled above.
+[queries.results_left]
+sql = """
+SELECT action_id AS spell_id, message, count() AS n,
+       arraySort(groupUniqArray(sub_kind)) AS animations,
+       max(target_index) + 1 AS max_targets,
+       max(result_index) + 1 AS max_results,
+       min(value) AS value_min, max(value) AS value_max,
+       arraySort(groupUniqArray(value)) AS values,
+       countIf(bitAnd(scale, 3) != 0) AS with_distortion,
+       arraySort(groupUniqArray(bitShiftRight(scale, 2))) AS knockback_values,
+       argMin(lens_url, (capture_id, idx)) AS lens_url,
+       groupUniqArray(5)(capture_id) AS capture_ids
+FROM action_results
+WHERE category = 4 AND action_id IN (656, 657, 659, 663, 665, 667, 668, 670, 672, 674, 681, 683, 684, 685, 686,
+                                     687, 689, 694, 695, 696, 699, 736, 737, 738, 739, 740, 741, 742, 743)
+GROUP BY spell_id, message
+ORDER BY spell_id, message
+"""
+
+[queries.effects_left]
+sql = """
+SELECT e.action_id AS spell_id, e.status_id AS status_id, e.named AS named,
+       e.actor_id = c.character_id AS own_cast, count() AS n,
+       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,
+       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url,
+       groupUniqArray(5)(e.capture_id) AS capture_ids
+FROM effects AS e INNER JOIN captures AS c ON c.capture_id = e.capture_id
+WHERE e.category = 4 AND e.action_id IN (656, 657, 659, 663, 665, 667, 668, 670, 672, 674, 681, 683, 684, 685, 686,
+                                         687, 689, 694, 695, 696, 699, 736, 737, 738, 739, 740, 741, 742, 743)
+GROUP BY spell_id, status_id, named, own_cast
+ORDER BY spell_id, status_id, named, own_cast
+"""
+
+# The buffs among them that the recording character cast on itself (message 230 or 266 naming the
+# status), with the status icon (0x063) that appeared up to 3 s after: how long retail gave it.
+# The effects table does not link these casts as sources.
+[queries.buff_durations_left]
+sql = """
+WITH r AS (
+  SELECT r.capture_id AS capture_id, r.idx AS idx, r.ts_ms AS ts_ms, r.action_id AS spell_id, r.value AS status_id
+  FROM action_results AS r INNER JOIN captures AS c ON c.capture_id = r.capture_id
+  WHERE r.category = 4 AND r.action_id IN (674, 685, 737, 741, 668, 696) AND r.message IN (230, 266)
+    AND r.target_id = c.character_id AND r.actor_id = c.character_id)
+SELECT r.spell_id AS spell_id, r.status_id AS status_id, count() AS n,
+       quantiles(0.1, 0.5, 0.9)(e.duration_ms) AS duration_ms,
+       argMin(e.lens_url, (e.capture_id, e.idx)) AS lens_url,
+       groupUniqArray(5)(e.capture_id) AS capture_ids
+FROM r INNER JOIN effects AS e ON e.capture_id = r.capture_id AND e.status_id = r.status_id
+  AND e.ts_ms BETWEEN r.ts_ms - 500 AND r.ts_ms + 3000
+GROUP BY spell_id, status_id
+ORDER BY spell_id, status_id
+"""
+
+# blu-left-1217. Mighty Guard (750, status 604) on the recording character: its defense (0x061) in
+# the last status update before the icon and the first after, with VIT before and after (a change
+# of VIT changes defense on its own), and how long retail gave it.
+[queries.mighty_guard_defense]
+sql = """
+WITH e AS (SELECT capture_id, idx, duration_ms FROM effects WHERE status_id = 604 AND NOT renewed)
+SELECT e.capture_id AS capture_id, e.idx AS idx, e.duration_ms AS duration_ms,
+  (SELECT argMax(defense, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx < e.idx) AS def_before,
+  (SELECT argMin(defense, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx > e.idx) AS def_after,
+  (SELECT argMax(vit + vit_bonus, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx < e.idx) AS vit_before,
+  (SELECT argMin(vit + vit_bonus, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx > e.idx) AS vit_after,
+  concat('https://lens.sruon.dev/c/', e.capture_id, '#packet=', toString(e.idx)) AS lens_url
+FROM e
+ORDER BY capture_id, idx
+"""

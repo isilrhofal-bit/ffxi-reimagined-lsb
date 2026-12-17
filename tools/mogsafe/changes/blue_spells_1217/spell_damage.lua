@@ -5,12 +5,16 @@
 --   <script> status <effect> <duration>    an effect it gives its target
 --   <script> erased caster                 the caster's erasable effects removed
 --   <script> removed <effect>              an effect removed from the caster
+--   <script> setHP|addHP <amount>          the caster's HP set or raised
+--   <script> delTP|setTP <amount>          the target's TP lowered or set
+--   <script> msg <message>                 the message the spell set (xi.msg.basic name)
 --
 -- The caster is a level 99 blue mage with LSB's level 99 blue magic skill (424, rank A+) and 100
 -- in every stat, at 0 TP, against a target with 100 in every stat. Everything bluemagic.lua asks
 -- of the rest of LSB that depends on gear, resistances, day, weather or chance is neutral here:
 -- no resist (rate 1, or the RESIST environment variable), no magic attack or defense bonus, no SDT, a pDIF of 1, every hit lands and
--- none is critical. The amounts are therefore those of an ungeared caster, the floor of what a
+-- none is critical. The environment can change the case: HIT_RATE (physical hit rate, 1),
+-- TARGET_HP (99999), TARGET_TP (0) and TARGET_MOB (1: the target is a monster, else a player). The amounts are therefore those of an ungeared caster, the floor of what a
 -- player deals; test_blue_spells.py compares them with the retail amounts players dealt.
 --
 --   luajit tools/mogsafe/changes/blue_spells_1217/spell_damage.lua <script.lua> <spell id> <element>...
@@ -20,6 +24,10 @@
 local skillLevel = 424
 local statValue  = 100
 local resistRate = tonumber(os.getenv('RESIST') or '1')
+local hitRate    = tonumber(os.getenv('HIT_RATE') or '1')
+local targetHP   = tonumber(os.getenv('TARGET_HP') or '99999')
+local targetTP   = tonumber(os.getenv('TARGET_TP') or '0')
+local targetMob  = (os.getenv('TARGET_MOB') or '1') == '1'
 local script = ''
 
 local function names()
@@ -103,7 +111,7 @@ xi.combat =
         isBlocked                   = constant(false),
         calculateSwingCriticalRate  = constant(0.05),
     }, 1),
-    physicalHitRate   = { getPhysicalHitRate = constant(1), checkAnticipated = constant(false) },
+    physicalHitRate   = { getPhysicalHitRate = constant(hitRate), checkAnticipated = constant(false) },
     magicHitRate      = { calculateResistRate = constant(resistRate) },
     magicBurst        = { getMagicBurstTier = constant(0) },
     tp                = { calculateTPGainOnMagicalDamage = constant(0) },
@@ -168,6 +176,14 @@ local function newEntity(id, overrides)
 end
 
 local caster = newEntity(1, {
+    setHP = function(self, amount)
+        print(string.format('%s setHP %s', script, tostring(amount)))
+    end,
+
+    addHP = function(self, amount)
+        print(string.format('%s addHP %s', script, tostring(amount)))
+    end,
+
     eraseAllStatusEffect = function()
         print(string.format('%s erased caster', script))
     end,
@@ -178,8 +194,25 @@ local caster = newEntity(1, {
 })
 
 local target = newEntity(2, {
+    getHP = constant(targetHP),
+    getTP = constant(targetTP),
+    isMob = constant(targetMob),
+    isPC  = constant(not targetMob),
+
+    delTP = function(self, amount)
+        print(string.format('%s delTP %s', script, tostring(amount)))
+    end,
+
+    setTP = function(self, amount)
+        print(string.format('%s setTP %s', script, tostring(amount)))
+    end,
+
     addStatusEffect = function(self, effect, opts)
         print(string.format('%s status %s %s', script, effect, tostring(opts.duration)))
+        if opts.subType then
+            print(string.format('%s subType %s', script, tostring(opts.subType)))
+        end
+
         return true
     end,
 })
@@ -194,6 +227,10 @@ while arg[i] do
         getSpellGroup        = constant(3),
         getMagicBurstMessage = constant(252),
         getPrimaryTargetID   = constant(2),
+
+        setMsg = function(self, message)
+            print(string.format('%s msg %s', script, tostring(message)))
+        end,
     }, nil)
 
     script = path:match('([^/]+)%.lua$')

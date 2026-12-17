@@ -8,7 +8,7 @@
 -- Stat Bonus: MP+5
 -- Level: 42
 -- Casting Time: 4 seconds
--- Recast Time: 90 seconds
+-- Recast Time: 26 seconds
 -- Magic Bursts on: Compression, Gravitation, Darkness
 -- Combos: None
 -----------------------------------
