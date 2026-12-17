@@ -36,6 +36,7 @@ local pTable =
     -- Carol - NOTE: CAROL II Gives a fixed elemental evasion. However, it also gives a Elemental Nullification effect, that follows regular song rules concerning power.
     -- Carol II: retail gives the same Carol effect (216) for 120 s without duration gear (Mogsafe, blue_learn_1217).
     -- Its potency shows in no packet, so it uses Carol I's values (TODO: Capture).
+    -- Retail keeps Carol I and Carol II of one element on a target at once; tier 2 keeps them apart in ApplyBardEffect.
     [xi.magic.spell.FIRE_CAROL        ] = { 1, xi.effect.CAROL,     xi.element.FIRE,          xi.mod.CAROL_EFFECT,    0,                        0,                   20, 200,  80,   8, 10, true  },
     [xi.magic.spell.ICE_CAROL         ] = { 1, xi.effect.CAROL,     xi.element.ICE,           xi.mod.CAROL_EFFECT,    0,                        0,                   20, 200,  80,   8, 10, true  },
     [xi.magic.spell.WIND_CAROL        ] = { 1, xi.effect.CAROL,     xi.element.WIND,          xi.mod.CAROL_EFFECT,    0,                        0,                   20, 200,  80,   8, 10, true  },

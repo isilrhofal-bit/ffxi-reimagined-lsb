@@ -5041,7 +5041,7 @@ tp_move/260/Twitherym_Infestation/2952,weak,"1 fights, 1 captures; needs 3 fight
 tp_move/260/Ulbukan_Sheep/262,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/260/Ulbukan_Sheep/264,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/260/Umbril/2971,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/260/Wooded_Ungeweder/2740,hand_list,"list 60902, made by hand outside this generator's region, has it"
+tp_move/260/Wooded_Ungeweder/2740,hand_list,"on list 60902, made by hand outside this generator's region; add its moves there by hand"
 tp_move/260/moved/17842266,moved,"the captured id is another LSB mob, or none"
 tp_move/260/moved/17842270,moved,"the captured id is another LSB mob, or none"
 tp_move/260/moved/17842271,moved,"the captured id is another LSB mob, or none"
@@ -5457,8 +5457,8 @@ tp_move/269/Disturbed_Matamata/2966,weak,"1 fights, 1 captures; needs 3 fights f
 tp_move/269/Skittish_Matamata/2962,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/269/Skittish_Matamata/2963,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/269/Skittish_Matamata/2964,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/269/Staumarth/2737,hand_list,"list 60901, made by hand outside this generator's region, has it"
-tp_move/269/Staumarth/2738,hand_list,"list 60901, made by hand outside this generator's region, has it"
+tp_move/269/Staumarth/2737,hand_list,"on list 60901, made by hand outside this generator's region; add its moves there by hand"
+tp_move/269/Staumarth/2738,hand_list,"on list 60901, made by hand outside this generator's region; add its moves there by hand"
 tp_move/27/Diremite/362,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/27/Diremite/363,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/27/Diremite/364,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -5472,8 +5472,8 @@ tp_move/27/Oil_Spill/433,weak,"2 fights, 1 captures; needs 3 fights from 2 captu
 tp_move/270/Acuex/2974,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/270/Acuex/2975,no_script,no scripts/actions/mobskills/pestilent_plume.lua
 tp_move/270/Acuex/2976,no_script,no scripts/actions/mobskills/deadening_haze.lua
-tp_move/270/Ancestral_Rage/2741,hand_list,"list 60904, made by hand outside this generator's region, has it"
-tp_move/270/Ancestral_Rage/2742,hand_list,"list 60904, made by hand outside this generator's region, has it"
+tp_move/270/Ancestral_Rage/2741,hand_list,"on list 60904, made by hand outside this generator's region; add its moves there by hand"
+tp_move/270/Ancestral_Rage/2742,hand_list,"on list 60904, made by hand outside this generator's region; add its moves there by hand"
 tp_move/270/Foreboding_Funguar/308,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/270/Foreboding_Funguar/310,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/270/Pallid_Funguar/308,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -6004,7 +6004,7 @@ tp_move/278/Chaos/4383,battlefield,template type [battlefield]: setup comes from
 tp_move/278/Chaos/4384,battlefield,template type [battlefield]: setup comes from Lua
 tp_move/278/Chaos/691,battlefield,template type [battlefield]: setup comes from Lua
 tp_move/278/Chaos/692,battlefield,template type [battlefield]: setup comes from Lua
-tp_move/278/Dazbog_Gwora_Corridor/4264,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
+tp_move/278/Dazbog_Gwora_Corridor/4264,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
 tp_move/278/Gloom_Phantom_Gwora_Corridor/3173,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/278/Gloom_Phantom_Gwora_Corridor/4263,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/279/Dark_Gyves/4166,era,era content: retail values come from era bonuses and level scaling
@@ -8266,9 +8266,9 @@ tp_move/299/Chaos_Gwora_Throne/4386,weak,"2 fights, 1 captures; needs 3 fights f
 tp_move/299/Chaos_Gwora_Throne/4387,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/299/Chaos_Gwora_Throne/691,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/299/Chaos_Gwora_Throne/692,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/299/Dazbog_Gwora_Throne/2916,hand_list,"list 60905, made by hand outside this generator's region, has it"
-tp_move/299/Dazbog_Gwora_Throne/4265,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/299/Dazbog_Gwora_Throne/694,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
+tp_move/299/Dazbog_Gwora_Throne/2916,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
+tp_move/299/Dazbog_Gwora_Throne/4265,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
+tp_move/299/Dazbog_Gwora_Throne/694,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
 tp_move/299/Garazu-Horeizu/691,battlefield,template type [battlefield]: setup comes from Lua
 tp_move/299/Gloom_Phantom_Gwora_Throne/4263,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/299/Lehko_Habhoka/2590,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
@@ -10910,10 +10910,10 @@ tp_move/79/Caedarva_Toad/488,weak,"2 fights, 2 captures; needs 3 fights from 2 c
 tp_move/79/Caedarva_Toad/489,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/79/Caedarva_Toad/490,weak,"2 fights, 2 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/79/Caedarva_Toad/492,nm_scripted,notorious monster whose script uses or sets skills or phases
-tp_move/79/Dazbog/2916,hand_list,"list 60905, made by hand outside this generator's region, has it"
-tp_move/79/Dazbog/2917,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/79/Dazbog/4266,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
-tp_move/79/Dazbog/694,weak,"1 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
+tp_move/79/Dazbog/2916,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
+tp_move/79/Dazbog/2917,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
+tp_move/79/Dazbog/4266,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
+tp_move/79/Dazbog/694,hand_list,"on list 60905, made by hand outside this generator's region; add its moves there by hand"
 tp_move/79/Descended_Winebibber/431,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/79/Descended_Winebibber/432,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"
 tp_move/79/Descended_Winebibber/433,weak,"2 fights, 1 captures; needs 3 fights from 2 captures, or 5 from one"

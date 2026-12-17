@@ -20,6 +20,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -276,46 +277,145 @@ class LearnMoves(unittest.TestCase):
 PER_USER = {3968, 3969, 3970, 3971, 3972, 3973, 3974, 3975}
 
 
+# Rows held only by an avatar's 'Pet-<avatar>' skill list. A player's avatar sends its blood pacts
+# from sql/pet_skills.sql, so nothing here sends these rows; they keep the values they had before
+# blu-learn-1217, whose first animation pass set them from enemy Diabolos captures.
+PET_LIST_ONLY = {1904: 142, 1906: 144, 1907: 145, 1908: 146}
+# venom_shower_jugpet: only a jug pet uses the move, and it sends pet_skills 788's pet_anim_id.
+JUG_PET_ROW = {3952: 1778}
+
+
+def load_animations_module():
+    sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(REPO))
+    import mob_skill_animations  # noqa: E402
+
+    return mob_skill_animations
+
+
 class Animations(unittest.TestCase):
     """
-    The server packs mob_anim_id unchanged into the 12-bit animation field of 0x028, so a row
-    must hold what retail sends. blu-left-1217 (3e8c8e1d34) fixed the rows stored as retail less
-    2048; these were off by other amounts (2337 damsel_memento 1653, retail 1644; 2410 to 2414
-    held their own ids; Bahamut's flares and other neighbours were swapped).
+    The server packs the animation unchanged into the 12-bit field of 0x028. A monster or trust
+    sends mob_skills.mob_anim_id; a player's avatar or jug pet sends pet_skills.pet_anim_id
+    (pet_entity.cpp). A row must hold what retail sends for the kind of user that sends it here.
     """
 
     @classmethod
     def setUpClass(cls):
         cls.rows = mob_skills()
+        cls.module = load_animations_module()
+        cls.served = cls.module.served_by()
+        cls.captures = cls.module.captured_animations()
+        cls.pet_skills = {}
+        for line in (REPO / "sql/pet_skills.sql").read_text().splitlines():
+            match = re.match(r"^INSERT INTO `pet_skills` VALUES \((\d+),(\d+),(\d+),'(\w+)'", line)
+            if match:
+                cls.pet_skills[int(match[1])] = (int(match[2]), int(match[3]), match[4])
         cls.by_skill = {}
         for row in snapshot("animations_by_user"):
             cls.by_skill.setdefault(row["skill_id"], {}).setdefault(row["anim"], []).append(row)
 
-    def test_moves_with_one_retail_animation_are_stored_with_it(self):
-        for skill, anims in sorted(self.by_skill.items()):
-            if len(anims) != 1:
-                continue
-            (anim, rows), = anims.items()
-            with self.subTest(skill=skill, name=self.rows.get(skill, {}).get("name")):
-                self.assertEqual(self.rows[skill]["animation"], anim, rows[0]["lens_url"])
+    def one(self, move, enemy):
+        values = self.captures.get((move, enemy), {})
+        return next(iter(values.items())) if len(values) == 1 else (None, None)
+
+    def test_who_sends_the_reviewed_rows(self):
+        """The facts the rule rests on, read from the tree without the module."""
+        lists = (REPO / "sql/mob_skill_lists.sql").read_text()
+        for move in PET_LIST_ONLY:
+            holders = set(re.findall(rf"(?m)^INSERT INTO `mob_skill_lists` VALUES \('([^']*)',(\d+),{move}\);", lists))
+            self.assertEqual(holders, {("Pet-Diabolos", "380")})
+            self.assertEqual(self.served[move], {"pet_list"})
+        self.assertRegex((REPO / "sql/pet_list.sql").read_text(), r"VALUES \(16,'Diabolos',4590,")
+        avatar = (REPO / "scripts/zones/Mine_Shaft_2716/mobs/Fantoccini_Avatar.lua").read_text()
+        for move, name in ((869, "WHISPERING_WIND"), (871, "AERIAL_ARMOR")):
+            self.assertIn(f"xi.mobSkill.{name},", avatar)
+            self.assertIn("enemy", self.served[move])
+        self.assertEqual(self.served[2745], {"player_pet"})  # heat_capacitor, an automaton attachment
+        self.assertEqual(self.pet_skills[788][:1], (3952,))
+        self.assertNotIn(3952, self.served)
+
+    def test_rows_hold_what_their_senders_send(self):
+        """
+        Every captured move (snapshots/animations_by_kind, all of retail's TP moves): a row an
+        enemy sends here holds the one animation retail's enemies send; a pet_skills row holds the
+        one animation retail's players' pets and trusts send for its move.
+        """
+        moves = {move for move, _ in self.captures}
+        self.assertGreater(len(moves), 3000)
+        for move in sorted(moves):
+            anim, url = self.one(move, True)
+            if move in self.rows and "enemy" in self.served.get(move, set()) and anim is not None:
+                with self.subTest(move=move, name=self.rows[move]["name"]):
+                    self.assertEqual(self.rows[move]["animation"], anim, url)
+            anim, url = self.one(move, False)
+            for pet_skill, (mob_skill, pet_anim, name) in self.pet_skills.items():
+                if mob_skill == move and anim is not None:
+                    with self.subTest(pet_skill=pet_skill, name=name):
+                        self.assertEqual(pet_anim, anim, url)
+
+    def test_rows_nothing_here_sends_keep_their_value(self):
+        for move, value in {**PET_LIST_ONLY, **JUG_PET_ROW}.items():
+            with self.subTest(move=move, name=self.rows[move]["name"]):
+                self.assertEqual(self.rows[move]["animation"], value)
+
+    def test_the_module_sets_no_row_from_another_kind_of_user(self):
+        pet_moves = {}
+        for pet_skill, (mob_skill, _, _) in self.pet_skills.items():
+            pet_moves.setdefault(mob_skill, []).append({"pet_skill_id": pet_skill})
+        mob, _ = self.module.plan(self.captures, self.served, pet_moves)
+        for move in mob:
+            self.assertNotEqual(self.served.get(move), {"pet_list"}, move)
+        self.assertNotIn(3952, mob)
 
     def test_per_user_moves_are_the_ones_left(self):
         self.assertEqual({s for s, anims in self.by_skill.items() if len(anims) > 1}, PER_USER)
 
-    def test_every_captured_move_with_one_animation(self):
-        """
-        What else shares the cause: no captured move (blue_spells_1217's mob_skill_animations,
-        3058 moves) for which retail sent one animation every time is stored with another.
-        """
-        path = REPO / "tools/mogsafe/changes/blue_spells_1217/snapshots/mob_skill_animations.json"
-        data = json.loads(path.read_text())
-        rows = [dict(zip(data["columns"], r)) for r in data["rows"]]
-        self.assertGreater(len(rows), 3000)
-        for row in rows:
-            skill = row["skill_id"]
-            if skill in self.rows and row["n_animation"] == row["n"]:
-                with self.subTest(skill=skill, name=self.rows[skill]["name"]):
-                    self.assertEqual(self.rows[skill]["animation"], row["animation"], row["lens_url"])
+
+class FakeSnapshot:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def records(self):
+        return self.rows
+
+
+class FakeChange:
+    def __init__(self, tables):
+        self.tables = tables
+
+    def load(self, name):
+        return FakeSnapshot(self.tables[name])
+
+
+class HandLists(unittest.TestCase):
+    """
+    tools/mogsafe/changes/mob_data/tp_moves/gen.py must leave a subject on a fork list made by
+    hand (60900 to 60905 here). It reads a subject's list from its gap snapshot, taken before the
+    hand list existed, so a strong new move for such a subject built a new list from the old one
+    and repointed the template off the hand list, losing the hand list's moves.
+    """
+
+    def test_a_strong_new_move_does_not_move_a_subject_off_its_hand_list(self):
+        sys.path.insert(0, str(REPO))
+        from tools.mogsafe.changes.mob_data.tp_moves import gen
+
+        tree = gen.Tree()
+        self.assertEqual(tree.templates[("caedarva_mire", "Dazbog")]["skill_list"], 60905)
+        gap = {
+            "gap_id": "tp_move/79/Dazbog/2735", "kind": "retail_tp_move", "zone_id": 79, "subject": "Dazbog",
+            "item": "Searing Tempest (2735)", "lsb_says": "no skill list", "nm": 0,
+        }
+        change = FakeChange({
+            "tp_gaps": [gap],
+            "subject_fights": [{"lsb_zone": 79, "subject": "Dazbog", "tp_fights": 20, "skill_list": 0}],
+            "subject_moves": [{"lsb_zone": 79, "subject": "Dazbog", "move": 2735, "fights": 20, "captures": 4}],
+            "move_names": [{"id": 2735, "name": "Searing Tempest"}],
+        })
+        result = gen.plan(change, tree)
+        self.assertEqual(result["new"], {})
+        self.assertEqual(result["add"], {})
+        self.assertEqual([u[:2] for u in result["unchanged"]], [("tp_move/79/Dazbog/2735", "hand_list")])
 
 
 # Active sql/spell_list.sql spells with a script from blu-learn-1217, and the folder it is in.
@@ -433,6 +533,40 @@ class OtherSpells(unittest.TestCase):
                     low, _, high = (v / 1000 for v in row["duration_ms"])
                     self.assertGreaterEqual(float(duration), low - SLACK, row["lens_url"])
                     self.assertLessEqual(float(duration), high + SLACK, row["lens_url"])
+
+
+class CarolStacking(unittest.TestCase):
+    """
+    Review question: does Carol II replace the Carol I of its element, or do both stay? Retail
+    keeps both: snapshots/carol_overlap holds the pairs where one landed while the other of the
+    same element was on the recording character, and in most the second got its own icon while
+    the first stayed on (Wind Carol II https://lens.sruon.dev/c/I3t9_S0BzCPA#packet=15940 beside
+    Wind Carol, which stayed 154 s longer). LSB's ApplyBardEffect replaces a song only by one of
+    the same status and tier, so Carol II (tier 2) beside Carol I (tier 1) keeps both, as retail.
+    """
+
+    def test_retail_keeps_carol_i_and_ii_of_one_element(self):
+        both = [
+            row for row in snapshot("carol_overlap")
+            if not row["second_renewed"]
+            and (row["first_ended_ms"] is None or row["first_ended_ms"] > row["second_ms"] + 60000)
+        ]
+        self.assertGreaterEqual(len(both), 5)
+        self.assertTrue(any(row["first_spell"] < 446 for row in both))
+        self.assertTrue(any(row["first_spell"] >= 446 for row in both))
+
+    def test_lsb_keeps_both(self):
+        source = (REPO / "src/map/status_effect_container.cpp").read_text()
+        self.assertIn(
+            "ExistingStatusEffect->GetTier() == PStatusEffect->GetTier() && "
+            "ExistingStatusEffect->GetStatusID() == PStatusEffect->GetStatusID()",
+            source,
+        )
+        table = (REPO / "scripts/globals/spells/enhancing_song.lua").read_text()
+        rows = dict(re.findall(r"(?m)^    \[xi\.magic\.spell\.(\w+?)\s*\] = \{ (\d), xi\.effect\.CAROL,", table))
+        for element in ("FIRE", "ICE", "WIND", "EARTH", "LIGHTNING", "WATER", "LIGHT", "DARK"):
+            with self.subTest(element=element):
+                self.assertEqual((rows[f"{element}_CAROL"], rows[f"{element}_CAROL_II"]), ("1", "2"))
 
 
 if __name__ == "__main__":

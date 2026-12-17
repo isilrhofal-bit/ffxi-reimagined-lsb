@@ -1932,11 +1932,11 @@ INSERT INTO `mob_skills` VALUES (1899,1246,'quake_stomp',0,0.0,7.0,2000,1500,1,0
 INSERT INTO `mob_skills` VALUES (1901,1248,'activate',0,0.0,7.0,2000,0,1,4,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1902,1646,'.',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1903,141,'camisado',0,0.0,10.0,640,3000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1904,1126,'somnolence',0,0.0,10.0,641,3000,4,128,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1904,142,'somnolence',0,0.0,10.0,641,3000,4,128,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1905,916,'noctoshield',1,0.0,10.0,644,1500,1,128,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1906,917,'ultimate_terror',1,0.0,10.0,643,3000,4,128,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1907,1127,'dream_shroud',1,0.0,10.0,645,3000,1,128,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1908,918,'nightmare',1,0.0,10.0,642,3000,4,128,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1906,144,'ultimate_terror',1,0.0,10.0,643,3000,4,128,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1907,145,'dream_shroud',1,0.0,10.0,645,3000,1,128,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1908,146,'nightmare',1,0.0,10.0,642,3000,4,128,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1909,1653,'cacodemonia',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1910,148,'nether_blast',0,0.0,10.0,646,3000,4,64,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1911,1125,'ruinous_omen',1,0.0,30.0,2000,0,4,64,0,0,0,0,0);
@@ -3988,7 +3988,7 @@ INSERT INTO `mob_skills` VALUES (3946,2510,'gloom_spray_jugpet',4,0.0,7.0,2000,1
 -- INSERT INTO `mob_skills` VALUES (3949,0000,'cimicine_discharge_jugpet',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0); -- Gnat jug not in game
 INSERT INTO `mob_skills` VALUES (3950,2565,'disembowel_jugpet',4,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (3951,2567,'extirpating_salvo_jugpet',4,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (3952,2614,'venom_shower_jugpet',1,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (3952,1778,'venom_shower_jugpet',1,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (3953,1781,'mega_scissors_jugpet',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (3954,289,'frenzied_rage_jugpet',0,0.0,7.0,2000,1500,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (3955,1986,'rhinowrecker_jugpet',4,0.0,7.0,2000,1500,4,0,0,0,0,0,0);

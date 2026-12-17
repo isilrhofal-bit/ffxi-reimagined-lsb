@@ -99,3 +99,35 @@ WHERE e.category = 4
 GROUP BY spell_id, status_id, named, own_cast
 ORDER BY spell_id, status_id, named, own_cast
 """
+
+# blu-learn-1217 review: every mob TP move (category 11) by who sent it. actor_is_mob is true for
+# the zone's own monsters (enemies, and the pets enemies call), false for players' pets and trusts.
+# mob_skill_animations.py takes a row's animation only from the kind of user the row serves here.
+[queries.animations_by_kind]
+sql = """
+SELECT r.action_id AS skill_id, a.actor_is_mob AS enemy, r.sub_kind AS anim, count() AS n,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url
+FROM action_results AS r INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 11 AND NOT a.resend AND r.result_index = 0 AND r.target_index = 0
+GROUP BY skill_id, enemy, anim
+ORDER BY skill_id, enemy, n DESC, anim
+"""
+
+# blu-learn-1217 review: Carol I and Carol II of one element on the recording character at once.
+# Each pair is a Carol I (438 to 445) or Carol II (446 to 453) landing while the other of the same
+# element is on the character. first_ended_ms - second_ms near 0 means the second replaced the first;
+# a first that lasted past the second means both stayed.
+[queries.carol_overlap]
+sql = """
+SELECT f.capture_id AS capture_id, f.action_id AS first_spell, s.action_id AS second_spell,
+       f.ts_ms AS first_ms, s.ts_ms AS second_ms, f.ended_ms AS first_ended_ms,
+       f.expires_ms AS first_expires_ms, s.renewed AS second_renewed,
+       f.lens_url AS first_lens_url, s.lens_url AS second_lens_url
+FROM effects AS f INNER JOIN effects AS s ON s.capture_id = f.capture_id
+WHERE f.status_id = 216 AND s.status_id = 216 AND f.category = 4 AND s.category = 4
+  AND f.action_id BETWEEN 438 AND 453 AND s.action_id BETWEEN 438 AND 453
+  AND abs(s.action_id - f.action_id) = 8
+  AND s.ts_ms > f.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 1000)
+  AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms)
+ORDER BY capture_id, second_ms
+"""

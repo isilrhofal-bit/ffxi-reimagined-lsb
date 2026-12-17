@@ -1,0 +1,31 @@
+{
+  "format": 2,
+  "query": "carol_overlap",
+  "sql": "SELECT f.capture_id AS capture_id, f.action_id AS first_spell, s.action_id AS second_spell,\n       f.ts_ms AS first_ms, s.ts_ms AS second_ms, f.ended_ms AS first_ended_ms,\n       f.expires_ms AS first_expires_ms, s.renewed AS second_renewed,\n       f.lens_url AS first_lens_url, s.lens_url AS second_lens_url\nFROM effects AS f INNER JOIN effects AS s ON s.capture_id = f.capture_id\nWHERE f.status_id = 216 AND s.status_id = 216 AND f.category = 4 AND s.category = 4\n  AND f.action_id BETWEEN 438 AND 453 AND s.action_id BETWEEN 438 AND 453\n  AND abs(s.action_id - f.action_id) = 8\n  AND s.ts_ms > f.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 1000)\n  AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms)\nORDER BY capture_id, second_ms",
+  "sql_sha256": "7ababf34ff48c884fdb476cc844e150ac98da900a01253ad72cd831ae0135ad9",
+  "queried_at": "2026-12-17T17:47:10Z",
+  "mogsafe_version": {"captures": 9259, "last_capture_ms": 1797526132657, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9259, "last_capture_ms": 1797526132657, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T17:47:10Z", "rows": 17}],
+  "complete": true,
+  "columns": ["capture_id", "first_spell", "second_spell", "first_ms", "second_ms", "first_ended_ms", "first_expires_ms", "second_renewed", "first_lens_url", "second_lens_url"],
+  "rows": [
+    ["0vqlolotF1Ha", 447, 439, 1747854743000, 1747854751000, null, 1747855643666, false, "https://lens.sruon.dev/c/0vqlolotF1Ha#packet=715", "https://lens.sruon.dev/c/0vqlolotF1Ha#packet=771"],
+    ["FsrZ76B8NCfo", 446, 438, 1627061007000, 1627061015000, 1627061015000, 1627061170700, true, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=178975", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=179302"],
+    ["FsrZ76B8NCfo", 438, 446, 1627061015000, 1627061062000, 1627061062000, 1627061179133, true, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=179302", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=181423"],
+    ["FsrZ76B8NCfo", 446, 438, 1627061062000, 1627061163000, 1627061174000, 1627061224483, false, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=181423", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=186316"],
+    ["FsrZ76B8NCfo", 438, 446, 1627061163000, 1627061174000, 1627061232000, 1627061326916, true, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=186316", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=186912"],
+    ["FsrZ76B8NCfo", 438, 446, 1627061163000, 1627061223000, 1627061232000, 1627061326916, true, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=186316", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=188736"],
+    ["FsrZ76B8NCfo", 446, 438, 1627061223000, 1627061232000, 1627061378000, 1627061387366, true, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=188736", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=189147"],
+    ["FsrZ76B8NCfo", 438, 446, 1627063822000, 1627063831000, 1627063921000, 1627063986266, false, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=304484", "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=304921"],
+    ["I3t9_S0BzCPA", 440, 448, 1747897436000, 1747897444000, 1747897598000, 1747898337116, false, "https://lens.sruon.dev/c/I3t9_S0BzCPA#packet=15841", "https://lens.sruon.dev/c/I3t9_S0BzCPA#packet=15940"],
+    ["KUbh1T82smk2", 447, 439, 1747855486000, 1747855491000, 1747855703000, 1747856386683, false, "https://lens.sruon.dev/c/KUbh1T82smk2#packet=2402", "https://lens.sruon.dev/c/KUbh1T82smk2#packet=2454"],
+    ["NBqf4IfotV3P", 439, 447, 1744695915000, 1744695921000, 1744696184000, 1744696367483, false, "https://lens.sruon.dev/c/NBqf4IfotV3P#packet=28356", "https://lens.sruon.dev/c/NBqf4IfotV3P#packet=28410"],
+    ["NBqf4IfotV3P", 439, 447, 1744695915000, 1744695930000, 1744696184000, 1744696367483, true, "https://lens.sruon.dev/c/NBqf4IfotV3P#packet=28356", "https://lens.sruon.dev/c/NBqf4IfotV3P#packet=28467"],
+    ["R9BU2Agnjrm0", 451, 443, 1769923089006, 1769923104742, 1769923347898, 1769923347600, false, "https://lens.sruon.dev/c/R9BU2Agnjrm0#packet=1291", "https://lens.sruon.dev/c/R9BU2Agnjrm0#packet=1404"],
+    ["SNhD8jMjC_Jk", 446, 438, 1719024437000, 1719024440000, 1719024638000, 1719024725050, false, "https://lens.sruon.dev/c/SNhD8jMjC_Jk#packet=86415", "https://lens.sruon.dev/c/SNhD8jMjC_Jk#packet=86446"],
+    ["SXOBJ59BF8Z8", 443, 451, 1747852777000, 1747852782000, 1747852934000, 1747853677000, false, "https://lens.sruon.dev/c/SXOBJ59BF8Z8#packet=843", "https://lens.sruon.dev/c/SXOBJ59BF8Z8#packet=893"],
+    ["eeLqFSpJrQ5k", 438, 446, 1721948144000, 1721948148000, null, 1721948533850, false, "https://lens.sruon.dev/c/eeLqFSpJrQ5k#packet=149139", "https://lens.sruon.dev/c/eeLqFSpJrQ5k#packet=149308"],
+    ["heBoEREuu9wu", 451, 443, 1747852343000, 1747852350000, 1747852473000, 1747853243450, false, "https://lens.sruon.dev/c/heBoEREuu9wu#packet=887", "https://lens.sruon.dev/c/heBoEREuu9wu#packet=924"]
+  ]
+}
