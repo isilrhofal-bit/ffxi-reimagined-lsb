@@ -51,6 +51,7 @@ When a status effect is gained twice on a player. It can do one or more of the f
 #include "ai/states/inactive_state.h"
 #include "ai/states/mobskill_state.h"
 
+#include "bard_song_rules.h"
 #include "enmity_container.h"
 #include "entities/automaton_entity.h"
 #include "entities/battle_entity.h"
@@ -1022,56 +1023,60 @@ auto CStatusEffectContainer::HasStatusEffectByFlag(xi::StatusEffectFlag flag) ->
 
 auto CStatusEffectContainer::ApplyBardEffect(CStatusEffect* PStatusEffect, uint8 maxSongs) -> bool
 {
-    // if all match tier/id/effect then overwrite
+    // The rule is bardsong::plan (bard_song_rules.h). Songs are removed by the effect itself, never
+    // by status and tier, which would take the first song of that status and tier: another
+    // element's Carol, or another caster's song.
+    std::unique_ptr<CStatusEffect> PIncoming(PStatusEffect);
 
-    // if tier/effect match then overwrite //but id doesn't, NO xi::StatusEffect
-    // if targ has <2 of your songs on, then just apply
-    // if targ has 2 of your songs, remove oldest one and apply this one.
+    const auto toSong = [](const CStatusEffect& effect) -> bardsong::Song
+    {
+        return {
+            .statusId = static_cast<uint16>(effect.GetStatusID()),
+            .tier     = effect.GetTier(),
+            .subPower = effect.GetSubPower(),
+            .casterId = effect.GetSubID(),
+            .endsAt   = static_cast<int64>((effect.GetStartTime() + effect.GetDuration()).time_since_epoch().count()),
+        };
+    };
 
-    uint8          numOfEffects = 0;
-    CStatusEffect* oldestSong   = nullptr;
+    std::vector<CStatusEffect*> songEffects;
+    std::vector<bardsong::Song> songs;
     for (const auto& ExistingStatusEffect : m_StatusEffectSet)
     {
-        if (ExistingStatusEffect->GetStatusID() >= xi::StatusEffect::Requiem && ExistingStatusEffect->GetStatusID() <= xi::StatusEffect::Nocturne) // is an active brd effect
+        if (ExistingStatusEffect->GetStatusID() >= xi::StatusEffect::Requiem && ExistingStatusEffect->GetStatusID() <= xi::StatusEffect::Nocturne &&
+            !ExistingStatusEffect->isDeleted())
         {
-            if (ExistingStatusEffect->GetTier() == PStatusEffect->GetTier() && ExistingStatusEffect->GetStatusID() == PStatusEffect->GetStatusID())
-            { // same tier/type, overwrite
-                // OVERWRITE
-                PStatusEffect->SetEffectSlot(ExistingStatusEffect->GetEffectSlot()); // use same slot as the one it replaces
-                DelStatusEffectByTier(PStatusEffect->GetStatusID(), PStatusEffect->GetTier());
-            }
-            if (ExistingStatusEffect->GetSubID() == PStatusEffect->GetSubID())
-            { // YOUR BRD effect
-                numOfEffects++;
-                if (!oldestSong ||
-                    ExistingStatusEffect->GetStartTime() + ExistingStatusEffect->GetDuration() < oldestSong->GetStartTime() + oldestSong->GetDuration())
-                {
-                    oldestSong = ExistingStatusEffect.get();
-                }
-            }
+            songEffects.push_back(ExistingStatusEffect.get());
+            songs.push_back(toSong(*ExistingStatusEffect));
         }
     }
 
-    if (numOfEffects < maxSongs)
+    const bardsong::Plan plan = bardsong::plan(songs, toSong(*PIncoming), maxSongs);
+    if (!plan.apply)
     {
-        if (PStatusEffect->GetEffectSlot() == 0)
-        {
-            // use lowest available slot, unless it's replacing an existing song
-            PStatusEffect->SetEffectSlot(GetLowestFreeSlot());
-        }
-        AddStatusEffect(std::unique_ptr<CStatusEffect>(PStatusEffect));
-        return true;
-    }
-    else if (oldestSong)
-    {
-        // overwrite oldest
-        PStatusEffect->SetEffectSlot(oldestSong->GetEffectSlot());
-        DelStatusEffectByTier(oldestSong->GetStatusID(), oldestSong->GetTier());
-        AddStatusEffect(std::unique_ptr<CStatusEffect>(PStatusEffect));
-        return true;
+        return false;
     }
 
-    return false;
+    // The new song takes the icon slot of the song it replaces, or of the one the limit drops.
+    for (const std::size_t index : plan.replaced)
+    {
+        PIncoming->SetEffectSlot(songEffects[index]->GetEffectSlot());
+        RemoveStatusEffect(songEffects[index], EffectNotice::Silent);
+    }
+
+    if (plan.dropped)
+    {
+        PIncoming->SetEffectSlot(songEffects[*plan.dropped]->GetEffectSlot());
+        RemoveStatusEffect(songEffects[*plan.dropped], EffectNotice::Silent);
+    }
+
+    if (PIncoming->GetEffectSlot() == 0)
+    {
+        PIncoming->SetEffectSlot(GetLowestFreeSlot());
+    }
+
+    AddStatusEffect(std::move(PIncoming));
+    return true;
 }
 
 auto CStatusEffectContainer::GetActiveManeuverCount() -> uint8

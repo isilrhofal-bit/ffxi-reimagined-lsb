@@ -1,0 +1,29 @@
+{
+  "format": 2,
+  "query": "range_item_names",
+  "sql": "SELECT id, any(name) AS name FROM item_names\nWHERE id IN (17345, 17346, 17356, 17386, 17849, 18141, 18571, 18572, 21398, 21400, 21404, 21405, 21407, 21482, 22249)\nGROUP BY id ORDER BY id",
+  "sql_sha256": "4ff96c882003c3fd281abf890885de909b9fae5ad3151759b87c4fdfdc3b2258",
+  "queried_at": "2026-12-17T18:28:50Z",
+  "mogsafe_version": {"captures": 9259, "last_capture_ms": 1797526132657, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9259, "last_capture_ms": 1797526132657, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T18:28:50Z", "rows": 15}],
+  "complete": true,
+  "columns": ["id", "name"],
+  "rows": [
+    [17345, "Flute"],
+    [17346, "Siren Flute"],
+    [17356, "Lamia Harp"],
+    [17386, "Lu Shang's F. Rod"],
+    [17849, "Hellish Bugle"],
+    [18141, "Ungur Boomerang"],
+    [18571, "Daurdabla"],
+    [18572, "Gjallarhorn"],
+    [21398, "Marsyas"],
+    [21400, "Blurred Harp"],
+    [21404, "Linos"],
+    [21405, "Eminent Flute"],
+    [21407, "Terpander"],
+    [21482, "Compensator"],
+    [22249, "Miracle Cheer"]
+  ]
+}

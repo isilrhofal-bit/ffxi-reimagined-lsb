@@ -542,7 +542,8 @@ class CarolStacking(unittest.TestCase):
     same element was on the recording character, and in most the second got its own icon while
     the first stayed on (Wind Carol II https://lens.sruon.dev/c/I3t9_S0BzCPA#packet=15940 beside
     Wind Carol, which stayed 154 s longer). LSB's ApplyBardEffect replaces a song only by one of
-    the same status and tier, so Carol II (tier 2) beside Carol I (tier 1) keeps both, as retail.
+    the same status and tier (bardsong::isSameSong, src/map/bard_song_rules.h), so Carol II (tier
+    2) beside Carol I (tier 1) keeps both, as retail.
     """
 
     def test_retail_keeps_carol_i_and_ii_of_one_element(self):
@@ -556,12 +557,11 @@ class CarolStacking(unittest.TestCase):
         self.assertTrue(any(row["first_spell"] >= 446 for row in both))
 
     def test_lsb_keeps_both(self):
-        source = (REPO / "src/map/status_effect_container.cpp").read_text()
-        self.assertIn(
-            "ExistingStatusEffect->GetTier() == PStatusEffect->GetTier() && "
-            "ExistingStatusEffect->GetStatusID() == PStatusEffect->GetStatusID()",
-            source,
-        )
+        # songs-1217 moved the rule to bard_song_rules.h, which ApplyBardEffect follows; its C++
+        # test (src/test/tests/bard_song_rules_tests.cpp) runs it.
+        source = (REPO / "src/map/bard_song_rules.h").read_text()
+        self.assertIn("if (existing.statusId != incoming.statusId || existing.tier != incoming.tier)", source)
+        self.assertIn("bardsong::plan(", (REPO / "src/map/status_effect_container.cpp").read_text())
         table = (REPO / "scripts/globals/spells/enhancing_song.lua").read_text()
         rows = dict(re.findall(r"(?m)^    \[xi\.magic\.spell\.(\w+?)\s*\] = \{ (\d), xi\.effect\.CAROL,", table))
         for element in ("FIRE", "ICE", "WIND", "EARTH", "LIGHTNING", "WATER", "LIGHT", "DARK"):
