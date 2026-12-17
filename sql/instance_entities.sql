@@ -231,10 +231,14 @@ INSERT INTO `instance_entities` VALUES (6000,17022986);
 INSERT INTO `instance_entities` VALUES (6000,17022987);
 INSERT INTO `instance_entities` VALUES (6000,17022988);
 INSERT INTO `instance_entities` VALUES (6000,17022989);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6000,17023067); -- _1o3, a door retail sends with HideFlag
 
 -- Against All Odds COR AF2
 INSERT INTO `instance_entities` VALUES (6001,17022977);
 INSERT INTO `instance_entities` VALUES (6001,17022978);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6001,17023067); -- _1o3, a door retail sends with HideFlag
 
 -- ------------------------------------------------------------
 -- Lebros Cavern (Zone 63)
@@ -1207,6 +1211,7 @@ INSERT INTO `instance_entities` VALUES (7400,17080990);
 INSERT INTO `instance_entities` VALUES (7400,17080991);
 INSERT INTO `instance_entities` VALUES (7400,17080992);
 INSERT INTO `instance_entities` VALUES (7400,17080993);
+INSERT INTO `instance_entities` VALUES (7400,17080994); -- _22j (Weather), a door retail sends with HideFlag
 
 -- ------------------------------------------------------------
 -- Bhaflau Remnants (Zone 75)
@@ -1940,6 +1945,7 @@ INSERT INTO `instance_entities` VALUES (7701,17093143);
 INSERT INTO `instance_entities` VALUES (7701,17093144);
 INSERT INTO `instance_entities` VALUES (7701,17093145);
 -- npcs
+INSERT INTO `instance_entities` VALUES (7701,17093423); -- _250 (Test_Actor), a door retail sends with HideFlag
 INSERT INTO `instance_entities` VALUES (7701,17093424);
 INSERT INTO `instance_entities` VALUES (7701,17093473);
 INSERT INTO `instance_entities` VALUES (7701,17093474);

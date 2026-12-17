@@ -243,12 +243,14 @@ auto CInstanceLoader::LoadInstance() const -> CInstance*
             PNpc->animationsub = rset->get<uint8>("animationsub");
 
             PNpc->namevis = rset->get<xi::NameVis>("namevis");
-            PNpc->status  = rset->get<xi::Status>("status");
             PNpc->m_flags = rset->get<xi::EntityFlags>("entityFlags");
 
             uint16 sqlModelID[10];
             db::extractFromBlob(rset, "look", sqlModelID);
             PNpc->look = look_t(sqlModelID);
+
+            // As zoneutils::InsertNPCs: a door with Disappear is put in the world with HideFlag
+            PNpc->setLoadedStatus(rset->get<xi::Status>("status"));
 
             PNpc->name_prefix = rset->get<uint8>("name_prefix");
             PNpc->setWidescan(rset->get<uint8>("widescan"));

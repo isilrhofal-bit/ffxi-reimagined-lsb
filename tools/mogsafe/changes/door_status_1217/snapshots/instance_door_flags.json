@@ -1,0 +1,20 @@
+{
+  "format": 2,
+  "query": "instance_door_flags",
+  "sql": "SELECT zone_id, entity_id, arraySort(arrayFilter(f -> f LIKE 'Flags1.%', flags)) AS flags1,\n       arraySort(groupUniqArray(animation)) AS animations, min(ts_ms) AS first_ms, max(ts_ms) AS last_ms,\n       arraySort(groupUniqArray(capture_id)) AS capture_ids, argMax(lens_url, ts_ms) AS last_lens_url\nFROM entity_looks\nWHERE (zone_id = 60 AND entity_id = 17023067) OR (zone_id = 73 AND entity_id = 17076969)\n   OR (zone_id = 74 AND entity_id = 17080994) OR (zone_id = 77 AND entity_id = 17093423)\nGROUP BY zone_id, entity_id, flags1\nORDER BY zone_id, entity_id, flags1",
+  "sql_sha256": "7167d3bf9c805345f032639f9b62f3e02470d7e38665c32e2c18ce0736dc4954",
+  "queried_at": "2026-12-17T16:03:32Z",
+  "mogsafe_version": {"captures": 9258, "last_capture_ms": 1797523041036, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9258, "last_capture_ms": 1797523041036, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T16:03:32Z", "rows": 6}],
+  "complete": true,
+  "columns": ["zone_id", "entity_id", "flags1", "animations", "first_ms", "last_ms", "capture_ids", "last_lens_url"],
+  "rows": [
+    [60, 17023067, ["Flags1.CliPosInitFlag=1", "Flags1.GraphSize=1", "Flags1.HideFlag=1", "Flags1.TalkUcoffFlag=1", "Flags1.TargetOffFlag=1"], [9], 1726339603000, 1795461084531, ["4Qfv9aO7Xqiq", "BFAwbtaFWdkC", "DZRP4QCDJPX-", "HiesQZ4MQLhY", "YkbXHvIMlLJg", "fIuDKmqfM26o", "fkXHydQYTeSo", "fwdruyUcyVkV", "gTUh-n5OFrbC", "k-AIj_7DrlP1", "o_-ibuUszeym", "ov5XiZAVzUlX", "qhBqY0l76yHJ", "yEJO_pjQs9Vl"], "https://lens.sruon.dev/c/fIuDKmqfM26o#packet=743703"],
+    [60, 17023067, ["Flags1.CliPosInitFlag=1", "Flags1.GraphSize=1", "Flags1.TalkUcoffFlag=1", "Flags1.TargetOffFlag=1"], [8], 1726341082000, 1758520824000, ["4Qfv9aO7Xqiq", "BFAwbtaFWdkC", "YkbXHvIMlLJg", "fkXHydQYTeSo", "ov5XiZAVzUlX"], "https://lens.sruon.dev/c/4Qfv9aO7Xqiq#packet=12538"],
+    [73, 17076969, ["Flags1.CliPosInitFlag=1", "Flags1.GraphSize=1", "Flags1.HideFlag=1", "Flags1.TalkUcoffFlag=1", "Flags1.TargetOffFlag=1"], [9], 1765336786786, 1794258442518, ["3xJlx0XfOHQe", "5f8izpjPoBsm", "Ah-exsIx4cY9", "DSfa1Bz7a0UI", "HnhvBFhYXDx3", "LWEpwRU8pg8M", "PcsRptRvBiUR", "R7bkBabnEX22", "Wm3n4_p-7DZb", "aHBn-3JwUBN8", "g5u1qJkDh5bQ", "q5u-JCPwnyIe", "wYufiQhm970R", "zhIoRV47MCqj"], "https://lens.sruon.dev/c/HnhvBFhYXDx3#packet=318158"],
+    [74, 17080994, ["Flags1.CliPosInitFlag=1", "Flags1.GraphSize=1", "Flags1.HideFlag=1", "Flags1.TalkUcoffFlag=1", "Flags1.TargetOffFlag=1"], [9], 1765338452327, 1792552500826, ["DoA7zr6RDKQ2", "Uv50QQhnWMqs", "VKY1y0mh_LAw", "bDWgOvYW7S5e", "q_T2zpFO4bzY", "tETGM3achqDa", "tgvtK8yHyxHf", "wTrC86x1dR68"], "https://lens.sruon.dev/c/DoA7zr6RDKQ2#packet=6164"],
+    [77, 17093423, ["Flags1.CliPosInitFlag=1", "Flags1.GraphSize=1", "Flags1.HideFlag=1", "Flags1.SleepFlag=1", "Flags1.TalkUcoffFlag=1"], [9], 1746169969000, 1795523811109, ["4Fnqzlb7mOfR", "4n9p_Ylmrg_d", "AfY_BRDFKrqW", "BVyyNVnCnac9", "BlL6fQIYtr7c", "G1-sGMf19Xmr", "GJk7n7GHUozW", "KoFhXA51M_G1", "Mj7goJPb_Bs_", "Ml2BT-rCdyJD", "NHtKilnyg3b-", "NUJbzg-zaE5y", "Omu_hweURC7W", "SDDSbFdrxF6u", "TuQQQLLzB8-_", "TzLR4XSyNqo0", "VNPE1bQcbvi8", "Y9CrTtrh5M4k", "Yd8LlZT1KtuY", "Yqm-uCd1uV6o", "ZvZL3ihzfvIg", "_xJ1IVQTeAm0", "g3sGULy3K_93", "gJuHxnZI7n_s", "gkiL4wjGFAGe", "igxEZY06vdZc", "jTwE_0tzgvlM", "k-AIj_7DrlP1", "lVEs4bQ_-F9X", "o_-ibuUszeym", "q_T2zpFO4bzY", "ryXSRNQrJL7A", "sHzDeBafHCwC", "sre5kst2nWxg", "tXgbGtogl5s2", "xtUqui6vETpU", "y8hf3fHWLUBG"], "https://lens.sruon.dev/c/AfY_BRDFKrqW#packet=225151"],
+    [77, 17093423, ["Flags1.CliPosInitFlag=1", "Flags1.GraphSize=1", "Flags1.TalkUcoffFlag=1", "Flags1.TargetOffFlag=1"], [9], 1520195263000, 1647589725000, ["7g3lpSCdKg7Y", "9wBjDoFomUsJ", "ILAsdOoZEcLf", "Jn1AdII250ZH", "TtkJlBqtbJ7N", "UqMG8SmppqAX", "Y_0zPfos69pv", "iiuI9xbAQgYI", "jNICwJxbHMQj", "uHTxl4ODU979"], "https://lens.sruon.dev/c/Jn1AdII250ZH#packet=7623"]
+  ]
+}
