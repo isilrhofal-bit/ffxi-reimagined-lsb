@@ -6,6 +6,7 @@ holds):
 - LearnMoves: the TP moves blue magic 709 and 719 to 728 are learned from are active
   sql/mob_skills.sql rows with retail's animation, area and ready time, and scripts whose
   element and added effect are retail's; only the monsters retail shows using them have them.
+- Animations: every captured TP move for which retail sends one animation is stored with it.
 
 mobskill_effects.lua runs the real mob skill scripts under luajit, without the map server or the
 database. No test opens a database connection.
@@ -264,6 +265,55 @@ class LearnMoves(unittest.TestCase):
         for skill in NOT_RUNNABLE:
             with self.subTest(skill=skill):
                 self.assertTrue(skill == 694 or skill not in rows or rows[skill]["name"] not in scripts)
+
+
+# TP moves whose animation retail sends per user, not per move (animations_by_user): the Meeble
+# Warbles and the moves 3974 and 3975 of the Ambuscade and Domain Invasion monsters (Bozzetto,
+# Blazenought, Frostnought) show each user's own move. One mob_skills row cannot hold that, so
+# they stay as they are.
+PER_USER = {3968, 3969, 3970, 3971, 3972, 3973, 3974, 3975}
+
+
+class Animations(unittest.TestCase):
+    """
+    The server packs mob_anim_id unchanged into the 12-bit animation field of 0x028, so a row
+    must hold what retail sends. blu-left-1217 (3e8c8e1d34) fixed the rows stored as retail less
+    2048; these were off by other amounts (2337 damsel_memento 1653, retail 1644; 2410 to 2414
+    held their own ids; Bahamut's flares and other neighbours were swapped).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = mob_skills()
+        cls.by_skill = {}
+        for row in snapshot("animations_by_user"):
+            cls.by_skill.setdefault(row["skill_id"], {}).setdefault(row["anim"], []).append(row)
+
+    def test_moves_with_one_retail_animation_are_stored_with_it(self):
+        for skill, anims in sorted(self.by_skill.items()):
+            if len(anims) != 1:
+                continue
+            (anim, rows), = anims.items()
+            with self.subTest(skill=skill, name=self.rows.get(skill, {}).get("name")):
+                self.assertEqual(self.rows[skill]["animation"], anim, rows[0]["lens_url"])
+
+    def test_per_user_moves_are_the_ones_left(self):
+        self.assertEqual({s for s, anims in self.by_skill.items() if len(anims) > 1}, PER_USER)
+
+    def test_every_captured_move_with_one_animation(self):
+        """
+        What else shares the cause: no captured move (blue_spells_1217's mob_skill_animations,
+        3058 moves) for which retail sent one animation every time is stored with another.
+        """
+        path = REPO / "tools/mogsafe/changes/blue_spells_1217/snapshots/mob_skill_animations.json"
+        data = json.loads(path.read_text())
+        rows = [dict(zip(data["columns"], r)) for r in data["rows"]]
+        self.assertGreater(len(rows), 3000)
+        for row in rows:
+            skill = row["skill_id"]
+            if skill in self.rows and row["n_animation"] == row["n"]:
+                with self.subTest(skill=skill, name=self.rows[skill]["name"]):
+                    self.assertEqual(self.rows[skill]["animation"], row["animation"], row["lens_url"])
 
 
 if __name__ == "__main__":
