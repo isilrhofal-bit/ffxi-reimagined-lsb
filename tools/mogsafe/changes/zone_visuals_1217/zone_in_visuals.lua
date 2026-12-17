@@ -42,10 +42,23 @@
 --    (line 2669; endCurrentEvent clears it, src/map/event_info.h:43). With an NPC script given,
 --    its onEventFinish is used when it has one, else the zone's; neither is an instance here.
 -- 3. It passes that function to InteractionGlobal.onEventFinish with currentEvent->targetEntity
---    as npc. interaction_lookup.lua's onHandler (scripts/globals/interaction/interaction_lookup.lua:401)
---    runs the mission and quest handlers and then always that function for onEventFinish; the
---    handlers send no 0x039 (test_event_visuals.py checks that no script outside scripts/zones
---    and scripts/commands calls entityVisualPacket).
+--    as npc. interaction_lookup.lua runs, in this order: the onEventFinish[csid] handlers of the
+--    zone's sections in the mission and quest files, each whose section check passes
+--    (runHandlersInData, scripts/globals/interaction/interaction_lookup.lua:291 and 297); then
+--    the action they return, if any (line 406); then always the function of step 2 (line 407).
+--    The harness runs the same order: every onEventFinish[csid] handler of the zone in every file
+--    under scripts/missions and scripts/quests that names the zone (xi.zone.<NAME>), without the
+--    section checks, so it runs at least the handlers the server would; then the function of
+--    step 2. A file that names the zone and fails to load stops the harness with an error.
+-- 4. After OnEventFinish, process() queues 0x052 (0x05b_eventend.cpp:73), and
+--    MapNetworking::handle_incoming_packet sends the queued packets in its reply to the client's
+--    datagram (send_parse, src/map/map_networking.cpp:154, right after dispatch at line 597).
+--    A player:setPos(..., zone) only marks the change (requestedZoneChange,
+--    src/map/lua/lua_base_entity.cpp:3697); the zone tick acts on it later (zone_entities.cpp:1984)
+--    and clears the packets still queued then (clearPacketList, line 2213) before SendToZone. So
+--    every visual queued during the event end, before or after the setPos, goes out with the
+--    reply; one sent later by a timer, after a zone change was requested, would be lost.
+--    A zone change prints as a line "zone:<zone id>" with entity "player".
 -- npc is a stand-in for the NPC id given, else nil. A visual on an NPC prints as "npc:<id>" when
 -- player:entityVisualPacket() sends it to the player, and as "near:<id>" when SendEntityVisualPacket()
 -- sends it to everyone in range.
@@ -87,6 +100,37 @@ local function isInstanceZone(script)
 end
 
 xi = anything()
+
+-- xi.zone from data/enums/zone.yaml, as the server builds it: the upper-case name to the zone id.
+xi.zone = {}
+for line in io.lines('data/enums/zone.yaml') do
+    local name, id = line:match('^%s+([%w_]+):%s+(%d+)%s*$')
+    if name then
+        xi.zone[name:upper()] = tonumber(id)
+    end
+end
+
+-- Mission:new and Quest:new for the mission and quest files: an object whose methods do
+-- nothing and return a stand-in, and whose sections the file fills.
+local function container(areaId, id)
+    return setmetatable({ areaId = areaId, missionId = id, questId = id }, { __index = function(t, key)
+        return function()
+            return anything()
+        end
+    end })
+end
+
+Mission = {}
+Quest = {}
+
+function Mission:new(areaId, id)
+    return container(areaId, id)
+end
+
+function Quest:new(areaId, id)
+    return container(areaId, id)
+end
+
 xi.settings = { main = { ENABLE_COP_ZONE_CAP = 0 } }
 xi.effect = { LEVEL_RESTRICTION = 143 }
 zones = anything()
@@ -204,6 +248,13 @@ for _, zone in ipairs(targets) do
         return { x = 1, y = 1, z = 1, rot = 0 }
     end
 
+    -- A fifth argument asks for a zone change (step 4).
+    function player:setPos(x, y, z, rot, zoneId)
+        if type(zoneId) == 'number' then
+            emit(string.format('zone:%d', zoneId), 'player')
+        end
+    end
+
     -- The end of an event: the function LoadEventScript finds, with the NPC stand-in as npc.
     local event = zone.event
     if event then
@@ -211,6 +262,38 @@ for _, zone in ipairs(targets) do
         if event.npcId then
             npc = makeNpc(event.npcId)
         end
+
+        -- The mission and quest handlers first (step 3).
+        local zoneId = tonumber(zone.id:match('^(%d+)'))
+        local zoneName = nil
+        for name, id in pairs(xi.zone) do
+            if id == zoneId then
+                zoneName = name
+            end
+        end
+
+        local files = io.popen('find scripts/missions scripts/quests -name "*.lua" | sort')
+        for path in files:lines() do
+            local file = assert(io.open(path, 'r'))
+            local text = file:read('*a')
+            file:close()
+
+            if zoneName and text:find(string.format('xi.zone.%s]', zoneName), 1, true) then
+                local ok, object = pcall(dofile, path)
+                if not ok then
+                    error(string.format('%s: %s', path, object))
+                end
+
+                for _, section in ipairs(type(object) == 'table' and rawget(object, 'sections') or {}) do
+                    local handlers = section[zoneId] and section[zoneId].onEventFinish
+                    if handlers and handlers[event.csid] then
+                        handlers[event.csid](player, event.csid, event.option, npc)
+                    end
+                end
+            end
+        end
+
+        files:close()
 
         local onEventFinish = zoneObject.onEventFinish
         if event.npcScript ~= '' then

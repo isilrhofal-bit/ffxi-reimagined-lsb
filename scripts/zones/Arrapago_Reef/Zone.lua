@@ -114,10 +114,13 @@ end
 
 zoneObject.onEventFinish = function(player, csid, option, npc)
     -- Retail sends the zone-in visuals again, with ids 0, when the character's event 13 (the zone-in
-    -- cutscene of Prevalence of Pirates) ends, and when event 15 (Testing the Waters) ends with
-    -- option 1; after no other event of the zone (tools/mogsafe/changes/event_visuals_1217).
+    -- cutscene of Prevalence of Pirates) ends with option 0, and when event 15 (Testing the Waters)
+    -- ends with option 1; after no other event or option of the zone
+    -- (tools/mogsafe/changes/event_visuals_1217). Event 15's mission handler asks for the zone
+    -- change to Talacca Cove before this runs; the visuals still go out, in the reply to the
+    -- client's 0x05B, before the zone tick clears what is left (see zone_in_visuals.lua, step 4).
     if
-        csid == 13 or
+        (csid == 13 and option == 0) or
         (csid == 15 and option == 1)
     then
         player:entityVisualPacket('1pb1')

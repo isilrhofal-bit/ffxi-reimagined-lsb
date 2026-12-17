@@ -79,10 +79,19 @@ def retail(row):
     return tuple(found)
 
 
+# The option the client sends when the player cancels an event.
+CANCEL = 1073741824
+
+
+def visual_calls(calls):
+    """The harness lines of an event end that are visuals, without its "zone:<id>" lines."""
+    return tuple(call for call in calls if not call[0].startswith("zone:"))
+
+
 def script_value(calls):
     """A script's calls in the form of retail(): "none" is ids 0, "near:<id>" the NPC's id."""
     found = []
-    for command, who, _ in calls:
+    for command, who, _ in visual_calls(calls):
         if who == "none":
             who = 0
         elif who.startswith("near:") or who.startswith("npc:"):
@@ -100,18 +109,26 @@ class EventVisuals(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = zone_ins(HERE, "event_ends")
         cls.recorded = [row for row in cls.rows if row["capture_0x039"] > 0]
+        scripts = {
+            RUHMET: RUHMET_ZONE,
+            ARRAPAGO: ARRAPAGO_ZONE,
+            RANGUEMONT: f"{RANGUEMONT_ZONE}@{MYFFORE}@{MYFFORE_ID}",
+        }
+        # Every option the archive shows for an event that retail follows with visuals, and the
+        # cancel option, so a condition broader than retail's shows up as visuals.
+        cls.other_options = {}
+        for (zone, csid, option) in RETAIL:
+            seen = {row["option"] for row in cls.rows if (row["zone_id"], row["event_id"]) == (zone, csid)}
+            cls.other_options[(zone, csid)] = sorted((seen | {CANCEL}) - {option})
         targets = {}
         for (zone, csid, option) in RETAIL:
-            script = {RUHMET: RUHMET_ZONE, ARRAPAGO: ARRAPAGO_ZONE}.get(zone)
-            if zone == RANGUEMONT:
-                script = f"{RANGUEMONT_ZONE}@{MYFFORE}@{MYFFORE_ID}"
-            targets[event_key(zone, csid, option)] = script
-        # Ends of the same events with options retail shows without visuals, and others.
+            targets[event_key(zone, csid, option)] = scripts[zone]
+            for other in cls.other_options[(zone, csid)]:
+                targets[event_key(zone, csid, other)] = scripts[zone]
+        # Event 14 of Arrapago Reef, between events 13 and 15, and Ru'Hmet's teleport event 155.
         targets[event_key(ARRAPAGO, 14, 0)] = ARRAPAGO_ZONE
-        targets[event_key(ARRAPAGO, 15, 0)] = ARRAPAGO_ZONE
         targets[event_key(RUHMET, 155, 0)] = RUHMET_ZONE
-        targets[event_key(RUHMET, 156, 0)] = RUHMET_ZONE
-        targets[event_key(RANGUEMONT, 1, 1073741824)] = f"{RANGUEMONT_ZONE}@{MYFFORE}@{MYFFORE_ID}"
+        cls.targets = targets
         cls.calls = script_visuals(targets)
 
     def test_evidence_counts(self):
@@ -151,21 +168,44 @@ class EventVisuals(unittest.TestCase):
             with self.subTest(zone=zone, csid=csid, option=option):
                 self.assertEqual(script_value(self.calls.get(event_key(zone, csid, option), ())), visuals)
 
-    def test_scripts_send_nothing_after_other_ends(self):
-        for key in (
-            event_key(ARRAPAGO, 14, 0),
-            event_key(ARRAPAGO, 15, 0),
-            event_key(RUHMET, 155, 0),
-            event_key(RUHMET, 156, 0),
-            event_key(RANGUEMONT, 1, 1073741824),
-        ):
+    def test_scripts_send_nothing_after_other_options(self):
+        """
+        For each event retail follows with visuals, every other option the archive shows for it,
+        and the cancel option, gets no visual from the scripts.
+        """
+        self.assertEqual(self.other_options[(ARRAPAGO, 13)], [CANCEL])
+        self.assertEqual(self.other_options[(ARRAPAGO, 15)], [CANCEL])
+        for (zone, csid), options in self.other_options.items():
+            for option in options:
+                with self.subTest(zone=zone, csid=csid, option=option):
+                    self.assertEqual(visual_calls(self.calls.get(event_key(zone, csid, option), ())), ())
+
+    def test_scripts_send_nothing_after_other_events(self):
+        for key in (event_key(ARRAPAGO, 14, 0), event_key(RUHMET, 155, 0)):
             with self.subTest(key=key):
-                self.assertNotIn(key, self.calls)
+                self.assertEqual(visual_calls(self.calls.get(key, ())), ())
+
+    def test_visuals_reach_the_client_before_a_zone_change(self):
+        """
+        Event 15 with option 1 moves the character to Talacca Cove (57) in its mission handler,
+        which the server runs before the zone's onEventFinish. Visuals queued during the event
+        end go out in the reply to the client's 0x05B, before the zone tick clears the queue;
+        a visual delayed by a timer after the zone change is requested would be lost
+        (zone_in_visuals.lua, step 4). So at every end that requests a zone change, each visual
+        must be sent at once.
+        """
+        calls = self.calls[event_key(ARRAPAGO, 15, 1)]
+        self.assertIn(("zone:57", "player", 0), calls)
+        self.assertEqual(visual_calls(calls), (("1pb1", "none", 0), ("2pb1", "none", 0)))
+        for key, calls in self.calls.items():
+            if any(command.startswith("zone:") for command, _, _ in calls):
+                with self.subTest(key=key):
+                    self.assertEqual([call for call in visual_calls(calls) if call[2] > 0], [])
 
     def test_timing(self):
         """Each script visual comes at retail's time after the end, within DELAY_TOLERANCE_MS."""
         for (zone, csid, option) in RETAIL:
-            delays = [ms for _, _, ms in self.calls[event_key(zone, csid, option)]]
+            delays = [ms for _, _, ms in visual_calls(self.calls[event_key(zone, csid, option)])]
             rows = [
                 row for row in self.recorded
                 if (row["zone_id"], row["event_id"], row["option"]) == (zone, csid, option)
@@ -200,7 +240,8 @@ class EventVisuals(unittest.TestCase):
         The Stone Plat's visuals reach characters whose own event did not start them (the
         exception at mcFV8UvFevEz 21341 is one), so the script sends them to everyone in range.
         """
-        self.assertTrue(all(who.startswith("near:") for _, who, _ in self.calls[event_key(RANGUEMONT, 1, 0)]))
+        calls = visual_calls(self.calls[event_key(RANGUEMONT, 1, 0)])
+        self.assertTrue(all(who.startswith("near:") for _, who, _ in calls))
 
     def test_only_zone_scripts_send_visuals(self):
         """
