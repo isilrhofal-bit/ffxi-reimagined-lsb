@@ -201,6 +201,7 @@ struct rod_t
     uint8       fishAttack;   // Fish Attack Multiplier
     uint8       lgdBonusAtk;  // Legendary Fish Bonus Attack (added to fishAttack on legendary fish)
     uint8       fishRecovery; // Fish Recovery Multiplier
+    uint8       lgdRecovery;  // Fish Recovery Multiplier on a legendary catch
     uint8       fishTime;     // Rod base catch time limit
     uint8       lgdBonusTime; // Legendary fish bonus time.
     uint8       smDelayBonus; // Small fish arrow delay bonus
@@ -223,6 +224,7 @@ struct rod_t
     , fishAttack(0)
     , lgdBonusAtk(0)
     , fishRecovery(0)
+    , lgdRecovery(0)
     , fishTime(0)
     , lgdBonusTime(0)
     , smDelayBonus(0)
@@ -870,6 +872,7 @@ namespace fishingutils
 using SendUpdate              = xi::Flag<struct SendUpdateTag>;
 using Legendary               = xi::Flag<struct LegendaryTag>;
 using IsNM                    = xi::Flag<struct IsNMTag>;
+using KeenSense               = xi::Flag<struct KeenSenseTag>;
 using RemoveFly               = xi::Flag<struct RemoveFlyTag>;
 using BigFish                 = xi::Flag<struct BigFishTag>;
 using CancelOnMobLoadFailBait = xi::Flag<struct CancelOnMobLoadFailBaitTag>;
@@ -889,7 +892,7 @@ auto GetLuckyMoonModifier() -> uint8;
 auto GetWeatherModifier(const CCharEntity* PChar) -> float;
 auto CalculateStamina(int skill, uint8 count) -> uint16;
 auto CalculateAttack(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16;
-auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16;
+auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod, KeenSense keenSense = KeenSense::No) -> uint16;
 auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, Legendary legendaryCatch, IsNM NM) -> uint8;
 auto CalculateHookTime(CCharEntity* PChar, Legendary legendary, uint32 legendary_flags, uint8 sizeType, rod_t* rod, bait_t* bait) -> uint8;
 auto CalculateLuckyTiming(CCharEntity* PChar, uint8 fishingSkill, uint8 catchSkill, uint8 sizeType, rod_t* rod, bait_t* bait, Legendary legendary) -> uint8;

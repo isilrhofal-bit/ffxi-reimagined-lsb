@@ -151,7 +151,7 @@ auto rollMobRespawnDuration(const fishmob_t& mob) -> std::chrono::seconds
 
 auto isFishMobAvailable(const CMobEntity* PMob, const timer::time_point now) -> bool
 {
-    return PMob != nullptr && PMob->status == xi::Status::Disappear && now >= PMob->m_FishingRespawnAt;
+    return PMob != nullptr && PMob->status == xi::Status::Disappear && PMob->m_FishingRespawn.isReady(now);
 }
 
 auto canHookFishMob(CMobEntity* PMob, const timer::time_point now) -> bool
@@ -555,11 +555,19 @@ auto CalculateAttack(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint1
     return formula::ArrowDamage(difficulty, rod->fishAttack + bonusAdd);
 }
 
-auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod) -> uint16
+auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod, KeenSense keenSense) -> uint16
 {
-    uint16 attack = CalculateAttack(legendary, difficulty, rod);
+    const uint8 recovery = [&]
+    {
+        if (legendary)
+        {
+            return rod->lgdRecovery;
+        }
 
-    return (uint16)std::floor((static_cast<float>(attack) / 20.0f) * (static_cast<float>(rod->fishRecovery) / 100.0f)) * 10.0f;
+        return rod->fishRecovery;
+    }();
+
+    return formula::ArrowHeal(CalculateAttack(legendary, difficulty, rod), recovery, keenSense);
 }
 
 auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, Legendary legendaryCatch, IsNM NM) -> uint8
@@ -867,46 +875,32 @@ auto CalculateHookChance(uint8 fishingSkill, fish_t* fish, bait_t* bait, rod_t* 
 
 auto CalculateDelay(CCharEntity* PChar, uint8 baseDelay, uint8 sizeType, rod_t* rod, uint8 count) -> uint8
 {
-    float multiplier = 1.0f + (0.1f * (count - 1.0f));
-    uint8 delay      = (uint8)std::floor(baseDelay * multiplier);
-
-    if (sizeType == FISHINGSIZETYPE_SMALL)
+    const uint8 rodBonus = [&]
     {
-        delay += rod->smDelayBonus;
-    }
-    else
-    {
-        delay += rod->lgDelayBonus;
-    }
+        if (sizeType == FISHINGSIZETYPE_SMALL)
+        {
+            return rod->smDelayBonus;
+        }
 
-    if (PChar->getMod(xi::Mod::PENGUIN_RING_EFFECT) > 0)
-    {
-        delay += 2;
-    }
+        return rod->lgDelayBonus;
+    }();
 
-    return std::min<uint8>(15, delay);
+    return formula::DelayOrMove(baseDelay, rodBonus, count, PChar->getMod(xi::Mod::PENGUIN_RING_EFFECT) > 0);
 }
 
 auto CalculateMovement(CCharEntity* PChar, uint8 baseMove, uint8 sizeType, rod_t* rod, uint8 count) -> uint8
 {
-    float multiplier = 1.0f + (0.1f * (count - 1.0f));
-    uint8 movement   = (uint8)std::floor(baseMove * multiplier);
-
-    if (sizeType == FISHINGSIZETYPE_SMALL)
+    const uint8 rodBonus = [&]
     {
-        movement += rod->smMoveBonus;
-    }
-    else
-    {
-        movement += rod->lgMoveBonus;
-    }
+        if (sizeType == FISHINGSIZETYPE_SMALL)
+        {
+            return rod->smMoveBonus;
+        }
 
-    if (PChar->getMod(xi::Mod::PENGUIN_RING_EFFECT) > 0)
-    {
-        movement += 2;
-    }
+        return rod->lgMoveBonus;
+    }();
 
-    return std::min<uint8>(15, movement);
+    return formula::DelayOrMove(baseMove, rodBonus, count, PChar->getMod(xi::Mod::PENGUIN_RING_EFFECT) > 0);
 }
 
 auto CalculateLoseChance(uint8 catchType, uint8 fishingSkill, uint8 maxSkill, uint8 sizeType, bool legendary, uint8 ranking, rod_t* rod) -> lsbret_t
@@ -1823,7 +1817,7 @@ auto CatchMonster(CCharEntity* PChar, uint32 MobID) -> int32
 
     if (mob->nm && mob->maxRespawn > 0)
     {
-        PMob->m_FishingRespawnDuration = rollMobRespawnDuration(*mob);
+        PMob->m_FishingRespawn.arm(rollMobRespawnDuration(*mob));
     }
 
     // PMob->SetLocalVar("QuestBattleID", PChar->GetLocalVar("QuestBattleID"));
@@ -2266,7 +2260,7 @@ auto UnhookMob(CCharEntity* PChar, Lost lost) -> uint8
             const auto* mob = lost ? findFishMob(PMob->getZone(), PMob->id) : nullptr;
             if (mob && mob->nm && mob->maxRespawn > 0 && (mob->nmFlags & FISHINGNM_RESET_RESPAWN_ON_FAIL))
             {
-                PMob->m_FishingRespawnAt = timer::now() + rollMobRespawnDuration(*mob);
+                PMob->m_FishingRespawn.startAt(timer::now() + rollMobRespawnDuration(*mob));
             }
         }
     }
@@ -2752,7 +2746,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
         if (response->sense == FISHINGSENSETYPE_KEEN_ANGLERS_SENSE)
         {
             response->special += 50;
-            response->heal = (uint16)std::floor(response->heal * 0.7f);
+            response->heal = CalculateHeal(Legendary{ FishSelection->legendary }, FishSelection->difficulty, rod, KeenSense::Yes);
         }
     }
     else if (ItemSelection != nullptr && selector < ItemPoolWeight + FishPoolWeight)
@@ -3416,7 +3410,7 @@ void LoadFishMobs()
 void LoadFishingRods()
 {
     const auto rset = db::preparedStmt("SELECT rodid, name, material, size_type, "
-                                       "fish_attack, lgd_bonus_attack, fish_recovery, fish_time, "
+                                       "fish_attack, lgd_bonus_attack, fish_recovery, lgd_recovery, fish_time, "
                                        "lgd_bonus_time, sm_delay_Bonus, sm_move_bonus, lg_delay_bonus, "
                                        "lg_move_bonus, multiplier, breakable, broken_rodid, "
                                        "mmm, flags, legendary, min_rank, max_rank "
@@ -3432,6 +3426,7 @@ void LoadFishingRods()
         rod->fishAttack   = rset->get<uint8>("fish_attack");
         rod->lgdBonusAtk  = rset->get<uint8>("lgd_bonus_attack");
         rod->fishRecovery = rset->get<uint8>("fish_recovery");
+        rod->lgdRecovery  = rset->get<uint8>("lgd_recovery");
         rod->fishTime     = rset->get<uint8>("fish_time");
         rod->lgdBonusTime = rset->get<uint8>("lgd_bonus_time");
         rod->smDelayBonus = rset->get<uint8>("sm_delay_Bonus");

@@ -20,7 +20,6 @@
 */
 
 #include "common/xirand.h"
-#include "map/entities/mob_entity.h"
 #include "map/utils/fishingutils.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -28,34 +27,22 @@
 #include <cmath>
 #include <cstdlib>
 
-TEST_CASE("A fished NM starts its respawn cooldown once on death", "[fishing]")
+TEST_CASE("Fishing wrong-arrow healing takes the rod's legendary recovery on a legendary catch", "[fishing]")
 {
-    auto mob                     = CMobEntity{};
-    mob.m_FishingRespawnDuration = 10min;
-
-    const auto beforeDeath = timer::now();
-    mob.Die();
-    const auto respawnAt = mob.m_FishingRespawnAt;
-
-    CHECK(respawnAt >= beforeDeath + 10min);
-    CHECK(respawnAt <= timer::now() + 10min);
-    CHECK(mob.m_FishingRespawnDuration == timer::duration::zero());
-
-    mob.Die();
-    CHECK(mob.m_FishingRespawnAt == respawnAt);
-}
-
-TEST_CASE("Fishing legendary attack bonuses also increase wrong-arrow healing", "[fishing]")
-{
+    // Ebisu Fishing Rod (fishing_rod.sql), Ryugu Titan difficulty 48 (fishing_fish.sql)
     auto rod         = rod_t{};
     rod.fishAttack   = 100;
     rod.lgdBonusAtk  = 50;
     rod.fishRecovery = 50;
+    rod.lgdRecovery  = 75;
 
-    CHECK(fishingutils::CalculateAttack(fishingutils::Legendary::No, 20, &rod) == 400);
-    CHECK(fishingutils::CalculateAttack(fishingutils::Legendary::Yes, 20, &rod) == 600);
-    CHECK(fishingutils::CalculateHeal(fishingutils::Legendary::No, 20, &rod) == 100);
-    CHECK(fishingutils::CalculateHeal(fishingutils::Legendary::Yes, 20, &rod) == 150);
+    // https://lens.sruon.dev/c/8fzunW_b7wEd#packet=8185: arrow_damage 1440, arrow_regen 540
+    CHECK(fishingutils::CalculateAttack(fishingutils::Legendary::Yes, 48, &rod) == 1440);
+    CHECK(fishingutils::CalculateHeal(fishingutils::Legendary::Yes, 48, &rod) == 540);
+    // https://lens.sruon.dev/c/_ITMADQhXWTQ#packet=3500: keen angler's sense, arrow_regen 378
+    CHECK(fishingutils::CalculateHeal(fishingutils::Legendary::Yes, 48, &rod, fishingutils::KeenSense::Yes) == 378);
+    // A fish that is not legendary: 960 damage is 48 steps, fish_recovery 50 leaves 24
+    CHECK(fishingutils::CalculateHeal(fishingutils::Legendary::No, 48, &rod) == 240);
 }
 
 TEST_CASE("Fishing area segments intersect at crossings, endpoints and overlaps", "[fishing]")

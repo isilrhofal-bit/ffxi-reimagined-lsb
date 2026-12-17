@@ -734,7 +734,7 @@ void CMobEntity::Spawn()
 
     CBattleEntity::Spawn();
 
-    m_FishingRespawnDuration = timer::duration::zero();
+    m_FishingRespawn.disarm();
 
     m_giveExp        = true;
     m_HiPCLvl        = 0;
@@ -1429,15 +1429,6 @@ void CMobEntity::OnDeathTimer()
     }
 }
 
-void CMobEntity::StartFishingRespawnCooldown()
-{
-    if (m_FishingRespawnDuration > timer::duration::zero())
-    {
-        m_FishingRespawnAt       = timer::now() + m_FishingRespawnDuration;
-        m_FishingRespawnDuration = timer::duration::zero();
-    }
-}
-
 void CMobEntity::OnDespawn(CDespawnState& /*unused*/)
 {
     TracyZoneScoped;
@@ -1450,7 +1441,7 @@ void CMobEntity::OnDespawn(CDespawnState& /*unused*/)
         PMobPet->SetDespawnTime(1ms);
     }
 
-    StartFishingRespawnCooldown();
+    m_FishingRespawn.start(timer::now());
     luautils::OnMobDespawn(this);
     PAI->EventHandler.triggerListener("DESPAWN", this);
 }
@@ -1459,7 +1450,7 @@ void CMobEntity::Die()
 {
     TracyZoneScopedN("CMobEntity::Die");
 
-    StartFishingRespawnCooldown();
+    m_FishingRespawn.start(timer::now());
 
     if (PBattlefield != nullptr)
     {

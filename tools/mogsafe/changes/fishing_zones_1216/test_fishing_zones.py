@@ -68,8 +68,9 @@ UNSHOWN_SPOT = (-154.3, -166.6)
 # the rod and ring the capture had. They are shared with other zones and left as they are.
 KNOWN_DELAY_MOVE_DIFFERENCES = set()
 
-# Gigant Octopus stays disabled (ranking 99): its one retail cast fits none of its row's skill,
-# difficulty, delay or move, and one cast is too little to rewrite the row from.
+# Gigant Octopus stays disabled (ranking 99). Its one retail cast fit none of its row's skill,
+# difficulty, delay or move; fishing_data_1217 found it a legendary catch and rewrote skill, delay
+# and move from that cast, so the cast fits the row now.
 GIGANT_OCTOPUS = 5475
 
 # Fish rows this change enabled (ranking 99 to a value) or added, and the kind of fish whose
@@ -347,15 +348,16 @@ class Catches(unittest.TestCase):
         # equipment packet, which have no rod
         self.assertEqual(checked, 110)
 
-    def test_gigant_octopus_stays_disabled_and_its_cast_fits_no_part_of_its_row(self):
+    def test_gigant_octopus_stays_disabled_and_its_cast_fits_its_row(self):
         cast = next(c for c, item in catches() if item == GIGANT_OCTOPUS)
         fish = DATA.fish[GIGANT_OCTOPUS]
         rod = DATA.rods[cast["rod_id"]]
         self.assertEqual(fish["ranking"], 99)
-        self.assertFalse(stamina_fits(fish["skill_level"], cast["stamina"]))
-        self.assertNotEqual(arrow_damage(fish["difficulty"], rod["fish_attack"]), cast["arrow_damage"])
-        self.assertNotEqual(delay_move(fish["base_delay"], fish["base_move"], fish["size_type"], rod, False),
-                            (cast["arrow_delay"], cast["move_frequency"]))
+        self.assertEqual(fish["legendary"], 1)
+        self.assertTrue(stamina_fits(fish["skill_level"], cast["stamina"]))
+        self.assertEqual(arrow_damage(fish["difficulty"], rod["fish_attack"] + rod["lgd_bonus_attack"]), cast["arrow_damage"])
+        self.assertEqual(delay_move(fish["base_delay"], fish["base_move"], fish["size_type"], rod, False),
+                         (cast["arrow_delay"], cast["move_frequency"]))
 
 
 class NewRows(unittest.TestCase):
