@@ -270,9 +270,9 @@ local npcs = {}
 local zoneNpcs = {}
 
 -- Whether characters see an NPC at all. SpawnNPCs spawns an NPC for a character only when its
--- status is Normal or Update, or when it is a door with Disappear (CNpcEntity::isHiddenDoor,
--- src/map/entities/npc_entity.cpp, which also lets PostTick send its updates; retail sends such a
--- door with HideFlag, ../door_status_1217), and an entity update goes only to
+-- status is Normal or Update (CNpcEntity::spawnable). A door that npcs.yaml leaves at Disappear
+-- is loaded Normal with HideFlag (CNpcEntity::setLoadedStatus, src/map/entities/npc_entity.cpp;
+-- retail sends such a door with HideFlag, ../door_status_1217), and an entity update goes only to
 -- characters that have the entity spawned (hasEntitySpawned, zone_entities.cpp:1529). A 0x039
 -- on an NPC that is not spawned names an entity the client does not have. So a visual or an
 -- animation change on such an NPC prints its entity as "unspawned:<id>", and one on an id the

@@ -103,8 +103,8 @@ npcs:
     display_name: Achieve Master
     render:
       look:
-        type: door
-      door_id: 1768448833
+        type:  standard
+        model: 50
     content: soa
 
   17494628:

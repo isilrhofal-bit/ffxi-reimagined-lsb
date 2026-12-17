@@ -89,8 +89,10 @@ npcs:
     render:
       look:
         type: door
-      door_id:  1531138126
-      name_vis:          4
+      door_id:      1531138126
+      entity_flags: 6147
+      animation:    open_door
+      name_vis:     4
     status: normal
 
   16929278:
