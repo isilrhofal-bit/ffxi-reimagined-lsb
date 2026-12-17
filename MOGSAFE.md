@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 0334e6dce1 | 2026-12-17 | 200 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at 0334e6dce1 | blue magic fix round: skillchain enum, Doom duration, drain, Uproot, learn-from TP moves
 - 9b9cbf6cdd | 2026-12-17 | 146 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at 9b9cbf6cdd | Blue magic 700 to 751: 35 retail spells enabled with scripts, from the DAT and captures
 - 758667efe6 | 2026-12-17 | 35 captures, listed in tools/mogsafe/changes/visual_timing_1217/citations.list at 758667efe6 | Character timers run on each client datagram; fust and tile timing modelled with the tick and the client's datagrams
 - 7e9fb174cf | 2026-12-17 | 1009 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at 7e9fb174cf | Doors loaded with retail's HideFlag kept apart from runtime Disappear; door looks, animation and entity_flags checked against retail
