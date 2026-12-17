@@ -7,6 +7,8 @@ holds):
   sql/mob_skills.sql rows with retail's animation, area and ready time, and scripts whose
   element and added effect are retail's; only the monsters retail shows using them have them.
 - Animations: every captured TP move for which retail sends one animation is stored with it.
+- OtherSpells: the active spell_list rows outside blue magic that had no script: a script where
+  retail settles the spell's effect and duration, or a reason.
 
 mobskill_effects.lua runs the real mob skill scripts under luajit, without the map server or the
 database. No test opens a database connection.
@@ -314,6 +316,123 @@ class Animations(unittest.TestCase):
             if skill in self.rows and row["n_animation"] == row["n"]:
                 with self.subTest(skill=skill, name=self.rows[skill]["name"]):
                     self.assertEqual(self.rows[skill]["animation"], row["animation"], row["lens_url"])
+
+
+# Active sql/spell_list.sql spells with a script from blu-learn-1217, and the folder it is in.
+OTHER_SCRIPTED = {
+    446: "songs", 447: "songs", 448: "songs", 449: "songs", 450: "songs", 451: "songs", 452: "songs", 453: "songs",
+    856: "black",
+}
+
+NOBODY = "no retail capture; no job can learn it (jobs all 0) and no mob or trust spell list holds it"
+# Active spells left without a script, and why.
+OTHER_LEFT = {
+    32: NOBODY, 42: NOBODY, 223: NOBODY, 224: NOBODY, 228: NOBODY, 229: NOBODY, 244: NOBODY, 265: NOBODY,
+    375: NOBODY, 384: NOBODY, 385: NOBODY, 411: NOBODY, 413: NOBODY, 416: NOBODY,
+    417: "Moogle Rhapsody: retail shows its March (214) from trusts, but no job can learn it and no mob "
+         "or trust spell list holds it, so nothing in LSB casts it; its potency shows in no packet",
+    418: "Protected Aria: retail shows its Aria (213) from trusts, but no job can learn it and no mob or "
+         "trust spell list holds it, so nothing in LSB casts it; its potency shows in no packet",
+    308: "Animus Augeo: retail settles Enmity Boost (289) for 180 s, but not how much enmity it adds, and "
+         "no LSB spell gives Enmity Boost by this rule to follow",
+    309: "Animus Minuo: retail settles Pax (171) for 180 s, but not how much enmity it removes, and no "
+         "LSB spell gives Pax to follow",
+    495: "Adloquium: retail settles Regain (170) for 180 s, but not the TP per tick, and no LSB spell "
+         "gives Regain to follow",
+}
+SPELL_COLUMNS = [
+    "spellid", "name", "jobs", "group", "family", "element", "zonemisc", "validTargets", "skill",
+    "mpCost", "castTime", "recastTime", "message", "magicBurstMessage", "animation", "animationTime",
+    "AOE", "base", "multiplier", "CE", "VE", "requirements", "spell_range", "radius", "content_tag",
+    "status_effect", "status_effect_tier",
+]
+# A buff's duration counts in captures from the action packet, which retail sends about 1.3 s
+# before the effect starts (Endark II 178.7 s, Animus Augeo 178.5 s, both 180 s spells).
+SLACK = 2
+
+
+def spell_list():
+    rows = {}
+    for line in (REPO / "sql/spell_list.sql").read_text().splitlines():
+        match = re.match(r"^INSERT INTO `spell_list` VALUES \((.*)\);", line)
+        if match:
+            values = [v.strip().strip("'") for v in re.findall(r"'[^']*'|[^,]+", match.group(1))]
+            rows[int(values[0])] = dict(zip(SPELL_COLUMNS, values))
+    return rows
+
+
+def run_spells(paths):
+    """{script name: {fact: [values...]}} from spell_scripts.lua."""
+    luajit = shutil.which("luajit")
+    if luajit is None:
+        raise unittest.SkipTest("luajit is not installed")
+    output = subprocess.run([luajit, str(HERE / "spell_scripts.lua"), *paths], cwd=REPO, capture_output=True,
+                            text=True, timeout=60, check=True).stdout
+    facts = {}
+    for line in output.splitlines():
+        script, fact, *values = line.split(" ")
+        facts.setdefault(script, {}).setdefault(fact, []).append(values)
+    return facts
+
+
+class OtherSpells(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.spells = spell_list()
+        cls.scripts = {p.stem for p in (REPO / "scripts/actions/spells").rglob("*.lua")}
+        cls.named = {}
+        for row in snapshot("other_spell_results"):
+            if row["message"] in (230, 266):
+                cls.named.setdefault(row["spell_id"], set()).add(row["value_max"])
+        cls.durations = {}
+        for row in snapshot("other_spell_effects"):
+            if row["own_cast"]:
+                cls.durations[row["spell_id"]] = row
+
+    def test_every_active_spell_has_a_script_or_a_reason(self):
+        """What else shares the cause: no active row without a script is unlisted."""
+        missing = {i for i, s in self.spells.items() if s["name"] not in self.scripts}
+        self.assertEqual(missing, set(OTHER_LEFT))
+        for spell_id in OTHER_SCRIPTED:
+            self.assertIn(self.spells[spell_id]["name"], self.scripts)
+
+    def test_left_spells_have_their_reason(self):
+        lists = (REPO / "sql/mob_spell_lists.sql").read_text()
+        captured = {row["spell_id"] for row in snapshot("other_spell_results")}
+        for spell_id, reason in OTHER_LEFT.items():
+            with self.subTest(spell=spell_id):
+                if reason == NOBODY or "no job can learn it" in reason:
+                    self.assertEqual(int(self.spells[spell_id]["jobs"], 16), 0)
+                    self.assertNotRegex(lists, rf"(?m)^INSERT INTO `mob_spell_lists` VALUES \('[^']*',\d+,{spell_id},")
+                self.assertEqual(spell_id in captured, reason != NOBODY)
+
+    def test_scripts_give_the_retail_effect_for_the_retail_time(self):
+        """
+        The effect retail names (message 230 or 266) is what the script gives; it lasts as long as
+        the recording character's own casts (no song duration gear: Wind Carol II 119.3 to 119.7 s;
+        Endark II 178.7 s); a Carol II carries its spell's element, as Carol I does.
+        """
+        ids = status_ids()
+        paths = [f"scripts/actions/spells/{OTHER_SCRIPTED[i]}/{self.spells[i]['name']}.lua" for i in sorted(OTHER_SCRIPTED)]
+        facts = run_spells(paths)
+        carol_element = {446: "FIRE", 447: "ICE", 448: "WIND", 449: "EARTH", 450: "THUNDER", 451: "WATER",
+                         452: "LIGHT", 453: "DARK"}
+        for spell_id in sorted(OTHER_SCRIPTED):
+            name = self.spells[spell_id]["name"]
+            with self.subTest(spell=spell_id, name=name):
+                self.assertIn(name, facts)
+                f = facts[name]
+                given = f.get("song", []) + f.get("status", [])
+                self.assertEqual(len(given), 1)
+                effect, _, duration = given[0][:3]
+                self.assertEqual({ids[effect]}, self.named[spell_id])
+                if spell_id in carol_element:
+                    self.assertEqual(given[0][3:], [carol_element[spell_id], "2"])
+                row = self.durations.get(spell_id)
+                if row and spell_id not in (446, 452, 453):  # those own casts wore duration gear (164 s to 901 s)
+                    low, _, high = (v / 1000 for v in row["duration_ms"])
+                    self.assertGreaterEqual(float(duration), low - SLACK, row["lens_url"])
+                    self.assertLessEqual(float(duration), high + SLACK, row["lens_url"])
 
 
 if __name__ == "__main__":
