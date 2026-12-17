@@ -1064,8 +1064,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
       moving:       1
     speed:           40
     animation_speed: 40
@@ -1078,8 +1077,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
       moving:       1
     speed:           40
     animation_speed: 40
@@ -1092,8 +1090,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
       moving:       1
     speed:           40
     animation_speed: 40
@@ -1106,8 +1103,7 @@ npcs:
       look:
         type:  standard
         model: 82
-      entity_flags: 4099
-      animation:    open_door
+      entity_flags: 4194307
       moving:       1
     speed:           40
     animation_speed: 40

@@ -1719,8 +1719,8 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
-      animation: open_door
+        model: 82
+      entity_flags: 4194307
     speed:           40
     animation_speed: 40
 

@@ -29,6 +29,40 @@ rule covers doors only.
 Every door this puts in the world is checked for its look, its animation and its entity_flags
 against retail.
 
+npc-left-1217 (snapshots npc_looks and same_spot) covers what door-status-1217 left:
+
+Bastok Markets [S] _6lc. npcs.yaml has it twice at (88.740, -21.698, 6.900): 17134145 (status
+normal) and 17134235 (no status line, so door-status-1217 put it in the world with HideFlag). In 35
+of 37 captures retail sends one entity there, 17134145 (17134144 before the ids moved), without
+HideFlag. 17134235 comes only in BGALAi-zVUIa and yQEMNiImShG-, with HideFlag, in the same burst as
+the whole cutscene cast around it (17134219 to 17134241, Klara, Volker, Zeid and others), every one
+with HideFlag; npcs.yaml gives that cast cutscene_only, and now 17134235 too, so LSB sends the one
+door retail sends.
+
+NPCs whose animation is a door's (open_door, close_door) but whose look is not a door: 64, 44 with
+no status line. A door's 0x00E carries SubKind 2 and the door's name at 0x34, and Mogsafe leaves
+SubKind NULL for it (decoded from the captures: yQEMNiImShG- 55552 and 55842 "_6lc", DKcMm5O9wKql
+5430 "_j19", 12162 "_12c", VNPE1bQcbvi8 1363195 "_260"). Retail settles them in four groups:
+- DOORS_IN_RETAIL (18): retail sends a door with the NPC's name, so npcs.yaml now gives them the
+  door look and door_id (the first four bytes of the name); the hidden one (_260) keeps no status
+  line and goes into the world with HideFlag, the rest are sent without it, as status normal.
+- MODELS_IN_RETAIL (22): retail sends the model; all but Apollyon's Exit with animation 0, so the
+  door animation is gone, and their entity_flags carry retail's Flags1 bits.
+- NOT_SENT_IN_RETAIL (15): no capture holds them; at their spot retail sends only the door that
+  npcs.yaml has beside them. They stay out of the world, and Bhaflau Thickets _1g2 16990627 (status
+  normal, model 52, sent as a second NPC beside the door 16990631) is now out of it too.
+- NO_EVIDENCE (9): no capture holds them; they stay as they are.
+
+Same spot: for every spot where npcs.yaml puts two or more NPCs of one name in one zone into the
+world, LSB sends no more entities there than retail does in one capture.
+
+What the server loads: zoneutils::InsertNPCs skips an instanced zone (zone.yaml type instanced),
+whose NPCs instance_loader.cpp builds from the npc_list rows (sql/npc_list.sql) that
+instance_entities lists. NpcLooks compares that row for an NPC of such a zone (the Dormant
+Ramparts of Bhaflau Remnants, Ajido-Marujido of Nyzul Isle) and checks that npcs.yaml, which still
+gives GetTableOfIDs its ids, agrees with it. A Dormant Rampart loaded with TargetOffFlag must clear
+it where a script wakes it (setStatus normal), as retail sends it targetable once awake.
+
     python3 -I tools/mogsafe/changes/door_status_1217/test_door_status.py
 """
 
@@ -58,6 +92,37 @@ SHOWN_IN_RETAIL = {16929275, 16929277}
 # one other capture); the entities at that spot without HideFlag (17134144 and 17134145, numbered
 # so before the ids moved) are the other one.
 SAME_SPOT_AS_ANOTHER = {17134235}
+
+# npc-left-1217. Retail sends these NPCs, which npcs.yaml gave a model and a door animation, as a door
+# (SubKind 2) with their own name: Attohwa Chasm _07m, Temenos _j19 to _j1e, Apollyon _12b, _12c,
+# _12f, _12g, _12h, _12j and _12k, Aht Urhgan Whitegate _260, Alzadaal Undersea Ruins _k5y,
+# Meriphataud Mountains [S] _2r9 and Yorcia Weald _peh.
+DOORS_IN_RETAIL = {
+    16806326, 16929326, 16929327, 16929328, 16929329, 16929330, 16929331, 16933555, 16933556,
+    16933557, 16933558, 16933559, 16933560, 16933561, 16982627, 17072361, 17175409, 17855000,
+}
+
+# Retail sends these as a model (SubKind 0) by their own id: Apollyon's Exit, the Dormant Ramparts
+# of Bhaflau Remnants, Ajido-Marujido in Nyzul Isle, Rala Waterways' NPC[12d] (a Moogle, model 82),
+# and the Moogles of Marjami Ravine, Sih Gates and Moh Gates.
+MODELS_IN_RETAIL = {
+    16933562, 17084688, 17084689, 17084690, 17093446, 17834289, *range(17867165, 17867173),
+    17875352, 17875353, 17875354, 17875355, 17879428, 17879429, 17879430, 17879431,
+}
+
+# No capture holds these; at each spot retail sends only a door, which npcs.yaml has there as
+# another NPC: the Moogles of Apollyon, Alzadaal Undersea Ruins _200 and _201, Bhaflau Thickets
+# _1g0, _1g1 and _1g2 (16990627), and Wajaom Woodlands _1f0, _1f1 and _1f2.
+NOT_SENT_IN_RETAIL = {
+    *range(16933535, 16933542), 17072300, 17072301, 16990625, 16990626, 16990627, 16986643, 16986644,
+    16986645,
+}
+
+# No capture holds these: Sih Gates and Moh Gates Moogles four to eight, and the fourth Dormant
+# Rampart. They keep their door animation, which retail does not settle.
+NO_EVIDENCE = {17875356, 17875357, 17875358, 17875359, 17879432, 17879433, 17879434, 17879435, 17084691}
+
+DOOR_ANIMATIONS = {"open_door", "close_door"}
 
 # Flags1 bits 8 to 31, which an NPC's entity_flags fill (entity_update.cpp writes them as a uint32
 # at 0x21; the bitfield flags1_t there names them). Each is (first bit, width, name).
@@ -159,14 +224,18 @@ class DoorStatus(unittest.TestCase):
         cls.animations = animations()
 
     def spawned_doors(self):
-        """The doors this change puts in a client's world: every door of the evidence but the models."""
-        return sorted(set(self.states) - MODEL_IN_RETAIL)
+        """
+        The doors this change puts in a client's world: every door of the evidence but the models and
+        17134235, which retail sends only with the cutscene cast around it (NpcLooks).
+        """
+        return sorted(set(self.states) - MODEL_IN_RETAIL - SAME_SPOT_AS_ANOTHER)
 
     def test_every_door_without_status_checked(self):
         """Every door that npcs.yaml leaves at Disappear is one this evidence covers."""
         unchecked = sorted(
             npc_id for npc_id, npc in self.npcs.items()
             if npc["type"] == "door" and npc["status"] is None and npc_id not in self.states
+            and npc_id not in DOORS_IN_RETAIL
         )
         self.assertEqual(unchecked, [])
 
@@ -190,6 +259,8 @@ class DoorStatus(unittest.TestCase):
         """
         for npc_id, rows in sorted(self.states.items()):
             npc = self.npcs[npc_id]
+            if npc_id in SAME_SPOT_AS_ANOTHER:
+                continue
             with self.subTest(npc=npc_id, zone=npc["zone"]):
                 (sub_kind, model_id), _ = retail_look(self.looks[npc_id], npc_id)
                 expected = None if retail_hidden(rows, npc_id) == {True} else "normal"
@@ -242,6 +313,299 @@ class DoorStatus(unittest.TestCase):
             [entity for _, entity, *_ in found["208:area:34"]],
             ["near:17629729", "npc:17629729", "npc:17629729"],
         )
+
+
+
+def statuses():
+    """data/enums/status.yaml: value to name (0 normal, 2 disappear, 6 cutscene_only)."""
+    values = {}
+    for line in (REPO / "data/enums/status.yaml").read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^\s+([\w_]+):\s+(\d+)\s*$", line)
+        if match:
+            values[int(match.group(2))] = match.group(1)
+    return values
+
+
+def instanced_zones():
+    """The zone folders whose zone.yaml types them instanced: zoneutils::InsertNPCs skips them."""
+    return {
+        path.parent.name for path in (REPO / "data/zones").glob("*/zone.yaml")
+        if re.search(r"^type:\s*\[[^\]]*\binstanced\b", path.read_text(encoding="utf-8"), re.M)
+    }
+
+
+NPC_LIST_ROW = re.compile(
+    r"^INSERT INTO `npc_list` VALUES \((\d+),'((?:[^'\\]|\\.)*)','(?:[^'\\]|\\.)*',"
+    r"(\d+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),0x([0-9A-Fa-f]{40}),",
+    re.M,
+)
+
+
+def npc_list():
+    """
+    {id: {"script", "look_size", "model", "animation", "status", "entity_flags"}} of sql/npc_list.sql,
+    as instance_loader.cpp reads them (look: ten little-endian uint16, size first, model second).
+    """
+    names = statuses()
+    rows = {}
+    for match in NPC_LIST_ROW.finditer((REPO / "sql/npc_list.sql").read_text(encoding="utf-8")):
+        look = bytes.fromhex(match.group(15))
+        rows[int(match.group(1))] = {
+            "script": match.group(2),
+            "look_size": int.from_bytes(look[0:2], "little"),
+            "model": int.from_bytes(look[2:4], "little"),
+            "animation": int(match.group(10)),
+            "status": names[int(match.group(13))],
+            "entity_flags": int(match.group(14)),
+        }
+    return rows
+
+
+def instance_entities():
+    """The NPC and mob ids sql/instance_entities.sql lists for some instance."""
+    text = (REPO / "sql/instance_entities.sql").read_text(encoding="utf-8")
+    return {int(npc_id) for npc_id in re.findall(r"^INSERT INTO `instance_entities` VALUES \(\d+,(\d+)\);", text, re.M)}
+
+
+def positions():
+    """{id: ((x, height, z), door_id)} of every NPC, (0, 0, 0) for one without an at:."""
+    found = {}
+    for path in sorted((REPO / "data/zones").glob("*/npcs.yaml")):
+        for match in ENTRY.finditer(path.read_text(encoding="utf-8")):
+            at = re.search(r"^    at:\s+\[([^\]]*)\]", match.group(2), re.M)
+            door_id = re.search(r"^      door_id:\s+(\d+)\s*$", match.group(2), re.M)
+            found[int(match.group(1))] = (
+                tuple(float(value) for value in at.group(1).split(",")[:3]) if at else (0.0, 0.0, 0.0),
+                int(door_id.group(1)) if door_id else None,
+            )
+    return found
+
+
+def in_world(npc):
+    """
+    Whether the map server puts the NPC in the world when the zone loads, and with HideFlag:
+    (shown, hidden). Status normal or update spawns it (CNpcEntity::spawnable); a door with no
+    status line spawns with HideFlag (CNpcEntity::setLoadedStatus).
+    """
+    hidden = npc["type"] == "door" and npc["status"] is None
+    return (npc["status"] in ("normal", "update"), hidden)
+
+
+def flags1(row):
+    """The Flags1 names of a Mogsafe row that entity_flags fill (HideFlag is the status)."""
+    return frozenset(flag for flag in row["flags"] if flag.split("=")[0].removeprefix("Flags1.") in FLAGS1_NAMES)
+
+
+class NpcLooks(unittest.TestCase):
+    """npc-left-1217: door animations without a door look, and NPCs sent twice at one spot."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.npcs = npcs()
+        cls.positions = positions()
+        cls.animations = animations()
+        cls.looks = by_lsb_id("npc_looks")
+        cls.spots = defaultdict(list)
+        for row in Change(HERE).load("same_spot").records():
+            cls.spots[row["spot"]].append(row)
+        cls.spot_ids = [
+            int(npc_id) for npc_id in re.findall(r"\((\d+),\s", Change(HERE).load("same_spot").sql.split("] AS spots")[0])
+        ]
+        cls.instanced = instanced_zones()
+        cls.npc_list = npc_list()
+        cls.instance_entities = instance_entities()
+
+    def loaded(self, npc_id):
+        """
+        What the map server loads for the NPC: its npc_list row in an instanced zone (with model,
+        animation as a number, status and entity_flags), else npcs.yaml's entry in the same form.
+        """
+        npc = self.npcs[npc_id]
+        if npc["zone"] in self.instanced:
+            row = self.npc_list[npc_id]
+            return {
+                "model": row["model"], "animation": row["animation"],
+                "status": row["status"], "entity_flags": row["entity_flags"],
+            }
+        return {
+            "model": int(npc["model"]) if npc["model"] else None,
+            "animation": self.animations[npc["animation"] or "none"],
+            "status": npc["status"] or "disappear", "entity_flags": int(npc["entity_flags"] or 0),
+        }
+
+    def test_instanced_npcs_loaded_from_npc_list_agree_with_npcs_yaml(self):
+        """
+        Every NPC of the evidence in an instanced zone has an npc_list row; the instance loader
+        builds the ones instance_entities lists (the Dormant Ramparts; Ajido-Marujido is in none).
+        npcs.yaml says the same as the row: model, animation and entity_flags.
+        """
+        asked = DOORS_IN_RETAIL | MODELS_IN_RETAIL | NOT_SENT_IN_RETAIL | NO_EVIDENCE
+        instanced = sorted(npc_id for npc_id in asked if self.npcs[npc_id]["zone"] in self.instanced)
+        self.assertEqual(instanced, [17084688, 17084689, 17084690, 17084691, 17093446])
+        self.assertEqual({npc_id for npc_id in instanced if npc_id in self.instance_entities},
+                         {17084688, 17084689, 17084690, 17084691})
+        for npc_id in instanced:
+            npc = self.npcs[npc_id]
+            row = self.npc_list[npc_id]
+            with self.subTest(npc=npc_id, zone=npc["zone"]):
+                self.assertEqual(row["script"], npc["script"])
+                self.assertEqual(row["model"], int(npc["model"]))
+                self.assertEqual(row["animation"], self.animations[npc["animation"] or "none"])
+                self.assertEqual(row["entity_flags"], int(npc["entity_flags"] or 0))
+
+    def test_dormant_ramparts_cleared_of_target_off_when_they_wake(self):
+        """
+        Each Dormant Rampart that the instance loads with TargetOffFlag (0x800) is woken by a script
+        (setStatus normal) that also calls setUntargetable(false) on it within the next three lines.
+        DORMANT_RAMPART[n] is GetTableOfIDs('Dormant_Rampart'), the ids in npcs.yaml's order.
+        """
+        ramparts = sorted(npc_id for npc_id, npc in self.npcs.items()
+                          if npc["zone"] == "bhaflau_remnants" and npc["script"] == "Dormant_Rampart")
+        self.assertEqual(ramparts, [17084688, 17084689, 17084690, 17084691])
+        woken = defaultdict(list)
+        for path in sorted((REPO / "scripts/zones/Bhaflau_Remnants").rglob("*.lua")):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            bound = dict(re.findall(r"local (\w+)\s*=\s*GetNPCByID\(ID\.npc\.DORMANT_RAMPART\[(\d)\]", "\n".join(lines)))
+            for number, line in enumerate(lines):
+                direct = re.search(r"GetNPCByID\(ID\.npc\.DORMANT_RAMPART\[(\d)\], instance\):setStatus\(xi\.status\.NORMAL\)", line)
+                local = re.search(r"(\w+):setStatus\(xi\.status\.NORMAL\)", line)
+                if direct:
+                    index, target = int(direct.group(1)), f"GetNPCByID(ID.npc.DORMANT_RAMPART[{direct.group(1)}], instance)"
+                elif local and local.group(1) in bound:
+                    index, target = int(bound[local.group(1)]), local.group(1)
+                else:
+                    continue
+                after = "\n".join(lines[number + 1:number + 4])
+                woken[index].append((path.name, f"{target}:setUntargetable(false)" in after))
+        self.assertEqual(sorted(woken), [1, 2, 3, 4])
+        for index, npc_id in enumerate(ramparts, 1):
+            with self.subTest(rampart=index, npc=npc_id):
+                if self.loaded(npc_id)["entity_flags"] & 0x800:
+                    self.assertTrue(all(cleared for _, cleared in woken[index]), woken[index])
+
+    def at_spot(self, npc_id):
+        """The NPCs of npcs.yaml in the zone of npc_id within 0.06 yalms of it, npc_id included."""
+        zone = self.npcs[npc_id]["zone"]
+        here = self.positions[npc_id][0]
+        return [
+            other for other, (there, _) in self.positions.items()
+            if self.npcs[other]["zone"] == zone and all(abs(a - b) < 0.06 for a, b in zip(here, there))
+        ]
+
+    def test_evidence(self):
+        """Every NPC the query asked for is in one group, and only NO_EVIDENCE has no rows."""
+        asked = DOORS_IN_RETAIL | MODELS_IN_RETAIL | NOT_SENT_IN_RETAIL | NO_EVIDENCE
+        self.assertEqual(len(asked), 64)
+        self.assertEqual(set(self.looks), asked - NO_EVIDENCE | {17134145, 17134235, 16990631})
+        for npc_id in DOORS_IN_RETAIL | NOT_SENT_IN_RETAIL:
+            with self.subTest(npc=npc_id):
+                # A model at the spot is another NPC of npcs.yaml with that model (Apollyon's
+                # NPC[294] and NPC[295], model 52, beside the Moogle 16933538 and _12j).
+                others = {
+                    int(self.npcs[other]["model"]) for other in self.at_spot(npc_id)
+                    if other != npc_id and self.npcs[other]["model"]
+                }
+                own = [row for row in self.looks[npc_id] if row["animations"] and row["model_id"] not in others]
+                self.assertEqual({row["sub_kind"] for row in own}, {None})
+        for npc_id in MODELS_IN_RETAIL:
+            with self.subTest(npc=npc_id):
+                self.assertEqual({row["sub_kind"] for row in own_rows(self.looks[npc_id], npc_id)}, {0})
+
+    def test_doors_in_retail_have_a_door_look(self):
+        """
+        Each has the door look and its name as door_id, the status of retail's HideFlag (none when
+        retail hides it, normal when not), an animation retail sends it in, and retail's Flags1.
+        """
+        for npc_id in sorted(DOORS_IN_RETAIL):
+            npc = self.npcs[npc_id]
+            with self.subTest(npc=npc_id, zone=npc["zone"], script=npc["script"]):
+                self.assertNotIn(npc["zone"], self.instanced)  # loaded from npcs.yaml
+                rows = [row for row in self.looks[npc_id] if row["animations"] and row["sub_kind"] is None]
+                self.assertEqual(npc["type"], "door")
+                self.assertIsNone(npc["model"])
+                name = int.from_bytes(npc["script"][:4].encode("ascii"), "little")
+                self.assertEqual(self.positions[npc_id][1], name)
+                hidden = {"Flags1.HideFlag=1" in row["flags"] for row in rows}
+                self.assertEqual(len(hidden), 1)
+                self.assertEqual(npc["status"], None if hidden == {True} else "normal")
+                seen = set().union(*(row["animations"] for row in rows))
+                self.assertIn(self.animations[npc["animation"] or "none"], seen)
+                self.assertEqual({flags1(row) for row in rows}, {frozenset(flag_names(npc["entity_flags"]))})
+
+    def test_models_in_retail_as_retail(self):
+        """
+        Each is loaded (npcs.yaml, or npc_list in an instanced zone) with a model retail sends,
+        starts in an animation retail sends it in, and its
+        entity_flags set only Flags1 bits that retail sends in some state and every bit that it
+        sends in all (the Dormant Ramparts lose TargetOffFlag when they wake, which the scripts set).
+        """
+        for npc_id in sorted(MODELS_IN_RETAIL):
+            npc = self.npcs[npc_id]
+            loaded = self.loaded(npc_id)
+            with self.subTest(npc=npc_id, zone=npc["zone"], script=npc["script"]):
+                rows = own_rows(self.looks[npc_id], npc_id)
+                self.assertIn(loaded["model"], {row["model_id"] for row in rows})
+                seen = set().union(*(row["animations"] for row in rows))
+                self.assertIn(loaded["animation"], seen)
+                ours = flag_names(loaded["entity_flags"])
+                self.assertLessEqual(ours, set().union(*(flags1(row) for row in rows)))
+                self.assertGreaterEqual(ours, set.intersection(*(set(flags1(row)) for row in rows)))
+
+    def test_not_sent_in_retail_stay_out_of_the_world(self):
+        """
+        No capture holds them, and their spot holds a door of npcs.yaml that retail's door there is;
+        the map server puts none of them, nor any NO_EVIDENCE NPC, in the world.
+        """
+        for npc_id in sorted(NOT_SENT_IN_RETAIL):
+            with self.subTest(npc=npc_id, zone=self.npcs[npc_id]["zone"]):
+                self.assertNotIn(self.npcs[npc_id]["zone"], self.instanced)  # loaded from npcs.yaml
+                doors = [other for other in self.at_spot(npc_id) if self.npcs[other]["type"] == "door"]
+                self.assertTrue(doors)
+                self.assertEqual(in_world(self.npcs[npc_id]), (False, False))
+        for npc_id in sorted(NO_EVIDENCE):
+            with self.subTest(npc=npc_id, zone=self.npcs[npc_id]["zone"]):
+                self.assertNotIn(self.loaded(npc_id)["status"], ("normal", "update"))
+                self.assertEqual(in_world(self.npcs[npc_id]), (False, False))
+
+    def test_every_door_animation_without_a_door_look_settled(self):
+        """
+        Every NPC of npcs.yaml with a door's animation and no door look is one retail sends as a
+        model in that animation (Apollyon's Exit, open), or one no capture holds (out of the world).
+        A new one fails here until it is checked against retail.
+        """
+        left = {
+            npc_id for npc_id, npc in self.npcs.items()
+            if npc["animation"] in DOOR_ANIMATIONS and npc["type"] != "door"
+        }
+        self.assertEqual(left - NOT_SENT_IN_RETAIL - NO_EVIDENCE, {16933562})
+        self.assertEqual(own_rows(self.looks[16933562], 16933562)[0]["animations"], [self.animations["open_door"]])
+
+    def test_same_spot_as_retail(self):
+        """
+        Every spot where npcs.yaml puts two or more NPCs of one name in one zone into the world is in
+        the evidence, and LSB sends no more entities there, shown, than retail does in one capture.
+        Bastok Markets [S] _6lc and Bhaflau Thickets _1g2 send what retail sends in most captures:
+        one door, shown.
+        """
+        groups = defaultdict(list)
+        for npc_id, npc in self.npcs.items():
+            here = self.positions[npc_id][0]
+            if here != (0.0, 0.0, 0.0) and any(in_world(npc)):
+                groups[(npc["zone"], npc["script"], here)].append(npc_id)
+        self.assertLessEqual({min(ids) for ids in groups.values() if len(ids) > 1}, set(self.spot_ids))
+        for spot, rows in sorted(self.spots.items()):
+            npcs_here = [self.npcs[other] for other in self.at_spot(spot)]
+            shown = sum(in_world(npc)[0] for npc in npcs_here)
+            hidden = sum(in_world(npc)[1] for npc in npcs_here)
+            with self.subTest(spot=spot, zone=self.npcs[spot]["zone"], script=self.npcs[spot]["script"]):
+                self.assertLessEqual(shown, max(row["shown"] for row in rows))
+                if spot in (17134145, 16990627):
+                    most = max(rows, key=lambda row: row["captures"])
+                    self.assertEqual((shown, hidden), (most["shown"], most["hidden"]))
+        bastok = {(row["shown"], row["hidden"]): row["capture_ids"] for row in self.spots[17134145]}
+        self.assertEqual(bastok[(1, 1)], ["BGALAi-zVUIa", "yQEMNiImShG-"])
+        self.assertEqual(len(bastok[(1, 0)]), 35)
+        self.assertEqual(self.npcs[17134235]["status"], "cutscene_only")
 
 
 if __name__ == "__main__":
