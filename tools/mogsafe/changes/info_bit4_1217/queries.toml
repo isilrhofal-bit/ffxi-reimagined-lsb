@@ -1,0 +1,21 @@
+# Retail evidence for result.info value 4 (bit 2, LSB's ActionInfo::Jump / UnknownAoE) on
+# weapon skills and damaging job abilities (action category 3): docs/bugs.md of the client
+# repository, 2026-12-17 row "Weapon-skill clips with a switch bake only the first block".
+# The client reads result.info only as the routine work value 0x2B (FFXiMain 0x10062ce7) and
+# its bit 1 (defeated) for the target lock; the routines of animations 204, 209 and 241 switch
+# on value 4 there. test_info_bit4.py checks the LSB scripts against these snapshots.
+
+# Every category-3 result by a player or trust (not by a zone mob), resends left out, by
+# action and outcome: how many carry value 4 in info.
+[queries.category3]
+sql = """
+SELECT r.action_id AS action_id, r.message AS message, r.miss AS miss,
+       count() AS results, countIf(bitAnd(r.info, 4) > 0) AS with_4,
+       groupUniqArray(r.capture_id) AS capture_ids,
+       argMin(r.lens_url, (r.capture_id, r.idx)) AS lens_url
+FROM action_results AS r
+INNER JOIN actions AS a ON a.capture_id = r.capture_id AND a.idx = r.idx
+WHERE r.category = 3 AND a.actor_is_mob = false AND a.resend = false
+GROUP BY action_id, message, miss
+ORDER BY action_id, message, miss
+"""
