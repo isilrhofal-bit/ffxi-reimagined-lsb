@@ -96,6 +96,19 @@ auto action_result_t::recordDamage(const attack_outcome_t& outcome) -> action_re
     return *this;
 }
 
+void action_t::recordDefeat(action_result_t& result, const bool targetWasAlive, const bool targetIsDead) const
+{
+    if (actiontype == ActionCategory::Dancer || actiontype == ActionCategory::RuneFencer)
+    {
+        return;
+    }
+
+    if (targetWasAlive && targetIsDead)
+    {
+        result.info |= ActionInfo::Defeated;
+    }
+}
+
 // Cleans up the action_t struct before bitpacking
 // This sets various fields that have fixed values and are not worth setting before hand
 void action_t::normalize()

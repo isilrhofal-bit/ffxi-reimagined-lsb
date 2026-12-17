@@ -105,14 +105,14 @@ INSERT INTO `blue_spell_list` VALUES (623,612,3,0,1,8,0,0,1); -- Head Butt
 INSERT INTO `blue_spell_list` VALUES (626,591,3,0,1,0,0,0,NULL); -- Bomb Toss
 INSERT INTO `blue_spell_list` VALUES (628,1081,3,15,1,8,0,0,NULL); -- Frypan
 INSERT INTO `blue_spell_list` VALUES (629,360,3,15,1,0,0,0,NULL); -- Flying Hip Press
-INSERT INTO `blue_spell_list` VALUES (631,777,3,9,1,5,0,0,NULL); -- Hydro Shot
+INSERT INTO `blue_spell_list` VALUES (631,777,3,9,1,5,0,0,1); -- Hydro Shot
 INSERT INTO `blue_spell_list` VALUES (632,1897,3,0,1,0,0,0,NULL); -- Diamondhide
 INSERT INTO `blue_spell_list` VALUES (633,1745,5,21,1,0,0,0,NULL); -- Enervation
 INSERT INTO `blue_spell_list` VALUES (634,785,5,14,2,0,0,0,NULL); -- Light of Penance
 INSERT INTO `blue_spell_list` VALUES (636,1734,4,4,1,0,0,0,NULL); -- Warm-Up
 INSERT INTO `blue_spell_list` VALUES (637,1733,5,17,1,0,0,0,NULL); -- Firespit
 INSERT INTO `blue_spell_list` VALUES (638,617,3,9,1,1,0,0,NULL); -- Feather Storm
-INSERT INTO `blue_spell_list` VALUES (640,1771,4,20,1,5,0,0,NULL); -- Tail Slap
+INSERT INTO `blue_spell_list` VALUES (640,1771,4,20,1,5,0,0,3); -- Tail Slap
 INSERT INTO `blue_spell_list` VALUES (641,1753,5,18,1,6,0,0,NULL); -- Hysteric Barrage
 -- INSERT INTO `blue_spell_list` VALUES (641,1766,5,18,1,6,0,0,NULL); -- Hysteric Barrage
 INSERT INTO `blue_spell_list` VALUES (642,1821,3,0,1,0,0,0,NULL); -- Amplification
@@ -163,7 +163,7 @@ INSERT INTO `blue_spell_list` VALUES (687,1959,2,17,1,0,0,0,NULL); -- Water Bomb
 INSERT INTO `blue_spell_list` VALUES (688,675,2,24,1,12,1,0,4); -- Heavy Strike
 INSERT INTO `blue_spell_list` VALUES (689,2421,3,21,1,0,0,0,NULL); -- Dark Orb
 INSERT INTO `blue_spell_list` VALUES (690,1724,5,2,1,0,0,0,NULL); -- White Wind
-INSERT INTO `blue_spell_list` VALUES (692,2178,4,20,1,6,0,0,NULL); -- Sudden Lunge
+INSERT INTO `blue_spell_list` VALUES (692,2178,4,20,1,6,0,0,4); -- Sudden Lunge
 INSERT INTO `blue_spell_list` VALUES (693,1149,5,23,1,3,4,8, NULL); -- Quadrastrike
 INSERT INTO `blue_spell_list` VALUES (694,1354,3,10,1,0,0,0,NULL); -- Vapor Spray
 INSERT INTO `blue_spell_list` VALUES (695,820,4,15,1,0,0,0,NULL); -- Thunder Breath
@@ -191,7 +191,7 @@ INSERT INTO `blue_spell_list` VALUES (736,629,0,0,0,0,0,0,NULL); -- Thunderbolt
 INSERT INTO `blue_spell_list` VALUES (737,807,0,0,0,0,0,0,NULL); -- Harden Shell
 INSERT INTO `blue_spell_list` VALUES (738,1305,0,0,0,0,0,0,NULL); -- Absolute Terror
 INSERT INTO `blue_spell_list` VALUES (739,1790,0,0,0,0,0,0,NULL); -- Gates of Hades
-INSERT INTO `blue_spell_list` VALUES (740,2024,0,0,0,13,12,0,NULL); -- Tourbillion
+INSERT INTO `blue_spell_list` VALUES (740,2024,0,0,0,13,12,0,7); -- Tourbillion
 INSERT INTO `blue_spell_list` VALUES (741,1831,0,0,0,0,0,0,NULL); -- Pyric Bulwark
 INSERT INTO `blue_spell_list` VALUES (742,2118,0,0,0,14,9,0,NULL); -- Bilgestorm
 INSERT INTO `blue_spell_list` VALUES (743,2106,0,0,0,14,10,0,NULL); -- Bloodrake
