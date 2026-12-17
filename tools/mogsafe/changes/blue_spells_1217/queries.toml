@@ -210,3 +210,19 @@ FROM r INNER JOIN effects AS e ON e.capture_id = r.capture_id AND e.status_id = 
 GROUP BY spell_id, status_id
 ORDER BY spell_id, status_id
 """
+
+# blu-left-1217. Mighty Guard (750, status 604) on the recording character: its defense (0x061) in
+# the last status update before the icon and the first after, with VIT before and after (a change
+# of VIT changes defense on its own), and how long retail gave it.
+[queries.mighty_guard_defense]
+sql = """
+WITH e AS (SELECT capture_id, idx, duration_ms FROM effects WHERE status_id = 604 AND NOT renewed)
+SELECT e.capture_id AS capture_id, e.idx AS idx, e.duration_ms AS duration_ms,
+  (SELECT argMax(defense, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx < e.idx) AS def_before,
+  (SELECT argMin(defense, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx > e.idx) AS def_after,
+  (SELECT argMax(vit + vit_bonus, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx < e.idx) AS vit_before,
+  (SELECT argMin(vit + vit_bonus, c.idx) FROM character AS c WHERE c.capture_id = e.capture_id AND c.idx > e.idx) AS vit_after,
+  concat('https://lens.sruon.dev/c/', e.capture_id, '#packet=', toString(e.idx)) AS lens_url
+FROM e
+ORDER BY capture_id, idx
+"""

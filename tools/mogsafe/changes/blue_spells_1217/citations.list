@@ -1,4 +1,4 @@
-# Mogsafe captures behind the change blue_spells_1217: 961.
+# Mogsafe captures behind the change blue_spells_1217: 963.
 # Each is https://mogsafe.sruon.dev/c/<id>. Written by tools/mogsafe/cite.py; do not edit.
 # results: 103 rows, 108 captures, queried 2026-12-17T11:04:13Z, archive 9257 captures to release 30261204_0
 # unbridled: 30 rows, 89 captures, queried 2026-12-17T11:04:58Z, archive 9257 captures to release 30261204_0
@@ -12,6 +12,7 @@
 # results_left: 44 rows, 60 captures, queried 2026-12-17T12:32:45Z, archive 9257 captures to release 30261204_0
 # effects_left: 5 rows, 3 captures, queried 2026-12-17T12:32:57Z, archive 9257 captures to release 30261204_0
 # buff_durations_left: 2 rows, 4 captures, queried 2026-12-17T12:33:07Z, archive 9257 captures to release 30261204_0
+# mighty_guard_defense: 26 rows, 19 captures, queried 2026-12-17T12:38:24Z, archive 9257 captures to release 30261204_0
 -1kQS3e13rsQ
 -1oC7QPr5P39
 -1yOGuvplgco
@@ -862,6 +863,7 @@ isUO853-ZgoH
 j0bhik7xn0Br
 j4MZIZX47DQW
 jOmkQLuCiDkF
+jTDvWtoP-LmV
 jfPDHpEmUt-G
 jiWqo_385p87
 jt31j8tyQVta
@@ -897,6 +899,7 @@ o9fiFn6hvKnb
 oRVPNCm9C4e5
 o_-ibuUszeym
 ogBY9Dg4Cln5
+ogmI7nEQtNcs
 otnAqyRH3fMh
 p-lJDfWQQlu8
 p0YN3KWfQ_h-

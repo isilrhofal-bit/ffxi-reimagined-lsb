@@ -29,7 +29,8 @@ ENABLED = set(range(700, 724)) | set(range(725, 729)) | {744, 745, 746, 747, 748
 # Retail spells this change leaves out, and why.
 LEFT_OUT = {
     724: "no retail capture of its animation or its effect",
-    750: "LSB has no status effect script for Mighty Guard (604); its potencies have no evidence",
+    750: "LSB has no status effect script for Mighty Guard (604); captures settle only its defense "
+         "(+25%, snapshots/mighty_guard_defense.json), not its magic defense or haste",
     752: "no retail capture of its animation or its effect",
     753: "no retail capture of its animation or its effect",
 }
@@ -270,6 +271,19 @@ class Tables(unittest.TestCase):
                 if 266 in messages:
                     self.assertEqual(int(spell["AOE"]), 6)
 
+    def test_mighty_guard_defense_is_the_only_settled_potency(self):
+        """
+        Mighty Guard (750) raised the recording character's defense by 25% (after / before =
+        1.249 to 1.250, VIT unchanged) in 9 of 26 casts; the others overlap another defense
+        change or no status update. Its magic defense and haste do not show in any packet, so
+        750 stays out (LEFT_OUT).
+        """
+        ratios = [r["def_after"] / r["def_before"] for r in snapshot("mighty_guard_defense")
+                  if r["def_before"] and r["def_after"] and r["vit_before"] == r["vit_after"]]
+        exact = [x for x in ratios if 1.249 <= x <= 1.2501]
+        self.assertEqual(len(exact), 9)
+        self.assertIn(750, LEFT_OUT)
+
     def test_unbridled_learning_requirement(self):
         """
         A spell retail players cast without Unbridled Learning has no requirement; one only ever
@@ -436,25 +450,40 @@ class Scripts(unittest.TestCase):
 
 
 
-# Enabled spells whose learn-from TP move no LSB monster uses, and why.
+# Enabled spells whose learn-from TP move no LSB monster uses, and why. Every retail user
+# (snapshots/mob_skill_users.json) is in LSB under the same name; the moves are missing on the
+# LSB side, so giving them to these monsters is a change of its own.
+YANTHU = (
+    "Walk of Echoes' Scorched_Yanthu (5306), Glaciated_Yanthu (5307), Electrified_Yanthu (5308) and "
+    "Entombed_Yanthu (5309), Escalent (mob_groups 67, zone 264), Staumarth (4817, Moh Gates), "
+    "Wooded_Ungeweder (4738, Yahse Hunting Grounds; retail truncates it to WoodedUngewede) and "
+    "Ancestral_Rage (6941, Cirdas Caverns) use skill lists 100 to 105, which have no rows in "
+    "sql/mob_skill_lists.sql and are shared by about 320 mob entries; "
+)
 NO_MOB_USER = {
-    709: "2916: retail users are Dazbog (2 fights in one capture in Caedarva Mire, below the "
-         "evidence rule of tools/mogsafe/changes/mob_data/tp_moves/gen.py), Temenos Meeble (a battlefield "
-         "zone, set up by Lua) and Harried Meeble (not in that generator's snapshots)",
-    719: "2735: retail users Scorched Yanthu and Escalent are not in LSB",
-    720: "2737: retail users Staumarth, Escalent and Glaciated Yanthu are not in LSB",
-    721: "2739: retail users Electrified Yanthu, Wooded Ungewedel and Escalent are not in LSB",
-    722: "2741: retail users Ancestral Rage, Entombed Yanthu and Escalent are not in LSB",
-    725: "2736: retail users Scorched Yanthu and Escalent are not in LSB",
-    726: "2738: retail users Staumarth, Escalent and Glaciated Yanthu are not in LSB",
-    727: "2740: retail users Wooded Ungewedel, Electrified Yanthu and Escalent are not in LSB",
-    728: "2742: retail users Ancestral Rage and Escalent are not in LSB",
+    709: "2916: retail users Dazbog (caedarva_mire 6124, throne_room 6118), Temenos Meeble and "
+         "Harried_Meeble (mob_pools 7674) are in LSB, all of species meeble; Dazbog fought twice in "
+         "one capture, below the evidence rule of tools/mogsafe/changes/mob_data/tp_moves/gen.py, and "
+         "no capture shows another meeble using it, so the species list is not given it",
+    **{spell_id: YANTHU + reason for spell_id, reason in {
+        719: "mob_skills row 2735 is commented out and has no mob skill script",
+        725: "mob_skills row 2736 is commented out and has no mob skill script",
+        720: "mob_skills row 2737 is commented out and has no mob skill script",
+        726: "mob_skills row 2738 is commented out and has no mob skill script",
+        721: "mob_skills row 2739 has no mob skill script (anvil_lightning.lua)",
+        727: "mob_skills row 2740 has no mob skill script (silent_storm.lua)",
+        722: "mob_skills row 2741 is commented out and has no mob skill script",
+        728: "mob_skills row 2742 is commented out and has no mob skill script",
+    }.items()},
 }
 
 # Damage spells whose amount for spell_damage.lua's ungeared level 99 caster is outside the
 # amounts retail players dealt (10th percentile to largest, snapshots/magnitudes.json). Their fTP
 # and D values are LSB's convention (rending_deluge.lua, or the physical script each names), not
-# retail's: no capture gives a caster's stats, skill or gear.
+# retail's. Gear does not explain the gap: a level 99 blue mage with every armor slot empty and
+# INT 83 dealt 849 with Entomb (https://lens.sruon.dev/c/-f9dOO59wx2c#packet=3420), where the
+# reference caster deals 133. A fit needs what no capture holds: the target's INT and magic
+# defense, the caster's blue magic skill, weapon magic attack and set-spell traits.
 OUTSIDE_RETAIL = {
     701, 702, 703, 704, 706, 707, 708, 709, 712, 713, 714, 715, 716, 717, 719, 720, 721, 722, 725, 727, 728,
 }
