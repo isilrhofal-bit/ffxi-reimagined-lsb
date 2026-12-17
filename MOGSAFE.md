@@ -47,6 +47,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- 06df0d0534 | 2026-12-17 | 268 captures, listed in tools/mogsafe/changes/fishing_data_1217/citations.list at 06df0d0534 | Fishing wrong-arrow heal (legendary recovery), multi-fish scaling and 29 fishing_fish rows from every retail cast
 - 366d82b42e | 2026-12-17 | 434 captures, listed in tools/mogsafe/changes/action_result_fields_1217/citations.list at 366d82b42e | Action results: defeated bit for spells and job abilities, BLU AoE hit distortion and knockback, Corsair bust die face
 - 708e1247b6 | 2026-12-17 | 3542 captures, listed in tools/mogsafe/changes/info_bit4_1217/citations.list at 708e1247b6 | result.info value 4 on every Spirit Jump, Soul Jump and Last Stand result, hit or miss
 - d0ef02458c | 2026-12-17 | 77 captures, listed in tools/mogsafe/changes/door_visuals_1217/citations.list at d0ef02458c | Quicksand Caves sand holes _5sl to _5sp spawned (status normal); Ranguemont Pass fust sent to characters in range (entityVisualPacketInRange); recipients of Pso'Xja, Shrouded Maw and Full Moon Fountain zone-in visuals checked
