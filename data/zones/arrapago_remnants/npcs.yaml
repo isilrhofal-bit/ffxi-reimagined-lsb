@@ -657,10 +657,9 @@ npcs:
       look:
         type: door
       door_id:      1781674591
-      entity_flags: 4099
+      entity_flags: 6147
       animation:    close_door
       moving:       1
-    status:  normal
     content: toau
 
   17080995:

@@ -63,6 +63,19 @@ Ramparts of Bhaflau Remnants, Ajido-Marujido of Nyzul Isle) and checks that npcs
 gives GetTableOfIDs its ids, agrees with it. A Dormant Rampart loaded with TargetOffFlag must clear
 it where a script wakes it (setStatus normal), as retail sends it targetable once awake.
 
+inst-doors-1217 (snapshots instance_npcs, instance_door_flags, zone_hidden_npcs) brings the rule to
+instanced zones. instance_loader.cpp had set the status straight from npc_list, so the one instance
+door with Disappear, Zhayolm Remnants _21j, stayed out of the world; it now calls setLoadedStatus
+once the look is set, as zoneutils::InsertNPCs does. Of every door of an instanced zone in npc_list,
+retail sends six with HideFlag in its newest captures and the rest without it. Data that
+contradicted it: Arrapago Remnants _22j (status normal, TargetOffFlag missing, in no instance),
+The Ashu Talif _1o3 (status normal, in no instance; retail sends it hidden and closed in every
+capture of Against All Odds, 6001) and Nyzul Isle _250 (cutscene_only; retail sends it in the world
+with HideFlag and SleepFlag since 2025). Rala Waterways [U] _77x and _77y stay in no instance: no
+capture is of Behind the Sluices, LSB's only instance in that zone. The Moogles of Sih Gates and Moh
+Gates and Rala Waterways NPC[12d] that retail sends hidden are at (0, 0, 0), as npcs.yaml leaves
+them; Bastok Markets [S] _6lg is sent without HideFlag wherever retail sends it.
+
     python3 -I tools/mogsafe/changes/door_status_1217/test_door_status.py
 """
 
@@ -123,6 +136,16 @@ NOT_SENT_IN_RETAIL = {
 NO_EVIDENCE = {17875356, 17875357, 17875358, 17875359, 17879432, 17879433, 17879434, 17879435, 17084691}
 
 DOOR_ANIMATIONS = {"open_door", "close_door"}
+
+# inst-doors-1217: the doors of instanced zones that retail sends with HideFlag in its newest
+# captures: The Ashu Talif _1o3, Zhayolm Remnants _21j, Arrapago Remnants _22j, Nyzul Isle _250 and
+# Rala Waterways [U] _77x and _77y.
+HIDDEN_INSTANCE_DOORS = {17023067, 17076969, 17080994, 17093423, 17838388, 17838389}
+
+# Of those, the ones no instance loads, with the reason: Rala Waterways [U] has one LSB instance,
+# Behind the Sluices (25900, which loads no NPC at all), and no capture is of it, so whether retail
+# sends the two doors there is not known.
+HIDDEN_DOORS_IN_NO_INSTANCE = {17838388, 17838389}
 
 # Flags1 bits 8 to 31, which an NPC's entity_flags fill (entity_update.cpp writes them as a uint32
 # at 0x21; the bitfield flags1_t there names them). Each is (first bit, width, name).
@@ -235,7 +258,7 @@ class DoorStatus(unittest.TestCase):
         unchecked = sorted(
             npc_id for npc_id, npc in self.npcs.items()
             if npc["type"] == "door" and npc["status"] is None and npc_id not in self.states
-            and npc_id not in DOORS_IN_RETAIL
+            and npc_id not in DOORS_IN_RETAIL and npc_id not in HIDDEN_INSTANCE_DOORS
         )
         self.assertEqual(unchecked, [])
 
@@ -343,8 +366,9 @@ NPC_LIST_ROW = re.compile(
 
 def npc_list():
     """
-    {id: {"script", "look_size", "model", "animation", "status", "entity_flags"}} of sql/npc_list.sql,
-    as instance_loader.cpp reads them (look: ten little-endian uint16, size first, model second).
+    {id: {"script", "look_size", "model", "animation", "status", "entity_flags", "pos"}} of
+    sql/npc_list.sql, as instance_loader.cpp reads them (look: ten little-endian uint16, size first,
+    model second; pos: x, height, z).
     """
     names = statuses()
     rows = {}
@@ -357,6 +381,7 @@ def npc_list():
             "animation": int(match.group(10)),
             "status": names[int(match.group(13))],
             "entity_flags": int(match.group(14)),
+            "pos": (float(match.group(4)), float(match.group(5)), float(match.group(6))),
         }
     return rows
 
@@ -606,6 +631,204 @@ class NpcLooks(unittest.TestCase):
         self.assertEqual(bastok[(1, 1)], ["BGALAi-zVUIa", "yQEMNiImShG-"])
         self.assertEqual(len(bastok[(1, 0)]), 35)
         self.assertEqual(self.npcs[17134235]["status"], "cutscene_only")
+
+
+def instance_rows(rows, npc_id, pos):
+    """
+    The rows of instance_npcs for npc_list's NPC: its own id at its position within 0.15 yalms
+    (npc_list rounds some positions: _22j -339.900, retail -339.98), or at (0, 0, 0) by id alone;
+    else any id within 0.06 yalms of it, as retail renumbers ids between client versions.
+    """
+    def near(row, tolerance):
+        return all(abs(a - b) < tolerance for a, b in zip(pos, (row["x"], row["h"], row["z"])))
+
+    zone = (npc_id - 0x1000000) >> 12
+    if pos == (0.0, 0.0, 0.0):
+        return [row for row in rows[zone] if row["id"] == npc_id]
+    return [row for row in rows[zone] if row["id"] == npc_id and near(row, 0.15)] or \
+        [row for row in rows[zone] if near(row, 0.06)]
+
+
+def newest_state(rows):
+    """Whether retail's newest capture of the NPC sends it with HideFlag first: "hidden" or "shown"."""
+    hidden = max((row["hidden_last_ms"] for row in rows if row["hidden"]), default=0)
+    shown = max((row["shown_last_ms"] for row in rows if row["shown"]), default=0)
+    if hidden > shown:
+        return "hidden"
+    return "shown"
+
+
+class InstanceDoors(unittest.TestCase):
+    """inst-doors-1217: instance NPCs loaded by the door rule of zoneutils::InsertNPCs, as retail."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.npcs = npcs()
+        cls.npc_list = npc_list()
+        cls.instanced = instanced_zones()
+        cls.instance_entities = instance_entities()
+        cls.retail = defaultdict(list)
+        for row in Change(HERE).load("instance_npcs").records():
+            cls.retail[row["zone"]].append(row)
+        cls.flags = defaultdict(list)
+        for row in Change(HERE).load("instance_door_flags").records():
+            cls.flags[row["entity_id"]].append(row)
+        cls.zone_ids = {
+            (npc_id - 0x1000000) >> 12 for npc_id, npc in cls.npcs.items() if npc["zone"] in cls.instanced
+        }
+
+    def instance_doors(self):
+        """{id: npc_list row} of every door (look size 2) of an instanced zone that retail sends."""
+        found = {}
+        for npc_id, row in self.npc_list.items():
+            if (npc_id - 0x1000000) >> 12 in self.zone_ids and row["look_size"] == 2:
+                rows = instance_rows(self.retail, npc_id, row["pos"])
+                if rows:
+                    found[npc_id] = rows
+        return found
+
+    def test_instance_loader_loads_status_as_zones(self):
+        """
+        instance_loader.cpp hands npc_list's status to CNpcEntity::setLoadedStatus once the look is
+        set, as zoneutils::InsertNPCs does (test_server_loads_hidden_doors). What setLoadedStatus
+        does with it, src/test/tests/npc_hide_flag_tests.cpp runs.
+        """
+        loader = (REPO / "src/map/instance_loader.cpp").read_text(encoding="utf-8")
+        npc_part = loader.split("CNpcEntity* PNpc = new CNpcEntity;", 1)[1].split("InsertNPC(PNpc);", 1)[0]
+        self.assertNotRegex(npc_part, r"PNpc->status\s*=")
+        body = npc_part.split("PNpc->look = look_t(sqlModelID);\n", 1)[1]
+        code = [line.strip() for line in body.splitlines() if line.strip() and not line.strip().startswith("//")]
+        self.assertEqual(code[0], 'PNpc->setLoadedStatus(rset->get<xi::Status>("status"));')
+
+    def test_evidence(self):
+        """Every instanced zone of LSB is in the snapshot, and retail hides these doors only."""
+        self.assertEqual(self.zone_ids, set(self.retail))
+        doors = self.instance_doors()
+        self.assertGreater(len(doors), 500)
+        hidden = {npc_id for npc_id, rows in doors.items() if newest_state(rows) == "hidden"}
+        self.assertEqual(hidden, HIDDEN_INSTANCE_DOORS)
+
+    def test_instance_doors_status_as_retail(self):
+        """
+        Every door an instance loads that retail hides in its newest captures has status Disappear
+        in npc_list, so setLoadedStatus puts it in the world with HideFlag; every one retail shows
+        has status normal. Every door retail hides is loaded by an instance, except the two of
+        HIDDEN_DOORS_IN_NO_INSTANCE.
+        """
+        for npc_id, rows in sorted(self.instance_doors().items()):
+            expected = {"hidden": "disappear", "shown": "normal"}[newest_state(rows)]
+            row = self.npc_list[npc_id]
+            with self.subTest(npc=npc_id, script=row["script"]):
+                if npc_id in self.instance_entities:
+                    self.assertEqual(row["status"], expected)
+                elif expected == "disappear":
+                    self.assertIn(npc_id, HIDDEN_DOORS_IN_NO_INSTANCE)
+        self.assertEqual(HIDDEN_DOORS_IN_NO_INSTANCE & self.instance_entities, set())
+
+    def test_hidden_instance_doors_as_retail(self):
+        """
+        Each hidden door an instance loads: its entity_flags set the Flags1 bits of retail's newest
+        hidden state (HideFlag is the status), it starts in an animation retail sends it in, and
+        npcs.yaml says what npc_list says (no status line, entity_flags, animation), as both hold
+        it. Nyzul Isle _250 is sent by retail with SleepFlag beside HideFlag (status byte 6), which
+        LSB, writing Disappear (2), does not send.
+        """
+        loaded = sorted(HIDDEN_INSTANCE_DOORS & self.instance_entities)
+        self.assertEqual(loaded, [17023067, 17076969, 17080994, 17093423])
+        self.assertEqual(set(self.flags), set(loaded))
+        animations_by_name = animations()
+        for npc_id in loaded:
+            row = self.npc_list[npc_id]
+            npc = self.npcs[npc_id]
+            with self.subTest(npc=npc_id, script=row["script"]):
+                newest = max(
+                    (state for state in self.flags[npc_id] if "Flags1.HideFlag=1" in state["flags1"]),
+                    key=lambda state: state["last_ms"],
+                )
+                self.assertEqual(
+                    {flag for flag in newest["flags1"] if flag.split("=")[0].removeprefix("Flags1.") in FLAGS1_NAMES},
+                    flag_names(row["entity_flags"]),
+                )
+                self.assertIn(row["animation"], newest["animations"])
+                self.assertEqual(npc["type"], "door")
+                self.assertIsNone(npc["status"])
+                self.assertEqual(int(npc["entity_flags"]), row["entity_flags"])
+                self.assertEqual(animations_by_name[npc["animation"]], row["animation"])
+        nyzul = max(self.flags[17093423], key=lambda state: state["last_ms"])
+        self.assertIn("Flags1.SleepFlag=1", nyzul["flags1"])
+
+
+class ZoneHiddenNpcs(unittest.TestCase):
+    """
+    inst-doors-1217: the NPCs of ordinary zones that LSB keeps out of the world while retail sends
+    them hidden, and Bastok Markets [S] _6lg.
+    """
+
+    # Sih Gates and Moh Gates Moogles one to four and Rala Waterways NPC[12d]. A row's release ""
+    # is a capture of an older client, whose ids these zones have since moved; the others are the
+    # current clients ("Version ..." and the build numbers).
+    MOOGLES = {17834289, 17875352, 17875353, 17875354, 17875355, 17879428, 17879429, 17879430, 17879431}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.npcs = npcs()
+        cls.positions = positions()
+        cls.rows = defaultdict(list)
+        for row in Change(HERE).load("zone_hidden_npcs").records():
+            cls.rows[row["id"]].append(row)
+
+    def test_moogles_hidden_at_origin(self):
+        """
+        In every current client, retail sends the four Moogles of Sih Gates and of Moh Gates and
+        Rala Waterways NPC[12d] (model 82) with HideFlag at (0, 0, 0). npcs.yaml gives them no at:,
+        which is that position, and no status, which keeps them out of LSB's world. Whether the
+        client draws anything for a hidden model at (0, 0, 0) is not in the captures, so they stay
+        out (the load rule covers doors only).
+        """
+        for npc_id in sorted(self.MOOGLES):
+            current = [row for row in self.rows[npc_id] if row["release"]]
+            with self.subTest(npc=npc_id):
+                self.assertTrue(current)
+                self.assertEqual(
+                    {(row["x"], row["h"], row["z"], row["sub_kind"], row["model_id"], row["hidden"]) for row in current},
+                    {(0, 0, 0, 0, 82, 1)},
+                )
+                self.assertEqual(self.positions[npc_id][0], (0.0, 0.0, 0.0))
+                self.assertIsNone(self.npcs[npc_id]["status"])
+                self.assertEqual(self.npcs[npc_id]["model"], "82")
+
+    def test_gates_moogles_five_to_eight_are_not_moogles(self):
+        """
+        npcs.yaml's Moogles five to eight of Sih Gates (17875356 to 17875359) and Moh Gates
+        (17879432 to 17879435) are, in every current client, model 50 entities sent without
+        HideFlag at the positions npcs.yaml gives the Scalable_Area four ids later: retail has four
+        Moogles, not eight, and these ids number the next NPCs. They stay out of the world.
+        """
+        for first in (17875356, 17879432):
+            for npc_id in range(first, first + 4):
+                current = [row for row in self.rows[npc_id] if row["release"]]
+                with self.subTest(npc=npc_id):
+                    self.assertEqual({(row["model_id"], row["hidden"]) for row in current}, {(50, 0)})
+                    self.assertEqual({(row["x"], row["h"], row["z"]) for row in current}, {self.positions[npc_id + 4][0]})
+                    self.assertEqual(self.npcs[npc_id + 4]["script"], "Scalable_Area")
+                    self.assertIsNone(self.npcs[npc_id]["status"])
+
+    def test_bastok_markets_s_6lg_sent_shown(self):
+        """
+        Bastok Markets [S] _6lg: the current clients send it in two captures, both with the
+        cutscene cast around _6lc (npc-left-1217), as a door without HideFlag, closed, at npcs.yaml's
+        position; under the older client's numbering its id was another NPC. npcs.yaml's status
+        normal sends it so. No capture shows a client near its spot outside that cutscene, so
+        whether retail sends it at other times is not known.
+        """
+        current = [row for row in self.rows[17134242] if row["release"]]
+        self.assertEqual(
+            {(row["x"], row["h"], row["z"], row["sub_kind"], row["hidden"]) for row in current},
+            {(112.038, -21.671, -9.128, None, 0)},
+        )
+        self.assertEqual(sorted(cid for row in current for cid in row["capture_ids"]), ["BGALAi-zVUIa", "yQEMNiImShG-"])
+        self.assertEqual(self.positions[17134242][0], (112.038, -21.671, -9.128))
+        self.assertEqual(self.npcs[17134242]["status"], "normal")
 
 
 if __name__ == "__main__":

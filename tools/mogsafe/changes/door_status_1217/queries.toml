@@ -237,3 +237,76 @@ FROM per
 GROUP BY spot, shown, hidden
 ORDER BY spot, shown, hidden
 """
+
+# inst-doors-1217: every NPC (not a monster, index below 1024) that retail sends in the instanced
+# zones of LSB (zone.yaml type instanced, whose NPCs instance_loader.cpp builds from npc_list),
+# with its first position (Mogsafe's x and y are npc_list's x and z, its z the height), its look,
+# and the number of captures in which its first update (0x00E) carries HideFlag (hidden) or not
+# (shown), with the newest capture of each. test_door_status.py matches them to npc_list and
+# compares HideFlag with the status instance_loader.cpp loads.
+[queries.instance_npcs]
+sql = """
+WITH m AS (
+  SELECT capture_id, entity_id, any(zone_id) AS zid, argMin(name, idx) AS nm, max(monster) AS mon,
+         round(argMin(x, idx), 2) AS px, round(argMin(z, idx), 2) AS ph, round(argMin(y, idx), 2) AS pz
+  FROM entity_changes
+  WHERE zone_id IN (55, 56, 60, 63, 66, 69, 73, 74, 75, 76, 77, 86, 93, 129, 183, 259, 264, 271, 287)
+    AND entity_id >= 16777216 AND bitAnd(entity_id, 4095) < 1024 AND x IS NOT NULL
+  GROUP BY capture_id, entity_id
+  HAVING mon = 0 OR mon IS NULL),
+l AS (
+  SELECT capture_id, entity_id, argMin(has(flags, 'Flags1.HideFlag=1'), idx) AS first_hidden,
+         any(sub_kind) AS sk, any(model_id) AS mdl, min(ts_ms) AS ts, argMin(lens_url, idx) AS lens,
+         groupUniqArray(animation) AS anims
+  FROM entity_looks
+  WHERE zone_id IN (55, 56, 60, 63, 66, 69, 73, 74, 75, 76, 77, 86, 93, 129, 183, 259, 264, 271, 287)
+    AND entity_id >= 16777216 AND bitAnd(entity_id, 4095) < 1024
+  GROUP BY capture_id, entity_id)
+SELECT m.zid AS zone, m.entity_id AS id, m.nm AS name, m.px AS x, m.ph AS h, m.pz AS z, l.sk AS sub_kind,
+       l.mdl AS model_id, countIf(l.first_hidden = 1) AS hidden, countIf(l.first_hidden = 0) AS shown,
+       maxIf(l.ts, l.first_hidden = 1) AS hidden_last_ms, maxIf(l.ts, l.first_hidden = 0) AS shown_last_ms,
+       arraySort(groupUniqArrayArray(l.anims)) AS animations,
+       argMaxIf(l.lens, l.ts, l.first_hidden = 1) AS hidden_lens_url, argMaxIf(l.lens, l.ts, l.first_hidden = 0) AS shown_lens_url,
+       arraySort(groupUniqArray(m.capture_id)) AS capture_ids
+FROM m JOIN l ON l.capture_id = m.capture_id AND l.entity_id = m.entity_id
+GROUP BY zone, id, name, x, h, z, sub_kind, model_id
+ORDER BY zone, id, x, h, z, sub_kind, model_id
+"""
+
+# inst-doors-1217: the instance doors whose load the change sets, Ashu Talif _1o3, Zhayolm
+# Remnants _21j, Arrapago Remnants _22j and Nyzul Isle _250: every Flags1 state of their updates,
+# with the animations, the first and newest capture time, and the captures. Bit for bit what
+# entity_flags and the status write (src/map/packets/entity_update.cpp).
+[queries.instance_door_flags]
+sql = """
+SELECT zone_id, entity_id, arraySort(arrayFilter(f -> f LIKE 'Flags1.%', flags)) AS flags1,
+       arraySort(groupUniqArray(animation)) AS animations, min(ts_ms) AS first_ms, max(ts_ms) AS last_ms,
+       arraySort(groupUniqArray(capture_id)) AS capture_ids, argMax(lens_url, ts_ms) AS last_lens_url
+FROM entity_looks
+WHERE (zone_id = 60 AND entity_id = 17023067) OR (zone_id = 73 AND entity_id = 17076969)
+   OR (zone_id = 74 AND entity_id = 17080994) OR (zone_id = 77 AND entity_id = 17093423)
+GROUP BY zone_id, entity_id, flags1
+ORDER BY zone_id, entity_id, flags1
+"""
+
+# inst-doors-1217: the NPCs that LSB keeps out of the world while retail sends them hidden, of the
+# bug row: the Moogles of Sih Gates (17875352 to 17875359) and Moh Gates (17879428 to 17879435),
+# Rala Waterways NPC[12d] (17834289), and Bastok Markets [S] _6lg (17134242). Each id's first
+# position per client version, look and HideFlag, with the captures.
+[queries.zone_hidden_npcs]
+sql = """
+WITH ec AS (
+  SELECT capture_id, entity_id, any(client_version) AS cv, round(argMin(x, idx), 3) AS px, round(argMin(z, idx), 3) AS ph,
+         round(argMin(y, idx), 3) AS pz
+  FROM entity_changes
+  WHERE entity_id IN (17834289, 17134242, 17875352, 17875353, 17875354, 17875355, 17875356, 17875357, 17875358, 17875359,
+                      17879428, 17879429, 17879430, 17879431, 17879432, 17879433, 17879434, 17879435)
+    AND x IS NOT NULL
+  GROUP BY capture_id, entity_id)
+SELECT ec.entity_id AS id, ec.cv AS release, ec.px AS x, ec.ph AS h, ec.pz AS z, el.sub_kind AS sub_kind,
+       el.model_id AS model_id, has(el.flags, 'Flags1.HideFlag=1') AS hidden, arraySort(groupUniqArray(el.animation)) AS animations,
+       arraySort(groupUniqArray(el.capture_id)) AS capture_ids, argMax(el.lens_url, el.ts_ms) AS last_lens_url
+FROM ec JOIN entity_looks el ON el.capture_id = ec.capture_id AND el.entity_id = ec.entity_id
+GROUP BY id, release, x, h, z, sub_kind, model_id, hidden
+ORDER BY id, release, x, h, z, sub_kind, model_id, hidden
+"""

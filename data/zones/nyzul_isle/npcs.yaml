@@ -1567,7 +1567,6 @@ npcs:
       door_id:      808792671
       entity_flags: 4099
       animation:    close_door
-    status:          cutscene_only
     speed:           40
     animation_speed: 40
     content:         toau
