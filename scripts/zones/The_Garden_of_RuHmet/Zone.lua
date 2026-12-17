@@ -219,6 +219,13 @@ zoneObject.onEventFinish = function(player, csid, option, npc)
         player:setPos(540, -1, -499.900, 62, 36)
     end
 
+    -- Retail sends clop and slp1 on the character when event 156 ends with option 1, and after
+    -- no other event of the zone (tools/mogsafe/changes/event_visuals_1217).
+    if csid == 156 and option == 1 then
+        player:entityVisualPacket('clop', player)
+        player:entityVisualPacket('slp1', player)
+    end
+
     player:setLocalVar('TeleportAntiTrigger', 0)
 end
 

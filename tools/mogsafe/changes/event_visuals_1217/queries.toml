@@ -1,0 +1,29 @@
+# Retail evidence for the entity visuals (0x039) that follow the end of an event: docs/bugs.md of
+# the client repository, 2026-12-17 row "LSB entity visuals retail sends later in a visit, not at
+# zone-in".
+#
+# Each row is the client's first 0x05B with Mode 0 (End) of an event in The Garden of Ru'Hmet (35),
+# Arrapago Reef (54) or Ranguemont Pass (166): every event end of the three zones in a capture that
+# recorded 0x039 at all, so that the test sees which events are followed by visuals and which are
+# not. Mogsafe's tables do not hold 0x039, so ../zone_visuals_1217/decode_visuals.mjs (events
+# mode) reads the 0x039 packets after each end from the capture's .xicap into evidence.jsonl.
+# test_event_visuals.py checks the scripts against it.
+#
+# Six captures are left out: their downloads returned HTTP 403 on 2026-12-17, so their packets
+# were not read: 1mYjtPnbGCoT, A5bKFSY3It57, H_iSJcfyhoOe, Ktc5EOEKBJlv, Y9ewmBbTq8rl and
+# yMnwHzatcDXv.
+[queries.event_ends]
+sql = """
+SELECT capture_id, min(i) AS idx, any(zone_id) AS zone_id, event_id, argMin(option, i) AS option,
+       argMin(npc_id, i) AS npc_id, argMin(lens_url, i) AS lens_url
+FROM (
+    SELECT capture_id, idx AS i, zone_id, event_idx, event_id, option, npc_id, lens_url
+    FROM events
+    WHERE kind = 'reply' AND mode = 0 AND zone_id IN (35, 54, 166)
+      AND capture_id IN (SELECT capture_id FROM sizes WHERE direction = 's2c' AND opcode = 57)
+      AND capture_id NOT IN ('1mYjtPnbGCoT', 'A5bKFSY3It57', 'H_iSJcfyhoOe', 'Ktc5EOEKBJlv',
+                             'Y9ewmBbTq8rl', 'yMnwHzatcDXv')
+)
+GROUP BY capture_id, event_idx, event_id
+ORDER BY capture_id, idx
+"""

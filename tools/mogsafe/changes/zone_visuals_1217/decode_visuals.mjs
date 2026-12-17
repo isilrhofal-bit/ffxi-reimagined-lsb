@@ -7,6 +7,15 @@
 //   npm i @ffxi-dev/xicap@7.5.0
 //   node decode_visuals.mjs <node_modules/@ffxi-dev/xicap> <dir of <capture_id>.xicap> snapshots/zone_ins.json > evidence.jsonl
 //
+// With "events" as first argument it reads event ends instead (../event_visuals_1217): each row of
+// the snapshot is the client's first 0x05B with Mode 0 (End) of an event, and its line holds the
+// 0x039 packets after it, up to the next 0x00A, the next 0x05B with Mode 0 that is not a resend
+// of this one (another EventPara or UniqueNo), or EVENT_WINDOW_MS after the end, whichever comes
+// first:
+//   node decode_visuals.mjs events <node_modules/@ffxi-dev/xicap> <capture dir> snapshots/event_ends.json > evidence.jsonl
+// 0x05B (c2s, src/map/packets/c2s/0x05b_eventend.h), with the header: 0x04 UniqueNo, 0x08 EndPara
+// (the option), 0x0C ActIndex, 0x0E Mode, 0x10 EventNum, 0x12 EventPara (the event id).
+//
 // Each .xicap is the download_url of its captures row: https://mogsafe.sruon.dev/c/<capture_id>.
 // Packet indexes count from 0, as Mogsafe's idx and Lens's #packet= count.
 // Offsets include the 4-byte packet header:
@@ -21,7 +30,9 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
-const [readerDir, captureDir, snapshotPath] = process.argv.slice(2);
+const events = process.argv[2] === 'events';
+const [readerDir, captureDir, snapshotPath] = process.argv.slice(events ? 3 : 2);
+const EVENT_WINDOW_MS = 15000;
 const { Reader, PacketFlag } = await import(pathToFileURL(join(readerDir, 'dist/index.js')).href);
 
 const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8'));
@@ -40,17 +51,74 @@ for (const captureId of [...wanted.keys()].sort()) {
     const reader = await Reader.open(readFileSync(join(captureDir, `${captureId}.xicap`)));
     let index = -1;
     let zone = null;
+    let charId = null;
     let current = null;
     const found = [];
     let count0x039 = 0;
     for (const packet of reader) {
         index += 1;
         if ((packet.flags & PacketFlag.ClientToServer) !== 0) {
+            if (events && packet.opcode === 0x05B) {
+                const v = new DataView(packet.data.buffer, packet.data.byteOffset, packet.data.byteLength);
+                const end = {
+                    uid: v.getUint32(0x04, true),
+                    option: v.getUint32(0x08, true),
+                    actIndex: v.getUint16(0x0C, true),
+                    mode: v.getUint16(0x0E, true),
+                    eventId: v.getUint16(0x12, true),
+                };
+                if (end.mode !== 0) {
+                    continue;
+                }
+
+                const resend = current && current.event_id === end.eventId && current.npc_id === end.uid;
+                if (indexes.has(index)) {
+                    current = {
+                        capture_id: captureId,
+                        idx: index,
+                        ts: packet.timestamp,
+                        zone_id: zone,
+                        char_id: charId,
+                        event_id: end.eventId,
+                        option: end.option,
+                        npc_id: end.uid,
+                        npc_index: end.actIndex,
+                        visuals: [],
+                    };
+                    found.push(current);
+                } else if (!resend) {
+                    current = null;
+                }
+            }
+
             continue;
         }
 
         const d = packet.data;
         const view = new DataView(d.buffer, d.byteOffset, d.byteLength);
+        if (events) {
+            if (packet.opcode === 0x00A) {
+                zone = view.getUint32(0x30, true);
+                charId = view.getUint32(0x04, true);
+                current = null;
+            } else if (packet.opcode === 0x039) {
+                count0x039 += 1;
+                if (current && packet.timestamp - current.ts <= EVENT_WINDOW_MS) {
+                    current.visuals.push({
+                        idx: index,
+                        dt_ms: Math.round(packet.timestamp - current.ts),
+                        id: String.fromCharCode(...d.subarray(0x0C, 0x10)),
+                        caster: view.getUint32(0x04, true),
+                        target: view.getUint32(0x08, true),
+                        caster_index: view.getUint16(0x10, true),
+                        target_index: view.getUint16(0x12, true),
+                    });
+                }
+            }
+
+            continue;
+        }
+
         if (packet.opcode === 0x00A) {
             const prevZone = zone;
             zone = view.getUint32(0x30, true);
@@ -89,10 +157,11 @@ for (const captureId of [...wanted.keys()].sort()) {
 
     reader.close();
     if (found.length !== indexes.size) {
-        throw new Error(`${captureId}: ${indexes.size} zone-ins in the snapshot, ${found.length} 0x00A read at those indexes`);
+        throw new Error(`${captureId}: ${indexes.size} rows in the snapshot, ${found.length} read at those indexes`);
     }
 
     for (const row of found) {
+        delete row.ts;
         row.capture_0x039 = count0x039;
         console.log(JSON.stringify(row));
     }

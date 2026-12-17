@@ -29,8 +29,30 @@
 --   luajit tools/mogsafe/changes/zone_visuals_1217/zone_in_visuals.lua
 --   luajit tools/mogsafe/changes/zone_visuals_1217/zone_in_visuals.lua 35=scripts/zones/The_Garden_of_RuHmet/Zone.lua
 --
+-- An argument <zone id>:event:<csid>:<option>=<Zone.lua>[@<NPC script>[@<NPC id>]] runs the end of
+-- an event in place of a zone-in, as the map server does when the client's 0x05B ends it:
+-- 1. GP_CLI_COMMAND_EVENTEND::process (src/map/packets/c2s/0x05b_eventend.cpp:61) calls
+--    luautils::OnEventFinish(PChar, EventPara, EndPara) for Mode End (0); the result is
+--    currentEvent->option when the script set one (line 42), which these events do not.
+-- 2. luautils::OnEventFinish (src/map/lua/luautils.cpp:2977) loads onEventFinish with
+--    LoadEventScript (line 6016): the function of currentEvent->scriptFile, else of the instance's
+--    file, else of the zone's Zone.lua. scriptFile is the NPC's script for an event an NPC
+--    started (OnTrigger and OnTrade, luautils.cpp:2897 and 3047), Zone.lua for a trigger area's
+--    (OnTriggerAreaEnter, line 2793), and empty for a zone-in's, which onZoneIn does not set
+--    (line 2669; endCurrentEvent clears it, src/map/event_info.h:43). With an NPC script given,
+--    its onEventFinish is used when it has one, else the zone's; neither is an instance here.
+-- 3. It passes that function to InteractionGlobal.onEventFinish with currentEvent->targetEntity
+--    as npc. interaction_lookup.lua's onHandler (scripts/globals/interaction/interaction_lookup.lua:401)
+--    runs the mission and quest handlers and then always that function for onEventFinish; the
+--    handlers send no 0x039 (test_event_visuals.py checks that no script outside scripts/zones
+--    and scripts/commands calls entityVisualPacket).
+-- npc is a stand-in for the NPC id given, else nil. A visual on an NPC prints as "npc:<id>" when
+-- player:entityVisualPacket() sends it to the player, and as "near:<id>" when SendEntityVisualPacket()
+-- sends it to everyone in range.
+--
 -- test_zone_visuals.py (and ../zone_visuals_all_1217/test_zone_visuals_all.py) run it from the
--- repository root and compare the lines with the retail zone-ins of their evidence.jsonl.
+-- repository root and compare the lines with the retail zone-ins of their evidence.jsonl;
+-- ../event_visuals_1217/test_event_visuals.py does the same for event ends.
 -----------------------------------
 
 -- A table that answers every missing key with another such table, for the globals a zone
@@ -82,12 +104,64 @@ if #arg == 0 then
     }
 else
     for _, argument in ipairs(arg) do
-        local id, script = argument:match('^(%d+[:%a]*)=(.+)$')
-        table.insert(targets, { id = id, script = script, moghouse = id:find(':moghouse') ~= nil })
+        local id, script = argument:match('^(%d+[:%w]*)=(.+)$')
+        local target = { id = id, script = script, moghouse = id:find(':moghouse') ~= nil }
+        local csid, option = id:match(':event:(%d+):(%d+)$')
+        if csid then
+            local zoneScript, npcScript, npcId = script:match('^([^@]+)@?([^@]*)@?(%d*)$')
+            target.script = zoneScript
+            target.event  = { csid = tonumber(csid), option = tonumber(option), npcScript = npcScript, npcId = tonumber(npcId) }
+        end
+
+        table.insert(targets, target)
     end
 end
 
+-- Each visual a script sends prints as a line. A line of an event end carries a fourth column,
+-- the milliseconds after the end at which the visual is sent: 0, or the sum of the npc:timer()
+-- delays the call runs in.
+local current = nil
+local delay = 0
+
+local function emit(command, who)
+    if current.event then
+        print(string.format('%s\t%s\t%s\t%d', current.id, command, who, delay))
+    else
+        print(string.format('%s\t%s\t%s', current.id, command, who))
+    end
+end
+
+-- A stand-in NPC: its id, and timer() running the function at once with the delay added.
+-- Methods no test needs answered return nil.
+local function makeNpc(id)
+    local npc = setmetatable({ npcId = id }, { __index = function(t, key)
+        return function()
+        end
+    end })
+
+    function npc:getID()
+        return self.npcId
+    end
+
+    function npc:timer(ms, func)
+        delay = delay + ms
+        func(self)
+        delay = delay - ms
+    end
+
+    return npc
+end
+
+GetNPCByID = makeNpc
+
+-- luautils::SendEntityVisualPacket (src/map/lua/luautils.cpp:1562): the 0x039 with the NPC as
+-- caster and target, to every character in range of the NPC.
+function SendEntityVisualPacket(npcId, command)
+    emit(command, string.format('near:%d', npcId))
+end
+
 for _, zone in ipairs(targets) do
+    current = zone
     local zoneObject = dofile(zone.script)
     -- Methods a zone-in function calls that no test needs answered return nil.
     local player = setmetatable({}, { __index = function(t, key)
@@ -101,9 +175,11 @@ for _, zone in ipairs(targets) do
             who = 'none'
         elseif entity == self then
             who = 'player'
+        elseif type(entity) == 'table' and entity.npcId then
+            who = string.format('npc:%d', entity.npcId)
         end
 
-        print(string.format('%s\t%s\t%s', zone.id, command, who))
+        emit(command, who)
     end
 
     function player:getCharVar(name)
@@ -128,6 +204,27 @@ for _, zone in ipairs(targets) do
         return { x = 1, y = 1, z = 1, rot = 0 }
     end
 
+    -- The end of an event: the function LoadEventScript finds, with the NPC stand-in as npc.
+    local event = zone.event
+    if event then
+        local npc = nil
+        if event.npcId then
+            npc = makeNpc(event.npcId)
+        end
+
+        local onEventFinish = zoneObject.onEventFinish
+        if event.npcScript ~= '' then
+            local npcObject = dofile(event.npcScript)
+            onEventFinish = npcObject.onEventFinish or onEventFinish
+        end
+
+        if onEventFinish then
+            onEventFinish(player, event.csid, event.option, npc)
+        end
+
+        goto continue
+    end
+
     if isInstanceZone(zone.script) and zoneObject.onInstanceZoneIn then
         zoneObject.onInstanceZoneIn(player, anything())
     end
@@ -139,4 +236,6 @@ for _, zone in ipairs(targets) do
     if zoneObject.afterZoneIn then
         zoneObject.afterZoneIn(player)
     end
+
+    ::continue::
 end

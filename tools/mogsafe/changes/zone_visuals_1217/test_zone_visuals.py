@@ -44,22 +44,28 @@ ZONE_IN_WINDOW = 300
 FULL_MOON_FOUNTAIN_SINCE_MS = 1546300800000
 
 
-def zone_ins(change_dir=HERE):
-    """Every evidence row of a change, with ts_ms and lens_url from its zone_ins snapshot."""
+def zone_ins(change_dir=HERE, query="zone_ins"):
+    """
+    Every evidence row of a change, with lens_url and the other columns of its snapshot (ts_ms
+    for zone_ins) added. query names the snapshot: zone_ins, or event_ends for event_visuals_1217.
+    """
     snapshot = {
         (row["capture_id"], row["idx"]): row
-        for row in Change(change_dir).load("zone_ins").records()
+        for row in Change(change_dir).load(query).records()
     }
     rows = []
     with open(change_dir / "evidence.jsonl") as file:
         for line in file:
             row = json.loads(line)
             known = snapshot.pop((row["capture_id"], row["idx"]))
-            row["ts_ms"] = known["ts_ms"]
-            row["lens_url"] = known["lens_url"]
+            # The snapshot fills what the capture could not give, such as the zone of an event
+            # end in a capture that starts inside the zone, before any 0x00A.
+            for column, value in known.items():
+                if row.get(column) is None:
+                    row[column] = value
             rows.append(row)
     if snapshot:
-        raise AssertionError(f"zone-ins of the snapshot missing from evidence.jsonl: {sorted(snapshot)[:5]}")
+        raise AssertionError(f"rows of the snapshot missing from evidence.jsonl: {sorted(snapshot)[:5]}")
     return rows
 
 
@@ -81,6 +87,8 @@ def script_visuals(zone_scripts=()):
     {zone id: ((visual id, entity), ...)} from the zone scripts' zone-in functions: those of
     Pso'Xja, The Shrouded Maw and Full Moon Fountain, or of zone_scripts ({zone id: script}).
     A zone id given as "<id>:moghouse" runs the zone-in into its Mog House and stays a string.
+    A key "<id>:event:<csid>:<option>" runs the end of that event instead (zone_in_visuals.lua's
+    header), and its calls carry a third item, the delay in milliseconds.
     """
     luajit = shutil.which("luajit")
     if luajit is None:
@@ -95,8 +103,9 @@ def script_visuals(zone_scripts=()):
     ).stdout
     calls = {}
     for line in output.splitlines():
-        zone, command, entity = line.split("\t")
-        calls.setdefault(int(zone) if zone.isdigit() else zone, []).append((command, entity))
+        zone, command, entity, *delay = line.split("\t")
+        call = (command, entity) + tuple(int(ms) for ms in delay)
+        calls.setdefault(int(zone) if zone.isdigit() else zone, []).append(call)
     return {zone: tuple(found) for zone, found in calls.items()}
 
 
