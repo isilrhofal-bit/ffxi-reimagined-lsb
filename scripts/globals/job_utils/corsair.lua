@@ -957,17 +957,22 @@ xi.job_utils.corsair.useDoubleUp = function(caster, target, ability, action)
 
         local snakeEye = caster:getStatusEffect(xi.effect.SNAKE_EYE)
 
+        -- The die's face, which retail sends in result.info, on a bust too
+        local face
+
         if snakeEye then
             if roll >= 5 and math.randomInt(1, 100) < snakeEye:getPower() then
-                roll = 11
+                face = 11 - roll
             else
-                roll = roll + 1
+                face = 1
             end
 
             caster:delStatusEffect(xi.effect.SNAKE_EYE)
         else
-            roll = roll + math.randomInt(1, 6)
+            face = math.randomInt(1, 6)
         end
+
+        roll = roll + face
 
         if roll >= 12 then -- bust
             roll = 12
@@ -979,7 +984,7 @@ xi.job_utils.corsair.useDoubleUp = function(caster, target, ability, action)
         end
 
         caster:setLocalVar('corsairRollTotal', roll)
-        action:info(caster:getID(), roll - prevRoll:getSubPower())
+        action:info(caster:getID(), face)
         xi.job_utils.corsair.checkForJobBonus(caster, job)
     end
 

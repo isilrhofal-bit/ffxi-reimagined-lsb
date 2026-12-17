@@ -1,0 +1,112 @@
+# Retail evidence for three action result fields (0x028): the defeated bit of result.info, the
+# hit distortion and knockback of spell results (result.scale), and result.info of a Corsair
+# bust. docs/bugs.md of the client repository, 2026-12-17 rows "LSB spell damage ... never sets
+# the action result's defeated bit", "LSB spell hit distortion and knockback" and "LSB Corsair
+# bust (message 426)".
+#
+# Aggregates carry up to 5 example capture ids per row (groupUniqArray(5)) and one lens_url.
+# test_action_result_fields.py checks LSB's sources and data against these snapshots.
+
+# For every mob defeat (kills: 0x029 message 6 or 20), the last action result on that mob or by
+# that mob in the 3 s before it: the result whose damage defeated it, or a reaction (spikes,
+# counter) on the mob's own attack. where says which part of the result dealt the damage:
+# main (result.value), proc (an added effect or skillchain on the mob) or react (a reaction on
+# the mob's attack).
+[queries.killing_results]
+sql = """
+WITH k AS (SELECT capture_id, idx AS kidx, ts_ms AS kts, mob_id FROM kills),
+last AS (
+  SELECT k.capture_id AS capture_id, k.kidx AS kidx,
+         argMax(tuple(ar.category, ar.message, ar.info, ar.proc_message, ar.react_message,
+                      ar.target_id = k.mob_id, ar.lens_url),
+                ar.idx * 100 + ar.target_index * 10 + ar.result_index) AS t
+  FROM k INNER JOIN action_results AS ar
+    ON ar.capture_id = k.capture_id AND (ar.target_id = k.mob_id OR ar.actor_id = k.mob_id)
+  WHERE ar.idx < k.kidx AND k.kts - ar.ts_ms BETWEEN 0 AND 3000
+  GROUP BY k.capture_id, k.kidx
+)
+SELECT t.1 AS category, t.2 AS message,
+       multiIf(t.6 = 0 AND t.5 IN (33, 44, 132, 536), 'react',
+               t.6 = 1 AND t.4 IN (161, 163, 229, 288, 289, 290, 291, 292, 293, 294, 295, 296,
+                                   297, 298, 299, 300, 301, 302, 767, 768), 'proc',
+               t.6 = 1, 'main', 'other') AS dealt_by,
+       bitAnd(t.3, 1) AS defeated_bit,
+       count() AS n,
+       any(t.7) AS lens_url,
+       groupUniqArray(5)(capture_id) AS capture_ids
+FROM last
+WHERE t.1 IN (1, 2, 3, 4, 6, 11, 13)
+GROUP BY category, message, dealt_by, defeated_bit
+HAVING n >= 5
+ORDER BY category, message, dealt_by, defeated_bit
+"""
+
+# Results of categories 14 (Dancer) and 15 (Rune Fencer) on a mob that was defeated within 2 s,
+# by info: their info is an animation or a rune element and stays the same when the mob dies.
+[queries.dancer_rune_fencer_info]
+sql = """
+WITH k AS (SELECT capture_id, idx AS kidx, ts_ms AS kts, mob_id FROM kills),
+r AS (SELECT capture_id, idx, ts_ms, target_id, category, action_id, message, info, lens_url
+      FROM action_results WHERE category IN (14, 15) AND message IS NOT NULL),
+killed AS (
+  SELECT r.capture_id AS capture_id, r.idx AS idx, r.target_id AS target_id
+  FROM r INNER JOIN k ON k.capture_id = r.capture_id AND k.mob_id = r.target_id
+  WHERE k.kidx > r.idx AND k.kts - r.ts_ms BETWEEN 0 AND 2000
+  GROUP BY capture_id, idx, target_id
+)
+SELECT r.category AS category, r.action_id AS action_id, r.message AS message, r.info AS info,
+       countIf((r.capture_id, r.idx, r.target_id) IN (SELECT capture_id, idx, target_id FROM killed)) AS defeated_after,
+       count() AS n,
+       any(r.lens_url) AS lens_url,
+       groupUniqArray(5)(r.capture_id) AS capture_ids
+FROM r
+GROUP BY category, action_id, message, info
+HAVING n >= 5 AND defeated_after > 0
+ORDER BY category, action_id, message, info
+"""
+
+# Spell damage results (category 4, messages 2, 252, 264) by spell and message, for every spell
+# that has a hit distortion (result.scale & 3) or a knockback (result.scale >> 2) in any of them:
+# how many results have each, and the knockback values sent.
+[queries.spell_scale]
+sql = """
+SELECT action_id AS spell_id, message, count() AS n,
+       countIf(bitAnd(scale, 3) != 0) AS with_distortion,
+       countIf(bitShiftRight(scale, 2) != 0) AS with_knockback,
+       arraySort(groupUniqArray(bitShiftRight(scale, 2))) AS knockback_values,
+       anyIf(lens_url, scale != 0) AS lens_url,
+       groupUniqArrayIf(5)(capture_id, scale != 0) AS capture_ids
+FROM action_results
+WHERE category = 4 AND message IN (2, 252, 264)
+  AND action_id IN (SELECT DISTINCT action_id FROM action_results
+                    WHERE category = 4 AND message IN (2, 252, 264) AND scale != 0)
+GROUP BY spell_id, message
+HAVING with_distortion + with_knockback > 0
+ORDER BY spell_id, message
+"""
+
+# Corsair busts (category 6, message 426) on the COR, by result.info and the total of the COR's
+# previous roll or Double-Up (message 420 or 424, value).
+[queries.bust_info]
+sql = """
+WITH b AS (
+  SELECT capture_id, idx, actor_id, info, lens_url FROM action_results
+  WHERE category = 6 AND message = 426 AND target_id = actor_id AND result_index = 0
+),
+p AS (
+  SELECT capture_id, idx, actor_id, value FROM action_results
+  WHERE category = 6 AND message IN (420, 424) AND target_id = actor_id AND result_index = 0
+),
+j AS (
+  SELECT b.capture_id AS capture_id, b.idx AS idx, any(b.info) AS info, any(b.lens_url) AS lens_url,
+         argMax(p.value, p.idx) AS previous_total
+  FROM b INNER JOIN p ON p.capture_id = b.capture_id AND p.actor_id = b.actor_id
+    AND p.idx < b.idx AND p.idx > b.idx - 20000
+  GROUP BY b.capture_id, b.idx
+)
+SELECT previous_total, info, count() AS n, any(lens_url) AS lens_url,
+       groupUniqArray(5)(capture_id) AS capture_ids
+FROM j
+GROUP BY previous_total, info
+ORDER BY previous_total, info
+"""

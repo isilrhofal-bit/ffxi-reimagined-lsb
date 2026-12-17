@@ -2509,7 +2509,9 @@ void CBattleEntity::OnCastFinished(CMagicState& state, action_t& action)
         }
         else
         {
-            damage = luautils::OnSpellCast(this, PTarget, PSpell, &action);
+            const bool targetWasAlive = PTarget->isAlive();
+            damage                    = luautils::OnSpellCast(this, PTarget, PSpell, &action);
+            action.recordDefeat(actionResult, targetWasAlive, PTarget->isDead());
 
             // Remove Saboteur
             if (PSpell->getSkillType() == xi::SkillType::EnfeeblingMagic)
@@ -2529,8 +2531,10 @@ void CBattleEntity::OnCastFinished(CMagicState& state, action_t& action)
             actionResult.modifier = PSpell->getModifier();
             PSpell->setModifier(ActionModifier::None); // Reset modifier on use
 
-            // BLU physical spells do set certain bits in the action packet
-            if (PSpell->getSpellGroup() == SPELLGROUP_BLUE && PSpell->getElement() == ELEMENT_NONE && msg == xi::MsgBasic::MagicDmg)
+            // BLU physical spells do set certain bits in the action packet, on every target: msg is
+            // MagicDmg for the first and its AoE variant TargetTakesDamage for the others
+            if (PSpell->getSpellGroup() == SPELLGROUP_BLUE && PSpell->getElement() == ELEMENT_NONE &&
+                (msg == xi::MsgBasic::MagicDmg || msg == xi::MsgBasic::TargetTakesDamage))
             {
                 actionResult.recordDamage(attack_outcome_t{
                     .atkType    = xi::AttackType::Physical,
@@ -2764,7 +2768,9 @@ void CBattleEntity::OnAbility(CAbilityState& state, action_t& action)
                 actionResult.messageID        = PAbility->getMessage();
                 actionResult.param            = 0;
 
-                int32 value = luautils::OnUseAbility(this, PTargetFound, PAbility, &action);
+                const bool  targetWasAlive = PTargetFound->isAlive();
+                const int32 value          = luautils::OnUseAbility(this, PTargetFound, PAbility, &action);
+                action.recordDefeat(actionResult, targetWasAlive, PTargetFound->isDead());
 
                 if (prevMsg == xi::MsgBasic::None)
                 {
@@ -2796,7 +2802,9 @@ void CBattleEntity::OnAbility(CAbilityState& state, action_t& action)
             actionResult.animation        = PAbility->getAnimationID();
             auto prevMsg                  = actionResult.messageID;
 
-            int32 value = luautils::OnUseAbility(this, PTarget, PAbility, &action);
+            const bool  targetWasAlive = PTarget->isAlive();
+            const int32 value          = luautils::OnUseAbility(this, PTarget, PAbility, &action);
+            action.recordDefeat(actionResult, targetWasAlive, PTarget->isDead());
             if (prevMsg == actionResult.messageID)
             {
                 actionResult.messageID = PAbility->getMessage();
