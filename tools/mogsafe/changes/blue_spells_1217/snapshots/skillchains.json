@@ -1,0 +1,21 @@
+{
+  "format": 2,
+  "query": "skillchains",
+  "sql": "WITH sc AS (SELECT capture_id, idx, ts_ms, action_id, target_id, proc_message, lens_url\n            FROM action_results\n            WHERE category = 4 AND action_id BETWEEN 700 AND 753 AND proc_message BETWEEN 288 AND 302),\nprev AS (SELECT capture_id, idx, ts_ms, category, action_id, target_id\n         FROM action_results WHERE category IN (3, 4, 11, 13) AND result_index = 0)\nSELECT sc.action_id AS spell_id, sc.proc_message AS closed,\n       argMax(p.category, p.idx) AS opener_category, argMax(p.action_id, p.idx) AS opener_id,\n       sc.lens_url AS lens_url, sc.capture_id AS capture_id\nFROM sc INNER JOIN prev AS p ON p.capture_id = sc.capture_id AND p.target_id = sc.target_id\n  AND p.idx < sc.idx AND p.ts_ms BETWEEN sc.ts_ms - 10000 AND sc.ts_ms\nGROUP BY sc.capture_id, sc.idx, sc.action_id, sc.proc_message, sc.lens_url\nORDER BY spell_id, closed, capture_id",
+  "sql_sha256": "68356185ee82ff9d77d4625ccd399830df447db7b37eabad2faa159d094564f7",
+  "queried_at": "2026-12-17T11:05:42Z",
+  "mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T11:05:42Z", "rows": 7}],
+  "complete": true,
+  "columns": ["spell_id", "closed", "opener_category", "opener_id", "lens_url", "capture_id"],
+  "rows": [
+    [709, 288, 4, 159, "https://lens.sruon.dev/c/XlPfMfIy3d8Y#packet=5923", "XlPfMfIy3d8Y"],
+    [709, 293, 11, 1079, "https://lens.sruon.dev/c/67HnVTu33Jow#packet=34972", "67HnVTu33Jow"],
+    [709, 293, 3, 47, "https://lens.sruon.dev/c/mNDOtUyO_x5Z#packet=57844", "mNDOtUyO_x5Z"],
+    [714, 289, 3, 225, "https://lens.sruon.dev/c/CAohvj6iRGJm#packet=45009", "CAohvj6iRGJm"],
+    [714, 289, 4, 377, "https://lens.sruon.dev/c/bDme23UB9m1x#packet=91840", "bDme23UB9m1x"],
+    [714, 289, 4, 376, "https://lens.sruon.dev/c/bDme23UB9m1x#packet=100669", "bDme23UB9m1x"],
+    [714, 297, 3, 25, "https://lens.sruon.dev/c/FsrZ76B8NCfo#packet=102520", "FsrZ76B8NCfo"]
+  ]
+}

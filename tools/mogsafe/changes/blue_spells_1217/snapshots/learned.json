@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "query": "learned",
+  "sql": "SELECT e.spell_id AS spell_id, e.mob_name AS mob_name, e.skill_id AS skill_id, e.zone_id AS zone_id,\n       count() AS n,\n       argMin(m.lens_url, (m.capture_id, m.idx)) AS lens_url,\n       groupUniqArray(5)(e.capture_id) AS capture_ids\nFROM mob_events AS e LEFT JOIN mob_messages AS m ON m.capture_id = e.capture_id AND m.idx = e.idx\nWHERE e.kind = 'learned' AND e.spell_id BETWEEN 700 AND 753\nGROUP BY spell_id, mob_name, skill_id, zone_id\nORDER BY spell_id, mob_name, skill_id, zone_id",
+  "sql_sha256": "a1b661c9ff9b959f5a0b59809ba6d6df5b15614a8be1a51d5e68fd30914a5181",
+  "queried_at": "2026-12-17T11:05:42Z",
+  "mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9257, "last_capture_ms": 1797503654997, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T11:05:42Z", "rows": 3}],
+  "complete": true,
+  "columns": ["spell_id", "mob_name", "skill_id", "zone_id", "n", "lens_url", "capture_ids"],
+  "rows": [
+    [712, "Gyroscopic Gears", 2051, 76, 1, "https://lens.sruon.dev/c/noL-3LRq4Tmf#packet=46687", ["noL-3LRq4Tmf"]],
+    [736, "Behemoth", 629, 127, 1, "https://lens.sruon.dev/c/e53zlIb0Vwd9#packet=11453", ["e53zlIb0Vwd9"]],
+    [737, "Adamantoise", 807, 128, 1, "https://lens.sruon.dev/c/H6F5azuhovyc#packet=18650", ["H6F5azuhovyc"]]
+  ]
+}
