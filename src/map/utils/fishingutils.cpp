@@ -573,7 +573,7 @@ auto CalculateHeal(Legendary legendary, uint8 difficulty, rod_t* rod, KeenSense 
     return formula::ArrowHeal(CalculateAttack(legendary, difficulty, rod), recovery, keenSense);
 }
 
-auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, int staminaMultiplier, Legendary legendaryCatch, IsNM NM) -> uint8
+auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, uint8 sizeType, uint8 catchSkill, int staminaMultiplier, Legendary legendaryCatch) -> uint8
 {
     const auto regenRod = [&]
     {
@@ -607,7 +607,7 @@ auto CalculateRegen(uint8 fishingSkill, rod_t* rod, FISHINGCATCHTYPE catchType, 
         }
     }();
 
-    return formula::Regen(regenRod, regenCatch, sizeType > FISHINGSIZETYPE_SMALL, static_cast<bool>(legendaryCatch), static_cast<bool>(NM), fishingSkill, catchSkill, staminaMultiplier);
+    return formula::Regen(regenRod, regenCatch, sizeType > FISHINGSIZETYPE_SMALL, static_cast<bool>(legendaryCatch), fishingSkill, catchSkill, staminaMultiplier);
 }
 
 auto CalculateHookTime(CCharEntity* PChar, Legendary legendary, uint32 legendary_flags, uint8 sizeType, rod_t* rod, bait_t* bait) -> uint8
@@ -2513,7 +2513,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
         response->count           = 1;
         response->stamina         = CalculateStamina(staminaMultiplier, keyItemCatch->skill, 1);
         response->delay           = CalculateDelay(PChar, keyItemCatch->baseDelay, keyItemCatch->sizeType, rod, 1);
-        response->regen           = CalculateRegen(fishingSkill, rod, FISHINGCATCHTYPE_KEYITEM, keyItemCatch->sizeType, keyItemCatch->skill, staminaMultiplier, Legendary::No, IsNM::No);
+        response->regen           = CalculateRegen(fishingSkill, rod, FISHINGCATCHTYPE_KEYITEM, keyItemCatch->sizeType, keyItemCatch->skill, staminaMultiplier, Legendary::No);
         response->response        = CalculateMovement(PChar, keyItemCatch->baseMove, keyItemCatch->sizeType, rod, 1);
         response->attackdmg       = CalculateAttack(Legendary::No, keyItemCatch->difficulty, rod);
         response->heal            = CalculateHeal(Legendary::No, keyItemCatch->difficulty, rod);
@@ -2754,7 +2754,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
         const int staminaMultiplier = formula::RollStaminaMultiplier();
         response->stamina           = CalculateStamina(staminaMultiplier, FishSelection->maxSkill, response->count);
         response->delay             = CalculateDelay(PChar, FishSelection->baseDelay, FishSelection->sizeType, rod, response->count);
-        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, FishSelection->sizeType, FishSelection->maxSkill, staminaMultiplier, Legendary{ FishSelection->legendary }, IsNM::No);
+        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, FishSelection->sizeType, FishSelection->maxSkill, staminaMultiplier, Legendary{ FishSelection->legendary });
         response->response          = CalculateMovement(PChar, FishSelection->baseMove, FishSelection->sizeType, rod, response->count);
         response->attackdmg         = CalculateAttack(FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->difficulty, rod);
         response->heal              = CalculateHeal(FishSelection->legendary ? Legendary::Yes : Legendary::No, FishSelection->difficulty, rod);
@@ -2804,7 +2804,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
         const int staminaMultiplier = formula::RollStaminaMultiplier();
         response->stamina           = CalculateStamina(staminaMultiplier, ItemSelection->maxSkill, 1);
         response->delay             = CalculateDelay(PChar, ItemSelection->baseDelay, ItemSelection->sizeType, rod, 1);
-        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, ItemSelection->sizeType, ItemSelection->maxSkill, staminaMultiplier, Legendary::No, IsNM::No);
+        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, ItemSelection->sizeType, ItemSelection->maxSkill, staminaMultiplier, Legendary::No);
         response->response          = CalculateMovement(PChar, ItemSelection->baseMove, ItemSelection->sizeType, rod, 1);
         response->attackdmg         = CalculateAttack(ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->difficulty, rod);
         response->heal              = CalculateHeal(ItemSelection->legendary ? Legendary::Yes : Legendary::No, ItemSelection->difficulty, rod);
@@ -2847,7 +2847,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
             const int staminaMultiplier   = formula::RollStaminaMultiplier();
             response->stamina             = CalculateStamina(staminaMultiplier, MobSelection->level, 1);
             response->delay               = CalculateDelay(PChar, MobSelection->baseDelay, response->catchsizeType, rod, 1);
-            response->regen               = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, MobSelection->level, staminaMultiplier, Legendary::No, IsNM{ MobSelection->nm });
+            response->regen               = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, MobSelection->level, staminaMultiplier, Legendary::No);
             response->response            = CalculateMovement(PChar, MobSelection->baseMove, response->catchsizeType, rod, 1);
             response->attackdmg           = CalculateAttack(Legendary::No, MobSelection->difficulty, rod);
             response->heal                = CalculateHeal(Legendary::No, MobSelection->difficulty, rod);
@@ -2881,7 +2881,7 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
         const int staminaMultiplier = formula::RollStaminaMultiplier();
         response->stamina           = CalculateStamina(staminaMultiplier, -14, 1);
         response->delay             = CalculateDelay(PChar, 10, response->catchsizeType, rod, 1);
-        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, 1, staminaMultiplier, Legendary::No, IsNM::No);
+        response->regen             = CalculateRegen(fishingSkill, rod, (FISHINGCATCHTYPE)response->catchtype, response->catchsizeType, 1, staminaMultiplier, Legendary::No);
         response->response          = CalculateMovement(PChar, 15, response->catchsizeType, rod, 1);
         response->attackdmg         = CalculateAttack(Legendary::No, 16, rod);
         response->heal              = CalculateHeal(Legendary::No, 16, rod);

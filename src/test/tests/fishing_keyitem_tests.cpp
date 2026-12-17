@@ -122,7 +122,7 @@ TEST_CASE("Fishing key item minigames match what retail sent with the Willow Fis
     // Skill 0 keeps the regen at 128, as both skill-0 anglers saw: https://lens.sruon.dev/c/BL2awP8BSNmR#packet=129977
     for (const auto& row : rows)
     {
-        CHECK(formula::Regen(formula::RegenRod::Other, formula::RegenCatch::KeyItem, false, false, false, 0, row.skill, 100) == 128);
+        CHECK(formula::Regen(formula::RegenRod::Other, formula::RegenCatch::KeyItem, false, false, 0, row.skill, 100) == 128);
     }
 }
 

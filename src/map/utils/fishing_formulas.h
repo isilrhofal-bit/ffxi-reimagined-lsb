@@ -104,10 +104,11 @@ constexpr int KeenSenseHealStep = 7;
 }
 
 // How the angler's skill against the catch's moves the fish's stamina regeneration (0x115 regen,
-// 128 when the two are close). Fitted to the 7,346 retail minigames whose angler skill is known
-// from the capture's 0x062 (tools/mogsafe/changes/fishing_regen_1217): 85 percent match exactly
-// and 93 percent within 2, where the formula this replaces matched 77 and 83 percent. Where the
-// angler is more than 16 above the catch (1,070 minigames) 63 percent fit within 2, against 7.
+// 128 when the two are close). Fitted to the 7,353 retail minigames whose angler skill is known
+// from the capture's 0x062 (tools/mogsafe/changes/fishing_regen_1217): Regen matches 84 percent
+// exactly and 93 percent within 2, where the formula this replaces matched 77 and 83 percent.
+// Where the angler is more than 16 above the catch (1,075 minigames) 62 percent fit within 2,
+// against 7. src/test/tests/fishing_formulas_tests.cpp runs this compiled Regen over that set.
 // - Drain: when the angler is more than 16 above the catch, regen falls by
 //   (gap - 16) * fishingSkill / 72, the gap counted up to 81 percent of fishingSkill, and scaled by
 //   the fish's stamina multiplier like its stamina. At skill 95 everything at skill 18 and below
@@ -156,9 +157,10 @@ enum class RegenCatch : uint8_t
 // The whole 0x115 regen. The base, the large-catch point and the legendary-rod adjustments are
 // LSB's and agree with retail where the captures show them (128 for a small catch near the
 // angler's skill, 129 for a large one with any rod but Ebisu); the skill change is
-// RegenSkillChange. A notorious monster and a chest keep LSB's rules: no skill change, and a chest
-// loses a fifth of the skill difference.
-[[nodiscard]] constexpr auto Regen(RegenRod rod, RegenCatch kind, bool large, bool legendaryCatch, bool notorious, int fishingSkill, int catchSkill, int staminaMultiplier) -> uint8_t
+// RegenSkillChange, applied to notorious monsters as well (retail drains them: Kraken at skill 95
+// with Lu Shang's sent 52, https://lens.sruon.dev/c/f2EaO8GT1izl#packet=13367). A chest keeps
+// LSB's rule: it loses a fifth of the skill difference.
+[[nodiscard]] constexpr auto Regen(RegenRod rod, RegenCatch kind, bool large, bool legendaryCatch, int fishingSkill, int catchSkill, int staminaMultiplier) -> uint8_t
 {
     constexpr int RegenBase = 128;
     constexpr int RegenMax  = 182;
@@ -194,7 +196,7 @@ enum class RegenCatch : uint8_t
             regen -= (fishingSkill - catchSkill) / 5;
         }
     }
-    else if (!notorious)
+    else
     {
         const int skill = [&]
         {
@@ -208,17 +210,22 @@ enum class RegenCatch : uint8_t
 
         const int change = RegenSkillChange(skill, catchSkill, staminaMultiplier);
 
-        // A key item never gains: both retail anglers at skill 0 saw 128 for key items of skill 8,
-        // 44 and 84 (https://lens.sruon.dev/c/BL2awP8BSNmR#packet=135331). The drain of the one
-        // angler at skill 96 does not fit the formula (0, 28 and 0 where it gives 80, 46 and 128,
+        // Only fish and monsters gain. Monsters: all 4 retail monster minigames with the level more
+        // than 23 above the angler gained (Lu Shang's, skill 5 against level 30: 128 where the base
+        // is 126, https://lens.sruon.dev/c/53DI8if-AnhU#packet=9893). Items: no retail item
+        // minigame has its skill more than 23 above the angler, so items keep LSB's rule of no
+        // gain. Key items: both retail anglers at skill 0 saw 128 for key items of skill 8, 44 and
+        // 84 (https://lens.sruon.dev/c/BL2awP8BSNmR#packet=135331). The drain of the one angler at
+        // skill 96 does not fit the formula (0, 28 and 0 where it gives 80, 46 and 128,
         // https://lens.sruon.dev/c/FhjghXg75qEJ#packet=6308025); three casts do not settle it.
-        if (kind == RegenCatch::KeyItem)
+        const bool gains = kind == RegenCatch::Fish || kind == RegenCatch::Monster;
+        if (gains)
         {
-            regen += std::min(change, 0);
+            regen += change;
         }
         else
         {
-            regen += change;
+            regen += std::min(change, 0);
         }
     }
 
