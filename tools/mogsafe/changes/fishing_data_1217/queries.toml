@@ -1,0 +1,40 @@
+# Retail evidence for the fishing data change of 2026-12-17 (docs/bugs.md of the client
+# repository, "LSB fishing data differs from retail beyond the 2026-12-16 fixes").
+# test_fishing_data.py checks fishing_formulas.h, fishingutils.cpp and sql/fishing_*.sql
+# against these snapshots.
+
+# Every minigame (0x115), caught or not, grouped by what identifies the catch and by the values
+# the server sent. The fish is item_id when it was caught, sensed_id when a keen angler's sense
+# named it; monster_id when a monster was reeled in. angler_sense 2 and 3 are the keen sense.
+# penguin: a Penguin Ring (15553, 15556) was in a ring slot at the cast, by the last 0x050 of each
+# ring slot before it (LSB adds 2 to delay and move for it).
+[queries.minigames]
+sql = """
+SELECT rod_id, hook, f.item_id AS item_id, sensed_id, monster_id, angler_sense, coalesce(f.count, 1) AS n_caught,
+       (r1.ring IN (15553, 15556) OR r2.ring IN (15553, 15556)) AS penguin,
+       arrow_damage, arrow_regen, arrow_delay, move_frequency,
+       count() AS casts, groupUniqArray(f.capture_id) AS capture_ids, min(f.lens_url) AS lens_url
+FROM fishing AS f
+ASOF LEFT JOIN (SELECT capture_id, idx, item_id AS ring FROM character_gear WHERE slot = 'ring1') AS r1
+    ON f.capture_id = r1.capture_id AND f.idx >= r1.idx
+ASOF LEFT JOIN (SELECT capture_id, idx, item_id AS ring FROM character_gear WHERE slot = 'ring2') AS r2
+    ON f.capture_id = r2.capture_id AND f.idx >= r2.idx
+WHERE arrow_damage IS NOT NULL
+GROUP BY rod_id, hook, item_id, sensed_id, monster_id, angler_sense, n_caught, penguin,
+         arrow_damage, arrow_regen, arrow_delay, move_frequency
+ORDER BY rod_id, hook, item_id, sensed_id, monster_id, angler_sense, n_caught, penguin,
+         arrow_damage, arrow_regen, arrow_delay, move_frequency
+"""
+
+# Every stamina (fish HP) sent, by fish and by how many were caught. sensed_only: nothing was
+# caught, a keen angler's sense named the fish, so the number on the hook is not known.
+[queries.staminas]
+sql = """
+SELECT coalesce(item_id, sensed_id) AS fish_id, item_id IS NULL AS sensed_only, coalesce(fishing.count, 1) AS n_caught,
+       hook, angler_sense, stamina,
+       count() AS casts, groupUniqArray(capture_id) AS capture_ids, min(lens_url) AS lens_url
+FROM fishing
+WHERE stamina IS NOT NULL AND coalesce(item_id, sensed_id) IS NOT NULL
+GROUP BY fish_id, sensed_only, n_caught, hook, angler_sense, stamina
+ORDER BY fish_id, sensed_only, n_caught, hook, angler_sense, stamina
+"""
