@@ -752,7 +752,7 @@ npcs:
         type: door
       door_id:      1886598495
       entity_flags: 4099
-      animation:    open_door
+      animation:    close_door
       moving:       1
 
   17629733:

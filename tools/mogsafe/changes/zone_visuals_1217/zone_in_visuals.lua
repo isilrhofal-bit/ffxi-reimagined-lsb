@@ -63,6 +63,27 @@
 -- player:entityVisualPacket() sends it to the player, and as "near:<id>" when SendEntityVisualPacket()
 -- sends it to everyone in range.
 --
+-- An argument <zone id>:trigger=<Zone.lua>@<NPC script>@<NPC id> runs a character talking to an
+-- NPC (c2s 0x01A, Talk) in place of a zone-in: CAIContainer::Trigger
+-- (src/map/ai/ai_container.cpp:151) calls luautils::OnTrigger (src/map/lua/luautils.cpp:2864),
+-- which passes the onTrigger of scripts/zones/<zone>/npcs/<NPC name>.lua to
+-- InteractionGlobal.onTrigger; that runs the NPC script's function when no mission or quest
+-- handler takes the talk (scripts/globals/interaction/interaction_lookup.lua:431, onHandler), and
+-- with no NPC script it returns -1 (line 455). A return of -1 makes the NPC a plain door, which
+-- CTriggerState opens at once and closes 7 s later (src/map/ai/states/trigger_state.cpp:33).
+-- An argument <zone id>:area:<trigger area id>=<Zone.lua> runs a character entering a trigger
+-- area: CZone (src/map/zone.cpp:1414) calls luautils::OnTriggerAreaEnter (luautils.cpp:2774),
+-- which runs the zone's onTriggerAreaEnter through InteractionGlobal.
+-- For both, the zone's IDs.lua runs first, as the map server runs it when it loads the zone
+-- (PopulateIDLookups, luautils.cpp:1458), with GetFirstID and GetTableOfIDs answering from
+-- data/zones/<zone>/npcs.yaml (NPC names only: a mob name gives nil). The NPCs keep their
+-- animation (at the start the animation: of npcs.yaml, as zoneutils.cpp:190 sets it from the
+-- dataset, close_door when it has none) and local variables, and each change of an NPC's
+-- animation prints as a line "anim:<animation value>" with entity "npc:<id>" and its delay: by
+-- setAnimation(), by the plain door above, and by openDoor(seconds), which opens a closed door
+-- at once and closes it after the seconds (7 when none), as CLuaBaseEntity::openDoor queues it
+-- (src/map/lua/lua_base_entity.cpp:2485). Lines of these two modes carry the delay column.
+--
 -- test_zone_visuals.py (and ../zone_visuals_all_1217/test_zone_visuals_all.py) run it from the
 -- repository root and compare the lines with the retail zone-ins of their evidence.jsonl;
 -- ../event_visuals_1217/test_event_visuals.py does the same for event ends.
@@ -131,6 +152,16 @@ function Quest:new(areaId, id)
     return container(areaId, id)
 end
 
+-- xi.animation from data/enums/animation.yaml, as the server builds it: the upper-case name to
+-- the value (open_door 8, close_door 9).
+xi.animation = {}
+for line in io.lines('data/enums/animation.yaml') do
+    local name, value = line:match('^%s+([%w_]+):%s+(%d+)%s*$')
+    if name then
+        xi.animation[name:upper()] = tonumber(value)
+    end
+end
+
 xi.settings = { main = { ENABLE_COP_ZONE_CAP = 0 } }
 xi.effect = { LEVEL_RESTRICTION = 143 }
 zones = anything()
@@ -157,6 +188,17 @@ else
             target.event  = { csid = tonumber(csid), option = tonumber(option), npcScript = npcScript, npcId = tonumber(npcId) }
         end
 
+        if id:find(':trigger$') then
+            local zoneScript, npcScript, npcId = script:match('^([^@]+)@([^@]+)@(%d+)$')
+            target.script  = zoneScript
+            target.trigger = { npcScript = npcScript, npcId = tonumber(npcId) }
+        end
+
+        local area = id:match(':area:(%d+)$')
+        if area then
+            target.area = tonumber(area)
+        end
+
         table.insert(targets, target)
     end
 end
@@ -168,7 +210,7 @@ local current = nil
 local delay = 0
 
 local function emit(command, who)
-    if current.event then
+    if current.event or current.trigger or current.area then
         print(string.format('%s\t%s\t%s\t%d', current.id, command, who, delay))
     else
         print(string.format('%s\t%s\t%s', current.id, command, who))
@@ -176,9 +218,14 @@ local function emit(command, who)
 end
 
 -- A stand-in NPC: its id, and timer() running the function at once with the delay added.
--- Methods no test needs answered return nil.
+-- Methods no test needs answered return nil. In the trigger and area modes it also keeps its
+-- animation and local variables, prints each change of animation, and is the same object for
+-- every GetNPCByID() of its id within one run.
+local npcs = {}
+local startAnimation = {}
+
 local function makeNpc(id)
-    local npc = setmetatable({ npcId = id }, { __index = function(t, key)
+    local npc = setmetatable({ npcId = id, animation = startAnimation[id] or xi.animation.CLOSE_DOOR, vars = {} }, { __index = function(t, key)
         return function()
         end
     end })
@@ -193,10 +240,46 @@ local function makeNpc(id)
         delay = delay - ms
     end
 
+    if current and (current.trigger or current.area) then
+        function npc:getAnimation()
+            return self.animation
+        end
+
+        function npc:setAnimation(animation)
+            if animation ~= self.animation then
+                self.animation = animation
+                emit(string.format('anim:%d', animation), string.format('npc:%d', self.npcId))
+            end
+        end
+
+        function npc:openDoor(seconds)
+            if self.animation == xi.animation.CLOSE_DOOR then
+                self:setAnimation(xi.animation.OPEN_DOOR)
+                self:timer((seconds or 7) * 1000, function(door)
+                    door:setAnimation(xi.animation.CLOSE_DOOR)
+                end)
+            end
+        end
+
+        function npc:getLocalVar(name)
+            return self.vars[name] or 0
+        end
+
+        function npc:setLocalVar(name, value)
+            self.vars[name] = value
+        end
+    end
+
     return npc
 end
 
-GetNPCByID = makeNpc
+function GetNPCByID(id)
+    if not npcs[id] then
+        npcs[id] = makeNpc(id)
+    end
+
+    return npcs[id]
+end
 
 -- luautils::SendEntityVisualPacket (src/map/lua/luautils.cpp:1562): the 0x039 with the NPC as
 -- caster and target, to every character in range of the NPC.
@@ -204,8 +287,58 @@ function SendEntityVisualPacket(npcId, command)
     emit(command, string.format('near:%d', npcId))
 end
 
+-- GetFirstID and GetTableOfIDs for a zone's IDs.lua: the ids of the NPCs of
+-- data/zones/<zone>/npcs.yaml whose script has the name, in file order, as the map server's
+-- lookup lists them (PopulateIDLookups, luautils.cpp:1300). Mobs are not read.
+local function loadZoneIds(script)
+    local zoneDir = script:match('^(.+)/Zone%.lua$')
+    local name = zoneDir:match('([^/]+)$'):lower()
+    local lookup = {}
+    local id = nil
+    for line in io.lines(string.format('data/zones/%s/npcs.yaml', name)) do
+        local entry = line:match('^  (%d+):%s*$')
+        if entry then
+            id = tonumber(entry)
+        end
+
+        local npcScript = line:match('^    script:%s+(%S+)%s*$')
+        if npcScript and id then
+            lookup[npcScript] = lookup[npcScript] or {}
+            table.insert(lookup[npcScript], id)
+        end
+
+        local animation = line:match('^      animation:%s+(%S+)%s*$')
+        if animation and id then
+            startAnimation[id] = xi.animation[animation:upper()]
+        end
+    end
+
+    function GetFirstID(npcName)
+        return lookup[npcName] and lookup[npcName][1]
+    end
+
+    function GetTableOfIDs(npcName)
+        return lookup[npcName]
+    end
+
+    -- utils.slice() and the like over mob tables, which are not read.
+    utils = utils or anything()
+
+    -- switch() of the server's scripts/utils/common.lua, which zone functions call.
+    if not switch then
+        dofile('scripts/utils/common.lua')
+    end
+
+    dofile(string.format('%s/IDs.lua', zoneDir))
+end
+
 for _, zone in ipairs(targets) do
     current = zone
+    npcs = {}
+    if zone.trigger or zone.area then
+        loadZoneIds(zone.script)
+    end
+
     local zoneObject = dofile(zone.script)
     -- Methods a zone-in function calls that no test needs answered return nil.
     local player = setmetatable({}, { __index = function(t, key)
@@ -253,6 +386,35 @@ for _, zone in ipairs(targets) do
         if type(zoneId) == 'number' then
             emit(string.format('zone:%d', zoneId), 'player')
         end
+    end
+
+    -- A talk to an NPC: its script's onTrigger; -1 opens it as a plain door.
+    if zone.trigger then
+        local npc = GetNPCByID(zone.trigger.npcId)
+        -- No NPC script file: OnTrigger's function is nil, as getCachedFileFunction gives it.
+        local onTrigger = nil
+        local file = io.open(zone.trigger.npcScript, 'r')
+        if file then
+            file:close()
+            onTrigger = dofile(zone.trigger.npcScript).onTrigger
+        end
+
+        if not onTrigger or onTrigger(player, npc) == -1 then
+            npc:openDoor(7)
+        end
+
+        goto continue
+    end
+
+    -- Entering a trigger area: the zone's onTriggerAreaEnter.
+    if zone.area then
+        local triggerArea = { areaId = zone.area }
+        function triggerArea:getTriggerAreaID()
+            return self.areaId
+        end
+
+        zoneObject.onTriggerAreaEnter(player, triggerArea)
+        goto continue
     end
 
     -- The end of an event: the function LoadEventScript finds, with the NPC stand-in as npc.
