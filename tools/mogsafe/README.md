@@ -155,6 +155,15 @@ ORDER BY __q.mogsafe_row
    changes-line reads `citations.list` as that commit has it (`git show <commit>:<path>`), not
    from the working tree. It refuses a commit without a `Mogsafe-Captures:` trailer.
 
+   MOGSAFE.md merges by union (`.gitattributes`), which keeps both sides of a conflict. So
+   `--write` refuses a MOGSAFE.md that `citations.mogsafe_md_problems` finds damaged: more
+   or fewer than one `## Changes` heading, a list line not in the format above, a commit
+   listed twice, a date above an older one, a commit that is not in the repository, has no
+   `Mogsafe-Captures:` git trailer or has another author date, or a paragraph repeated above
+   the list. The tests run the same check on the committed MOGSAFE.md. A union merge can
+   also keep two versions of one prose line, or bring back a deleted list line that is still
+   well formed; no check can tell those apart from an intended edit, so read the merged file.
+
 ## Snapshot format
 
 ```

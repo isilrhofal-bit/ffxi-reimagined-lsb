@@ -529,39 +529,182 @@ class Citations(unittest.TestCase):
             with self.assertRaises(MogsafeError):
                 citations.changes_line(change, head, "a | b", repo)
 
-    def test_add_changes_line_to_real_mogsafe_md(self):
-        # The real file's head, with its Changes list as it was before any change: the test
-        # must not depend on how many changes the repository has cited since.
-        head = (REPO_ROOT / "MOGSAFE.md").read_text().partition("\n## Changes\n")[0]
-        text = f"{head}\n## Changes\n\n{citations.NONE_YET}\n"
-        first = citations.add_changes_line(
-            text, "- aaaaaaaaaa | 2026-12-08 | X | first"
-        )
-        self.assertNotIn(citations.NONE_YET, first)
-        self.assertTrue(
-            first.endswith("## Changes\n\n- aaaaaaaaaa | 2026-12-08 | X | first\n")
-        )
-        second = citations.add_changes_line(
-            first, "- bbbbbbbbbb | 2026-12-09 | Y | second"
-        )
-        self.assertTrue(
-            second.endswith(
-                "\n- bbbbbbbbbb | 2026-12-09 | Y | second\n- aaaaaaaaaa | 2026-12-08 | X | first\n"
-            )
-        )
-        self.assertEqual(second.split("## Changes")[0], text.split("## Changes")[0])
-        with self.assertRaisesRegex(MogsafeError, "already lists"):
-            citations.add_changes_line(second, "- aaaaaaaaaa | 2026-12-08 | X | again")
 
-        # The real file as it stands, with whatever changes it already lists, also takes a line:
-        # at the top of its list, keeping the head and every line it had.
+REAL_HEAD = (REPO_ROOT / "MOGSAFE.md").read_text().partition("\n## Changes\n")[0]
+
+
+def cited_commits(repo, dates, trailer=True):
+    """Commits in a throwaway repository, one per date, each with a Mogsafe-Captures: trailer."""
+    out = []
+    for n, date in enumerate(dates):
+        message = f"change {n}"
+        if trailer:
+            message += "\n\nMogsafe-Captures: AAAAAAAAAAAA"
+        git(repo, "commit", "-q", "--allow-empty", f"--date={date}T12:00:00", "-m", message)
+        out.append(git(repo, "rev-parse", "HEAD").strip()[:10])
+    return out
+
+
+def changes_md(lines):
+    """MOGSAFE.md: the real head, and the given Changes lines (or None yet)."""
+    return f"{REAL_HEAD}\n## Changes\n\n" + ("\n".join(lines) or citations.NONE_YET) + "\n"
+
+
+class MogsafeMd(unittest.TestCase):
+    """
+    MOGSAFE.md merges by union (.gitattributes), which keeps both sides of a conflict.
+    mogsafe_md_problems finds what that leaves behind; add_changes_line refuses to write
+    onto such a file. git is used read-only on the real repository, and to make commits
+    only in throwaway repositories.
+    """
+
+    def test_real_mogsafe_md_is_whole(self):
+        # every problem, each naming its line, in the failure message
+        self.assertEqual(
+            citations.mogsafe_md_problems((REPO_ROOT / "MOGSAFE.md").read_text()), []
+        )
+
+    def test_real_mogsafe_md_top_line_written_again(self):
+        """add_changes_line on the real file without its top line gives the real file back."""
         real = (REPO_ROOT / "MOGSAFE.md").read_text()
-        added = citations.add_changes_line(real, "- cccccccccc | 2026-12-10 | Z | real")
-        self.assertIn("\n## Changes\n\n- cccccccccc | 2026-12-10 | Z | real\n", added)
-        self.assertEqual(added.split("## Changes")[0], real.split("## Changes")[0])
-        for line in real.split("## Changes")[1].splitlines():
-            if line.startswith("- "):
-                self.assertIn(line, added)
+        head, sep, rest = real.partition("\n## Changes\n")
+        top, _, others = rest.lstrip("\n").partition("\n")
+        self.assertTrue(top.startswith("- "), top)
+        without = head + sep + "\n" + (others or citations.NONE_YET + "\n")
+        self.assertEqual(citations.add_changes_line(without, top), real)
+
+    def lines(self, repo, dates, what="change"):
+        return [
+            f"- {commit} | {date} | AAAAAAAAAAAA | {what} {date}"
+            for commit, date in zip(cited_commits(repo, dates), dates)
+        ][::-1]
+
+    def merge_union(self, tmp, ours, base, theirs):
+        """ours merged with theirs by `git merge-file --union`, as git merges MOGSAFE.md."""
+        for name, text in (("ours", ours), ("base", base), ("theirs", theirs)):
+            Path(tmp, name).write_text(text)
+        subprocess.run(
+            ["git", "-C", tmp, "merge-file", "--union", "ours", "base", "theirs"],
+            check=True,
+            capture_output=True,
+        )
+        return Path(tmp, "ours").read_text()
+
+    def test_add_changes_line(self):
+        with tempfile.TemporaryDirectory() as repo:
+            git(repo, "init", "-q")
+            old, new = self.lines(repo, ["2026-12-08", "2026-12-09"])[::-1]
+            first = citations.add_changes_line(changes_md([]), old, repo)
+            self.assertEqual(first, changes_md([old]))
+            second = citations.add_changes_line(first, new, repo)
+            self.assertEqual(second, changes_md([new, old]))
+            with self.assertRaisesRegex(MogsafeError, "already lists"):
+                citations.add_changes_line(second, old.replace("change", "again"), repo)
+            # an older commit's line may not go above a newer one
+            with self.assertRaisesRegex(MogsafeError, "newest first"):
+                citations.add_changes_line(first.replace(old, new), old, repo)
+            # nor a line whose commit has no trailer, or is not in the repository
+            (bare,) = cited_commits(repo, ["2026-12-10"], trailer=False)
+            line = f"- {bare} | 2026-12-10 | AAAAAAAAAAAA | bare"
+            with self.assertRaisesRegex(MogsafeError, "no Mogsafe-Captures: trailer"):
+                citations.add_changes_line(second, line, repo)
+            with self.assertRaisesRegex(MogsafeError, "not in the repository"):
+                citations.add_changes_line(second, line.replace(bare, "f" * 10), repo)
+            # onto a damaged file: refused before anything is added
+            damaged = changes_md([new, new, old])
+            with self.assertRaisesRegex(MogsafeError, "(?s)MOGSAFE.md is damaged.*listed twice"):
+                citations.add_changes_line(damaged, "- x", repo)
+
+    def test_union_keeps_a_corrected_line_and_its_original(self):
+        """One branch corrects the top line, another adds its own line above it."""
+        with tempfile.TemporaryDirectory() as repo:
+            git(repo, "init", "-q")
+            new, mid, old = self.lines(repo, ["2026-12-08", "2026-12-09", "2026-12-10"])
+            corrected = mid.replace("change", "corrected")
+            base = changes_md([mid, old])
+            ours = changes_md([corrected, old])
+            theirs = changes_md([new, mid, old])
+            for whole in (base, ours, theirs):
+                self.assertEqual(citations.mogsafe_md_problems(whole, repo), [])
+            merged = self.merge_union(repo, ours, base, theirs)
+            self.assertIn(corrected, merged)
+            self.assertIn(f"\n{mid}\n", merged)
+            problems = citations.mogsafe_md_problems(merged, repo)
+            self.assertIn(f"commit {mid[2:12]} is listed twice", "\n".join(problems))
+
+    def test_union_brings_a_deleted_line_back(self):
+        """
+        One branch replaces the top line, whose commit was rebased away, with the rebased
+        commit's line; another adds its own line above the old one.
+        """
+        with tempfile.TemporaryDirectory() as repo:
+            git(repo, "init", "-q")
+            new, rebased, old = self.lines(repo, ["2026-12-08", "2026-12-09", "2026-12-10"])
+            gone = rebased.replace(rebased[2:12], "f" * 10)
+            ours = changes_md([rebased, old])
+            self.assertEqual(citations.mogsafe_md_problems(ours, repo), [])
+            merged = self.merge_union(
+                repo, ours, changes_md([gone, old]), changes_md([new, gone, old])
+            )
+            self.assertIn(gone, merged)
+            problems = "\n".join(citations.mogsafe_md_problems(merged, repo))
+            self.assertIn(f"commit {'f' * 10} is not in the repository", problems)
+
+    def test_union_repeats_a_paragraph(self):
+        """Both branches add the same paragraph to the head, each between two of its own."""
+        with tempfile.TemporaryDirectory() as tmp:
+            one = "Same paragraph."
+            base = changes_md([])
+            anchor = "\n## Format\n"
+            def plus(*paragraphs):
+                return base.replace(anchor, "\n" + "\n\n".join(paragraphs) + "\n" + anchor)
+            ours = plus("First branch.", one, "First branch ends.")
+            theirs = plus("Second branch.", one, "Second branch ends.")
+            for whole in (ours, theirs):
+                self.assertEqual(citations.mogsafe_md_problems(whole, tmp), [])
+            merged = self.merge_union(tmp, ours, base, theirs)
+            self.assertEqual(merged.count(one), 2)
+            self.assertEqual(
+                citations.mogsafe_md_problems(merged, tmp),
+                ["the paragraph starting 'Same paragraph.' appears twice above the list"],
+            )
+
+    def test_malformed_lists(self):
+        with tempfile.TemporaryDirectory() as repo:
+            git(repo, "init", "-q")
+            (line,) = self.lines(repo, ["2026-12-08"])
+            commit = line[2:12]
+            problems = citations.mogsafe_md_problems
+            self.assertRegex(
+                problems(changes_md([line]) + "\n## Changes\n", repo)[0], "2 '## Changes' headings"
+            )
+            self.assertRegex(problems(REAL_HEAD, repo)[0], "0 '## Changes' headings")
+            for bad, message in [
+                (line + " | more", "not a Changes line"),
+                ("some text", "not a Changes line"),
+                (citations.NONE_YET, "not a Changes line"),
+                (line.replace("2026-12-08", "2026-12-07"), "authored 2026-12-08"),
+                (line.replace("2026-12-08", "2026-13-08"), "not a date"),
+                (line.replace("AAAAAAAAAAAA", "a b"), "neither comma-separated"),
+                (
+                    line.replace("AAAAAAAAAAAA", ", ".join(["AAAAAAAAAAAA"] * 21)),
+                    "more than 20 ids inline",
+                ),
+                (
+                    line.replace("AAAAAAAAAAAA", f"21 captures, listed in x/citations.list at {'f' * 10}"),
+                    f"named at {'f' * 10}",
+                ),
+                (
+                    line.replace("AAAAAAAAAAAA", f"20 captures, listed in x/citations.list at {commit}"),
+                    "written inline",
+                ),
+            ]:
+                # NONE_YET is allowed only as the list's only line
+                lines = [line, bad] if bad == citations.NONE_YET else [bad]
+                found = "\n".join(problems(changes_md(lines), repo))
+                self.assertIn(message, found, bad)
+            short = line.replace("AAAAAAAAAAAA", f"21 captures, listed in x/citations.list at {commit}")
+            self.assertEqual(problems(changes_md([short]), repo), [])
 
 
 MOBS = """\
