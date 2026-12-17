@@ -56,6 +56,13 @@ SubKind NULL for it (decoded from the captures: yQEMNiImShG- 55552 and 55842 "_6
 Same spot: for every spot where npcs.yaml puts two or more NPCs of one name in one zone into the
 world, LSB sends no more entities there than retail does in one capture.
 
+What the server loads: zoneutils::InsertNPCs skips an instanced zone (zone.yaml type instanced),
+whose NPCs instance_loader.cpp builds from the npc_list rows (sql/npc_list.sql) that
+instance_entities lists. NpcLooks compares that row for an NPC of such a zone (the Dormant
+Ramparts of Bhaflau Remnants, Ajido-Marujido of Nyzul Isle) and checks that npcs.yaml, which still
+gives GetTableOfIDs its ids, agrees with it. A Dormant Rampart loaded with TargetOffFlag must clear
+it where a script wakes it (setStatus normal), as retail sends it targetable once awake.
+
     python3 -I tools/mogsafe/changes/door_status_1217/test_door_status.py
 """
 
@@ -308,6 +315,58 @@ class DoorStatus(unittest.TestCase):
         )
 
 
+
+def statuses():
+    """data/enums/status.yaml: value to name (0 normal, 2 disappear, 6 cutscene_only)."""
+    values = {}
+    for line in (REPO / "data/enums/status.yaml").read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^\s+([\w_]+):\s+(\d+)\s*$", line)
+        if match:
+            values[int(match.group(2))] = match.group(1)
+    return values
+
+
+def instanced_zones():
+    """The zone folders whose zone.yaml types them instanced: zoneutils::InsertNPCs skips them."""
+    return {
+        path.parent.name for path in (REPO / "data/zones").glob("*/zone.yaml")
+        if re.search(r"^type:\s*\[[^\]]*\binstanced\b", path.read_text(encoding="utf-8"), re.M)
+    }
+
+
+NPC_LIST_ROW = re.compile(
+    r"^INSERT INTO `npc_list` VALUES \((\d+),'((?:[^'\\]|\\.)*)','(?:[^'\\]|\\.)*',"
+    r"(\d+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),0x([0-9A-Fa-f]{40}),",
+    re.M,
+)
+
+
+def npc_list():
+    """
+    {id: {"script", "look_size", "model", "animation", "status", "entity_flags"}} of sql/npc_list.sql,
+    as instance_loader.cpp reads them (look: ten little-endian uint16, size first, model second).
+    """
+    names = statuses()
+    rows = {}
+    for match in NPC_LIST_ROW.finditer((REPO / "sql/npc_list.sql").read_text(encoding="utf-8")):
+        look = bytes.fromhex(match.group(15))
+        rows[int(match.group(1))] = {
+            "script": match.group(2),
+            "look_size": int.from_bytes(look[0:2], "little"),
+            "model": int.from_bytes(look[2:4], "little"),
+            "animation": int(match.group(10)),
+            "status": names[int(match.group(13))],
+            "entity_flags": int(match.group(14)),
+        }
+    return rows
+
+
+def instance_entities():
+    """The NPC and mob ids sql/instance_entities.sql lists for some instance."""
+    text = (REPO / "sql/instance_entities.sql").read_text(encoding="utf-8")
+    return {int(npc_id) for npc_id in re.findall(r"^INSERT INTO `instance_entities` VALUES \(\d+,(\d+)\);", text, re.M)}
+
+
 def positions():
     """{id: ((x, height, z), door_id)} of every NPC, (0, 0, 0) for one without an at:."""
     found = {}
@@ -352,6 +411,77 @@ class NpcLooks(unittest.TestCase):
         cls.spot_ids = [
             int(npc_id) for npc_id in re.findall(r"\((\d+),\s", Change(HERE).load("same_spot").sql.split("] AS spots")[0])
         ]
+        cls.instanced = instanced_zones()
+        cls.npc_list = npc_list()
+        cls.instance_entities = instance_entities()
+
+    def loaded(self, npc_id):
+        """
+        What the map server loads for the NPC: its npc_list row in an instanced zone (with model,
+        animation as a number, status and entity_flags), else npcs.yaml's entry in the same form.
+        """
+        npc = self.npcs[npc_id]
+        if npc["zone"] in self.instanced:
+            row = self.npc_list[npc_id]
+            return {
+                "model": row["model"], "animation": row["animation"],
+                "status": row["status"], "entity_flags": row["entity_flags"],
+            }
+        return {
+            "model": int(npc["model"]) if npc["model"] else None,
+            "animation": self.animations[npc["animation"] or "none"],
+            "status": npc["status"] or "disappear", "entity_flags": int(npc["entity_flags"] or 0),
+        }
+
+    def test_instanced_npcs_loaded_from_npc_list_agree_with_npcs_yaml(self):
+        """
+        Every NPC of the evidence in an instanced zone has an npc_list row; the instance loader
+        builds the ones instance_entities lists (the Dormant Ramparts; Ajido-Marujido is in none).
+        npcs.yaml says the same as the row: model, animation and entity_flags.
+        """
+        asked = DOORS_IN_RETAIL | MODELS_IN_RETAIL | NOT_SENT_IN_RETAIL | NO_EVIDENCE
+        instanced = sorted(npc_id for npc_id in asked if self.npcs[npc_id]["zone"] in self.instanced)
+        self.assertEqual(instanced, [17084688, 17084689, 17084690, 17084691, 17093446])
+        self.assertEqual({npc_id for npc_id in instanced if npc_id in self.instance_entities},
+                         {17084688, 17084689, 17084690, 17084691})
+        for npc_id in instanced:
+            npc = self.npcs[npc_id]
+            row = self.npc_list[npc_id]
+            with self.subTest(npc=npc_id, zone=npc["zone"]):
+                self.assertEqual(row["script"], npc["script"])
+                self.assertEqual(row["model"], int(npc["model"]))
+                self.assertEqual(row["animation"], self.animations[npc["animation"] or "none"])
+                self.assertEqual(row["entity_flags"], int(npc["entity_flags"] or 0))
+
+    def test_dormant_ramparts_cleared_of_target_off_when_they_wake(self):
+        """
+        Each Dormant Rampart that the instance loads with TargetOffFlag (0x800) is woken by a script
+        (setStatus normal) that also calls setUntargetable(false) on it within the next three lines.
+        DORMANT_RAMPART[n] is GetTableOfIDs('Dormant_Rampart'), the ids in npcs.yaml's order.
+        """
+        ramparts = sorted(npc_id for npc_id, npc in self.npcs.items()
+                          if npc["zone"] == "bhaflau_remnants" and npc["script"] == "Dormant_Rampart")
+        self.assertEqual(ramparts, [17084688, 17084689, 17084690, 17084691])
+        woken = defaultdict(list)
+        for path in sorted((REPO / "scripts/zones/Bhaflau_Remnants").rglob("*.lua")):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            bound = dict(re.findall(r"local (\w+)\s*=\s*GetNPCByID\(ID\.npc\.DORMANT_RAMPART\[(\d)\]", "\n".join(lines)))
+            for number, line in enumerate(lines):
+                direct = re.search(r"GetNPCByID\(ID\.npc\.DORMANT_RAMPART\[(\d)\], instance\):setStatus\(xi\.status\.NORMAL\)", line)
+                local = re.search(r"(\w+):setStatus\(xi\.status\.NORMAL\)", line)
+                if direct:
+                    index, target = int(direct.group(1)), f"GetNPCByID(ID.npc.DORMANT_RAMPART[{direct.group(1)}], instance)"
+                elif local and local.group(1) in bound:
+                    index, target = int(bound[local.group(1)]), local.group(1)
+                else:
+                    continue
+                after = "\n".join(lines[number + 1:number + 4])
+                woken[index].append((path.name, f"{target}:setUntargetable(false)" in after))
+        self.assertEqual(sorted(woken), [1, 2, 3, 4])
+        for index, npc_id in enumerate(ramparts, 1):
+            with self.subTest(rampart=index, npc=npc_id):
+                if self.loaded(npc_id)["entity_flags"] & 0x800:
+                    self.assertTrue(all(cleared for _, cleared in woken[index]), woken[index])
 
     def at_spot(self, npc_id):
         """The NPCs of npcs.yaml in the zone of npc_id within 0.06 yalms of it, npc_id included."""
@@ -389,6 +519,7 @@ class NpcLooks(unittest.TestCase):
         for npc_id in sorted(DOORS_IN_RETAIL):
             npc = self.npcs[npc_id]
             with self.subTest(npc=npc_id, zone=npc["zone"], script=npc["script"]):
+                self.assertNotIn(npc["zone"], self.instanced)  # loaded from npcs.yaml
                 rows = [row for row in self.looks[npc_id] if row["animations"] and row["sub_kind"] is None]
                 self.assertEqual(npc["type"], "door")
                 self.assertIsNone(npc["model"])
@@ -403,18 +534,20 @@ class NpcLooks(unittest.TestCase):
 
     def test_models_in_retail_as_retail(self):
         """
-        Each keeps a model retail sends, starts in an animation retail sends it in, and its
+        Each is loaded (npcs.yaml, or npc_list in an instanced zone) with a model retail sends,
+        starts in an animation retail sends it in, and its
         entity_flags set only Flags1 bits that retail sends in some state and every bit that it
         sends in all (the Dormant Ramparts lose TargetOffFlag when they wake, which the scripts set).
         """
         for npc_id in sorted(MODELS_IN_RETAIL):
             npc = self.npcs[npc_id]
+            loaded = self.loaded(npc_id)
             with self.subTest(npc=npc_id, zone=npc["zone"], script=npc["script"]):
                 rows = own_rows(self.looks[npc_id], npc_id)
-                self.assertIn(int(npc["model"]), {row["model_id"] for row in rows})
+                self.assertIn(loaded["model"], {row["model_id"] for row in rows})
                 seen = set().union(*(row["animations"] for row in rows))
-                self.assertIn(self.animations[npc["animation"] or "none"], seen)
-                ours = flag_names(npc["entity_flags"])
+                self.assertIn(loaded["animation"], seen)
+                ours = flag_names(loaded["entity_flags"])
                 self.assertLessEqual(ours, set().union(*(flags1(row) for row in rows)))
                 self.assertGreaterEqual(ours, set.intersection(*(set(flags1(row)) for row in rows)))
 
@@ -425,11 +558,13 @@ class NpcLooks(unittest.TestCase):
         """
         for npc_id in sorted(NOT_SENT_IN_RETAIL):
             with self.subTest(npc=npc_id, zone=self.npcs[npc_id]["zone"]):
+                self.assertNotIn(self.npcs[npc_id]["zone"], self.instanced)  # loaded from npcs.yaml
                 doors = [other for other in self.at_spot(npc_id) if self.npcs[other]["type"] == "door"]
                 self.assertTrue(doors)
                 self.assertEqual(in_world(self.npcs[npc_id]), (False, False))
         for npc_id in sorted(NO_EVIDENCE):
             with self.subTest(npc=npc_id, zone=self.npcs[npc_id]["zone"]):
+                self.assertNotIn(self.loaded(npc_id)["status"], ("normal", "update"))
                 self.assertEqual(in_world(self.npcs[npc_id]), (False, False))
 
     def test_every_door_animation_without_a_door_look_settled(self):

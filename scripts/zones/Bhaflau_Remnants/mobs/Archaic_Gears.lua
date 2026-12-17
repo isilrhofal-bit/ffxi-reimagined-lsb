@@ -28,6 +28,7 @@ entity.onMobDeath = function(mob, player, optParams)
 
                 instance:setLocalVar('dormantArea', 1)
                 GetNPCByID(ID.npc.DORMANT_RAMPART[3], instance):setStatus(xi.status.NORMAL)
+                GetNPCByID(ID.npc.DORMANT_RAMPART[3], instance):setUntargetable(false)
             end
         end
 
