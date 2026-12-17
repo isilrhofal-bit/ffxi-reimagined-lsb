@@ -420,9 +420,10 @@ templates:
         type: [scripted]
 
   Dazbog:
-    id:      6124
-    species: meeble
-    type:    [notorious]
+    id:            6124
+    species:       meeble
+    type:          [notorious]
+    skill_list_id: 60905
     attributes:
       combat:
         skill: sword

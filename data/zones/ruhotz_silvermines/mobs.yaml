@@ -992,9 +992,10 @@ templates:
         type: [scripted]
 
   Harried_Meeble:
-    id:      7674
-    species: unclassified
-    type:    [battlefield]
+    id:            7674
+    species:       unclassified
+    type:          [battlefield]
+    skill_list_id: 60905
     attributes:
       combat:
         skill: hand_to_hand

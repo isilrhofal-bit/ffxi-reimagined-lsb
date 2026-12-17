@@ -422,7 +422,7 @@ templates:
     species:       ungeweder
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 105
+    skill_list_id: 60902
     attributes:
       combat:
         skill: club
@@ -461,7 +461,7 @@ templates:
     species:       byrgen
     type:          [battlefield]
     spell_list_id: 21
-    skill_list_id: 100
+    skill_list_id: 60903
     attributes:
       combat:
         skill: club
@@ -497,7 +497,7 @@ templates:
     species:       gefyrst
     type:          [battlefield]
     spell_list_id: 3
-    skill_list_id: 103
+    skill_list_id: 60901
     attributes:
       combat:
         skill: club
@@ -1417,7 +1417,7 @@ templates:
     species:       baelfyr
     type:          [notorious, battlefield]
     spell_list_id: 3
-    skill_list_id: 102
+    skill_list_id: 60900
     attributes:
       combat:
         skill: club

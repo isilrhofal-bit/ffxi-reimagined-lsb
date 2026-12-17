@@ -19,7 +19,8 @@ fights from subject_fights and subject_moves, matched to LSB spawns as gap_tp_mo
    retail name for that id (letters and digits, case ignored), a script in
    scripts/actions/mobskills/, not commented out of the subject's list, and not a job
    two-hour ability (LSB gives those through the job, not the list).
-3. Left unchanged: rows whose subject is an exception in common.py (instance, dynamis,
+3. Left unchanged: rows whose subject points at a fork list made by hand (outside this
+   generator's region) that already has the move; rows whose subject is an exception in common.py (instance, dynamis,
    era, battlefield, which includes the battlefield zones); kinds unknown (Lua LSB's loader cannot follow, or spawns that
    differ) and moved (the captured id is another LSB mob); notorious monsters whose mob
    script uses or sets skills or phases (useMobAbility, setMobSkillList, MobSkill hooks,
@@ -263,6 +264,10 @@ def plan(change=None, tree=None):
 
     unchanged = []
     candidates = defaultdict(list)  # (zone, subject, list) -> [(move, gap)]
+    # Fork lists outside this generator's region are made by hand (for example blu-learn-1217's
+    # 60900 to 60905); a subject pointed at one that already has the move is left to it, or a
+    # re-run would repoint the subject away from it and renumber every list after its new one.
+    hand_lists = tree.foreign_block_ids()
     for gap in gaps:
         gap_id = gap["gap_id"]
         if gap["kind"] != "retail_tp_move":
@@ -283,6 +288,10 @@ def plan(change=None, tree=None):
             continue
         move = move_of(gap["item"])
         old = original_list(gap["lsb_says"])
+        current = tree.templates[(folder, subject)]["skill_list"]
+        if current in hand_lists and any(r["mob_skill_id"] == move for r in tree.list_rows(current)):
+            unchanged.append((gap_id, "hand_list", f"list {current}, made by hand outside this generator's region, has it"))
+            continue
         evidence = moves.get((zone, subject, move))
         if evidence is None or not strong(evidence["fights"], evidence["captures"]):
             got = f"{evidence['fights']} fights, {evidence['captures']} captures" if evidence else "no kept fights"

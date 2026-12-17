@@ -449,32 +449,10 @@ class Scripts(unittest.TestCase):
 
 
 
-# Enabled spells whose learn-from TP move no LSB monster uses, and why. Every retail user
-# (snapshots/mob_skill_users.json) is in LSB under the same name; the moves are missing on the
-# LSB side, so giving them to these monsters is a change of its own.
-YANTHU = (
-    "Walk of Echoes' Scorched_Yanthu (5306), Glaciated_Yanthu (5307), Electrified_Yanthu (5308) and "
-    "Entombed_Yanthu (5309), Escalent (mob_groups 67, zone 264), Staumarth (4817, Moh Gates), "
-    "Wooded_Ungeweder (4738, Yahse Hunting Grounds; retail truncates it to WoodedUngewede) and "
-    "Ancestral_Rage (6941, Cirdas Caverns) use skill lists 100 to 105, which have no rows in "
-    "sql/mob_skill_lists.sql and are shared by about 320 mob entries; "
-)
-NO_MOB_USER = {
-    709: "2916: retail users Dazbog (caedarva_mire 6124, throne_room 6118), Temenos Meeble and "
-         "Harried_Meeble (mob_pools 7674) are in LSB, all of species meeble; Dazbog fought twice in "
-         "one capture, below the evidence rule of tools/mogsafe/changes/mob_data/tp_moves/gen.py, and "
-         "no capture shows another meeble using it, so the species list is not given it",
-    **{spell_id: YANTHU + reason for spell_id, reason in {
-        719: "mob_skills row 2735 is commented out and has no mob skill script",
-        725: "mob_skills row 2736 is commented out and has no mob skill script",
-        720: "mob_skills row 2737 is commented out and has no mob skill script",
-        726: "mob_skills row 2738 is commented out and has no mob skill script",
-        721: "mob_skills row 2739 has no mob skill script (anvil_lightning.lua)",
-        727: "mob_skills row 2740 has no mob skill script (silent_storm.lua)",
-        722: "mob_skills row 2741 is commented out and has no mob skill script",
-        728: "mob_skills row 2742 is commented out and has no mob skill script",
-    }.items()},
-}
+# Enabled spells whose learn-from TP move no LSB monster uses, and why. None since blu-learn-1217,
+# which enabled the moves of 709 and 719 to 728 and gave them to their retail users
+# (tools/mogsafe/changes/blue_learn_1217/test_blue_learn.py checks which monsters have them).
+NO_MOB_USER = {}
 
 # Damage spells whose amount for spell_damage.lua's ungeared level 99 caster is outside the
 # amounts retail players dealt (10th percentile to largest, snapshots/magnitudes.json). Their fTP
