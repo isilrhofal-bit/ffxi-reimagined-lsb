@@ -2066,7 +2066,9 @@ void CCharEntity::OnAbility(CAbilityState& state, action_t& action)
                 actionResult.animation        = PAbility->getAnimationID();
                 actionResult.messageID        = PAbility->getMessage();
 
-                int32 value = luautils::OnUseAbility(this, PTargetFound, PAbility, &action);
+                const bool  targetWasAlive = PTargetFound->isAlive();
+                const int32 value          = luautils::OnUseAbility(this, PTargetFound, PAbility, &action);
+                action.recordDefeat(actionResult, targetWasAlive, PTargetFound->isDead());
 
                 if (prevMsg == xi::MsgBasic::None) // get default message for the first target
                 {
@@ -2105,7 +2107,9 @@ void CCharEntity::OnAbility(CAbilityState& state, action_t& action)
                 actionResult.param = luautils::OnSteal(this, PTarget, PAbility, &action);
             }
 
-            int32 value = luautils::OnUseAbility(this, PTarget, PAbility, &action);
+            const bool  targetWasAlive = PTarget->isAlive();
+            const int32 value          = luautils::OnUseAbility(this, PTarget, PAbility, &action);
+            action.recordDefeat(actionResult, targetWasAlive, PTarget->isDead());
 
             if (prevMsg == actionResult.messageID)
             {

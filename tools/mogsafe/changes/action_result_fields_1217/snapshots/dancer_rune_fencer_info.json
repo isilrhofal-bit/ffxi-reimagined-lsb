@@ -1,0 +1,30 @@
+{
+  "format": 2,
+  "query": "dancer_rune_fencer_info",
+  "sql": "WITH k AS (SELECT capture_id, idx AS kidx, ts_ms AS kts, mob_id FROM kills),\nr AS (SELECT capture_id, idx, ts_ms, target_id, category, action_id, message, info, lens_url\n      FROM action_results WHERE category IN (14, 15) AND message IS NOT NULL),\nkilled AS (\n  SELECT r.capture_id AS capture_id, r.idx AS idx, r.target_id AS target_id\n  FROM r INNER JOIN k ON k.capture_id = r.capture_id AND k.mob_id = r.target_id\n  WHERE k.kidx > r.idx AND k.kts - r.ts_ms BETWEEN 0 AND 2000\n  GROUP BY capture_id, idx, target_id\n)\nSELECT r.category AS category, r.action_id AS action_id, r.message AS message, r.info AS info,\n       countIf((r.capture_id, r.idx, r.target_id) IN (SELECT capture_id, idx, target_id FROM killed)) AS defeated_after,\n       count() AS n,\n       any(r.lens_url) AS lens_url,\n       groupUniqArray(5)(r.capture_id) AS capture_ids\nFROM r\nGROUP BY category, action_id, message, info\nHAVING n >= 5 AND defeated_after > 0\nORDER BY category, action_id, message, info",
+  "sql_sha256": "91ff298a7ba1bcb878f68807264302146edcc8ae63baaa97b9b2c9203737403a",
+  "queried_at": "2026-12-17T08:40:07Z",
+  "mogsafe_version": {"captures": 9256, "last_capture_ms": 1797495431765, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9256, "last_capture_ms": 1797495431765, "latest_release": "30261204_0"}, "queried_at": "2026-12-17T08:40:07Z", "rows": 16}],
+  "complete": true,
+  "columns": ["category", "action_id", "message", "info", "defeated_after", "n", "lens_url", "capture_ids"],
+  "rows": [
+    [14, 201, 324, 1, 1, 62, "https://lens.sruon.dev/c/e1W1tbkJuwe9#packet=3979", ["ijio5Qq1MlDJ", "e1W1tbkJuwe9", "jsi_Ze1j6ajn", "eeLqFSpJrQ5k", "nbOvd6MJEMPs"]],
+    [15, 368, 110, 10, 4, 26, "https://lens.sruon.dev/c/kEf2Sz5yCGp8#packet=98601", ["6vDkz8M7wzqn", "kEf2Sz5yCGp8", "Tjoro_yRkSYT", "pALxhc52vRza", "mQ21PtZXiGkC"]],
+    [14, 202, 520, 6, 146, 2680, "https://lens.sruon.dev/c/WsiAoI01esv_#packet=22102", ["aUCPVsrtP0wA", "ZMNtPOtVPOkd", "X3qPPHhluSpY", "Xg0HjQLcrMRz", "WsiAoI01esv_"]],
+    [15, 344, 110, 2, 1, 11, "https://lens.sruon.dev/c/cTYCGoQa0aLr#packet=183989", ["MGWI2CLD46nn", "nbOvd6MJEMPs", "UhuuPXKDtSq2", "cTYCGoQa0aLr"]],
+    [14, 207, 110, 3, 2, 49, "https://lens.sruon.dev/c/bLx4kR4vFspl#packet=2283", ["bLx4kR4vFspl", "QTQ7lZPtec0o", "jsi_Ze1j6ajn", "zktq1fCCaugc", "SNOMgUktg2Cn"]],
+    [14, 320, 529, 5, 13, 279, "https://lens.sruon.dev/c/WwED3gu_9ExM#packet=5222", ["X15V4rsUKADv", "WwED3gu_9ExM", "YdVNYEYF5TKV", "_opTdRPjuKOd", "YHjSZ9HzXdvu"]],
+    [14, 202, 324, 2, 4, 215, "https://lens.sruon.dev/c/Xg0HjQLcrMRz#packet=31392", ["ZMNtPOtVPOkd", "dyeppMzeVLm5", "cupYD9_rrGwG", "Xg0HjQLcrMRz", "dRtwiVdgolvZ"]],
+    [14, 312, 324, 4, 1, 44, "https://lens.sruon.dev/c/eeLqFSpJrQ5k#packet=74714", ["fT8iivDv_8lz", "mNDOtUyO_x5Z", "M4QccBXRGdjC", "eeLqFSpJrQ5k", "qpWfr0G11QqC"]],
+    [14, 207, 324, 3, 1, 27, "https://lens.sruon.dev/c/e1W1tbkJuwe9#packet=9452", ["QvzHweeMeg0J", "x8oJy65RM5Ak", "Ug8GgJkaDUpw", "e1W1tbkJuwe9", "zktq1fCCaugc"]],
+    [15, 344, 110, 16, 1, 6, "https://lens.sruon.dev/c/cTYCGoQa0aLr#packet=83744", ["pMlR07nMfhzR", "kEf2Sz5yCGp8", "cTYCGoQa0aLr"]],
+    [14, 201, 31, 1, 3, 11, "https://lens.sruon.dev/c/Q_ICegBn7nOq#packet=204269", ["YiL8wKY_LudE", "XTzb46SjP_QW", "7N5skSfLgbJh", "Q_ICegBn7nOq"]],
+    [14, 207, 522, 7, 15, 269, "https://lens.sruon.dev/c/bLx4kR4vFspl#packet=1835", ["vcTUSMkSdC53", "bLx4kR4vFspl", "sNSxlngjQ0I6", "nd7fr1cUczpG", "dyeppMzeVLm5"]],
+    [14, 201, 519, 5, 135, 1185, "https://lens.sruon.dev/c/cTYCGoQa0aLr#packet=282092", ["e-eK2OYivpGr", "peiDSIWi5NkD", "cTYCGoQa0aLr", "cupYD9_rrGwG", "qMxYGAFWI-dq"]],
+    [14, 312, 591, 8, 40, 386, "https://lens.sruon.dev/c/X3qPPHhluSpY#packet=137542", ["X3qPPHhluSpY", "peiDSIWi5NkD", "Z-iti9suHQK6", "eeLqFSpJrQ5k", "cupYD9_rrGwG"]],
+    [14, 203, 521, 7, 7, 122, "https://lens.sruon.dev/c/bLx4kR4vFspl#packet=391", ["fSpa_HkJMTcq", "bLx4kR4vFspl", "dwqeX_Q0o2Yr", "e1W1tbkJuwe9", "eeLqFSpJrQ5k"]],
+    [15, 368, 110, 4, 1, 14, "https://lens.sruon.dev/c/di6nenZv6uiU#packet=17856", ["nbOvd6MJEMPs", "di6nenZv6uiU", "1Lmj1ZDqu0ym", "6vDkz8M7wzqn"]]
+  ]
+}

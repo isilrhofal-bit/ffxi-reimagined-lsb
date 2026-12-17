@@ -123,5 +123,11 @@ struct action_t
         }
     }
 
+    // Sets result.info's Defeated bit when this result defeated its target: the target was alive
+    // before the result was resolved and is dead after it. Every action whose result value comes
+    // from a script (spells, job abilities) calls it after the script. Dancer and Rune Fencer
+    // results carry an animation or a rune element in info, and retail adds no bit to them.
+    void recordDefeat(action_result_t& result, bool targetWasAlive, bool targetIsDead) const;
+
     void normalize();
 };

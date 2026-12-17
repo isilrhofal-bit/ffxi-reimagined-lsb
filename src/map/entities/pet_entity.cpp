@@ -325,7 +325,9 @@ void CPetEntity::OnAbility(CAbilityState& state, action_t& action)
         actionResult.param            = 0;
         auto prevMsg                  = actionResult.messageID;
 
-        int32 value = luautils::OnUseAbility(this, PTarget, PAbility, &action);
+        const bool  targetWasAlive = PTarget->isAlive();
+        const int32 value          = luautils::OnUseAbility(this, PTarget, PAbility, &action);
+        action.recordDefeat(actionResult, targetWasAlive, PTarget->isDead());
         if (prevMsg == actionResult.messageID)
         {
             actionResult.messageID = PAbility->getMessage();
