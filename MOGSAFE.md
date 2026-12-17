@@ -47,6 +47,8 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- c361ccd32d | 2026-12-17 | 35 captures, listed in tools/mogsafe/changes/visual_timing_1217/citations.list at c361ccd32d | Retail timing: Ranguemont fust 490 ms after GAMEOK (onGameOk), Shrouded Maw tiles open 3170 ms after their visual, no setPos at Quicksand holes
+- 26c75f8d3c | 2026-12-17 | 1009 captures, listed in tools/mogsafe/changes/door_status_1217/citations.list at 26c75f8d3c | Door NPCs with status Disappear spawned and sent with HideFlag (CNpcEntity::isHiddenDoor); Quicksand holes back to no status, Temenos NPC[324] and NPC[326] status normal
 - 708e1247b6 | 2026-12-17 | 3542 captures, listed in tools/mogsafe/changes/info_bit4_1217/citations.list at 708e1247b6 | result.info value 4 on every Spirit Jump, Soul Jump and Last Stand result, hit or miss
 - d0ef02458c | 2026-12-17 | 77 captures, listed in tools/mogsafe/changes/door_visuals_1217/citations.list at d0ef02458c | Quicksand Caves sand holes _5sl to _5sp spawned (status normal); Ranguemont Pass fust sent to characters in range (entityVisualPacketInRange); recipients of Pso'Xja, Shrouded Maw and Full Moon Fountain zone-in visuals checked
 - c12bfbedf2 | 2026-12-17 | 76 captures, listed in tools/mogsafe/changes/door_visuals_1217/citations.list at c12bfbedf2 | Cermet Portal (_iy9) crki/cryq on talk; Quicksand Caves sand holes sc02-sc05 and opening; _5sp starts closed
