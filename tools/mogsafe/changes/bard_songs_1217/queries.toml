@@ -1,0 +1,157 @@
+# Retail evidence for songs-1217 (docs/bugs.md of the client repository, 2026-12-17 row "LSB bard
+# songs of different elements or stats replace each other"): when a bard song replaces another on
+# the same target, how many songs one caster keeps on a target, and which song goes at that limit.
+# test_bard_songs.py checks the tree against these snapshots.
+#
+# Every query reads effects: one row per status icon the recording character gained (0x063), with
+# the spell (category 4) and caster (actor_id) that gave it. Song spells are 378 to 470, song
+# statuses 195 to 222 (Paeon to Scherzo; Threnody 217 is among them when cast on the character).
+# A song "on" the character when another lands began before it, had not ended more than 0.5 s
+# before it and did not run out on its own within 1.5 s after it. It "ended at the landing" when
+# its icon left (or was renewed) within 1.5 s after the landing. actor_id below 16777216 is a
+# player; at or above, an NPC (trusts, mostly).
+
+# Pairs of songs of one status (family) from one caster, different spells, the second landing while
+# the first was on. pair_kind: same_tier_other_kind = one tier, another element or stat (Carol I or
+# Carol II of two elements, Etude of two stats of one tier, Raptor and Chocobo Mazurka, Threnody of
+# two elements); other_tier_same_kind = Carol I and II of one element, or Etude I and II of one
+# stat; other_tier = two tiers of the other families (Minuet IV and V, ...). first_ended says the
+# first left at the landing; first_was_nearest_expiry says it was then the caster's song closest to
+# running out, which is the one the song limit drops (song_limit_drops).
+[queries.family_pairs]
+sql = """
+WITH songs AS (
+  SELECT capture_id, idx, ts_ms, status_id, action_id, actor_id, expires_ms, ended_ms, lens_url
+  FROM effects WHERE status_id BETWEEN 195 AND 222 AND category = 4 AND action_id BETWEEN 378 AND 470
+), ctx AS (
+  SELECT s.capture_id AS capture_id, s.idx AS s_idx, argMin(f.idx, f.expires_ms) AS nearest_idx
+  FROM songs AS s INNER JOIN songs AS f ON f.capture_id = s.capture_id AND f.actor_id = s.actor_id
+  WHERE f.ts_ms < s.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 500)
+    AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms + 1500)
+  GROUP BY s.capture_id, s.idx
+)
+SELECT s.status_id AS status_id, f.action_id AS first_spell, s.action_id AS second_spell,
+  multiIf((f.action_id BETWEEN 438 AND 445 AND s.action_id BETWEEN 438 AND 445) OR (f.action_id BETWEEN 446 AND 453 AND s.action_id BETWEEN 446 AND 453)
+       OR (f.action_id BETWEEN 424 AND 430 AND s.action_id BETWEEN 424 AND 430) OR (f.action_id BETWEEN 431 AND 437 AND s.action_id BETWEEN 431 AND 437)
+       OR (f.action_id IN (465, 467) AND s.action_id IN (465, 467)) OR (f.action_id BETWEEN 454 AND 461 AND s.action_id BETWEEN 454 AND 461), 'same_tier_other_kind',
+       (f.status_id = 216 AND abs(f.action_id - s.action_id) = 8) OR (f.status_id = 215 AND abs(f.action_id - s.action_id) = 7), 'other_tier_same_kind',
+       'other_tier') AS pair_kind,
+  s.actor_id < 16777216 AS by_player,
+  f.ended_ms IS NOT NULL AND f.ended_ms <= s.ts_ms + 1500 AS first_ended,
+  c.nearest_idx = f.idx AS first_was_nearest_expiry,
+  count() AS n, arraySort(groupUniqArray(s.capture_id)) AS capture_ids,
+  argMin(f.lens_url, (s.capture_id, s.idx)) AS first_lens_url, argMin(s.lens_url, (s.capture_id, s.idx)) AS second_lens_url
+FROM songs AS s INNER JOIN songs AS f ON f.capture_id = s.capture_id AND f.actor_id = s.actor_id AND f.status_id = s.status_id
+  INNER JOIN ctx AS c ON c.capture_id = s.capture_id AND c.s_idx = s.idx
+WHERE f.action_id != s.action_id AND f.ts_ms < s.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 500)
+  AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms + 1500)
+GROUP BY status_id, first_spell, second_spell, pair_kind, by_player, first_ended, first_was_nearest_expiry
+ORDER BY pair_kind, status_id, first_spell, second_spell, by_player, first_ended, first_was_nearest_expiry
+"""
+
+# Every song landing while at least one song of the same caster was on: how many of the caster's
+# songs were on (n_on), how many of them other than the same spell ended at the landing (dropped_n),
+# and whether the same spell was among them (recast). A caster's limit shows as the n_on at which a
+# new song drops one.
+[queries.landings]
+sql = """
+WITH songs AS (
+  SELECT capture_id, idx, ts_ms, status_id, action_id, actor_id, expires_ms, ended_ms, lens_url
+  FROM effects WHERE status_id BETWEEN 195 AND 222 AND category = 4 AND action_id BETWEEN 378 AND 470
+), ev AS (
+  SELECT s.capture_id AS capture_id, s.idx AS idx, any(s.actor_id) AS actor_id, any(s.lens_url) AS lens_url,
+    countIf(f.ended_ms IS NOT NULL AND f.ended_ms <= s.ts_ms + 1500 AND f.action_id != s.action_id) AS dropped_n,
+    countIf(f.action_id = s.action_id) > 0 AS recast, count() AS n_on
+  FROM songs AS s INNER JOIN songs AS f ON f.capture_id = s.capture_id AND f.actor_id = s.actor_id
+  WHERE f.ts_ms < s.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 500)
+    AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms + 1500)
+  GROUP BY s.capture_id, s.idx
+)
+SELECT actor_id < 16777216 AS by_player, recast, n_on, dropped_n, count() AS n,
+  arraySort(groupUniqArray(capture_id)) AS capture_ids, argMin(lens_url, (capture_id, idx)) AS lens_url
+FROM ev GROUP BY by_player, recast, n_on, dropped_n ORDER BY by_player, recast, n_on, dropped_n
+"""
+
+# Landings that dropped exactly one other song of the caster (not a recast): was the dropped song
+# the caster's oldest (cast first) or the one closest to running out? agree says those two were the
+# same song, so only the rows with agree = 0 tell them apart.
+[queries.song_limit_drops]
+sql = """
+WITH songs AS (
+  SELECT capture_id, idx, ts_ms, status_id, action_id, actor_id, expires_ms, ended_ms, lens_url
+  FROM effects WHERE status_id BETWEEN 195 AND 222 AND category = 4 AND action_id BETWEEN 378 AND 470
+), ev AS (
+  SELECT s.capture_id AS capture_id, s.idx AS idx, any(s.lens_url) AS lens_url, any(s.actor_id) AS actor_id,
+    countIf(f.ended_ms IS NOT NULL AND f.ended_ms <= s.ts_ms + 1500 AND f.action_id != s.action_id) AS dropped_n,
+    anyIf(f.idx, f.ended_ms IS NOT NULL AND f.ended_ms <= s.ts_ms + 1500 AND f.action_id != s.action_id) AS dropped_idx,
+    argMin(f.idx, f.ts_ms) AS oldest_idx, argMin(f.idx, f.expires_ms) AS nearest_idx,
+    countIf(f.action_id = s.action_id) AS recast
+  FROM songs AS s INNER JOIN songs AS f ON f.capture_id = s.capture_id AND f.actor_id = s.actor_id
+  WHERE f.ts_ms < s.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 500)
+    AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms + 1500)
+  GROUP BY s.capture_id, s.idx
+)
+SELECT actor_id < 16777216 AS by_player, dropped_idx = oldest_idx AS dropped_oldest_cast,
+  dropped_idx = nearest_idx AS dropped_nearest_expiry, oldest_idx = nearest_idx AS agree,
+  count() AS n, arraySort(groupUniqArray(capture_id)) AS capture_ids, argMin(lens_url, (capture_id, idx)) AS lens_url
+FROM ev WHERE dropped_n = 1 AND recast = 0
+GROUP BY by_player, dropped_oldest_cast, dropped_nearest_expiry, agree
+ORDER BY by_player, dropped_oldest_cast, dropped_nearest_expiry, agree
+"""
+
+# A song landing while a song of another caster was on: did that song end at the landing? By same
+# spell, same status, and whether each caster is a player.
+[queries.other_caster]
+sql = """
+WITH songs AS (
+  SELECT capture_id, idx, ts_ms, status_id, action_id, actor_id, expires_ms, ended_ms, lens_url
+  FROM effects WHERE status_id BETWEEN 195 AND 222 AND category = 4 AND action_id BETWEEN 378 AND 470
+)
+SELECT f.action_id = s.action_id AS same_spell, f.status_id = s.status_id AS same_status,
+  s.actor_id < 16777216 AS second_by_player, f.actor_id < 16777216 AS first_by_player,
+  f.ended_ms IS NOT NULL AND f.ended_ms <= s.ts_ms + 1500 AS first_ended,
+  count() AS n, arraySort(groupUniqArray(s.capture_id)) AS capture_ids,
+  argMin(f.lens_url, (s.capture_id, s.idx)) AS first_lens_url, argMin(s.lens_url, (s.capture_id, s.idx)) AS second_lens_url
+FROM songs AS s INNER JOIN songs AS f ON f.capture_id = s.capture_id AND f.actor_id != s.actor_id
+WHERE f.ts_ms < s.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 500)
+  AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms + 1500)
+GROUP BY same_spell, same_status, second_by_player, first_by_player, first_ended
+ORDER BY same_spell, same_status, second_by_player, first_by_player, first_ended
+"""
+
+# Songs the recording character sang on itself (actor_id = the capture's character_id), with the
+# range slot as the last 0x050 before the landing gave it (range_item 0 with range_empty = 1: the
+# slot was empty). n_on counts the caster's songs already on (0 when none). Bards change
+# instruments while casting, and the 0x050 that puts the first one back can come before the song
+# lands, so an instrument here is the one worn at the landing, not always the one sung with.
+[queries.self_cast_range]
+sql = """
+WITH songs AS (
+  SELECT e.capture_id AS capture_id, e.idx AS idx, e.ts_ms AS ts_ms, e.status_id AS status_id, e.action_id AS action_id,
+         e.actor_id AS actor_id, e.expires_ms AS expires_ms, e.ended_ms AS ended_ms, e.lens_url AS lens_url
+  FROM effects AS e WHERE e.status_id BETWEEN 195 AND 222 AND e.category = 4 AND e.action_id BETWEEN 378 AND 470
+), ev AS (
+  SELECT s.capture_id AS capture_id, s.idx AS idx, any(s.ts_ms) AS ts_ms, any(s.actor_id) AS actor_id, any(s.lens_url) AS lens_url,
+    countIf(f.idx > 0 AND f.ended_ms IS NOT NULL AND f.ended_ms <= s.ts_ms + 1500 AND f.action_id != s.action_id) AS dropped_n,
+    countIf(f.idx > 0 AND f.action_id = s.action_id) AS recast, countIf(f.idx > 0) AS n_on
+  FROM songs AS s LEFT JOIN songs AS f ON f.capture_id = s.capture_id AND f.actor_id = s.actor_id
+    AND f.ts_ms < s.ts_ms AND (f.ended_ms IS NULL OR f.ended_ms >= s.ts_ms - 500) AND (f.expires_ms IS NULL OR f.expires_ms > s.ts_ms + 1500)
+  GROUP BY s.capture_id, s.idx
+), selfev AS (
+  SELECT ev.* FROM ev INNER JOIN captures AS c ON c.capture_id = ev.capture_id WHERE ev.actor_id = c.character_id AND ev.recast = 0
+), g AS (SELECT capture_id, ts_ms, ifNull(item_id, 0) AS item_id, ifNull(item_index, 0) = 0 AS range_empty FROM character_gear WHERE slot = 'range')
+SELECT if(g.range_empty, 0, g.item_id) AS range_item, g.range_empty AS range_empty, selfev.n_on AS n_on, selfev.dropped_n AS dropped_n,
+  count() AS n, arraySort(groupUniqArray(selfev.capture_id)) AS capture_ids, argMin(selfev.lens_url, (selfev.capture_id, selfev.idx)) AS lens_url
+FROM selfev ASOF INNER JOIN g ON g.capture_id = selfev.capture_id AND g.ts_ms <= selfev.ts_ms
+GROUP BY range_item, range_empty, n_on, dropped_n
+ORDER BY range_item, range_empty, n_on, dropped_n
+"""
+
+# Item names of the instruments in self_cast_range.
+[queries.range_item_names]
+cite = false
+sql = """
+SELECT id, any(name) AS name FROM item_names
+WHERE id IN (17345, 17346, 17356, 17386, 17849, 18141, 18571, 18572, 21398, 21400, 21404, 21405, 21407, 21482, 22249)
+GROUP BY id ORDER BY id
+"""

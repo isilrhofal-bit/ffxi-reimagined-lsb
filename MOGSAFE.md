@@ -48,6 +48,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- cc93615465 | 2026-12-17 | 1104 captures, listed in tools/mogsafe/changes/bard_songs_1217/citations.list at cc93615465 | Bard songs: which song replaces or drops another, from retail
 - 2b826b3060 | 2026-12-17 | 996 captures, listed in tools/mogsafe/changes/blue_learn_1217/citations.list at 2b826b3060 | Review fixes: mob_skills 1904, 1906 to 1908 and 3952 restored, pet_skills 788 animation 2614 from a player's pet; animations taken only from the kind of user that sends the row; Carol I and II of one element both stay, as retail
 - ad7c4584ef | 2026-12-17 | 279 captures, listed in tools/mogsafe/changes/blue_learn_1217/citations.list at ad7c4584ef | Carol II (446 to 453) and Endark II (856) scripts: retail effect and duration
 - 3166e1792f | 2026-12-17 | 279 captures, listed in tools/mogsafe/changes/blue_learn_1217/citations.list at 3166e1792f | 52 mob_skills animations set to the one value retail sends; 3968 to 3975 left, retail sends them per user

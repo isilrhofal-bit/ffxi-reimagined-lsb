@@ -55,6 +55,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/action_result_defeat_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/assist_channel_message_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/bard_song_rules_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/bitset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/char_points_queries_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/character_timer_tests.cpp
@@ -125,6 +126,7 @@ set_tests_properties(xi_test PROPERTIES LABELS "needs-db")
 # this executable never does. Add a test here only if it includes no map entity, zone or database
 # code. `ctest -L no-db` runs it.
 add_executable(xi_test_standalone
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/bard_song_rules_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_formulas_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_keyitem_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_respawn_tests.cpp
