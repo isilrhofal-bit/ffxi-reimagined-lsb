@@ -48,6 +48,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- a2ae8d07d3 | 2026-12-17 | 963 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at a2ae8d07d3 | Blue magic review fixes: player bounds for Mortal Ray, Reaving Wind, Bloodrake, Orcish Counterstance, Final Sting; 668 and 741 disabled
 - a69656cac3 | 2026-12-17 | 963 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at a69656cac3 | Blue magic leftovers: learn-from reasons corrected, Mighty Guard defense evidence
 - c83a693a15 | 2026-12-17 | 961 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at c83a693a15 | Scripts for the 29 active blue magic spells that had none
 - 3e8c8e1d34 | 2026-12-17 | 942 captures, listed in tools/mogsafe/changes/blue_spells_1217/citations.list at 3e8c8e1d34 | mob_skills.sql: 180 animations stored as retail sends them, not retail minus 2048
