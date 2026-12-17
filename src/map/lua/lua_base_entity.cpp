@@ -1074,6 +1074,25 @@ void CLuaBaseEntity::entityVisualPacket(const std::string& command, const sol::o
 }
 
 /************************************************************************
+ *  Function: entityVisualPacketInRange()
+ *  Purpose : Sends a visual packet on this entity, as caster and target, to every
+ *            character in range of it, and to the entity itself if it is a character
+ *  Example : player:entityVisualPacketInRange("fust")
+ *  Notes   : Retail sends a character's zone-in visual this way; SendEntityVisualPacket
+ *            does the same for an NPC by id
+ ************************************************************************/
+
+void CLuaBaseEntity::entityVisualPacketInRange(const std::string& command) const
+{
+    if (!m_PBaseEntity->loc.zone)
+    {
+        return;
+    }
+
+    m_PBaseEntity->loc.zone->PushPacket(m_PBaseEntity, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_MAPSCHEDULOR>(m_PBaseEntity, command.c_str()));
+}
+
+/************************************************************************
  *  Function: entityAnimationPacket()
  *  Purpose : Sends an animation packet to the entity
  *  Example : mob:entityAnimationPacket("sp00")
@@ -20774,6 +20793,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("injectPacket", CLuaBaseEntity::injectPacket);
     SOL_REGISTER("injectActionPacket", CLuaBaseEntity::injectActionPacket);
     SOL_REGISTER("entityVisualPacket", CLuaBaseEntity::entityVisualPacket);
+    SOL_REGISTER("entityVisualPacketInRange", CLuaBaseEntity::entityVisualPacketInRange);
     SOL_REGISTER("entityAnimationPacket", CLuaBaseEntity::entityAnimationPacket);
     SOL_REGISTER("sendDebugPacket", CLuaBaseEntity::sendDebugPacket);
     SOL_REGISTER("sendLinkshellConcierge", CLuaBaseEntity::sendLinkshellConcierge);

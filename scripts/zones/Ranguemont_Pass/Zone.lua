@@ -36,6 +36,12 @@ zoneObject.onZoneIn = function(player, prevZone)
     return cs
 end
 
+-- Retail sends fust on the character at every zone-in, from every entry, to the character and
+-- to the characters near it (tools/mogsafe/changes/zone_visuals_ranguemont_1217).
+zoneObject.afterZoneIn = function(player)
+    player:entityVisualPacketInRange('fust')
+end
+
 zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 end
 

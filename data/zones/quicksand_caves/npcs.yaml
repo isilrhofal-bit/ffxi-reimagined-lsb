@@ -710,6 +710,7 @@ npcs:
       entity_flags: 4099
       animation:    close_door
       moving:       1
+    status: normal
 
   17629729:
     script: _5sm
@@ -721,6 +722,7 @@ npcs:
       entity_flags: 4099
       animation:    close_door
       moving:       1
+    status: normal
 
   17629730:
     script: _5sn
@@ -732,6 +734,7 @@ npcs:
       entity_flags: 4099
       animation:    close_door
       moving:       1
+    status: normal
 
   17629731:
     script: _5so
@@ -743,6 +746,7 @@ npcs:
       entity_flags: 4099
       animation:    close_door
       moving:       1
+    status: normal
 
   17629732:
     script: _5sp
@@ -752,8 +756,9 @@ npcs:
         type: door
       door_id:      1886598495
       entity_flags: 4099
-      animation:    open_door
+      animation:    close_door
       moving:       1
+    status: normal
 
   17629733:
     script:       qm4

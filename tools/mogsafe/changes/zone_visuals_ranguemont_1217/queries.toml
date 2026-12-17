@@ -1,0 +1,14 @@
+# Retail evidence for the zone-in visual (0x039) of Ranguemont Pass (166): docs/bugs.md of the
+# client repository, 2026-12-17 row "Ranguemont Pass: retail sends fust on the character about 50
+# packets after every zone-in".
+#
+# Every zone-in to the zone. Mogsafe's tables do not hold 0x039, so
+# ../zone_visuals_1217/decode_visuals.mjs reads each capture's 0x039 packets from its .xicap into
+# evidence.jsonl. test_zone_visuals_ranguemont.py checks the zone script against it.
+[queries.zone_ins]
+sql = """
+SELECT capture_id, idx, zone_id, ts_ms, lens_url
+FROM zones
+WHERE zone_id = 166
+ORDER BY capture_id, idx
+"""

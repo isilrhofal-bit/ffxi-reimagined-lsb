@@ -10,6 +10,13 @@ passes the player makes the packet carry the character's id as caster and target
 (src/map/packets/s2c/0x039_mapschedulor.cpp), which is what retail sends; a call without an
 entity sends ids 0.
 
+Retail sends these visuals to the character zoning in only: arrivals.jsonl (decode_visuals.mjs,
+arrivals mode) holds the other characters who zoned in near the recorder in these captures, and
+no visual on any of them reached the recorder. In Ranguemont Pass the same reading finds fust on
+them (../zone_visuals_ranguemont_1217). The harness prints a send to the character alone
+(entityVisualPacket) as "player" and one to everyone in range (entityVisualPacketInRange) as
+"player+near", so the script checks below also check the recipients.
+
     python3 -I tools/mogsafe/changes/zone_visuals_1217/test_zone_visuals.py
 """
 
@@ -148,6 +155,13 @@ class ZoneVisuals(unittest.TestCase):
         ]
         self.assertEqual(len(early), 5)
         self.assertTrue(all(row["visuals"] == [] for row in early))
+
+    def test_recipients_character_only(self):
+        with open(HERE / "arrivals.jsonl", encoding="utf-8") as lines:
+            arrivals = [json.loads(line) for line in lines]
+
+        found = Counter((row["zone_id"], len(row["visuals"])) for row in arrivals)
+        self.assertEqual(found, {(PSOXJA, 0): 187, (SHROUDED_MAW, 0): 11, (FULL_MOON_FOUNTAIN, 0): 7})
 
     def test_no_zero_ids_in_retail(self):
         zero = [

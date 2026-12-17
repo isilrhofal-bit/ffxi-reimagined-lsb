@@ -1,0 +1,42 @@
+# Retail evidence for the entity visuals (0x039) that go with a door opening or closing: docs/bugs.md
+# of the client repository, 2026-12-17 row "LSB Hu'Xzoi Particle Gate _0y4 (index 408): retail
+# sends crki about 19 packets before the gate's animation changes to open and cryq when it
+# closes". Index 408 is the client numbering of 2021; the gate is the Cermet Portal at (420, 480),
+# _iy9 (16916889) in LSB and in the current client.
+#
+# Each row is a visit to Grand Palace of Hu'Xzoi (34) or Quicksand Caves (208) in a capture that
+# recorded 0x039 at all. Mogsafe's tables do not hold 0x039, so
+# ../zone_visuals_1217/decode_visuals.mjs (doors mode) reads each visit's door animation changes
+# (0x00E), the 0x039 packets on NPCs and the character's talks to NPCs (c2s 0x01A) from the
+# capture's .xicap into evidence.jsonl. test_door_visuals.py checks the scripts against it.
+#
+# Six captures are left out: their downloads returned HTTP 403 on 2026-12-17, so their packets
+# were not read: 1mYjtPnbGCoT, A5bKFSY3It57, H_iSJcfyhoOe, Ktc5EOEKBJlv, Y9ewmBbTq8rl and
+# yMnwHzatcDXv.
+[queries.visits]
+sql = """
+SELECT capture_id, idx, end_idx, zone_id, start_ms
+FROM zone_visits
+WHERE zone_id IN (34, 208)
+  AND capture_id IN (SELECT capture_id FROM sizes WHERE direction = 's2c' AND opcode = 57)
+  AND capture_id NOT IN ('1mYjtPnbGCoT', 'A5bKFSY3It57', 'H_iSJcfyhoOe', 'Ktc5EOEKBJlv',
+                         'Y9ewmBbTq8rl', 'yMnwHzatcDXv')
+ORDER BY capture_id, idx
+"""
+
+# The captures whose entity updates (0x00E) of the holes _5sl to _5sp give their status byte
+# (offset 0x20): 2 in every update, in all 25 (test_door_visuals.py, test_holes_spawned_and_closed).
+# These are the Quicksand Caves visits among the captures read for this change and for
+# ../zone_visuals_1217 and ../zone_visuals_ranguemont_1217 in which the holes were sent at all.
+[queries.hole_status]
+sql = """
+SELECT capture_id, idx, end_idx, zone_id
+FROM zone_visits
+WHERE zone_id = 208
+  AND capture_id IN ('0IZTzNOhWK7D', '0uRPBDBQLBQC', '99sZDCpis7_a', 'BQHyzoHqtKJz', 'bXrrGiEykwPb',
+                     '_EBR-R-xGgIL', 'f3mV-xvnQTZ9', 'FhjghXg75qEJ', 'fwdruyUcyVkV', 'gTUh-n5OFrbC',
+                     'HiesQZ4MQLhY', 'J6YKsmPKPdV-', 'k-AIj_7DrlP1', 'lcuTa1IumJmZ', 'MfwVDeOsha3O',
+                     'o_-ibuUszeym', 'pEE1aFXGvH8r', 'Q2x0jpkSWcSn', 'q9i7PY-G33s5', 'QpT9nhiuWg5O',
+                     't_5NPCHYB7ds', 'tLuPq_NxiiUP', 'TpTMYfN4XpTE', 'TuQQQLLzB8-_', 'WVvklGErGn0L')
+ORDER BY capture_id, idx
+"""

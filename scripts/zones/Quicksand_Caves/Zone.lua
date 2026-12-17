@@ -6,6 +6,19 @@ local ID = zones[xi.zone.QUICKSAND_CAVES]
 ---@type TZone
 local zoneObject = {}
 
+-- Holes in the sand that retail opens with a visual, by trigger area: the hole (offset from
+-- ID.npc.SAND_HOLE_OFFSET, _5sl) and the visual. Retail sends the visual on the hole to everyone
+-- near it when a character steps on it, opens the hole 1.6 s later and closes it 9 s after that
+-- (tools/mogsafe/changes/door_visuals_1217). The hole of trigger area 33 (_5sl) was never seen
+-- to open, so it is left out.
+local sandHoles =
+{
+    [30] = { offset = 3, visual = 'sc04' }, -- _5so
+    [31] = { offset = 4, visual = 'sc05' }, -- _5sp
+    [32] = { offset = 2, visual = 'sc03' }, -- _5sn
+    [34] = { offset = 1, visual = 'sc02' }, -- _5sm
+}
+
 zoneObject.onInitialize = function(zone)
     -- Weight Door System
     zone:registerCylindricalTriggerArea(1, -15, -60, 5)
@@ -69,6 +82,24 @@ zoneObject.onTriggerAreaEnter = function(player, triggerArea)
 
     -- holes in the sand
     if player and triggerAreaID >= 30 then
+        local sandHole = sandHoles[triggerAreaID]
+        local hole     = sandHole and GetNPCByID(ID.npc.SAND_HOLE_OFFSET + sandHole.offset)
+        if
+            hole and
+            hole:getAnimation() == xi.animation.CLOSE_DOOR and
+            hole:getLocalVar('opening') == 0
+        then
+            hole:setLocalVar('opening', 1)
+            SendEntityVisualPacket(hole:getID(), sandHole.visual)
+            hole:timer(1600, function(holeArg)
+                holeArg:setAnimation(xi.animation.OPEN_DOOR)
+                holeArg:timer(9000, function(holeClosing)
+                    holeClosing:setAnimation(xi.animation.CLOSE_DOOR)
+                    holeClosing:setLocalVar('opening', 0)
+                end)
+            end)
+        end
+
         switch (triggerAreaID): caseof
         {
             [30] = function()
