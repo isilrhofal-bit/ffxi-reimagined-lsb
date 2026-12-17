@@ -3,8 +3,9 @@
 Checks the zone-in visuals (0x039) that the zone scripts of Pso'Xja (9), The Shrouded Maw (10)
 and Full Moon Fountain (170) send against every retail zone-in in evidence.jsonl.
 
-No map server and no database: zone_in_visuals.lua runs each real Zone.lua's afterZoneIn under
-luajit with a stand-in player and prints the player:entityVisualPacket() calls. A call that
+No map server and no database: zone_in_visuals.lua runs the zone-in functions of each real
+Zone.lua that the map server calls (onInstanceZoneIn in an instance zone, onZoneIn, afterZoneIn)
+under luajit with a stand-in player and prints the player:entityVisualPacket() calls. A call that
 passes the player makes the packet carry the character's id as caster and target
 (src/map/packets/s2c/0x039_mapschedulor.cpp), which is what retail sends; a call without an
 entity sends ids 0.

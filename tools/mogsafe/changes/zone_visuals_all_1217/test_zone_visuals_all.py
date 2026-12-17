@@ -153,6 +153,21 @@ class ZoneVisualsAll(unittest.TestCase):
         visits = [row for row in self.recorded if row["zone_id"] == NYZUL]
         self.assertEqual([row["lens_url"] for row in visits if row["visuals"]], [])
 
+    def test_harness_calls_what_the_server_calls(self):
+        """
+        zone_in_visuals.lua calls onInstanceZoneIn (instance zones only), onZoneIn and
+        afterZoneIn, in that order, as the map server does. The fixtures send one visual from each.
+        """
+        fixtures = HERE / "fixtures"
+        found = script_visuals({
+            NYZUL: fixtures / "Nyzul_Isle" / "Zone.lua",
+            BHAFLAU: fixtures / "Bhaflau_Thickets" / "Zone.lua",
+            f"{BHAFLAU}:moghouse": fixtures / "Bhaflau_Thickets" / "Zone.lua",
+        })
+        self.assertEqual(found[NYZUL], (("ins1", "none"), ("zin1", "none"), ("aft1", "none")))
+        self.assertEqual(found[BHAFLAU], (("zin1", "none"), ("aft1", "none")))
+        self.assertEqual(found[f"{BHAFLAU}:moghouse"], (("zin1", "none"), ("aft1", "none")))
+
     def test_ruhmet_never_lop2_lop3_slp2_slp3(self):
         """Retail sends lop2, lop3, slp2 and slp3 in no recorded visit of any of the ten zones."""
         never = {"lop2", "lop3", "slp2", "slp3"}

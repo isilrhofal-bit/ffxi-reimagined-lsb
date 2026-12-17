@@ -6,8 +6,22 @@
 -- (the packet's caster and target ids are then 0, see 0x039_mapschedulor.cpp), and "other"
 -- for anything else.
 --
--- The zone-in functions are afterZoneIn, and onInstanceZoneIn for an instance zone (Nyzul
--- Isle), which LSB calls in its place.
+-- It calls the zone script functions that the map server calls at a zone-in, in its order:
+-- 1. onInstanceZoneIn(player, instance), in an instance zone only: the client's 0x00A
+--    (src/map/packets/c2s/0x00a_login.cpp:111) calls destZone->IncreaseZoneCounter, which in a
+--    CZoneInstance (src/map/zone_instance.cpp:194) calls luautils::OnInstanceZoneIn (line 239).
+--    A zone is a CZoneInstance when its data/zones/<zone>/zone.yaml type holds instanced
+--    (src/map/utils/zoneutils.cpp:889, CreateZone), and this reads the same file.
+-- 2. onZoneIn(player, prevZone), at every zone-in (0x00a_login.cpp:124, luautils::OnZoneIn).
+--    Its return is a cutscene id, which decides no visual, so it is not used here.
+-- 3. afterZoneIn(player), at every zone-in: 0x00a_login.cpp:181 queues zoneutils::AfterZoneIn
+--    4 s later for every zone-in, instance and Mog House included, and it calls
+--    luautils::AfterZoneIn (src/map/utils/zoneutils.cpp:1639).
+-- Steps 2 and 3 go through InteractionGlobal (scripts/globals/interaction/interaction_lookup.lua,
+-- onHandler), which always runs the zone's function for these two; mission and quest handlers
+-- that run beside it send no 0x039 (no entityVisualPacket outside scripts/zones and commands).
+-- A Mog House entry takes the same path with player:inMogHouse() true; the 0x00A sent for it
+-- carries LoginState MYROOM (src/map/packets/s2c/0x00a_login.cpp:213).
 --
 -- With no arguments it runs Pso'Xja (9), The Shrouded Maw (10) and Full Moon Fountain (170).
 -- Arguments name other zones as <zone id>=<script>, or <zone id>:moghouse=<script> for a zone-in
@@ -24,11 +38,30 @@
 -- requires. The zone-in functions under test only send visuals, so none of these values is
 -- used by them.
 local function anything()
-    return setmetatable({}, { __index = function(t, key)
-        local value = anything()
-        rawset(t, key, value)
-        return value
-    end })
+    return setmetatable({}, {
+        __index = function(t, key)
+            local value = anything()
+            rawset(t, key, value)
+            return value
+        end,
+
+        -- Functions of the globals, such as xi.helm.onZoneIn or xi.moghouse.onMoghouseZoneEvent.
+        __call = function()
+            return anything()
+        end,
+    })
+end
+
+-- Whether the zone of a script (scripts/zones/<Name>/Zone.lua) is an instance zone, from
+-- data/zones/<name>/zone.yaml as the server reads it.
+local function isInstanceZone(script)
+    local name = script:match('([^/]+)/Zone%.lua$'):lower()
+    local file = assert(io.open(string.format('data/zones/%s/zone.yaml', name), 'r'))
+    local text = file:read('*a')
+    file:close()
+
+    local types = text:match('\ntype:%s*(%b[])') or text:match('^type:%s*(%b[])') or ''
+    return types:find('instanced') ~= nil
 end
 
 xi = anything()
@@ -56,7 +89,11 @@ end
 
 for _, zone in ipairs(targets) do
     local zoneObject = dofile(zone.script)
-    local player = {}
+    -- Methods a zone-in function calls that no test needs answered return nil.
+    local player = setmetatable({}, { __index = function(t, key)
+        return function()
+        end
+    end })
 
     function player:entityVisualPacket(command, entity)
         local who = 'other'
@@ -91,9 +128,15 @@ for _, zone in ipairs(targets) do
         return { x = 1, y = 1, z = 1, rot = 0 }
     end
 
-    if zoneObject.onInstanceZoneIn then
+    if isInstanceZone(zone.script) and zoneObject.onInstanceZoneIn then
         zoneObject.onInstanceZoneIn(player, anything())
-    elseif zoneObject.afterZoneIn then
+    end
+
+    if zoneObject.onZoneIn then
+        zoneObject.onZoneIn(player, 0)
+    end
+
+    if zoneObject.afterZoneIn then
         zoneObject.afterZoneIn(player)
     end
 end
