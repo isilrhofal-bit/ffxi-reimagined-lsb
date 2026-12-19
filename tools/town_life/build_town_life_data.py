@@ -206,7 +206,8 @@ def read_lines(root, folder, ids):
 
 def build_gates(root):
     """{zone id: (folder, [gate])} for the town areas. The spot just inside a gate (px, py, pz) is where someone
-    coming in through it from the other side stands: the arrival point of the line back nearest to it."""
+    coming in through it from the other side stands: the arrival point of the line back nearest to it, and prot
+    is the facing there (that line's arrival facing). arot is the facing on arrival in `to`, the other area."""
     ids = zone_ids(root)
     lines = {}
     for folder in sorted(os.listdir(os.path.join(root, "data", "zones"))):
@@ -219,12 +220,12 @@ def build_gates(root):
         for g in lines.get(zid, []):
             g = dict(g)
             if g["to"] == zid:
-                g["px"], g["py"], g["pz"] = g["ax"], g["ay"], g["az"]
+                g["px"], g["py"], g["pz"], g["prot"] = g["ax"], g["ay"], g["az"], g["arot"]
             else:
                 back = [b for b in lines.get(g["to"], []) if b["to"] == zid]
                 if back:
                     b = min(back, key=lambda b: (b["ax"] - g["x"]) ** 2 + (b["az"] - g["z"]) ** 2)
-                    g["px"], g["py"], g["pz"] = b["ax"], b["ay"], b["az"]
+                    g["px"], g["py"], g["pz"], g["prot"] = b["ax"], b["ay"], b["az"], b["arot"]
             out.append(g)
         gates[zid] = (folder, out)
     return gates
@@ -262,7 +263,8 @@ def write_gates(gates, path):
         "-- from data/zones/<zone>/zone.yaml; do not edit by hand, run the script again.",
         "-- gates[area id] = { { to, x, y, z = the zone line in this area (walk here to leave),",
         "--                      ax, ay, az, arot = where you arrive in `to`,",
-        "--                      px, py, pz = the spot just inside this gate (where someone coming in stands) } }",
+        "--                      px, py, pz, prot = the spot just inside this gate (where someone coming in stands)",
+        "--                      and the facing there } }",
         "-- to == this area: a Mog House door.",
         "-----------------------------------",
         "local gates = {}",
@@ -273,7 +275,7 @@ def write_gates(gates, path):
         out.append("gates[%d] = -- %s" % (zid, folder))
         out.append("{")
         for g in lst:
-            inside = ", px = %.3f, py = %.3f, pz = %.3f" % (g["px"], g["py"], g["pz"]) if "px" in g else ""
+            inside = ", px = %.3f, py = %.3f, pz = %.3f, prot = %d" % (g["px"], g["py"], g["pz"], g["prot"]) if "px" in g else ""
             out.append("    { to = %d, x = %.3f, y = %.3f, z = %.3f, ax = %.3f, ay = %.3f, az = %.3f, arot = %d%s }, -- %s"
                        % (g["to"], g["x"], g["y"], g["z"], g["ax"], g["ay"], g["az"], g["arot"], inside, g["key"]))
         out.append("}")

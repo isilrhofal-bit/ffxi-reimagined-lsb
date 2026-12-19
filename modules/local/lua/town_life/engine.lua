@@ -38,8 +38,12 @@ engine.NEAR_PLAYER   = 5     -- yalms: an adventurer this close may notice you
 engine.WALK_RANGE    = 80    -- yalms: most walks go to a spot this close
 engine.FAMILY_RANGE  = 60    -- yalms: a family strolls to a place this close
 engine.GATE_REACHED  = 4     -- yalms: this close to a door or zone line counts as through it
+engine.LEAVE_RANGE   = 150   -- yalms: someone leaving walks only to a zone line or door this close
 engine.GIVE_UP       = 150   -- seconds on the way out before someone leaves where it stands
+engine.WALK_GIVE_UP  = 120   -- seconds an adventurer walks to a spot before it stops where it is
 engine.LAG_WAIT      = 5     -- yalms: a family's leader waits while one of its family is further behind
+engine.WAIT_LIMIT    = 15    -- seconds the leader waits; then anyone still behind is put at its place
+engine.DOOR_WAIT     = 20    -- seconds the rest of a family has to reach the door after the leader went in
 engine.ENTITY_FLAGS  = 27    -- the flags of the townspeople in npcs.yaml
 
 local data  = {}
@@ -127,19 +131,15 @@ local function dist2(ax, az, bx, bz)
     return (ax - bx) * (ax - bx) + (az - bz) * (az - bz)
 end
 
--- the hour with its minutes as a fraction
-local function hourNow()
-    return VanadielHour() + VanadielMinute() / 60
-end
+-- A draw: draw(n) gives 1 to n. With a key it is a small deterministic generator, so a role is the same
+-- person in every area and on every day; without one it is math.random.
+local function drawFor(key)
+    if key == nil then
+        return function(n)
+            return math.random(1, n)
+        end
+    end
 
--- FFXI rotation (0 to 255, 0 = east) of the direction from a to b
-local function rotTowards(a, b)
-    local angle = math.atan2(-(b.z - a.z), b.x - a.x) % (2 * math.pi)
-    return math.floor(angle / (2 * math.pi) * 256 + 0.5) % 256
-end
-
--- A small deterministic generator, so a role is the same person in every area and on every day
-local function seeded(key)
     local h = 2166136261
     for i = 1, #key do
         h = (h * 16777619 + string.byte(key, i)) % 4294967296
@@ -183,15 +183,42 @@ local nameParts =
     },
 }
 
--- name style of each look race; the child looks are Elvaan or Hume children (30, 31) and Mithra (29)
+-- The look races of the town's child NPCs (data/zones/*/npcs.yaml; not in xi.race). Sizes measured from
+-- the exported parts; girl and boy inferred from the names of the NPCs that use them.
+local childRace =
+{
+    MITHRA = 29,
+    GIRL   = 30,
+    BOY    = 31,
+}
+
+engine.childRace = childRace
+
+-- name style of each look race
 local raceStyle =
 {
-    [1] = 'hume', [2] = 'hume', [3] = 'elvaan', [4] = 'elvaan', [5] = 'taru', [6] = 'taru', [7] = 'mithra', [8] = 'galka',
-    [29] = 'mithra', [30] = 'elvaan', [31] = 'elvaan',
+    [xi.race.HUME_M]   = 'hume',
+    [xi.race.HUME_F]   = 'hume',
+    [xi.race.ELVAAN_M] = 'elvaan',
+    [xi.race.ELVAAN_F] = 'elvaan',
+    [xi.race.TARU_M]   = 'taru',
+    [xi.race.TARU_F]   = 'taru',
+    [xi.race.MITHRA]   = 'mithra',
+    [xi.race.GALKA]    = 'galka',
+    [childRace.MITHRA] = 'mithra',
+    [childRace.GIRL]   = 'elvaan',
+    [childRace.BOY]    = 'elvaan',
 }
 local adventurerRaces =
 {
-    [1] = 16, [2] = 14, [3] = 14, [4] = 10, [5] = 14, [6] = 12, [7] = 12, [8] = 8,
+    [xi.race.HUME_M]   = 16,
+    [xi.race.HUME_F]   = 14,
+    [xi.race.ELVAAN_M] = 14,
+    [xi.race.ELVAAN_F] = 10,
+    [xi.race.TARU_M]   = 14,
+    [xi.race.TARU_F]   = 12,
+    [xi.race.MITHRA]   = 12,
+    [xi.race.GALKA]    = 8,
 }
 
 -- draw(n) gives 1..n: math.random for the crowd, a seeded generator for a role
@@ -222,30 +249,11 @@ local function makeName(race, used, draw)
     return nil
 end
 
-local function randomDraw(n)
-    return math.random(1, n)
-end
-
 -----------------------------------
 -- Looks
 -----------------------------------
 local baseJobs  = { 'WAR', 'MNK', 'WHM', 'BLM', 'RDM', 'THF' }
 local extraJobs = { 'PLD', 'DRK', 'BST', 'BRD', 'RNG', 'SAM', 'NIN', 'DRG', 'SMN', 'BLU', 'COR', 'PUP', 'DNC', 'SCH', 'GEO', 'RUN' }
-
-local function pickJob(level)
-    if level < 30 or math.randomFloat(0, 1) < 0.35 then
-        return baseJobs[math.random(1, #baseJobs)]
-    end
-
-    return extraJobs[math.random(1, #extraJobs)]
-end
-
-local function adventurerLook(race, face, job, bracket)
-    local byJob = data.looks.outfits[job] or {}
-    local list  = byJob[bracket]
-    local gear  = (list and #list > 0) and list[math.random(1, #list)] or string.rep('0', 32)
-    return string.format('0x0100%02X%02X%s', face, race, gear)
-end
 
 -- a townsperson of this race: the gear of one of the town's own townspeople, a face of 0 to 15
 local function citizenLook(race, draw)
@@ -268,16 +276,26 @@ local function childLook(race)
     return string.format('0x0100%02X%02X%s', child.face, race, child.gear)
 end
 
+-- the same name and look for a role in every area
+local function roleIdentity(role)
+    local draw = drawFor(role.key)
+    local used = {}
+    local name = makeName(role.race, used, draw)
+    return name, citizenLook(role.race, draw)
+end
+
+engine.roleIdentity = roleIdentity
+
 local function childRaceFor(parentRace)
     if
-        parentRace == 7 and
-        data.looks.children[29] and
-        #data.looks.children[29] > 0
+        parentRace == xi.race.MITHRA and
+        data.looks.children[childRace.MITHRA] and
+        #data.looks.children[childRace.MITHRA] > 0
     then
-        return 29
+        return childRace.MITHRA
     end
 
-    return math.randomFloat(0, 1) < 0.5 and 30 or 31
+    return math.randomFloat(0, 1) < 0.5 and childRace.GIRL or childRace.BOY
 end
 
 -----------------------------------
@@ -307,7 +325,8 @@ local function buildGates(zoneId)
         if g.px then
             local x, y, z, how = nav.snap(zoneId, { x = g.px, y = g.py, z = g.pz }, nil, 'goal')
             if how ~= 'failed' then
-                local spot = { to = g.to, x = x, y = y, z = z, rot = g.arot }
+                -- facing as someone who has just come in here (arot is the facing in the other area)
+                local spot = { to = g.to, x = x, y = y, z = z, rot = g.prot }
                 if g.to == zoneId then
                     table.insert(doors, spot)
                 else
@@ -346,6 +365,14 @@ local function areaOf(zoneId)
         lastTick    = nil,
         filled      = false,
     }
+    -- the roles' names are theirs alone: no one else in the area may take one while a role is away
+    for _, role in ipairs(data.towns.roles or {}) do
+        local name = roleIdentity(role)
+        if name then
+            area.usedNames[name] = true
+        end
+    end
+
     areas[zoneId] = area
     return area
 end
@@ -513,7 +540,10 @@ local function removePerson(npc, area, person, how, after)
         area.slots[person.slot] = nil
     end
 
-    area.usedNames[person.name] = nil
+    if person.kind ~= 'worker' then
+        area.usedNames[person.name] = nil
+    end
+
     if person.role and area.roles[person.role.key] == person then
         area.roles[person.role.key] = nil
     end
@@ -758,7 +788,7 @@ local function startLeaving(npc, person, area)
         local near = {}
         for _, list in ipairs({ area.gates.exits, area.gates.doors }) do
             for _, g in ipairs(list) do
-                if dist2(pos.x, pos.z, g.x, g.z) <= engine.GIVE_UP * engine.GIVE_UP then
+                if dist2(pos.x, pos.z, g.x, g.z) <= engine.LEAVE_RANGE * engine.LEAVE_RANGE then
                     table.insert(near, g)
                 end
             end
@@ -845,13 +875,17 @@ local function thinkAdventurer(npc, person)
     end
 
     local zoneId = area.zoneId
-    local h      = hourNow()
+    local h      = VanadielHour() + VanadielMinute() / 60
 
     -- someone new arrives when someone leaves
     local function replace()
         local zone = GetZone(zoneId)
         local now  = areas[zoneId]
-        if zone and now and now.advCount < adventurerTarget(now, hourNow()) then
+        if
+            zone and
+            now and
+            now.advCount < adventurerTarget(now, VanadielHour() + VanadielMinute() / 60)
+        then
             spawnAdventurer(zone, now, 'arrive')
         end
     end
@@ -930,7 +964,10 @@ local function thinkAdventurer(npc, person)
     end
 
     if person.state == 'walk' then
-        if npc:isFollowingPath() and GetSystemTime() - person.walkStarted < 120 then
+        if
+            npc:isFollowingPath() and
+            GetSystemTime() - person.walkStarted < engine.WALK_GIVE_UP
+        then
             if walkStuck(npc, person) then
                 npc:clearPath()
             else
@@ -1022,7 +1059,10 @@ end
 -- how: 'start' (on a spot of its kind) or 'arrive' (through a zone line, out of the Mog House, or by a Home Point)
 spawnAdventurer = function(zone, area, how)
     local town = data.towns[area.zoneId]
-    if not town or area.advCount >= adventurerTarget(area, hourNow()) then
+    if
+        not town or
+        area.advCount >= adventurerTarget(area, VanadielHour() + VanadielMinute() / 60)
+    then
         return nil
     end
 
@@ -1056,11 +1096,24 @@ spawnAdventurer = function(zone, area, how)
     local at      = gate or spot
     local race    = pickWeighted(adventurerRaces)
     local bracket = pickWeighted(town.levels or { [10] = 1 })
-    local name    = makeName(race, area.usedNames, randomDraw)
+    local name    = makeName(race, area.usedNames, drawFor(nil))
+
+    -- the look: an outfit of a job at this level (the extra jobs from level 30), a face of 0 to 15
+    local job = extraJobs[math.random(1, #extraJobs)]
+    if bracket < 30 or math.randomFloat(0, 1) < 0.35 then
+        job = baseJobs[math.random(1, #baseJobs)]
+    end
+
+    local outfits = (data.looks.outfits[job] or {})[bracket]
+    local gear    = string.rep('0', 32)
+    if outfits and #outfits > 0 then
+        gear = outfits[math.random(1, #outfits)]
+    end
+
     local npc, person = spawnPerson(zone, area, {
         kind  = 'adventurer',
         name  = name,
-        look  = adventurerLook(race, math.random(0, 15), pickJob(bracket), bracket),
+        look  = string.format('0x0100%02X%02X%s', math.random(0, 15), race, gear),
         x     = at.x,
         y     = at.y,
         z     = at.z,
@@ -1123,7 +1176,8 @@ end
 
 -- the family's members (but the leader) walk to their places around the leader, hurrying when behind;
 -- returns how far the furthest one is behind: its distance from the leader beyond its place's distance
--- (measured to the leader, not to the place, which may be behind a wall and so out of reach)
+-- (measured to the leader, not to the place, which may be behind a wall and so out of reach), and the
+-- ones further behind than LAG_WAIT with their places: { npc, person, want }
 local function followLeader(area, group, leadNpc)
     local lead = leadNpc:getPos()
     local last = group.lastLead
@@ -1137,6 +1191,7 @@ local function followLeader(area, group, leadNpc)
     group.lastLead = { x = lead.x, z = lead.z }
     local speed    = data.towns[area.zoneId].speed
     local worst    = 0
+    local behind   = {}
     for i, person in ipairs(group.members) do
         if i > 1 and not person.gone then
             local npc = GetNPCByID(person.id)
@@ -1148,6 +1203,10 @@ local function followLeader(area, group, leadNpc)
                 local d    = math.sqrt(dist2(pos.x, pos.z, want.x, want.z))
                 local lag  = math.sqrt(dist2(pos.x, pos.z, lead.x, lead.z)) - math.sqrt(slot[1] * slot[1] + slot[2] * slot[2])
                 worst = math.max(worst, lag)
+                if lag > engine.LAG_WAIT then
+                    table.insert(behind, { npc = npc, person = person, want = want })
+                end
+
                 if d > 1.0 then
                     local hurry = d > 3 and speed.hurry or speed.walk
                     if person.speed ~= hurry then
@@ -1168,7 +1227,7 @@ local function followLeader(area, group, leadNpc)
         end
     end
 
-    return worst
+    return worst, behind
 end
 
 local function strollTarget(area, group, from)
@@ -1222,7 +1281,7 @@ local function thinkFamily(npc, person)
     end
 
     local group = person.group
-    local h     = hourNow()
+    local h     = VanadielHour() + VanadielMinute() / 60
     local pos   = npc:getPos()
     person.x, person.z = pos.x, pos.z
 
@@ -1231,11 +1290,30 @@ local function thinkFamily(npc, person)
         sendFamilyHome(area, group, npc)
     end
 
-    local worst = followLeader(area, group, npc)
+    local worst, behind = followLeader(area, group, npc)
 
     if group.state == 'home' then
-        if group.target == nil or reached(npc, group.target, engine.GATE_REACHED) then
-            removeGroup(area, group, group.target and 'door' or 'fade')
+        if group.target == nil then
+            removeGroup(area, group, 'fade')
+            return
+        end
+
+        -- the leader goes in; each of the others goes in when it reaches the door itself
+        if reached(npc, group.target, engine.GATE_REACHED) then
+            local door = group.target
+            for i, member in ipairs(group.members) do
+                local memberNpc = i > 1 and not member.gone and GetNPCByID(member.id)
+                if memberNpc then
+                    member.state     = 'toDoor'
+                    member.door      = door
+                    member.doorSince = GetSystemTime()
+                    goTo(memberNpc, member, door.x, door.y, door.z)
+                    schedule(memberNpc, member, engine.WALK_CHECK)
+                end
+            end
+
+            removePerson(npc, area, person, 'door')
+            leaveGroup(area, person)
             return
         end
 
@@ -1246,17 +1324,32 @@ local function thinkFamily(npc, person)
     end
 
     if group.state == 'walk' or group.state == 'home' then
-        -- the leader waits for anyone left behind, then walks on
+        -- the leader waits for anyone left behind, then walks on; after WAIT_LIMIT anyone still behind
+        -- (caught on something) is put at its place beside the leader
         if worst > engine.LAG_WAIT and not group.waiting then
             npc:clearPath()
-            group.waiting = true
+            group.waiting   = true
+            group.waitSince = GetSystemTime()
+        elseif group.waiting and GetSystemTime() - group.waitSince >= engine.WAIT_LIMIT then
+            for _, late in ipairs(behind) do
+                local x, y, z = nav.snap(late.npc, late.want, pos, 'anchor')
+                late.npc:clearPath()
+                late.npc:setPos(x, y, z, pos.rot or 0)
+            end
+
+            group.waiting = nil
+            goTo(npc, person, group.target.x, group.target.y, group.target.z)
         elseif group.waiting and worst <= engine.LAG_WAIT / 2 then
             group.waiting = nil
             goTo(npc, person, group.target.x, group.target.y, group.target.z)
         elseif
             group.state == 'walk' and
             not group.waiting and
-            (reached(npc, group.target, 2.5) or not npc:isFollowingPath())
+            (
+                reached(npc, group.target, 2.5) or
+                not npc:isFollowingPath() or
+                GetSystemTime() - person.walkStarted >= engine.WALK_GIVE_UP
+            )
         then
             group.state = 'pause'
             group.pauseUntil = GetSystemTime() + math.random(10, 25)
@@ -1282,10 +1375,43 @@ local function thinkFamily(npc, person)
     schedule(npc, person, engine.GROUP_CHECK)
 end
 
+-- one of a family on its way in after the leader: in at the door, or a fade after DOOR_WAIT
+local function thinkToDoor(npc, person)
+    local area = prelude(npc, person)
+    if not area then
+        return
+    end
+
+    if reached(npc, person.door, engine.GATE_REACHED) then
+        removePerson(npc, area, person, 'door')
+        leaveGroup(area, person)
+        return
+    end
+
+    if GetSystemTime() - person.doorSince >= engine.DOOR_WAIT then
+        removePerson(npc, area, person, 'fade')
+        leaveGroup(area, person)
+        return
+    end
+
+    if not npc:isFollowingPath() then
+        goTo(npc, person, person.door.x, person.door.y, person.door.z)
+    end
+
+    schedule(npc, person, engine.WALK_CHECK)
+end
+
 -- a partner of the other sex: of the same race, or a Hume for a Mithra (all women) or a Galka (all men)
 local partnerRace =
 {
-    [1] = 2, [2] = 1, [3] = 4, [4] = 3, [5] = 6, [6] = 5, [7] = 1, [8] = 2,
+    [xi.race.HUME_M]   = xi.race.HUME_F,
+    [xi.race.HUME_F]   = xi.race.HUME_M,
+    [xi.race.ELVAAN_M] = xi.race.ELVAAN_F,
+    [xi.race.ELVAAN_F] = xi.race.ELVAAN_M,
+    [xi.race.TARU_M]   = xi.race.TARU_F,
+    [xi.race.TARU_F]   = xi.race.TARU_M,
+    [xi.race.MITHRA]   = xi.race.HUME_M,
+    [xi.race.GALKA]    = xi.race.HUME_F,
 }
 
 local function spawnFamily(zone, area, index, plan, h)
@@ -1332,11 +1458,11 @@ local function spawnFamily(zone, area, index, plan, h)
             at = { x = x, y = y, z = z }
         end
 
-        local name = makeName(r, area.usedNames, randomDraw)
+        local name = makeName(r, area.usedNames, drawFor(nil))
         local npc, person = spawnPerson(zone, area, {
             kind  = isChild and 'child' or 'adult',
             name  = name,
-            look  = isChild and childLook(r) or citizenLook(r, randomDraw),
+            look  = isChild and childLook(r) or citizenLook(r, drawFor(nil)),
             x     = at.x,
             y     = at.y,
             z     = at.z,
@@ -1395,7 +1521,7 @@ local function thinkPlay(npc, person)
     local pos   = npc:getPos()
     local town  = data.towns[area.zoneId]
 
-    local h = hourNow()
+    local h = VanadielHour() + VanadielMinute() / 60
     if person.state ~= 'home' and not (h >= pa.from and h < pa.to) then
         person.state = 'home'
         local door = nearest(area.gates.doors, pos.x, pos.z) or nearest(area.gates.exits, pos.x, pos.z)
@@ -1480,7 +1606,7 @@ local function spawnChild(zone, area, index, pa, h, group)
     local race = childRaceFor(pickWeighted(town.folk))
     local fromHome = h < pa.from + 1 and nearest(area.gates.doors, pa.x, pa.z) or nil
     local at = fromHome or playPoint(zone, pa)
-    local name = makeName(race, area.usedNames, randomDraw)
+    local name = makeName(race, area.usedNames, drawFor(nil))
     local npc, person = spawnPerson(zone, area, {
         kind  = 'child',
         name  = name,
@@ -1540,16 +1666,6 @@ end
 
 engine.rolePhase = rolePhase
 
--- the same name and look for a role in every area
-local function roleIdentity(role)
-    local draw = seeded(role.key)
-    local used = {}
-    local name = makeName(role.race, used, draw)
-    return name, citizenLook(role.race, draw)
-end
-
-engine.roleIdentity = roleIdentity
-
 local function startRoleExit(npc, person, area)
     local phase = person.phase
     local pos   = npc:getPos()
@@ -1577,7 +1693,7 @@ local function thinkWorker(npc, person)
     end
 
     local role  = person.role
-    local phase = rolePhase(role, hourNow(), area.zoneId)
+    local phase = rolePhase(role, VanadielHour() + VanadielMinute() / 60, area.zoneId)
 
     if person.state == 'leaving' then
         if reached(npc, person.exit, engine.GATE_REACHED) then
@@ -1598,8 +1714,10 @@ local function thinkWorker(npc, person)
 
     -- its time here is over (or it only walks through): out it goes
     if phase == nil or phase.name ~= person.phase.name or person.phase.walkOnly then
-        startRoleExit(npc, person, area)
-        schedule(npc, person, engine.WALK_CHECK)
+        if startRoleExit(npc, person, area) then
+            schedule(npc, person, engine.WALK_CHECK)
+        end
+
         return
     end
 
@@ -1648,11 +1766,6 @@ local function spawnWorker(zone, area, role, phase)
     end
 
     local name, look = roleIdentity(role)
-    if area.usedNames[name] then
-        return nil
-    end
-
-    area.usedNames[name] = true
     local npc, person = spawnPerson(zone, area, {
         kind  = 'worker',
         name  = name,
@@ -1666,14 +1779,16 @@ local function spawnWorker(zone, area, role, phase)
         state = 'toWork',
     })
     if not npc then
-        area.usedNames[name] = nil
         return nil
     end
 
     person.phase = phase
     area.roles[role.key] = person
     if phase.walkOnly then
-        startRoleExit(npc, person, area)
+        -- false: no way out from here, and it has been removed again
+        if not startRoleExit(npc, person, area) then
+            return nil
+        end
     elseif phase.spawn == 'work' then
         person.state = 'work'
     else
@@ -1693,6 +1808,8 @@ think = function(npc, person)
         thinkAdventurer(npc, person)
     elseif person.kind == 'worker' then
         thinkWorker(npc, person)
+    elseif person.state == 'toDoor' then
+        thinkToDoor(npc, person)
     elseif person.group and person.group.plan == 'play' then
         thinkPlay(npc, person)
     elseif person.group and person.group.leader == person then
@@ -1726,7 +1843,7 @@ engine.tick = function(zone, force)
 
     area.lastTick   = now
     area.emptySince = nil
-    local h      = hourNow()
+    local h      = VanadielHour() + VanadielMinute() / 60
     local made   = 0
     local wanted = 0
 

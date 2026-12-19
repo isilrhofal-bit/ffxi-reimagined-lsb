@@ -63,6 +63,7 @@ xi.emote     = { POINT = 0, BOW = 1, LAUGH = 4, NO = 6, YES = 7, WAVE = 8, JOY =
 xi.msg       = { channel = { SYSTEM_3 = 29 } }
 xi.animationString = { STATUS_VISIBLE = 'deru', STATUS_DISAPPEAR = 'kesu' }
 xi.module    = {}
+dofile('scripts/enum/race.lua') -- the real enum, as the module uses it
 xi.player    = {}
 
 local stats = {}
@@ -76,6 +77,8 @@ local function resetStats()
         timerBeforeAi = 0,
         maxAlive     = {},
         gone         = {}, -- [entity id] = 'door' (went in or out at once) or 'fade' (the disappear effect)
+        goneAt       = {}, -- [entity id] = { x, z, ms } where and when it went
+        placed       = 0,  -- setPos calls (someone put somewhere without walking)
     }
 end
 
@@ -157,6 +160,7 @@ function entityClass:setStatus(s)
     self.status = s
     if s == xi.status.DISAPPEAR then
         stats.gone[self.id] = self.lastAnim == xi.animationString.STATUS_DISAPPEAR and 'fade' or 'door'
+        stats.goneAt[self.id] = { x = self.x, z = self.z, ms = clock.ms }
         entities[self.id] = nil
         self.zone.npcs[self.id] = nil
         self.dead = true
@@ -214,6 +218,7 @@ function entityClass:clearPath()
 end
 
 function entityClass:setPos(x, y, z)
+    stats.placed = stats.placed + 1
     self.x, self.y, self.z = x, y, z
 end
 
@@ -264,6 +269,7 @@ function zoneClass:insertDynamicEntity(t)
         y      = t.y,
         z      = t.z,
         rot    = t.rotation,
+        spawnRot = t.rotation,
         isNpc  = true,
         speed  = 50,
         vars   = {},
@@ -341,7 +347,8 @@ local function advance(ms, each)
     while clock.ms < stop do
         clock.ms = clock.ms + stepMs
         for _, e in pairs(entities) do
-            if e.path then
+            -- frozen: caught on something; it keeps its path but does not move
+            if e.path and not e.frozen then
                 local dx, dz = e.path.x - e.x, e.path.z - e.z
                 local d = math.sqrt(dx * dx + dz * dz)
                 local step = e.speed / 10 * stepMs / 1000
@@ -524,6 +531,42 @@ do
     check('schedule: 3:00 in Southern San d\'Oria: adventurers only (the night crowd of 10)', night.adv == 10 and night.adults == 0 and night.kids == 0 and night.workers == 0,
         string.format('adv %d adults %d kids %d workers %d', night.adv, night.adults, night.kids, night.workers))
 
+    -- an adventurer's look: an adult race, a face of 0 to 15, and an outfit of the outfit tables
+    local outfitGear = {}
+    for _, byBracket in pairs(realLooks.outfits) do
+        for _, list in pairs(byBracket) do
+            for _, gear in ipairs(list) do
+                outfitGear[gear] = true
+            end
+        end
+    end
+
+    local badLooks = 0
+    for id in pairs(people(230, 'adventurer')) do
+        local look = GetNPCByID(id).look
+        local face, race = tonumber(look:sub(7, 8), 16), tonumber(look:sub(9, 10), 16)
+        if
+            race < xi.race.HUME_M or
+            race > xi.race.GALKA or
+            face > 15 or
+            not outfitGear[look:sub(11)]
+        then
+            badLooks = badLooks + 1
+        end
+    end
+
+    check('looks: every adventurer has an adult race, a face of 0 to 15 and an outfit from the tables', badLooks == 0, badLooks)
+
+    -- the roles' names are kept for them while they are away, so no adventurer can take one
+    local unreserved = 0
+    for _, role in ipairs(realTowns.roles) do
+        if not engine.areas[230].usedNames[engine.roleIdentity(role)] then
+            unreserved = unreserved + 1
+        end
+    end
+
+    check('roles: every role\'s name is reserved when the area is made, before any role is out', unreserved == 0, unreserved)
+
     setHour(12)
     advance(60000)
     local day = { adv = countOf(people(230, 'adventurer')), adults = countOf(people(230, 'adult')), kids = countOf(people(230, 'child')), workers = countOf(people(230, 'worker')) }
@@ -586,7 +629,7 @@ local function testTown(opts)
             name     = 'Test Town',
             spots    = 'test',
             levels   = { [99] = 1 },
-            folk     = opts.folk or { [3] = 1, [4] = 1 },
+            folk     = opts.folk or { [xi.race.ELVAAN_M] = 1, [xi.race.ELVAAN_F] = 1 },
             speed    = { walk = 25, hurry = 40, play = 45 },
             crowd    = opts.crowd or { { from = 0, to = 24, count = 6 } },
             families = opts.families or { { from = 0, to = 24 } },
@@ -607,10 +650,10 @@ local function testTown(opts)
 
     local gates =
     {
-        [900] =
+        [900] = opts.gates or
         {
-            { to = 900, x = 50, y = 0, z = 50, ax = 48, ay = 0, az = 48, arot = 0, px = 48, py = 0, pz = 48 },
-            { to = 901, x = -60, y = 0, z = 0, ax = 0, ay = 0, az = 0, arot = 0, px = -55, py = 0, pz = 0 },
+            { to = 900, x = 50, y = 0, z = 50, ax = 48, ay = 0, az = 48, arot = 0, px = 48, py = 0, pz = 48, prot = 0 },
+            { to = 901, x = -60, y = 0, z = 0, ax = 0, ay = 0, az = 0, arot = 0, px = -55, py = 0, pz = 0, prot = 0 },
         },
     }
     return { towns = towns, spots = spots, gates = gates, looks = realLooks }
@@ -714,14 +757,24 @@ end
 
 -- couples: one man and one woman (Mithra are all women and Galka all men: their partner is a Hume)
 do
-    local partner = { [1] = 2, [2] = 1, [3] = 4, [4] = 3, [5] = 6, [6] = 5, [7] = 1, [8] = 2 }
+    local partner =
+    {
+        [xi.race.HUME_M]   = xi.race.HUME_F,
+        [xi.race.HUME_F]   = xi.race.HUME_M,
+        [xi.race.ELVAAN_M] = xi.race.ELVAAN_F,
+        [xi.race.ELVAAN_F] = xi.race.ELVAAN_M,
+        [xi.race.TARU_M]   = xi.race.TARU_F,
+        [xi.race.TARU_F]   = xi.race.TARU_M,
+        [xi.race.MITHRA]   = xi.race.HUME_M,
+        [xi.race.GALKA]    = xi.race.HUME_F,
+    }
     local couples, wrong = 0, 0
     for _ = 1, 6 do
         resetWorld()
         engine.setup(testTown({
             crowd    = { { from = 0, to = 24, count = 0 } },
             play     = {},
-            folk     = { [7] = 1, [8] = 1, [3] = 1 },
+            folk     = { [xi.race.MITHRA] = 1, [xi.race.GALKA] = 1, [xi.race.ELVAAN_M] = 1 },
             families =
             {
                 { from = 0, to = 24 }, { from = 0, to = 24 }, { from = 0, to = 24 }, { from = 0, to = 24 },
@@ -753,6 +806,105 @@ do
     end
 
     check('groups: every couple is a man and a woman, a Hume partner for a Mithra or a Galka', couples > 0 and wrong == 0, string.format('%d couples, %d wrong', couples, wrong))
+end
+
+
+-- a family member caught on something: the leader waits WAIT_LIMIT, then puts it at its place and walks on
+do
+    resetWorld()
+    engine.setup(testTown({ crowd = { { from = 0, to = 24, count = 0 } }, play = {}, spotCount = 40 }))
+    newZone(900)
+    local p = newPlayer('Tester')
+    putPlayer(p, 900)
+    setHour(10)
+    onGameIn(p)
+    advance(5000)
+    local group  = engine.areas[900].families[1]
+    local caught = GetNPCByID(group.members[2].id)
+    caught.frozen = true
+    local targets, last = 0, nil
+    advance(4 * 60000, function()
+        if group.target ~= last then
+            targets, last = targets + 1, group.target
+        end
+    end)
+
+    local lead = GetNPCByID(group.leader.id)
+    local d = math.sqrt((caught.x - lead.x) ^ 2 + (caught.z - lead.z) ^ 2)
+    check('groups: with one of the family caught on something, the family still walks on (no endless wait)', targets >= 3, targets)
+    check('groups: the one caught is put back at its place beside the leader', stats.placed > 0 and d <= 2 * engine.LAG_WAIT, string.format('placed %d, %.1f yalms', stats.placed, d))
+    removePlayer(p)
+end
+
+-- the leader caught on something while walking: after WALK_GIVE_UP the family stops and goes on from there
+do
+    resetWorld()
+    engine.setup(testTown({ crowd = { { from = 0, to = 24, count = 0 } }, play = {}, spotCount = 40 }))
+    newZone(900)
+    local p = newPlayer('Tester')
+    putPlayer(p, 900)
+    setHour(10)
+    onGameIn(p)
+    advance(5000)
+    local group = engine.areas[900].families[1]
+    local lead  = GetNPCByID(group.leader.id)
+    advance(60000, function()
+        if group.state == 'walk' and not lead.frozen then
+            lead.frozen = true
+        end
+    end)
+
+    local walkingSince = clock.ms
+    local longest = 0
+    advance(4 * 60000, function()
+        if group.state ~= 'walk' then
+            walkingSince = clock.ms
+        end
+
+        longest = math.max(longest, clock.ms - walkingSince)
+    end)
+
+    -- (120 s, engine.WALK_GIVE_UP, plus the leader's check interval)
+    check('groups: a leader caught while walking stops after about 2 minutes (no endless walk)', lead.frozen and longest <= 125 * 1000, string.format('%.0f s', longest / 1000))
+    removePlayer(p)
+end
+
+-- going home: each of the family goes in when it reaches the door itself, not when the leader does
+do
+    local far, wentIn, families = 0, 0, 0
+    for _ = 1, 4 do
+        resetWorld()
+        engine.setup(testTown({ crowd = { { from = 0, to = 24, count = 0 } }, play = {}, families = { { from = 8, to = 11 }, { from = 8, to = 11 } } }))
+        newZone(900)
+        local p = newPlayer('Tester')
+        putPlayer(p, 900)
+        setHour(10.8)
+        onGameIn(p)
+        advance(4000)
+        local ids = {}
+        for _, group in pairs(engine.areas[900].families) do
+            families = families + 1
+            for _, person in ipairs(group.members) do
+                table.insert(ids, person.id)
+            end
+        end
+
+        advance(4 * 60000)
+        for _, id in ipairs(ids) do
+            local at = stats.goneAt[id]
+            if stats.gone[id] == 'door' and at then
+                wentIn = wentIn + 1
+                if math.sqrt((at.x - 48) ^ 2 + (at.z - 48) ^ 2) > engine.GATE_REACHED + 0.5 then
+                    far = far + 1
+                end
+            end
+        end
+
+        removePlayer(p)
+    end
+
+    check('groups: everyone of a family who goes in at the door is at the door when they go in', families > 0 and wentIn > families and far == 0,
+        string.format('%d families, %d went in, %d of them away from the door', families, wentIn, far))
 end
 
 -----------------------------------
@@ -909,6 +1061,133 @@ do
     check('zoning: 17:30 the dockhand comes into Northern and goes into the Mog House', cameHome and wentIn and back == seen.north, tostring(back))
     removePlayer(north)
     removePlayer(port)
+end
+
+
+-- leaving: only a zone line within LEAVE_RANGE, also when the give-up time is changed (a time, not a distance)
+do
+    resetWorld()
+    local giveUp = engine.GIVE_UP
+    engine.GIVE_UP = 1000
+    engine.setup(testTown({
+        crowd = { { from = 0, to = 12, count = 14 }, { from = 12, to = 24, count = 0 } },
+        play  = {},
+        families = {},
+        gates =
+        {
+            { to = 900, x = 50, y = 0, z = 50, ax = 48, ay = 0, az = 48, arot = 0, px = 48, py = 0, pz = 48, prot = 0 },
+            { to = 901, x = -60, y = 0, z = 0, ax = 0, ay = 0, az = 0, arot = 0, px = -55, py = 0, pz = 0, prot = 0 },
+            { to = 902, x = 400, y = 0, z = 0, ax = 0, ay = 0, az = 0, arot = 0, px = 395, py = 0, pz = 0, prot = 0 },
+        },
+    }))
+    newZone(900)
+    local p = newPlayer('Tester')
+    putPlayer(p, 900)
+    setHour(11.8)
+    onGameIn(p)
+    advance(20000)
+    local toFar, left = 0, 0
+    local seen = {}
+    advance(8 * 60000, function()
+        for id, e in pairs(entities) do
+            if e.path and e.path.x > 300 and not seen[id] then
+                seen[id] = true
+                toFar = toFar + 1
+            end
+        end
+    end)
+
+    for _ in pairs(stats.gone) do
+        left = left + 1
+    end
+
+    engine.GIVE_UP = giveUp
+    check('leaving: nobody walks to a zone line further than LEAVE_RANGE (the give-up time does not change it)', left > 0 and toFar == 0, string.format('%d left, %d to the far line', left, toFar))
+    removePlayer(p)
+end
+
+-- a role whose way out cannot be found is not counted as made and gets no think of its own
+do
+    resetWorld()
+    local realNav = require('modules/local/lua/town_life/nav_guard')
+    local blockDoor = false
+    local nav = setmetatable({
+        snap = function(ref, point, anchor, mode)
+            if blockDoor and math.abs(point.x - 48) < 1 and math.abs(point.z - 48) < 1 then
+                return point.x, point.y, point.z, 'failed'
+            end
+
+            return realNav.snap(ref, point, anchor, mode)
+        end,
+    }, { __index = realNav })
+    local given = testTown({
+        crowd    = { { from = 0, to = 24, count = 0 } },
+        play     = {},
+        families = {},
+        gates    =
+        {
+            { to = 900, x = 50, y = 0, z = 50, ax = 48, ay = 0, az = 48, arot = 0, px = 48, py = 0, pz = 48, prot = 0 },
+        },
+        -- lives here, works in 901: at 7:00-7:30 it comes out of the door and walks to the line to 901
+        roles    =
+        {
+            { key = 'walker', race = xi.race.HUME_M, home = 900, work = 901, place = 'desk', from = 8, to = 9 },
+        },
+    })
+    given.nav = nav
+    engine.setup(given)
+    newZone(900)
+    local zone = zones[900]
+    setHour(3)
+    engine.tick(zone, true)
+    -- there is no line to 901 here, so its way out is the door; and the door cannot be reached
+    blockDoor = true
+    setHour(7.2)
+    local made = engine.tick(zone, true)
+    local thinks = 0
+    for _, t in ipairs(timers) do
+        if t.entity.isNpc and t.entity.zone == zone then
+            thinks = thinks + 1
+        end
+    end
+
+    check('roles: a role that cannot get out is not counted as made', made == 0, made)
+    check('roles: and only its fade is queued (no think on someone removed)', thinks <= 1, thinks)
+    check('roles: and it is not kept as the area\'s role', engine.areas[900].roles.walker == nil)
+end
+
+-- the real zone lines: someone coming in faces into this area (Southern from Northern, and back)
+do
+    resetWorld()
+    engine.setup()
+    newZone(230)
+    newZone(231)
+    local south = newPlayer('South')
+    local north = newPlayer('North')
+    putPlayer(south, 230)
+    putPlayer(north, 231)
+    local function arrival(zoneId, key)
+        for id, person in pairs(people(zoneId, 'worker')) do
+            if person.role.key == key then
+                return GetNPCByID(id) or nil
+            end
+        end
+
+        return nil
+    end
+
+    setHour(7.6) -- the groom comes into Northern from Southern (z6f0)
+    onGameIn(north)
+    advance(4000)
+    local groom = arrival(231, 'groom')
+    setHour(9.6) -- the tavern hand comes into Southern from Northern (z6e4)
+    onGameIn(south)
+    advance(4000)
+    local hand = arrival(230, 'tavern_hand')
+    check('zone lines: the groom comes into Northern facing 192 (z6f0\'s facing on arrival here)', groom and groom.spawnRot == 192, groom and groom.spawnRot)
+    check('zone lines: the tavern hand comes into Southern facing 64 (z6e4\'s facing on arrival here)', hand and hand.spawnRot == 64, hand and hand.spawnRot)
+    removePlayer(south)
+    removePlayer(north)
 end
 
 -----------------------------------

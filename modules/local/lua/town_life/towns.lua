@@ -23,10 +23,14 @@ local sandoriaLevels =
     [10] = 8, [20] = 6, [30] = 5, [40] = 4, [50] = 4, [60] = 4, [70] = 4, [80] = 4, [90] = 5, [99] = 56,
 }
 
--- Elvaan most, then Hume, a few Mithra (the races with child looks: 29 to 31)
+-- Elvaan most, then Hume, a few Mithra (the races of the child looks: engine.lua childRace)
 local sandoriaFolk =
 {
-    [3] = 34, [4] = 34, [1] = 13, [2] = 13, [7] = 6,
+    [xi.race.ELVAAN_M] = 34,
+    [xi.race.ELVAAN_F] = 34,
+    [xi.race.HUME_M]   = 13,
+    [xi.race.HUME_F]   = 13,
+    [xi.race.MITHRA]   = 6,
 }
 
 local sandoriaSpeed =
@@ -131,13 +135,13 @@ towns[232] = -- Port San d'Oria
 -- areas must have a zone line between them (gates.lua).
 towns.roles =
 {
-    { key = 'dockhand',    race = 3, home = 231, work = 232, place = 'dock',      from = 7,  to = 17 },
-    { key = 'clerk',       race = 4, home = 231, work = 232, place = 'warehouse', from = 8,  to = 18 },
-    { key = 'apprentice',  race = 1, home = 232, work = 231, place = 'smithy',    from = 7,  to = 18 },
-    { key = 'tavern_hand', race = 2, home = 231, work = 230, place = 'tavern',    from = 10, to = 21 },
-    { key = 'groom',       race = 3, home = 230, work = 231, place = 'stables',   from = 8,  to = 17 },
-    { key = 'shopkeeper',  race = 4, home = 232, work = 232, place = 'shop',      from = 8,  to = 18 },
-    { key = 'stallholder', race = 7, home = 232, work = 232, place = 'stall',     from = 9,  to = 16 },
+    { key = 'dockhand',    race = xi.race.ELVAAN_M, home = 231, work = 232, place = 'dock',      from = 7,  to = 17 },
+    { key = 'clerk',       race = xi.race.ELVAAN_F, home = 231, work = 232, place = 'warehouse', from = 8,  to = 18 },
+    { key = 'apprentice',  race = xi.race.HUME_M,   home = 232, work = 231, place = 'smithy',    from = 7,  to = 18 },
+    { key = 'tavern_hand', race = xi.race.HUME_F,   home = 231, work = 230, place = 'tavern',    from = 10, to = 21 },
+    { key = 'groom',       race = xi.race.ELVAAN_M, home = 230, work = 231, place = 'stables',   from = 8,  to = 17 },
+    { key = 'shopkeeper',  race = xi.race.ELVAAN_F, home = 232, work = 232, place = 'shop',      from = 8,  to = 18 },
+    { key = 'stallholder', race = xi.race.MITHRA,   home = 232, work = 232, place = 'stall',     from = 9,  to = 16 },
 }
 
 return towns
