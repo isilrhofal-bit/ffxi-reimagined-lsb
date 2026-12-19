@@ -68,7 +68,9 @@ xi.mog_garden.EASTERN_ADOULIN_DOCK = { x = -56.006, y = -0.650, z = -136.429, ro
 -- The place is kept in char variables, so it outlasts a logout in the garden. No capture shows a
 -- login in the garden followed by Whence I came, so whether retail keeps it then is not known.
 -- A character with no record (it entered before this record existed) goes to the Mog House of
--- its nation (NATION_MOG_HOUSE), never to its home point: no capture shows a home point here.
+-- its previous zone, as the Mog Dinghy did before, and when that has none (a relog in the garden
+-- makes the garden the previous zone) to the Mog House of its nation (NATION_MOG_HOUSE), never to
+-- its home point: no capture shows a home point here.
 -----------------------------------
 xi.mog_garden.whenceVar =
 {
@@ -136,6 +138,12 @@ xi.mog_garden.whenceICame = function(player)
 
     -- returnToOwnMogHouse refuses a zone without a Mog House or one no map process serves.
     if zoneId ~= 0 and player:returnToOwnMogHouse(zoneId) then
+        return
+    end
+
+    -- No record: the garden was entered before the record existed. Without a relog since, the
+    -- previous zone is still the one whose Mog House the character left.
+    if zoneId == 0 and player:returnToOwnMogHouse(player:getPreviousZone()) then
         return
     end
 

@@ -728,7 +728,16 @@ do
         whence(way, walker)
         check(string.format('%s: back to the city spot', way.name), { walker.pos.x, walker.pos.y, walker.pos.z, walker.pos.rot, walker.pos.zone, walker.returnedTo, walker.warped }, { 7.891, -0.15, -137.536, 161, 256, nil, nil })
 
-        -- No record (entered before it existed): the nation's Mog House, never the home point.
+        -- No record, still in the garden it entered from a Mog House before the record existed
+        -- (no relog): the previous zone's Mog House. A San d'Oria character from Port Jeuno.
+        local early = makePlayer()
+        early.nation   = 0
+        early.prevZone = 246
+        whence(way, early)
+        check(string.format('%s without a record, previous zone 246: Mog House of 246', way.name), { early.returnedTo, early.warped }, { 246, nil })
+
+        -- No record (entered before it existed, then relogged): the nation's Mog House, never
+        -- the home point.
         for nation, cityZone in pairs({ [0] = 230, [1] = 234, [2] = 238 }) do
             local old = makePlayer()
             old.nation   = nation
@@ -751,6 +760,54 @@ do
         whence(way, stuck)
         check(string.format('%s with nothing served: no warp, no move', way.name), { stuck.returnedTo, stuck.warped, stuck.pos }, { nil, nil, nil })
     end
+end
+
+-----------------------------------
+-- SoA 1-5 Pioneer Registration: Western Adoulin event 546 option 1 enters the garden from the
+-- city, and Whence I came then returns to that spot.
+-----------------------------------
+do
+    local mission = {}
+    local function missionEvent()
+        return { replaceDefault = function(self)
+            return self
+        end }
+    end
+
+    Mission =
+    {
+        new = function(_, areaId, missionId)
+            mission = { areaId = areaId, missionId = missionId, event = missionEvent }
+            return mission
+        end,
+    }
+    xi.mission = { log_id = { SOA = 12 }, id = { soa = { PIONEER_REGISTRATION = 6, LIFE_ON_THE_FRONTIER = 7 } } }
+    xi.keyItem = xi.keyItem or {}
+
+    local loaded = dofile('scripts/missions/soa/1_5_Pioneer_Registration.lua')
+    local finish
+    for _, section in ipairs(loaded.sections) do
+        local western = section[xi.zone.WESTERN_ADOULIN]
+        if western and western.onEventFinish and western.onEventFinish[546] then
+            finish = western.onEventFinish[546]
+        end
+    end
+
+    local pioneer = makePlayer()
+    pioneer.zoneId = xi.zone.WESTERN_ADOULIN
+    pioneer.x, pioneer.y, pioneer.z, pioneer.rot = 7.891, -0.150, -137.536, 161
+    finish(pioneer, 546, 1, nil)
+    check('SoA 1-5 546 option 1 arrives at the city arrival', { pioneer.pos.x, pioneer.pos.y, pioneer.pos.z, pioneer.pos.rot, pioneer.pos.zone }, { -2.517, 0.452, -5.068, 207, mogGardenZone })
+
+    pioneer.x, pioneer.y, pioneer.z, pioneer.pos = -2.517, 0.452, -5.068, nil
+    zone.onZoneIn(pioneer, xi.zone.WESTERN_ADOULIN)
+    local dockScript, dockNpc = scriptOf(0x1E)
+    dockScript.onEventFinish(pioneer, 1015, 1, dockNpc)
+    check('SoA 1-5 entry: Whence I came to the Western Adoulin spot', { pioneer.pos.x, pioneer.pos.y, pioneer.pos.z, pioneer.pos.rot, pioneer.pos.zone, pioneer.returnedTo }, { 7.891, -0.15, -137.536, 161, 256, nil })
+
+    local stays = makePlayer()
+    finish(stays, 546, 0, nil)
+    check('SoA 1-5 546 option 0 stays', stays.pos, nil)
 end
 
 -----------------------------------
