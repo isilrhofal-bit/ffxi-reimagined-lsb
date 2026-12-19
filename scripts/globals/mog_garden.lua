@@ -56,6 +56,106 @@ xi.mog_garden.WESTERN_ADOULIN_DOCK = { x = 7.664, y = -0.750, z = -147.050, rot 
 -- outside the Mog House (MyroomMapNumber 724, not the house's 292).
 xi.mog_garden.EASTERN_ADOULIN_DOCK = { x = -56.006, y = -0.650, z = -136.429, rot = 193 }
 
+-----------------------------------
+-- Whence I came: Mog Dinghy events 1015 and 1089 option 1, Green Thumb Moogle event 1016
+-- option 0xFFB00FF. Retail returns the character to where it entered the garden from
+-- (tools/mogsafe/changes/mog_garden_whence_1219, packets read in the commit that added this):
+-- * from its own Mog House (c2s 0x05E "zmrq" mode 127): 68 of 68 replies land in the Mog House
+--   of that same zone (s2c 0x00A LoginState 1), in San d'Oria, Bastok, Windurst, Jeuno and Adoulin;
+-- * from a city NPC event: 8 of 8 land in that city at the position and heading the character had
+--   when it left (iTkGl_psXzpL 68399 left from 26.211 -1.000 -52.953 198, and 70584 lands at
+--   26.211 -1.000 -52.952 198).
+-- The place is kept in char variables, so it outlasts a logout in the garden. No capture shows a
+-- login in the garden followed by Whence I came, so whether retail keeps it then is not known.
+-- A character with no record (it entered before this record existed) goes to the Mog House of
+-- its previous zone, as the Mog Dinghy did before, and when that has none (a relog in the garden
+-- makes the garden the previous zone) to the Mog House of its nation (NATION_MOG_HOUSE), never to
+-- its home point: no capture shows a home point here.
+-----------------------------------
+xi.mog_garden.whenceVar =
+{
+    ZONE = '[MogGarden]WhenceZone', -- zone the garden was entered from; 0: no record
+    CITY = '[MogGarden]WhenceCity', -- 1: from the city position below; 0: from the own Mog House
+    X    = '[MogGarden]WhenceX',    -- thousandths of a yalm
+    Y    = '[MogGarden]WhenceY',
+    Z    = '[MogGarden]WhenceZ',
+    ROT  = '[MogGarden]WhenceRot',
+}
+
+-- No capture shows a character without a known entry. Each nation's zone is the first of LSB's
+-- own starting zones for it (src/login/login_helpers.cpp, bastokStartingZones and the others);
+-- each has a Mog House.
+xi.mog_garden.NATION_MOG_HOUSE =
+{
+    [xi.nation.SANDORIA] = xi.zone.SOUTHERN_SAN_DORIA,
+    [xi.nation.BASTOK]   = xi.zone.BASTOK_MINES,
+    [xi.nation.WINDURST] = xi.zone.WINDURST_WATERS,
+}
+
+-- The s2c 0x00A on arrival from a city NPC event: x -2.517, heading 207 (iTkGl_psXzpL 12477,
+-- after Western Adoulin event 546 option 1). From a Mog House it is x 2.517 (Zone.lua).
+xi.mog_garden.CITY_ARRIVAL = { x = -2.517, y = 0.452, z = -5.068, rot = 207 }
+
+-- Called on arrival from the own Mog House in zoneId.
+xi.mog_garden.rememberMogHouseEntry = function(player, zoneId)
+    local var = xi.mog_garden.whenceVar
+    player:setCharVar(var.ZONE, zoneId)
+    player:setCharVar(var.CITY, 0)
+    player:setCharVar(var.X, 0)
+    player:setCharVar(var.Y, 0)
+    player:setCharVar(var.Z, 0)
+    player:setCharVar(var.ROT, 0)
+end
+
+-- Sends the character from where it stands in a city into the garden, remembering that place.
+xi.mog_garden.enterFromCity = function(player)
+    local var = xi.mog_garden.whenceVar
+    player:setCharVar(var.ZONE, player:getZoneID())
+    player:setCharVar(var.CITY, 1)
+    player:setCharVar(var.X, math.floor(player:getXPos() * 1000 + 0.5))
+    player:setCharVar(var.Y, math.floor(player:getYPos() * 1000 + 0.5))
+    player:setCharVar(var.Z, math.floor(player:getZPos() * 1000 + 0.5))
+    player:setCharVar(var.ROT, player:getRotPos())
+
+    local arrival = xi.mog_garden.CITY_ARRIVAL
+    player:setPos(arrival.x, arrival.y, arrival.z, arrival.rot, xi.zone.MOG_GARDEN)
+end
+
+-- Whence I came, for every NPC that offers it.
+xi.mog_garden.whenceICame = function(player)
+    local var    = xi.mog_garden.whenceVar
+    local zoneId = player:getCharVar(var.ZONE)
+
+    if zoneId ~= 0 and player:getCharVar(var.CITY) == 1 then
+        player:setPos(
+            player:getCharVar(var.X) / 1000,
+            player:getCharVar(var.Y) / 1000,
+            player:getCharVar(var.Z) / 1000,
+            player:getCharVar(var.ROT),
+            zoneId)
+        return
+    end
+
+    -- returnToOwnMogHouse refuses a zone without a Mog House or one no map process serves.
+    if zoneId ~= 0 and player:returnToOwnMogHouse(zoneId) then
+        return
+    end
+
+    -- No record: the garden was entered before the record existed. Without a relog since, the
+    -- previous zone is still the one whose Mog House the character left.
+    if zoneId == 0 and player:returnToOwnMogHouse(player:getPreviousZone()) then
+        return
+    end
+
+    local nationZone = xi.mog_garden.NATION_MOG_HOUSE[player:getNation()]
+    if nationZone and player:returnToOwnMogHouse(nationZone) then
+        return
+    end
+
+    print(string.format('Mog Garden: no Mog House to return %s to (record zone %d, nation %d)',
+        player:getName(), zoneId, player:getNation()))
+end
+
 xi.mog_garden.getRank = function(player)
     local rank = player:getCharVar('[MogGarden]Rank')
     if rank < 1 or rank > #data.maxCharges then

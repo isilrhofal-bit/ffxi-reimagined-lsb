@@ -1,0 +1,26 @@
+# Retail evidence for whence-1219 (client repository docs/bugs.md, 2026-12-19: the Mog Garden's
+# "Whence I came" sent the character to its home point). Where "Whence I came" puts a character:
+# the Mog Dinghy's event 1015 option 1 (garden dock), event 1089 option 1 (rearing grounds) and the
+# Green Thumb Moogle's event 1016 option 0xFFB00FF (268108031), the final reply (mode 0) of each.
+#
+# entered_from is the zone of the last visit before the garden visit the reply was made in (NULL
+# when the capture started in the garden or in the Mog House it entered the garden from);
+# next_zone is the zone of the visit after it. How each entry was made (a Mog House exit, c2s
+# 0x05E "zmrq" mode 127, or an NPC event in the city) and whether the landing was inside the Mog
+# House (s2c 0x00A LoginState 1) or at a city position are read from the captures' packets, not
+# from this table: scratch/whence-1219/scripts/whence.mjs and depart.mjs in the client
+# repository, results in the commit message.
+[queries.whence_replies]
+sql = """
+WITH r AS (
+  SELECT capture_id, idx, event_id, option, lens_url FROM events
+  WHERE zone_id = 280 AND kind = 'reply' AND mode = 0
+    AND (((event_id = 1015 OR event_id = 1089) AND option = 1) OR (event_id = 1016 AND option = 268108031))
+)
+SELECT r.capture_id AS capture_id, r.idx AS idx, r.event_id AS event_id, r.option AS option,
+  (SELECT argMax(zone_id, idx) FROM zone_visits AS v WHERE v.capture_id = r.capture_id AND v.idx < r.idx AND v.zone_id != 280) AS entered_from,
+  (SELECT argMin(zone_id, idx) FROM zone_visits AS v WHERE v.capture_id = r.capture_id AND v.idx > r.idx) AS next_zone,
+  r.lens_url AS lens_url
+FROM r
+ORDER BY capture_id, idx
+"""

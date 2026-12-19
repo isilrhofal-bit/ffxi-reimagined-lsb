@@ -14,7 +14,10 @@ zoneObject.onZoneIn = function(player, prevZone)
         player:getYPos() == 0 and
         player:getZPos() == 0
     then
-        -- Retail 0x00A on arrival from the Mog House (capture 2026-12-10): x 2.517, heading 207.
+        -- Only the Mog House exit (c2s 0x05E mode 127) arrives at 0 0 0; a city NPC event arrives
+        -- at xi.mog_garden.CITY_ARRIVAL. Retail 0x00A on arrival from the Mog House (capture
+        -- 2026-12-10): x 2.517, heading 207.
+        xi.mog_garden.rememberMogHouseEntry(player, prevZone)
         player:setPos(2.517, 0.452, -5.068, 207)
     end
 

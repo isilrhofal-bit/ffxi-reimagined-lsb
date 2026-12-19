@@ -21,8 +21,21 @@ local clock = { now = startTime, midnight = nextMidnight }
 -- Core stand-ins
 -----------------------------------
 xi = {}
-xi.zone   = { MOG_GARDEN = mogGardenZone, WESTERN_ADOULIN = 256, EASTERN_ADOULIN = 257 }
+xi.zone   =
+{
+    MOG_GARDEN         = mogGardenZone,
+    WESTERN_ADOULIN    = 256,
+    EASTERN_ADOULIN    = 257,
+    SOUTHERN_SAN_DORIA = 230,
+    BASTOK_MINES       = 234,
+    WINDURST_WATERS    = 238,
+}
 xi.status = { NORMAL = 0, DISAPPEAR = 2 }
+xi.nation = { SANDORIA = 0, BASTOK = 1, WINDURST = 2 }
+
+-- Zones whose own Mog House player:returnToOwnMogHouse accepts (zoneutils::HasMogHouse: the
+-- zmr* and zms* entrances), as far as these tests use them.
+local mogHouseZones = { [230] = true, [232] = true, [234] = true, [236] = true, [238] = true, [239] = true, [240] = true, [241] = true, [245] = true, [246] = true, [256] = true, [257] = true }
 
 -- Script name to first NPC id, read from data/zones/mog_garden/npcs.yaml.
 local firstIds = {}
@@ -101,9 +114,29 @@ local function makePlayer()
         x         = 0,
         y         = 0,
         z         = 0,
+        rot       = 0,
+        zoneId    = mogGardenZone,
         prevZone  = 0,
-        hasHome   = true,
+        nation    = 0,
+        served    = true,
+        returns   = {},
     }
+
+    function player:getRotPos()
+        return self.rot
+    end
+
+    function player:getZoneID()
+        return self.zoneId
+    end
+
+    function player:getNation()
+        return self.nation
+    end
+
+    function player:getName()
+        return 'Tester'
+    end
 
     function player:getXPos()
         return self.x
@@ -121,9 +154,15 @@ local function makePlayer()
         return self.prevZone
     end
 
+    -- As the core: true and sent home only for a zone with a Mog House that a process serves.
     function player:returnToOwnMogHouse(zoneId)
-        self.returnedTo = zoneId
-        return self.hasHome
+        table.insert(self.returns, zoneId)
+        if mogHouseZones[zoneId] and self.served then
+            self.returnedTo = zoneId
+            return true
+        end
+
+        return false
     end
 
     function player:warp()
@@ -618,23 +657,157 @@ do
 
     dockScript.onTrigger(dock, dockNpc)
     check('dock dinghy start', dock.events[1].id, 1015)
+end
 
-    -- Option 1 (Whence I came): back into the own Mog House of the previous zone; warp only
-    -- when the core refuses (that zone has no Mog House).
-    for _, csid in ipairs({ 1015, 1089 }) do
-        local home = makePlayer()
-        home.prevZone = 230
+-----------------------------------
+-- Whence I came: Mog Dinghy 1015 and 1089 option 1, Green Thumb Moogle 1016 option 0xFFB00FF.
+-- Retail (tools/mogsafe/changes/mog_garden_whence_1219): back into the Mog House the garden was
+-- entered from, or to the city position it was entered from; never the home point.
+-----------------------------------
+do
+    local dockScript, dockNpc   = scriptOf(0x1E)
+    local thumbScript, thumbNpc = scriptOf(ID.npc.GREEN_THUMB_MOOGLE - firstId)
+    local whenceWays =
+    {
+        { name = 'dinghy 1015', script = dockScript,  npc = dockNpc,  csid = 1015, option = 1 },
+        { name = 'dinghy 1089', script = dockScript,  npc = dockNpc,  csid = 1089, option = 1 },
+        { name = 'moogle 1016', script = thumbScript, npc = thumbNpc, csid = 1016, option = 0xFFB00FF },
+    }
 
-        dockScript.onEventFinish(home, csid, 1, dockNpc)
-        check(string.format('%d option 1 returns to the Mog House of zone 230', csid), { home.returnedTo, home.warped }, { 230, nil })
-
-        local lost = makePlayer()
-        lost.prevZone = 100
-        lost.hasHome  = false
-
-        dockScript.onEventFinish(lost, csid, 1, dockNpc)
-        check(string.format('%d option 1 falls back to warp', csid), lost.warped, true)
+    local function whence(way, player)
+        way.script.onEventFinish(player, way.csid, way.option, way.npc)
     end
+
+    -- The Mog House exit arrives at 0 0 0 with the house's zone as the previous zone.
+    local function arriveFromMogHouse(player, zoneId)
+        player.x, player.y, player.z = 0, 0, 0
+        player.prevZone = zoneId
+        zone.onZoneIn(player, zoneId)
+        player.x, player.y, player.z = player.pos.x, player.pos.y, player.pos.z
+        player.pos = nil
+    end
+
+    -- A login in the garden: the same char variables, the saved position, and the previous zone
+    -- the map server has then (the garden itself after a logout there).
+    local function relog(player)
+        local again = makePlayer()
+        again.charVars = player.charVars
+        again.x, again.y, again.z = player.x, player.y, player.z
+        again.prevZone = mogGardenZone
+        again.nation   = player.nation
+        zone.onZoneIn(again, mogGardenZone)
+        return again
+    end
+
+    for _, way in ipairs(whenceWays) do
+        -- Each city's Mog House: Windurst Woods, Port San d'Oria, Port Bastok, Port Jeuno,
+        -- Western and Eastern Adoulin (the captures' entries).
+        for _, home in ipairs({ 241, 232, 236, 246, 256, 257 }) do
+            local player = makePlayer()
+            arriveFromMogHouse(player, home)
+            whence(way, player)
+            check(string.format('%s: back into the Mog House of %d', way.name, home), { player.returnedTo, player.warped, player.pos }, { home, nil, nil })
+        end
+
+        -- Logout and login in the garden: the entry is kept.
+        local player = makePlayer()
+        arriveFromMogHouse(player, 241)
+        local again = relog(player)
+        whence(way, again)
+        check(string.format('%s after a relog: the Mog House of 241', way.name), { again.returnedTo, again.warped }, { 241, nil })
+
+        -- Entered from a city NPC event (SoA 1-5, Western Adoulin event 546): back to that spot.
+        local walker = makePlayer()
+        walker.zoneId = 256
+        walker.x, walker.y, walker.z, walker.rot = 7.891, -0.150, -137.536, 161
+        xi.mog_garden.enterFromCity(walker)
+        check('city entry arrives at x -2.517', { walker.pos.x, walker.pos.y, walker.pos.z, walker.pos.rot, walker.pos.zone }, { -2.517, 0.452, -5.068, 207, mogGardenZone })
+        walker.x, walker.y, walker.z, walker.pos = -2.517, 0.452, -5.068, nil
+        walker.prevZone = 256
+        zone.onZoneIn(walker, 256)
+        whence(way, walker)
+        check(string.format('%s: back to the city spot', way.name), { walker.pos.x, walker.pos.y, walker.pos.z, walker.pos.rot, walker.pos.zone, walker.returnedTo, walker.warped }, { 7.891, -0.15, -137.536, 161, 256, nil, nil })
+
+        -- No record, still in the garden it entered from a Mog House before the record existed
+        -- (no relog): the previous zone's Mog House. A San d'Oria character from Port Jeuno.
+        local early = makePlayer()
+        early.nation   = 0
+        early.prevZone = 246
+        whence(way, early)
+        check(string.format('%s without a record, previous zone 246: Mog House of 246', way.name), { early.returnedTo, early.warped }, { 246, nil })
+
+        -- No record (entered before it existed, then relogged): the nation's Mog House, never
+        -- the home point.
+        for nation, cityZone in pairs({ [0] = 230, [1] = 234, [2] = 238 }) do
+            local old = makePlayer()
+            old.nation   = nation
+            old.prevZone = mogGardenZone
+            whence(way, old)
+            check(string.format('%s without a record, nation %d: Mog House of %d', way.name, nation, cityZone), { old.returnedTo, old.warped }, { cityZone, nil })
+        end
+
+        -- A recorded zone without a Mog House (a GM !zone from the field): the nation's.
+        local field = makePlayer()
+        field.nation = 1
+        arriveFromMogHouse(field, 100)
+        whence(way, field)
+        check(string.format('%s from a zone without a Mog House: nation Mog House', way.name), { field.returns, field.returnedTo, field.warped }, { { 100, 234 }, 234, nil })
+
+        -- Nothing served: the character stays, still not warped.
+        local stuck = makePlayer()
+        stuck.served = false
+        arriveFromMogHouse(stuck, 241)
+        whence(way, stuck)
+        check(string.format('%s with nothing served: no warp, no move', way.name), { stuck.returnedTo, stuck.warped, stuck.pos }, { nil, nil, nil })
+    end
+end
+
+-----------------------------------
+-- SoA 1-5 Pioneer Registration: Western Adoulin event 546 option 1 enters the garden from the
+-- city, and Whence I came then returns to that spot.
+-----------------------------------
+do
+    local mission = {}
+    local function missionEvent()
+        return { replaceDefault = function(self)
+            return self
+        end }
+    end
+
+    Mission =
+    {
+        new = function(_, areaId, missionId)
+            mission = { areaId = areaId, missionId = missionId, event = missionEvent }
+            return mission
+        end,
+    }
+    xi.mission = { log_id = { SOA = 12 }, id = { soa = { PIONEER_REGISTRATION = 6, LIFE_ON_THE_FRONTIER = 7 } } }
+    xi.keyItem = xi.keyItem or {}
+
+    local loaded = dofile('scripts/missions/soa/1_5_Pioneer_Registration.lua')
+    local finish
+    for _, section in ipairs(loaded.sections) do
+        local western = section[xi.zone.WESTERN_ADOULIN]
+        if western and western.onEventFinish and western.onEventFinish[546] then
+            finish = western.onEventFinish[546]
+        end
+    end
+
+    local pioneer = makePlayer()
+    pioneer.zoneId = xi.zone.WESTERN_ADOULIN
+    pioneer.x, pioneer.y, pioneer.z, pioneer.rot = 7.891, -0.150, -137.536, 161
+    finish(pioneer, 546, 1, nil)
+    check('SoA 1-5 546 option 1 arrives at the city arrival', { pioneer.pos.x, pioneer.pos.y, pioneer.pos.z, pioneer.pos.rot, pioneer.pos.zone }, { -2.517, 0.452, -5.068, 207, mogGardenZone })
+
+    pioneer.x, pioneer.y, pioneer.z, pioneer.pos = -2.517, 0.452, -5.068, nil
+    zone.onZoneIn(pioneer, xi.zone.WESTERN_ADOULIN)
+    local dockScript, dockNpc = scriptOf(0x1E)
+    dockScript.onEventFinish(pioneer, 1015, 1, dockNpc)
+    check('SoA 1-5 entry: Whence I came to the Western Adoulin spot', { pioneer.pos.x, pioneer.pos.y, pioneer.pos.z, pioneer.pos.rot, pioneer.pos.zone, pioneer.returnedTo }, { 7.891, -0.15, -137.536, 161, 256, nil })
+
+    local stays = makePlayer()
+    finish(stays, 546, 0, nil)
+    check('SoA 1-5 546 option 0 stays', stays.pos, nil)
 end
 
 -----------------------------------

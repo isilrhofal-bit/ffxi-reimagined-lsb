@@ -49,7 +49,7 @@ entity.onEventFinish = function(player, csid, option, npc)
         xi.shop.general(player, stock)
 
     elseif csid == 1016 and option == 0xFFB00FF then -- Leave this Mog Garden -> Whence I Came
-        player:warp() -- Workaround for now, the last zone seems to get messed up due to mog house issues.
+        xi.mog_garden.whenceICame(player)
     end
 end
 
