@@ -64,7 +64,7 @@ mission.sections =
             {
                 [546] = function(player, csid, option, npc)
                     if option == 1 then
-                        player:setPos(0, 0, 0, 0, xi.zone.MOG_GARDEN)
+                        xi.mog_garden.enterFromCity(player)
                     end
                 end,
             },

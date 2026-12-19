@@ -34,11 +34,7 @@ entity.onEventFinish = function(player, csid, option, npc)
     -- Option 2 of 1089 and option 3 of 1015 are from captures; the other options follow the
     -- existing script's reading (1: whence I came, 2: Western Adoulin, 3: Eastern Adoulin).
     if option == 1 then
-        -- Whence I came: back into the own Mog House the garden was entered from. The garden is
-        -- entered only from a Mog House, and zoning sets the previous zone on every zone-out.
-        if not player:returnToOwnMogHouse(player:getPreviousZone()) then
-            player:warp()
-        end
+        xi.mog_garden.whenceICame(player)
     elseif option == 2 then
         local dock = xi.mog_garden.WESTERN_ADOULIN_DOCK
         player:setPos(dock.x, dock.y, dock.z, dock.rot, xi.zone.WESTERN_ADOULIN)
