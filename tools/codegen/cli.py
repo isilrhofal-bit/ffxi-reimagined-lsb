@@ -6,10 +6,11 @@ from .enum_codegen import emit_pure_enum, emit_table_enums
 from .validate import validate_data_yamls
 
 
-def enum_inputs_newer_than(stamp: Path) -> bool:
-    if not stamp.exists():
+def enum_inputs_newer_than(stamps: list[Path]) -> bool:
+    """True when any stamp is missing or older than an input, so some output may be missing or stale."""
+    if not all(stamp.exists() for stamp in stamps):
         return True
-    stamp_mtime = stamp.stat().st_mtime
+    stamp_mtime = min(stamp.stat().st_mtime for stamp in stamps)
     inputs = [
         *Path(__file__).parent.glob("*.py"),
         *TEMPLATES_DIR.glob("*.j2"),
@@ -32,14 +33,18 @@ def main():
 
     build_root = Path(args.build_dir)
     schemas_dir = ROOT / "data" / "schemas"
-    stamp = build_root / "generated" / ".enum_codegen.stamp"
-    if not enum_inputs_newer_than(stamp):
+    out_dir = build_root / "generated" / "data" / "enums"
+    lua_out_dir = ROOT / "scripts" / "enum"
+    # One stamp beside each output directory: the headers live in the build tree and the Lua in
+    # the source tree, and either can go while the other stays (a fresh checkout against a kept
+    # build tree, as a Docker build with a cached build directory has). A stamp only vouches for
+    # the outputs next to it. Keep these paths in step with cmake/project/Codegen.cmake.
+    stamps = [build_root / "generated" / ".enum_codegen.stamp", lua_out_dir / ".enum_codegen.stamp"]
+    if not enum_inputs_newer_than(stamps):
         if args.validate:
             validate_data_yamls(schemas_dir)
         return
 
-    out_dir = build_root / "generated" / "data" / "enums"
-    lua_out_dir = ROOT / "scripts" / "enum"
     for directory in (out_dir, lua_out_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
@@ -60,8 +65,9 @@ def main():
         if enum["lua"]:
             write_if_changed(lua_out_dir / (enum["lua"]["name"] + ".codegen.lua"), enum["lua"]["content"])
 
-    stamp.parent.mkdir(parents=True, exist_ok=True)
-    stamp.touch()
+    for stamp in stamps:
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.touch()
 
     if args.validate:
         validate_data_yamls(schemas_dir)

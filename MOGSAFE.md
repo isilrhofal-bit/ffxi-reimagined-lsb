@@ -48,6 +48,7 @@ rewrites that file, so a citation names the commit whose copy of the file it mea
 
 ## Changes
 
+- cfb3ff17aa | 2026-12-20 | 3Nx-h-7Gynmb, 5LT_KECyU2I3, Z5JUL053vKHN, l7Ya8QiLAKcU, teqO_B540XR- | 0x00E: an equipped look and a name share a packet only in the long layout (Adventuring Fellow packets)
 - f48ce0a30c | 2026-12-19 | 86 captures, listed in tools/mogsafe/changes/mog_garden_whence_1219/citations.list at f48ce0a30c | Mog Garden Whence I came: where retail returns a character
 - cc93615465 | 2026-12-17 | 1104 captures, listed in tools/mogsafe/changes/bard_songs_1217/citations.list at cc93615465 | Bard songs: which song replaces or drops another, from retail
 - 2b826b3060 | 2026-12-17 | 996 captures, listed in tools/mogsafe/changes/blue_learn_1217/citations.list at 2b826b3060 | Review fixes: mob_skills 1904, 1906 to 1908 and 3952 restored, pet_skills 788 animation 2614 from a player's pet; animations taken only from the kind of user that sends the row; Carol I and II of one element both stay, as retail

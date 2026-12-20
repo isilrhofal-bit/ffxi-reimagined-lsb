@@ -62,11 +62,16 @@ file(GLOB_RECURSE ENUM_CODEGEN_INPUTS CONFIGURE_DEPENDS
 )
 list(FILTER ENUM_CODEGEN_INPUTS EXCLUDE REGEX "^${CMAKE_SOURCE_DIR}/data/zones/")
 
-# The headers it writes depend on what the YAML declares, so the stamp stands in for them.
-# Targets that include them depend on enum_codegen.
+# The headers and Lua files it writes depend on what the YAML declares, so stamps stand in for
+# them: one in the build tree for the headers, one in scripts/enum for the Lua. A stamp only
+# vouches for the outputs beside it, so a source tree without its Lua files (a fresh checkout
+# built against a kept build directory, as the Docker image build does) runs the codegen again.
+# tools/codegen/cli.py writes and checks the same two paths.
+# Targets that include the headers depend on enum_codegen.
 set(ENUM_CODEGEN_STAMP ${CMAKE_BINARY_DIR}/generated/.enum_codegen.stamp)
+set(ENUM_CODEGEN_LUA_STAMP ${CMAKE_SOURCE_DIR}/scripts/enum/.enum_codegen.stamp)
 add_custom_command(
-    OUTPUT ${ENUM_CODEGEN_STAMP}
+    OUTPUT ${ENUM_CODEGEN_STAMP} ${ENUM_CODEGEN_LUA_STAMP}
     COMMAND ${Python_EXECUTABLE} -m tools.codegen ${CMAKE_BINARY_DIR}
     DEPENDS ${ENUM_CODEGEN_INPUTS}
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}

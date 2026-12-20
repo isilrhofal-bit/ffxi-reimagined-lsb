@@ -260,11 +260,17 @@ auto getTransportNPCName(CBaseEntity* PEntity) -> std::string
 
 CEntityUpdatePacket::CEntityUpdatePacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask)
 {
+    clear(PEntity);
+    updateWith(PEntity, type, updatemask);
+}
+
+void CEntityUpdatePacket::clear(const CBaseEntity* PEntity)
+{
+    buffer_.fill(0);
     this->setType(0x0E);
     this->setSize(0x58);
 
     ref<uint32>(0x04) = PEntity->id;
-    updateWith(PEntity, type, updatemask);
 }
 
 void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask)
@@ -275,6 +281,39 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
         // Should only be able to update packets about the same character.
         ShowError("Unable to update entity update packet for %d with data from %d", currentId, PEntity->id);
         return;
+    }
+
+    // A spawn and an update lay the packet out differently: a renamed entity's update writes its
+    // name at 0x34, over the gear, where its spawn keeps the gear and puts the name at 0x44.
+    // Merging an update into a pending spawn byte by byte would leave the update's layout and lose
+    // the gear and the name, so a spawn absorbs whatever is merged into it: the packet is rebuilt
+    // as a spawn from the entity's current state, with every update bit merged so far.
+    switch (type)
+    {
+        case ENTITY_DESPAWN:
+        {
+            isSpawn_          = false;
+            mergedUpdateMask_ = 0;
+        }
+        break;
+        case ENTITY_SPAWN:
+        {
+            // A spawn sends the entity as it is now, which covers any update queued before it.
+            isSpawn_          = true;
+            mergedUpdateMask_ = 0;
+            clear(PEntity);
+        }
+        break;
+        default:
+        {
+            mergedUpdateMask_ |= updatemask;
+            if (isSpawn_)
+            {
+                clear(PEntity);
+                type = ENTITY_SPAWN;
+            }
+        }
+        break;
     }
 
     auto packet = this->as<GP_SERV_CHAR_NPC>();
@@ -304,6 +343,9 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
             {
                 updatemask = 0x57;
             }
+
+            updatemask |= mergedUpdateMask_;
+
             if (PEntity->animationsub != 0)
             {
                 ref<uint8>(0x2A) = 4;
@@ -572,14 +614,48 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
         }
     }
 
-    // Slightly bigger packet to encompass both name and model on first spawn, and only for dynamic entities.
-    if (type == ENTITY_SPAWN && PEntity->isRenamed && PEntity->look.size == MODEL_EQUIPPED && PEntity->targid >= 0x700)
+    // An equipped look fills 0x30 to 0x43, where every other layout puts the name, so an equipped
+    // look and a name share a packet only in the long layout: the name at 0x44, flagged by SendFlg
+    // 0x40 and not by the name bit 0x08. Retail's client (S2C 0x00E RecvCharNpc) reads that name
+    // for an equipped look (SubKind 1) at a dynamic index (0x700 on) or a static one (below 0x400),
+    // and reads the name bit's name at 0x34 or 0x35, over the gear. Retail never sets the name
+    // bit with an equipped look: an Adventuring Fellow spawns as 0x57 with its name at 0x44, and
+    // its later look updates (0x10, 0x11, 0x17) carry no name, which a dynamic entity keeps. A
+    // static entity's name goes back to the zone's DAT name on any update without one, so a
+    // renamed static entity sends the long layout with every look it sends.
+    const bool equippedLook = PEntity->look.size == MODEL_EQUIPPED || PEntity->look.size == MODEL_CHOCOBO;
+    const bool lookSent     = equippedLook && (ref<uint8>(0x0A) & UPDATE_LOOK) != 0;
+    const bool longName     = [&]
+    {
+        if (!lookSent || !PEntity->isRenamed || PEntity->look.size != MODEL_EQUIPPED)
+        {
+            return false;
+        }
+
+        if (PEntity->targid >= 0x700)
+        {
+            return type == ENTITY_SPAWN;
+        }
+
+        return PEntity->targid < 0x400;
+    }();
+
+    if (longName)
     {
         this->setSize(0x56);
 
-        // Temporarily override UpdateFlags (0x0A) to perform black magic:
-        ref<uint8>(0x0A) = 0x57; // Carefully chosen bits to make FUNC_Packet_Incoming_0x000E behave (Same type as first 0x00E Fellow packet)
-        ref<uint8>(0x18) = 0x01; // Copy longer name in FUNC_Packet_Incoming_0x000E
+        if (type == ENTITY_SPAWN)
+        {
+            ref<uint8>(0x0A) = 0x57; // as a Fellow's spawn: Name2, Model, General, ClaimStatus, Position
+        }
+        else
+        {
+            ref<uint8>(0x0A) = static_cast<uint8>((ref<uint8>(0x0A) & ~UPDATE_NAME) | 0x40);
+        }
+
+        // Retail sends MovTime here. kuluu takes 0x01 as the mark of the long layout
+        // (ffxi-proto PosHead::char_npc_long_name).
+        ref<uint8>(0x18) = 0x01;
 
         std::memcpy(buffer_.data() + 0x30, &PEntity->look, sizeof(look_t));
 
@@ -594,6 +670,11 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
 
         // Copy in name
         std::memcpy(start, name.c_str(), maxLength);
+    }
+    else if (lookSent)
+    {
+        // The look was asked for and the name has no room beside it: the gear stays and the name bit goes.
+        ref<uint8>(0x0A) = static_cast<uint8>(ref<uint8>(0x0A) & ~UPDATE_NAME);
     }
     // If the entity has been renamed, we have to re-send the name during every update.
     // Otherwise it will revert to it's default name (if applicable).

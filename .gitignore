@@ -273,6 +273,7 @@ clang_tidy_summary.md
 # YAML codegen
 *.codegen.json
 *.codegen.lua
+scripts/enum/.enum_codegen.stamp
 /data/schemas/*.schema.json
 !/data/schemas/_*.schema.json
 xi_data_schema
