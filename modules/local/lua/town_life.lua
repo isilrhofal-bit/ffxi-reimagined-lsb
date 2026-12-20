@@ -26,6 +26,15 @@ m:addOverride('xi.player.onGameIn', function(player, firstLogin, zoning)
     return result
 end)
 
+-- The town areas' navmeshes are baked again with what stands in them (engine.lua rebuildNav): once the
+-- zones are loaded, when the server checks the seasonal events at start, and again whenever that check
+-- shows or removes an event's decorations (daily).
+m:addOverride('xi.events.handler.checkSeasonalEvents', function()
+    local result = super()
+    engine.rebuildNav()
+    return result
+end)
+
 local townLifeCommand = {}
 
 townLifeCommand.cmdprops =

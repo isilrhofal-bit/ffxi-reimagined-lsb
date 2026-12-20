@@ -31,6 +31,19 @@ struct NavMeshSkipSphere
     float                radius{};
 };
 
+// A world-space box of something that stands on the floor without being in the collision data (a market
+// stall, a table, an event decoration). The bake makes the floor under it unwalkable: every walkable span
+// within blockerFloorTolerance of floorY whose cell lies in [minX, maxX] x [minZ, maxZ].
+// World space: y is down, as in the game.
+struct NavMeshBlocker
+{
+    float minX{};
+    float minZ{};
+    float maxX{};
+    float maxZ{};
+    float floorY{};
+};
+
 struct NavMeshConfig
 {
     float cellSize{ 0.5f };               // Previous xiNavmeshes value: 0.4
@@ -72,4 +85,8 @@ struct NavMeshConfig
     bool  generateOffMeshLinks{ true };
     float offMeshMaxDrop{ 5.0f };    // largest vertical drop (wu) a link may bridge
     float offMeshHorizReach{ 3.0f }; // largest horizontal ledge->landing offset (wu)
+
+    // Things standing on the floor that the collision data lacks; marked unwalkable after the erosion.
+    std::vector<NavMeshBlocker> blockers{};
+    float                       blockerFloorTolerance{ 0.75f }; // wu above and below a blocker's floorY
 };

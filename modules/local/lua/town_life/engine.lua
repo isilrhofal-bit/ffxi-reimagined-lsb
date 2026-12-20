@@ -51,6 +51,7 @@ local areas = {} -- [zone id] = area
 local nav   = nil
 local forcedOff = false
 local tickTokens = {} -- [player id] = the token of its tick loop
+local navBuilt = {} -- [zone id] = the obstacles' key the area's navmesh was last baked with (rebuildNav)
 
 engine.areas = areas
 
@@ -70,12 +71,17 @@ local function loadData(given)
         end
     end
 
+    data.obstacles = given.obstacles or require('modules/local/lua/town_life/obstacles')
     nav = given.nav or require('modules/local/lua/town_life/nav_guard')
 end
 
 engine.setup = function(given)
     for zoneId in pairs(areas) do
         areas[zoneId] = nil
+    end
+
+    for zoneId in pairs(navBuilt) do
+        navBuilt[zoneId] = nil
     end
 
     forcedOff = false
@@ -95,6 +101,83 @@ end
 
 engine.setForcedOff = function(off)
     forcedOff = off
+end
+
+-----------------------------------
+-- Obstacles: what stands in a town without being in its navmesh
+-----------------------------------
+-- The navmeshes are baked from the zones' collision, which lacks market stall counters, tables, crates,
+-- barrels and the event decorations the server spawns as NPCs (the Starlight Celebration trees): a path
+-- went straight through them. obstacles.lua (tools/town_life/build_town_life_obstacles.py) has the boxes
+-- of the zones' own drawn things and of the decoration models; the town areas' navmeshes are baked again
+-- with them, the decorations only while their event shows them. Every walk, spot and place then keeps
+-- out of them, as everything else the navmesh lacks.
+-- the boxes of the event decorations shown in a zone: { x1, z1, x2, z2, y } around each model's base,
+-- turned by the decoration's rotation (as town_life_obstacles.py place())
+local function decorationBoxes(zoneId)
+    local out = {}
+    for _, event in pairs(xi.events or {}) do
+        for _, id in ipairs(type(event) == 'table' and event.entities or {}) do
+            local npc   = GetNPCByID(id)
+            local boxes = npc and npc:getZoneID() == zoneId and npc:getStatus() == xi.status.NORMAL and data.obstacles.models[npc:getModelId()]
+            if boxes then
+                local pos = npc:getPos()
+                local a   = (pos.rot or 0) / 256 * 2 * math.pi
+                local ca, sa = math.cos(a), math.sin(a)
+                for _, b in ipairs(boxes) do
+                    local x1, z1, x2, z2 = math.huge, math.huge, -math.huge, -math.huge
+                    for _, c in ipairs({ { b[1], b[2] }, { b[3], b[2] }, { b[1], b[4] }, { b[3], b[4] } }) do
+                        local x = pos.x + c[1] * ca + c[2] * sa
+                        local z = pos.z - c[1] * sa + c[2] * ca
+                        x1, z1, x2, z2 = math.min(x1, x), math.min(z1, z), math.max(x2, x), math.max(z2, z)
+                    end
+
+                    table.insert(out, { x1, z1, x2, z2, pos.y })
+                end
+            end
+        end
+    end
+
+    return out
+end
+
+engine.decorationBoxes = decorationBoxes
+
+-- Bakes each town area's navmesh again with its obstacles when they changed (a decoration shown or
+-- removed). The bake runs on the server's workers; the area keeps its old navmesh until it is done.
+engine.rebuildNav = function()
+    if not engine.isOn() then
+        return 0
+    end
+
+    local baked = 0
+    for zoneId in pairs(data.towns) do
+        local zone = type(zoneId) == 'number' and GetZone(zoneId)
+        if zone then
+            local blockers = {}
+            for _, b in ipairs(data.obstacles.static[zoneId] or {}) do
+                table.insert(blockers, b)
+            end
+
+            local shown = decorationBoxes(zoneId)
+            for _, b in ipairs(shown) do
+                table.insert(blockers, b)
+            end
+
+            local key = string.format('%d/%d', #blockers, #shown)
+            for _, b in ipairs(shown) do
+                key = string.format('%s/%.1f,%.1f', key, b[1], b[2])
+            end
+
+            if navBuilt[zoneId] ~= key then
+                navBuilt[zoneId] = key
+                zone:rebuildNavmesh({ blockers = blockers })
+                baked = baked + 1
+            end
+        end
+    end
+
+    return baked
 end
 
 engine.hasTown = function(zoneId)

@@ -65,6 +65,7 @@ xi.animationString = { STATUS_VISIBLE = 'deru', STATUS_DISAPPEAR = 'kesu' }
 xi.module    = {}
 dofile('scripts/enum/race.lua') -- the real enum, as the module uses it
 xi.player    = {}
+xi.events    = { handler = { checkSeasonalEvents = function() end } }
 
 local stats = {}
 local function resetStats()
@@ -246,6 +247,10 @@ function zoneClass:getFloorId()
     return 0
 end
 
+function zoneClass:rebuildNavmesh(config)
+    table.insert(self.bakes, config)
+end
+
 local nextTarg = {}
 function zoneClass:insertDynamicEntity(t)
     stats.inserts = stats.inserts + 1
@@ -287,7 +292,7 @@ function zoneClass:insertDynamicEntity(t)
 end
 
 local function newZone(id, walls)
-    local z = setmetatable({ id = id, players = {}, npcs = {}, walls = walls }, zoneClass)
+    local z = setmetatable({ id = id, players = {}, npcs = {}, walls = walls, bakes = {} }, zoneClass)
     zones[id] = z
     return z
 end
@@ -1383,6 +1388,80 @@ do
     check('data: the planned peak of each area fits the cap (largest families)', peak[230] <= 40 and peak[231] <= 40 and peak[232] <= 40,
         string.format('Southern %d, Northern %d, Port %d', peak[230], peak[231], peak[232]))
     print(string.format('     planned peaks: Southern %d, Northern %d, Port %d', peak[230], peak[231], peak[232]))
+end
+
+
+-----------------------------------
+-- Obstacles: market stalls, tables, crates and event decorations the navmeshes lack
+-----------------------------------
+do
+    resetWorld()
+    engine.setup()
+    for _, zoneId in ipairs({ 230, 231, 232 }) do
+        newZone(zoneId)
+    end
+
+    local realObstacles = require('modules/local/lua/town_life/obstacles')
+    local seasonal = registry[1].overrides['xi.events.handler.checkSeasonalEvents']
+    check('obstacles: the module hooks the seasonal event check', type(seasonal) == 'function')
+    local function seasonalCheck()
+        setfenv(seasonal, setmetatable({ super = xi.events.handler.checkSeasonalEvents }, { __index = _G }))
+        seasonal()
+    end
+
+    seasonalCheck()
+    local baked = true
+    for _, zoneId in ipairs({ 230, 231, 232 }) do
+        local bakes = zones[zoneId].bakes
+        local static = realObstacles.static[zoneId]
+        if #bakes ~= 1 or #static == 0 or #bakes[1].blockers ~= #static then
+            baked = false
+        end
+    end
+
+    check('obstacles: each San d\'Oria area\'s navmesh is baked with its stalls, tables and crates', baked)
+
+    -- a Starlight tree shown in Southern San d'Oria (Victory Square, the one by Home Point #2)
+    local tree = setmetatable({ id = 0x10E6F01, zone = zones[230], x = 34.944, y = 2.069, z = -30.738, rot = 42, vars = {}, said = {} }, entityClass)
+    tree.getModelId = function()
+        return 1245
+    end
+
+    tree.getStatus = function()
+        return xi.status.NORMAL
+    end
+
+    entities[tree.id] = tree
+    xi.events.starlightCelebration = { entities = { tree.id } }
+    seasonalCheck()
+    local bakes = zones[230].bakes
+    local covered = false
+    for _, b in ipairs(#bakes == 2 and bakes[2].blockers or {}) do
+        if b[1] <= tree.x + 2 and tree.x + 2 <= b[3] and b[2] <= tree.z and tree.z <= b[4] and math.abs(b[5] - tree.y) < 0.01 then
+            covered = true
+        end
+    end
+
+    check('obstacles: a shown Starlight tree is baked into its area\'s navmesh (its fence two yalms from the trunk)',
+        #bakes == 2 and #bakes[2].blockers == #realObstacles.static[230] + #realObstacles.models[1245] and covered,
+        string.format('%d bakes', #bakes))
+    check('obstacles: the other areas are not baked again', #zones[231].bakes == 1 and #zones[232].bakes == 1)
+    seasonalCheck()
+    check('obstacles: nothing changed, nothing is baked again', #zones[230].bakes == 2)
+
+    xi.events.starlightCelebration = { entities = {} }
+    entities[tree.id] = nil
+    seasonalCheck()
+    check('obstacles: the event over, the area is baked without the tree',
+        #zones[230].bakes == 3 and #zones[230].bakes[3].blockers == #realObstacles.static[230])
+
+    xi.settings.main.TOWN_LIFE = false
+    engine.setup()
+    zones[230].bakes = {}
+    seasonalCheck()
+    check('obstacles: with town life off the navmeshes are left as they are', #zones[230].bakes == 0)
+    xi.settings.main.TOWN_LIFE = 1
+    xi.events.starlightCelebration = nil
 end
 
 print(string.format('\n%d passed, %d failed', passes, failures))

@@ -1060,6 +1060,22 @@ auto NavMeshBuilder::buildTile(const int tx, const int ty, const rcConfig& cfg, 
     }
 
     //
+    // Blockers: things on the floor the collision data lacks (Detour space: x, -y, -z)
+    //
+
+    for (const auto& blocker : config.blockers)
+    {
+        const float bmin[3] = { blocker.minX, -blocker.floorY - config.blockerFloorTolerance, -blocker.maxZ };
+        const float bmax[3] = { blocker.maxX, -blocker.floorY + config.blockerFloorTolerance, -blocker.minZ };
+        if (bmax[0] < tileCfg.bmin[0] || bmin[0] > tileCfg.bmax[0] || bmax[2] < tileCfg.bmin[2] || bmin[2] > tileCfg.bmax[2])
+        {
+            continue;
+        }
+
+        rcMarkBoxArea(&ctx, bmin, bmax, RC_NULL_AREA, *chf);
+    }
+
+    //
     // Regions
     //
 
