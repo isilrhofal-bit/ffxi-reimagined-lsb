@@ -87,6 +87,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/npc_hide_flag_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/rng_runtime_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/pathfind_region_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/navmesh_bake_state_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/roam_region_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/scheduler_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/transport_voyage_tests.cpp
@@ -130,6 +131,7 @@ add_executable(xi_test_standalone
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_formulas_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_keyitem_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fishing_respawn_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/navmesh_bake_state_tests.cpp
 )
 target_include_directories(xi_test_standalone PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(xi_test_standalone PRIVATE xi_common Catch2::Catch2WithMain)

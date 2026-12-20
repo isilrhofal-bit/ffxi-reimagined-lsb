@@ -101,6 +101,17 @@ end
 function CZone:rebuildNavmesh(config)
 end
 
+---@param blockers table { { x1, z1, x2, z2, y }, ... }
+---@param options table? { maxSimplificationError = number }
+---@return boolean
+function CZone:setNavmeshBlockers(blockers, options)
+end
+
+---@nodiscard
+---@return integer
+function CZone:getNavmeshGeneration()
+end
+
 ---@nodiscard
 ---@param position table
 ---@return boolean

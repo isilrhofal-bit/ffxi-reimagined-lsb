@@ -550,56 +550,124 @@ void CZone::applyNavMeshOverrides(NavMeshConfig& config) const
     }
 }
 
-auto CZone::LoadNavMesh() -> Task<void>
+namespace
 {
-    auto       navMesh = std::make_unique<DetourNavMesh>(static_cast<uint16>(GetID()));
-    const auto file    = fmt::format("navmeshes/{}.nav", getName());
 
-    if (!config_.rebuildNavmeshes && navMesh->load(file))
+// The navmesh of a bake, made on a worker: everything but the swap. A navmesh without blockers is read
+// from the shared file unless a rebuild is asked for, and a built one is saved there; one with
+// blockers is never read from or written to it. Returns nullptr when nothing could be made.
+auto makeNavMesh(Scheduler& scheduler, const std::string zoneName, const uint16 zoneID, const XiMesh* xiMesh, const NavMeshConfig config, const bool rebuild) -> Task<DetourNavMesh*>
+{
+    const auto file    = fmt::format("navmeshes/{}.nav", zoneName);
+    const auto shared  = NavMeshBakeState::sharesFile(config);
+    auto       navMesh = std::make_unique<DetourNavMesh>(zoneID);
+
+    if (shared && !rebuild && navMesh->load(file))
     {
-        navMesh_ = std::move(navMesh);
-        co_return;
+        co_return navMesh.release();
     }
 
-    NavMeshBuilder builder(*xiMesh_);
+    if (!xiMesh)
+    {
+        co_return nullptr;
+    }
 
-    auto config = NavMeshConfig{};
+    NavMeshBuilder builder(*xiMesh);
 
-    applyNavMeshOverrides(config);
+    auto* dtNavMesh = co_await builder.buildAsync(scheduler, zoneName, zoneID, config);
 
-    auto* dtNavMesh = co_await builder.buildAsync(scheduler_, getName(), static_cast<uint16>(GetID()), config);
-    if (dtNavMesh && navMesh->installNavMesh(dtNavMesh))
+    const auto installStart = timer::now();
+    if (!dtNavMesh || !navMesh->installNavMesh(dtNavMesh))
+    {
+        co_return nullptr;
+    }
+
+    if (shared)
     {
         navMesh->save(file);
-        navMesh_ = std::move(navMesh);
-        co_return;
+        ShowInfoFmt("Navmesh for {}: query set-up and save took {}ms on a worker", zoneName, timer::count_milliseconds(timer::now() - installStart));
+    }
+    else
+    {
+        ShowInfoFmt("Navmesh for {}: query set-up took {}ms on a worker (kept in memory: it has blockers)", zoneName, timer::count_milliseconds(timer::now() - installStart));
     }
 
-    DebugNavmesh("CZone::LoadNavMesh: Build failed for zone (%s)", getName().c_str());
+    co_return navMesh.release();
+}
+
+} // namespace
+
+auto CZone::LoadNavMesh() -> Task<void>
+{
+    co_await bakeNavMesh(navBake_.startBake(), NavMeshConfig{}, config_.rebuildNavmeshes);
 }
 
 void CZone::RebuildNavMesh(const NavMeshConfig& configIn)
 {
-    const auto  zoneName  = getName();
-    const auto  zoneID    = static_cast<uint16>(GetID());
-    const auto* xiMeshPtr = xiMesh_.get();
+    scheduler_.postToMainThread(bakeNavMesh(navBake_.startBake(), configIn, true));
+}
 
-    auto config = configIn;
+auto CZone::SetNavMeshBlockers(std::vector<NavMeshBlocker> blockers, const float maxSimplificationError) -> bool
+{
+    const auto generation = navBake_.setBlockers(std::move(blockers), maxSimplificationError);
+    if (!generation)
+    {
+        return false;
+    }
+
+    // without blockers the zone goes back to the shared file's navmesh; with them it is baked
+    scheduler_.postToMainThread(bakeNavMesh(*generation, NavMeshConfig{}, !navBake_.blockers().empty()));
+    return true;
+}
+
+auto CZone::navMeshGeneration() const -> uint32
+{
+    return navBake_.installed();
+}
+
+// Runs on the main thread; the work is done on a worker and only the swap happens here.
+auto CZone::bakeNavMesh(const uint32 generation, NavMeshConfig config, const bool rebuild) -> Task<void>
+{
     applyNavMeshOverrides(config);
+    navBake_.apply(config);
 
-    scheduler_.postToMainThread(
-        [this, zoneName, zoneID, config, xiMeshPtr]() -> Task<void>
+    auto made = std::unique_ptr<DetourNavMesh>();
+    try
+    {
+        made.reset(co_await scheduler_.spawnOnWorkerThread(makeNavMesh(scheduler_, getName(), static_cast<uint16>(GetID()), xiMesh_.get(), std::move(config), rebuild)));
+    }
+    catch (const std::exception& e)
+    {
+        ShowErrorFmt("CZone::bakeNavMesh: bake {} for zone {} threw: {}", generation, getName(), e.what());
+    }
+
+    const auto swapStart = timer::now();
+    const auto succeeded = made != nullptr;
+    if (!navBake_.finish(generation, succeeded))
+    {
+        if (!succeeded && navBake_.blockers().empty())
         {
-            NavMeshBuilder builder(*xiMeshPtr);
+            DebugNavmesh("CZone::bakeNavMesh: no navmesh for zone (%s)", getName().c_str());
+        }
+        else if (!succeeded)
+        {
+            ShowErrorFmt("CZone::bakeNavMesh: bake {} for zone {} failed; the zone keeps the navmesh it had", generation, getName());
+        }
+        else
+        {
+            ShowInfoFmt("Navmesh for {}: bake {} dropped, a newer one was started", getName(), generation);
+        }
 
-            auto* dtNavMesh = co_await builder.buildAsync(scheduler_, zoneName, zoneID, config);
-            auto  navMesh   = std::make_unique<DetourNavMesh>(zoneID);
-            if (dtNavMesh && navMesh->installNavMesh(dtNavMesh))
-            {
-                navMesh->save(fmt::format("navmeshes/{}.nav", zoneName));
-                navMesh_ = std::move(navMesh);
-            }
-        });
+        co_return;
+    }
+
+    navMesh_ = std::move(made);
+    if (generation == 1)
+    {
+        co_return; // the start-up load of every zone
+    }
+
+    ShowInfoFmt("Navmesh for {}: bake {} ({} blockers) installed in {}us on the main thread", getName(), generation, navBake_.blockers().size(), std::chrono::duration_cast<std::chrono::microseconds>(timer::now() - swapStart).count());
 }
 
 auto CZone::navMesh() const -> NavMesh*

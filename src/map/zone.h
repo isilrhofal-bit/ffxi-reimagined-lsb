@@ -44,6 +44,7 @@
 #include <map/weather_container.h>
 
 #include <map/navmesh/navmesh.h>
+#include <map/navmesh/navmesh_bake_state.h>
 #include <map/navmesh/navmesh_config.h>
 
 #include <common/types/hash_map.h>
@@ -279,6 +280,14 @@ public:
     auto LoadNavMesh() -> Task<void>;
     void RebuildNavMesh(const NavMeshConfig& config = {});
 
+    // Things standing on the floor that the collision data lacks (market stalls, event decorations).
+    // Every bake of this zone includes them; a navmesh with them is kept in memory only. Returns true
+    // when the set changed (or its last bake failed) and a bake was started.
+    auto SetNavMeshBlockers(std::vector<NavMeshBlocker> blockers, float maxSimplificationError) -> bool;
+
+    // The generation of the navmesh installed; it changes whenever a bake is installed.
+    auto navMeshGeneration() const -> uint32;
+
     void LoadXiMesh();
 
 protected:
@@ -299,10 +308,12 @@ protected:
 private:
     void LoadZoneSettings(const std::optional<xi::data::ZoneSettings>& settings);
     void applyNavMeshOverrides(NavMeshConfig& config) const;
+    auto bakeNavMesh(uint32 generation, NavMeshConfig config, bool rebuild) -> Task<void>;
     void LoadZoneLines(const std::optional<xi::data::ZoneSettings>& settings);
     void LoadZoneWeather();
 
     std::unique_ptr<NavMesh> navMesh_;
+    NavMeshBakeState         navBake_;
     std::unique_ptr<XiMesh>  xiMesh_;
 
     FlatHashMap<std::string, std::unique_ptr<RoamRegion>> roamRegions_;
