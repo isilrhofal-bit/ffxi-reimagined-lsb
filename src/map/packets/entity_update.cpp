@@ -260,11 +260,17 @@ auto getTransportNPCName(CBaseEntity* PEntity) -> std::string
 
 CEntityUpdatePacket::CEntityUpdatePacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask)
 {
+    clear(PEntity);
+    updateWith(PEntity, type, updatemask);
+}
+
+void CEntityUpdatePacket::clear(const CBaseEntity* PEntity)
+{
+    buffer_.fill(0);
     this->setType(0x0E);
     this->setSize(0x58);
 
     ref<uint32>(0x04) = PEntity->id;
-    updateWith(PEntity, type, updatemask);
 }
 
 void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask)
@@ -275,6 +281,37 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
         // Should only be able to update packets about the same character.
         ShowError("Unable to update entity update packet for %d with data from %d", currentId, PEntity->id);
         return;
+    }
+
+    // A spawn and an update lay the packet out differently: a renamed entity's update writes its
+    // name at 0x34, over the gear, where its spawn keeps the gear and puts the name at 0x44.
+    // Merging an update into a pending spawn byte by byte would leave the update's layout and lose
+    // the gear and the name, so a spawn absorbs whatever is merged into it: the packet is rebuilt
+    // as a spawn from the entity's current state, with every update bit merged so far.
+    switch (type)
+    {
+        case ENTITY_DESPAWN:
+        {
+            isSpawn_          = false;
+            mergedUpdateMask_ = 0;
+        }
+        break;
+        case ENTITY_SPAWN:
+        {
+            isSpawn_ = true;
+            clear(PEntity);
+        }
+        break;
+        default:
+        {
+            mergedUpdateMask_ |= updatemask;
+            if (isSpawn_)
+            {
+                clear(PEntity);
+                type = ENTITY_SPAWN;
+            }
+        }
+        break;
     }
 
     auto packet = this->as<GP_SERV_CHAR_NPC>();
@@ -304,6 +341,9 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
             {
                 updatemask = 0x57;
             }
+
+            updatemask |= mergedUpdateMask_;
+
             if (PEntity->animationsub != 0)
             {
                 ref<uint8>(0x2A) = 4;
