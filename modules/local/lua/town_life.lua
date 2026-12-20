@@ -26,9 +26,9 @@ m:addOverride('xi.player.onGameIn', function(player, firstLogin, zoning)
     return result
 end)
 
--- The town areas' navmeshes are baked again with what stands in them (engine.lua rebuildNav): once the
--- zones are loaded, when the server checks the seasonal events at start, and again whenever that check
--- shows or removes an event's decorations (daily).
+-- The town areas get what stands in them as navmesh blockers (engine.lua rebuildNav): when the server
+-- checks the seasonal events at start, and again whenever that check shows or removes an event's
+-- decorations (daily). Each area's plan (engine.tick) hands them over again, so a failed bake is retried.
 m:addOverride('xi.events.handler.checkSeasonalEvents', function()
     local result = super()
     engine.rebuildNav()
@@ -51,8 +51,10 @@ townLifeCommand.onTrigger = function(player, action)
     if action == 'off' then
         engine.setForcedOff(true)
         text = string.format('Off until the server restarts. Removed %d.', engine.removeAll())
+        engine.rebuildNav()
     elseif action == 'on' then
         engine.setForcedOff(false)
+        engine.rebuildNav()
         text = string.format('On if the setting is on. %s', engine.status(zoneId))
         engine.onPlayerIn(player)
     elseif action == 'reload' then

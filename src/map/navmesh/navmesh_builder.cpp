@@ -1454,6 +1454,8 @@ auto NavMeshBuilder::buildAsync(Scheduler& scheduler, const std::string& zoneNam
     // Add tiles to navmesh (addTile is not thread-safe)
     //
 
+    const auto finishStart = timer::now(); // from here on the work is serial: it ran on the main thread before 2026-12-20
+
     auto tilesBuilt  = 0;
     auto offMeshCons = 0;
     for (const auto& result : results)
@@ -1493,6 +1495,6 @@ auto NavMeshBuilder::buildAsync(Scheduler& scheduler, const std::string& zoneNam
     const auto endTime    = timer::now();
     const auto durationMs = timer::count_milliseconds(endTime - startTime);
 
-    ShowInfoFmt("Built {} nav tiles ({} off-mesh links, {} buried polys disabled) in {}x{} grid for {} ({}) in {}ms", tilesBuilt, offMeshCons, buriedPolys, tw, th, zoneName, zoneID, durationMs);
+    ShowInfoFmt("Built {} nav tiles ({} off-mesh links, {} buried polys disabled) in {}x{} grid for {} ({}) in {}ms, {}ms of it serial", tilesBuilt, offMeshCons, buriedPolys, tw, th, zoneName, zoneID, durationMs, timer::count_milliseconds(endTime - finishStart));
     co_return navMesh;
 }

@@ -30,6 +30,8 @@
 
 #include <algorithm>
 #include <common/types/maybe.h>
+#include <cstdint>
+#include <filesystem>
 #include <fstream>
 #include <utility>
 #include <vector>
@@ -275,10 +277,13 @@ auto DetourNavMesh::save(const std::string& path) const -> bool
         return false;
     }
 
-    std::ofstream file(path, std::ios::binary);
+    // Written beside the file and renamed over it, so a reader (or a second save) never sees half a file.
+    const auto temp = fmt::format("{}.{}.tmp", path, reinterpret_cast<std::uintptr_t>(this));
+
+    std::ofstream file(temp, std::ios::binary);
     if (!file.good())
     {
-        ShowErrorFmt("DetourNavMesh::save: Could not open file for writing ({})", path);
+        ShowErrorFmt("DetourNavMesh::save: Could not open file for writing ({})", temp);
         return false;
     }
 
@@ -315,6 +320,23 @@ auto DetourNavMesh::save(const std::string& path) const -> bool
 
         file.write(reinterpret_cast<const char*>(&tileHeader), sizeof(tileHeader));
         file.write(reinterpret_cast<const char*>(tile->data), tile->dataSize);
+    }
+
+    file.close();
+    if (!file)
+    {
+        ShowErrorFmt("DetourNavMesh::save: Could not write ({})", temp);
+        std::filesystem::remove(temp);
+        return false;
+    }
+
+    auto error = std::error_code();
+    std::filesystem::rename(temp, path, error);
+    if (error)
+    {
+        ShowErrorFmt("DetourNavMesh::save: Could not replace {} ({})", path, error.message());
+        std::filesystem::remove(temp, error);
+        return false;
     }
 
     return true;

@@ -52,7 +52,6 @@ local areas = {} -- [zone id] = area
 local nav   = nil
 local forcedOff = false
 local tickTokens = {} -- [player id] = the token of its tick loop
-local navBuilt = {} -- [zone id] = the obstacles' key the area's navmesh was last baked with (rebuildNav)
 
 engine.areas = areas
 
@@ -79,10 +78,6 @@ end
 engine.setup = function(given)
     for zoneId in pairs(areas) do
         areas[zoneId] = nil
-    end
-
-    for zoneId in pairs(navBuilt) do
-        navBuilt[zoneId] = nil
     end
 
     forcedOff = false
@@ -144,39 +139,35 @@ end
 
 engine.decorationBoxes = decorationBoxes
 
--- Bakes each town area's navmesh again with its obstacles when they changed (a decoration shown or
--- removed). The bake runs on the server's workers; the area keeps its old navmesh until it is done.
-engine.rebuildNav = function()
-    if not engine.isOn() then
-        return 0
+-- Hands a town area its obstacles: the zone's own and the decorations shown now, or none while town
+-- life is off. The server keeps them for every bake of the area (a GM rebuild included), bakes again
+-- only when they changed (or the last bake of them failed), and never writes a navmesh with them to
+-- the shared navmeshes/<Zone>.nav: a server started with town life off has the plain navmesh.
+-- Returns true when a bake was started; the area keeps its old navmesh until the new one is in.
+local function setBlockers(zone, zoneId)
+    local blockers = {}
+    if engine.isOn() then
+        for _, b in ipairs(data.obstacles.static[zoneId] or {}) do
+            table.insert(blockers, b)
+        end
+
+        for _, b in ipairs(decorationBoxes(zoneId)) do
+            table.insert(blockers, b)
+        end
     end
 
+    -- contours kept within half a yalm of the marked cells: with the default 1.3 a thin obstacle
+    -- (a counter a yalm and a half deep) can be cut across by a simplified edge
+    return zone:setNavmeshBlockers(blockers, { maxSimplificationError = engine.NAV_EDGE_ERROR })
+end
+
+-- every town area (at start, when the seasonal events change, and when town life is turned off)
+engine.rebuildNav = function()
     local baked = 0
     for zoneId in pairs(data.towns) do
         local zone = type(zoneId) == 'number' and GetZone(zoneId)
-        if zone then
-            local blockers = {}
-            for _, b in ipairs(data.obstacles.static[zoneId] or {}) do
-                table.insert(blockers, b)
-            end
-
-            local shown = decorationBoxes(zoneId)
-            for _, b in ipairs(shown) do
-                table.insert(blockers, b)
-            end
-
-            local key = string.format('%d/%d', #blockers, #shown)
-            for _, b in ipairs(shown) do
-                key = string.format('%s/%.1f,%.1f', key, b[1], b[2])
-            end
-
-            if navBuilt[zoneId] ~= key then
-                navBuilt[zoneId] = key
-                -- contours kept within half a yalm of the marked cells: with the default 1.3 a thin
-                -- obstacle (a counter a yalm and a half deep) can be cut across by a simplified edge
-                zone:rebuildNavmesh({ blockers = blockers, maxSimplificationError = engine.NAV_EDGE_ERROR })
-                baked = baked + 1
-            end
+        if zone and setBlockers(zone, zoneId) then
+            baked = baked + 1
         end
     end
 
@@ -389,11 +380,11 @@ end
 -----------------------------------
 local function buildSpots(zoneId)
     local raw, kept = {}, {}
-    for _, s in ipairs(data.spots[zoneId] or {}) do
-        table.insert(raw, { kind = s.kind, x = s.x, y = s.y, z = s.z, rot = s.rot })
+    for i, s in ipairs(data.spots[zoneId] or {}) do
+        table.insert(raw, { src = i, kind = s.kind, x = s.x, y = s.y, z = s.z, rot = s.rot })
         local x, y, z, how = nav.snap(zoneId, s, nil, 'goal')
         if how ~= 'failed' then
-            table.insert(kept, { kind = s.kind, x = x, y = y, z = z, rot = s.rot })
+            table.insert(kept, { src = i, kind = s.kind, x = x, y = y, z = z, rot = s.rot })
         end
     end
 
@@ -431,9 +422,11 @@ local function areaOf(zoneId)
         return area
     end
 
+    local zone = GetZone(zoneId)
     area =
     {
         zoneId      = zoneId,
+        navGen      = zone and zone:getNavmeshGeneration(), -- the navmesh its spots, gates and play centres are on
         members     = {},  -- [npc id] = person
         count       = 0,
         advCount    = 0,
@@ -517,6 +510,32 @@ local function playCentre(area, index, pa)
     end
 
     return area.playAt[index]
+end
+
+-- A new navmesh is in (its obstacles changed): the spots, gates and play centres are put on it again.
+-- People keep their spot when it is still on the walking map; the others choose another one when they
+-- next think. Groups at play get their area's new centre.
+local function moveToNavmesh(area, generation)
+    area.navGen = generation
+    area.spots  = buildSpots(area.zoneId)
+    area.gates  = buildGates(area.zoneId)
+    area.playAt = {}
+
+    local bySource = {}
+    for _, s in ipairs(area.spots) do
+        bySource[s.src] = s
+    end
+
+    for _, person in pairs(area.members) do
+        if person.spot then
+            takeSpot(person, bySource[person.spot.src])
+        end
+    end
+
+    local town = data.towns[area.zoneId]
+    for index, group in pairs(area.play) do
+        group.window = playCentre(area, index, town.play[index]) or group.window
+    end
 end
 
 -----------------------------------
@@ -1929,6 +1948,14 @@ engine.tick = function(zone, force)
 
     area.lastTick   = now
     area.emptySince = nil
+
+    -- the obstacles of now (a failed bake of them is tried again), and the area moved onto a new navmesh
+    setBlockers(zone, zoneId)
+    local generation = zone:getNavmeshGeneration()
+    if area.navGen ~= generation then
+        moveToNavmesh(area, generation)
+    end
+
     local h      = VanadielHour() + VanadielMinute() / 60
     local made   = 0
     local wanted = 0

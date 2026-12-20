@@ -42,6 +42,8 @@ struct NavMeshBlocker
     float maxX{};
     float maxZ{};
     float floorY{};
+
+    auto operator==(const NavMeshBlocker&) const -> bool = default;
 };
 
 struct NavMeshConfig

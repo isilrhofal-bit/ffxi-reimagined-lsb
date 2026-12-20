@@ -65,7 +65,9 @@ xi.animationString = { STATUS_VISIBLE = 'deru', STATUS_DISAPPEAR = 'kesu' }
 xi.module    = {}
 dofile('scripts/enum/race.lua') -- the real enum, as the module uses it
 xi.player    = {}
-xi.events    = { handler = { checkSeasonalEvents = function() end } }
+xi.events    = { handler = {} }
+xi.events.handler.checkSeasonalEvents = function()
+end
 
 local stats = {}
 local function resetStats()
@@ -247,8 +249,41 @@ function zoneClass:getFloorId()
     return 0
 end
 
-function zoneClass:rebuildNavmesh(config)
-    table.insert(self.bakes, config)
+-- As the map server: the zone keeps the blocker set, bakes only when it changed, and the new navmesh
+-- is installed at once with the next generation (in a zone with blockersAreWalls the blockers become
+-- walls of the navmesh stand-in).
+function zoneClass:setNavmeshBlockers(blockers, options)
+    local key = {}
+    for _, b in ipairs(blockers) do
+        table.insert(key, table.concat(b, ','))
+    end
+
+    key = table.concat(key, ';')
+    if key == self.blockerKey then
+        return false
+    end
+
+    self.blockerKey = key
+    table.insert(self.bakes, { blockers = blockers, options = options })
+    self.navGen = self.navGen + 1
+    if not self.blockersAreWalls then
+        return true
+    end
+
+    self.walls = {}
+    for _, w in ipairs(self.baseWalls or {}) do
+        table.insert(self.walls, w)
+    end
+
+    for _, b in ipairs(blockers) do
+        table.insert(self.walls, { b[1], b[2], b[3], b[4] })
+    end
+
+    return true
+end
+
+function zoneClass:getNavmeshGeneration()
+    return self.navGen
 end
 
 local nextTarg = {}
@@ -292,7 +327,7 @@ function zoneClass:insertDynamicEntity(t)
 end
 
 local function newZone(id, walls)
-    local z = setmetatable({ id = id, players = {}, npcs = {}, walls = walls, bakes = {} }, zoneClass)
+    local z = setmetatable({ id = id, players = {}, npcs = {}, walls = walls, baseWalls = walls, bakes = {}, blockerKey = '', navGen = 1 }, zoneClass)
     zones[id] = z
     return z
 end
@@ -1437,7 +1472,13 @@ do
     local bakes = zones[230].bakes
     local covered = false
     for _, b in ipairs(#bakes == 2 and bakes[2].blockers or {}) do
-        if b[1] <= tree.x + 2 and tree.x + 2 <= b[3] and b[2] <= tree.z and tree.z <= b[4] and math.abs(b[5] - tree.y) < 0.01 then
+        if
+            b[1] <= tree.x + 2 and
+            tree.x + 2 <= b[3] and
+            b[2] <= tree.z and
+            tree.z <= b[4] and
+            math.abs(b[5] - tree.y) < 0.01
+        then
             covered = true
         end
     end
@@ -1455,13 +1496,89 @@ do
     check('obstacles: the event over, the area is baked without the tree',
         #zones[230].bakes == 3 and #zones[230].bakes[3].blockers == #realObstacles.static[230])
 
+    check('obstacles: the areas are baked with the town\'s edge error', zones[230].bakes[3].options.maxSimplificationError == engine.NAV_EDGE_ERROR)
+
+    -- town life turned off: the areas are handed no blockers, so the server goes back to the plain navmesh
     xi.settings.main.TOWN_LIFE = false
     engine.setup()
     zones[230].bakes = {}
     seasonalCheck()
-    check('obstacles: with town life off the navmeshes are left as they are', #zones[230].bakes == 0)
+    check('obstacles: with town life off the areas\' blockers are taken away',
+        #zones[230].bakes == 1 and #zones[230].bakes[1].blockers == 0 and zones[231].blockerKey == '' and zones[232].blockerKey == '',
+        string.format('%d bakes', #zones[230].bakes))
+    seasonalCheck()
+    check('obstacles: with town life off and no blockers, nothing is baked again', #zones[230].bakes == 1)
     xi.settings.main.TOWN_LIFE = 1
+
+    -- turned off with the command: the blockers go at once
+    engine.setup()
+    seasonalCheck()
+    local gm = newPlayer('Gm')
+    putPlayer(gm, 230)
+    commands.townlife.onTrigger(gm, 'off')
+    check('obstacles: !townlife off takes the blockers away', zones[230].blockerKey == '' and zones[231].blockerKey == '')
+    commands.townlife.onTrigger(gm, 'on')
+
+    check('obstacles: !townlife on hands them back', zones[230].blockerKey ~= '')
+    removePlayer(gm)
     xi.events.starlightCelebration = nil
+end
+
+-----------------------------------
+-- A new navmesh: the area's spots, gates and play centres are put on it
+-----------------------------------
+do
+    resetWorld()
+    local obstacles = { static = {}, models = {} }
+    local town = testTown({
+        crowd = { { from = 0, to = 24, count = 12 } },
+        play  = { { name = 'square', x = 0, y = 0, z = 12, radius = 7, count = 4, from = 0, to = 24 } },
+    })
+    town.obstacles = obstacles
+    engine.setup(town)
+    newZone(900).blockersAreWalls = true
+    local p = newPlayer('Tester')
+    putPlayer(p, 900)
+    setHour(12)
+    onGameIn(p)
+    advance(60000)
+    local area = engine.areas[900]
+    local before = area and #area.spots or 0
+    local box = { -40, 6, 40, 16, 0 }
+    local holder
+    for _, person in pairs(area and area.members or {}) do
+        local s = person.spot
+        if
+            s and
+            s.x >= box[1] and
+            s.x <= box[3] and
+            s.z >= box[2] and
+            s.z <= box[4]
+        then
+            holder = person
+        end
+    end
+
+    -- a stall put up across the town, over the play area's centre and some crowd spots
+    obstacles.static[900] = { box }
+    advance(engine.TICK_MS + 1000)
+    local inside = 0
+    for _, s in ipairs(area and area.spots or {}) do
+        if not navigable(zones[900], s.x, s.z) then
+            inside = inside + 1
+        end
+    end
+
+    check('new navmesh: the area\'s blockers were handed over and baked', zones[900].navGen == 2, zones[900].navGen)
+    check('new navmesh: the crowd spots are put on it again (none inside the new obstacle)', area ~= nil and inside == 0 and #area.spots * 2 >= before,
+        string.format('%d of %d inside', inside, #(area and area.spots or {})))
+    check('new navmesh: someone whose spot is now inside the obstacle has none (chooses again)',
+        holder ~= nil and (holder.spot == nil or navigable(zones[900], holder.spot.x, holder.spot.z)))
+    local centre = area and area.playAt[1]
+    check('new navmesh: the play area\'s centre is put on it again', centre ~= nil and (centre == false or navigable(zones[900], centre.x, centre.z)),
+        centre and string.format('%.1f,%.1f', centre.x, centre.z))
+    check('new navmesh: the area records the navmesh it is on', area ~= nil and area.navGen == 2)
+    removePlayer(p)
 end
 
 print(string.format('\n%d passed, %d failed', passes, failures))

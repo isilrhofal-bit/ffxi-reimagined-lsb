@@ -260,24 +260,38 @@ void CLuaZone::rebuildNavmesh(const sol::table& table)
         }
     }
 
-    // { { x1, z1, x2, z2, y }, ... }: boxes on the floor at y (world space, y down) to bake as unwalkable
-    if (const auto blockers = table.get<sol::optional<sol::table>>("blockers"))
-    {
-        for (const auto& [_, value] : *blockers)
-        {
-            const auto box = value.as<sol::table>();
+    m_pLuaZone->RebuildNavMesh(config);
+}
 
-            config.blockers.push_back(NavMeshBlocker{
-                .minX   = box.get_or(1, 0.0f),
-                .minZ   = box.get_or(2, 0.0f),
-                .maxX   = box.get_or(3, 0.0f),
-                .maxZ   = box.get_or(4, 0.0f),
-                .floorY = box.get_or(5, 0.0f),
-            });
-        }
+auto CLuaZone::setNavmeshBlockers(const sol::table& blockers, const sol::optional<sol::table>& options) -> bool
+{
+    // { { x1, z1, x2, z2, y }, ... }: boxes on the floor at y (world space, y down) that are not walkable
+    auto set = std::vector<NavMeshBlocker>();
+    for (const auto& [_, value] : blockers)
+    {
+        const auto box = value.as<sol::table>();
+
+        set.push_back(NavMeshBlocker{
+            .minX   = box.get_or(1, 0.0f),
+            .minZ   = box.get_or(2, 0.0f),
+            .maxX   = box.get_or(3, 0.0f),
+            .maxZ   = box.get_or(4, 0.0f),
+            .floorY = box.get_or(5, 0.0f),
+        });
     }
 
-    m_pLuaZone->RebuildNavMesh(config);
+    auto edgeError = NavMeshConfig{}.maxSimplificationError;
+    if (options)
+    {
+        edgeError = options->get_or("maxSimplificationError", edgeError);
+    }
+
+    return m_pLuaZone->SetNavMeshBlockers(std::move(set), edgeError);
+}
+
+auto CLuaZone::getNavmeshGeneration() const -> uint32
+{
+    return m_pLuaZone->navMeshGeneration();
 }
 
 auto CLuaZone::isNavigablePoint(const sol::table& point) -> bool
@@ -435,6 +449,8 @@ void CLuaZone::Register()
     SOL_REGISTER("getUptime", CLuaZone::getUptime);
     SOL_REGISTER("reloadNavmesh", CLuaZone::reloadNavmesh);
     SOL_REGISTER("rebuildNavmesh", CLuaZone::rebuildNavmesh);
+    SOL_REGISTER("setNavmeshBlockers", CLuaZone::setNavmeshBlockers);
+    SOL_REGISTER("getNavmeshGeneration", CLuaZone::getNavmeshGeneration);
     SOL_REGISTER("isNavigablePoint", CLuaZone::isNavigablePoint);
     SOL_REGISTER("getTerrainType", CLuaZone::getTerrainType);
     SOL_REGISTER("getFloorId", CLuaZone::getFloorId);

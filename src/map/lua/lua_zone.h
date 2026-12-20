@@ -67,6 +67,8 @@ public:
     auto getUptime() -> uint32;
     void reloadNavmesh();
     void rebuildNavmesh(const sol::table& table);
+    auto setNavmeshBlockers(const sol::table& blockers, const sol::optional<sol::table>& options) -> bool;
+    auto getNavmeshGeneration() const -> uint32;
     auto isNavigablePoint(const sol::table& position) -> bool;
     auto getTerrainType(const sol::table& position) -> xi::TerrainType;
     auto getFloorId(const sol::table& position) -> uint8;

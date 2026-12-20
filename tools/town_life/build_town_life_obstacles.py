@@ -5,7 +5,11 @@ navmeshes (tools/town_life/town_life_obstacles.py says how it is measured).
 Run from the repository root:
     python3 -I tools/town_life/build_town_life_obstacles.py <navmesh dir> <tools workspace dir>
 
-  <navmesh dir>         the map server's navmeshes/<Zone>.nav (not in git; the server image has them)
+  <navmesh dir>         the map server's navmeshes/<Zone>.nav (not in git; the server image has them).
+                        They must be the plain navmeshes: the obstacles are measured as drawn things
+                        standing on walkable floor, so a navmesh with them carved out loses them. The
+                        server never writes a navmesh with blockers to that file; a copy that has the
+                        boxes of the current obstacles.lua carved out is refused.
   <tools workspace dir> the tools repository's workspace: zones/<Zone>/<Zone>.gltf (zone exports) and
                         characters/monsters/m<model>/m<model>.gltf (decoration models)
 
@@ -14,8 +18,8 @@ Writes:
   models[model]    boxes { x1, z1, x2, z2 } of a decoration model around its base, for the models the
                    event decorations of scripts/events/*.lua use in the town areas
 
-The town life module bakes them into the areas' navmeshes (engine.lua rebuildNav), the decorations only
-while their event shows them.
+The town life module hands them to the areas as navmesh blockers (engine.lua rebuildNav), the decorations
+only while their event shows them.
 """
 import argparse
 import os
@@ -24,7 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import town_life_obstacles as ob  # noqa: E402
-from check_town_life_nav import NAV_NAMES, NavMesh  # noqa: E402
+from check_town_life_nav import NAV_NAMES, NavMesh, check_obstacles, read_obstacles  # noqa: E402
 
 OUT = os.path.join("modules", "local", "lua", "town_life", "obstacles.lua")
 EVENTS = os.path.join("scripts", "events")
@@ -40,6 +44,20 @@ def event_decorations():
     return out
 
 
+def carved_zones(nav_dir, previous):
+    """The zones whose navmesh in nav_dir has no walkable floor left inside any of the boxes of the
+    previous obstacles.lua text: a navmesh baked with the blockers, not the plain one."""
+    static, _ = read_obstacles(previous)
+    out = []
+    for zid in sorted(NAV_NAMES):
+        boxes = static.get(zid)
+        if boxes:
+            _, path_cells = check_obstacles(NavMesh(os.path.join(nav_dir, NAV_NAMES[zid] + ".nav")), boxes, [])
+            if path_cells == 0:
+                out.append(NAV_NAMES[zid])
+    return out
+
+
 def fmt(v):
     return ("%.2f" % v).rstrip("0").rstrip(".") if v != int(v) else "%d" % v
 
@@ -49,6 +67,15 @@ def main():
     ap.add_argument("nav_dir")
     ap.add_argument("workspace")
     a = ap.parse_args()
+
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            carved = carved_zones(a.nav_dir, f.read())
+        if carved:
+            print("refused: the navmeshes of %s have the obstacles carved out (a bake with blockers, not the "
+                  "plain navmeshes/<Zone>.nav); measuring them would lose the obstacles" % ", ".join(carved),
+                  file=sys.stderr)
+            return 2
 
     lines = [
         "-----------------------------------",
