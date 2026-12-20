@@ -45,6 +45,7 @@ engine.LAG_WAIT      = 5     -- yalms: a family's leader waits while one of its 
 engine.WAIT_LIMIT    = 15    -- seconds the leader waits; then anyone still behind is put at its place
 engine.DOOR_WAIT     = 20    -- seconds the rest of a family has to reach the door after the leader went in
 engine.ENTITY_FLAGS  = 27    -- the flags of the townspeople in npcs.yaml
+engine.NAV_EDGE_ERROR = 0.5  -- yalms: largest error of the town navmeshes' simplified edges (rebuildNav)
 
 local data  = {}
 local areas = {} -- [zone id] = area
@@ -171,7 +172,9 @@ engine.rebuildNav = function()
 
             if navBuilt[zoneId] ~= key then
                 navBuilt[zoneId] = key
-                zone:rebuildNavmesh({ blockers = blockers })
+                -- contours kept within half a yalm of the marked cells: with the default 1.3 a thin
+                -- obstacle (a counter a yalm and a half deep) can be cut across by a simplified edge
+                zone:rebuildNavmesh({ blockers = blockers, maxSimplificationError = engine.NAV_EDGE_ERROR })
                 baked = baked + 1
             end
         end
