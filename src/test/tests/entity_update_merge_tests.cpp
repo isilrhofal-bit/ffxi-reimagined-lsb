@@ -42,10 +42,10 @@ constexpr uint32 mergeNpcId     = 17719999;
 constexpr uint16 mergeNpcTargId = 0x712; // dynamic entities start at 0x700
 constexpr uint16 mergeGear[8]   = { 0x1010, 0x2020, 0x3030, 0x4040, 0x5050, 0x6060, 0x7070, 0x8080 };
 
-void makeEquippedNpc(CNpcEntity& npc, bool renamed)
+void makeEquippedNpc(CNpcEntity& npc, bool renamed, uint16 targid = mergeNpcTargId)
 {
     npc.id         = mergeNpcId;
-    npc.targid     = mergeNpcTargId;
+    npc.targid     = targid;
     npc.name       = "DE_Rosane";
     npc.packetName = "Rosane";
     npc.isRenamed  = renamed;
@@ -167,7 +167,7 @@ TEST_CASE("A despawn merged into a pending spawn stays a despawn, and a later up
     CHECK(merged.ref<uint8>(0x18) == 0x00); // not rebuilt as the long-name spawn
 }
 
-TEST_CASE("A non-renamed equipped NPC's spawn and merged update are as before", "[npc][entity_update]")
+TEST_CASE("A non-renamed equipped NPC's spawn and merged update send the gear without the name bit", "[npc][entity_update]")
 {
     CNpcEntity npc;
     makeEquippedNpc(npc, false);
@@ -179,10 +179,102 @@ TEST_CASE("A non-renamed equipped NPC's spawn and merged update are as before", 
     checkGear(spawn, npc);
     CHECK(spawn.ref<uint8>(0x44) == 0);
 
+    // The update's name bit would point the client at 0x34, where the gear is.
     CEntityUpdatePacket merged(&npc, ENTITY_SPAWN, UPDATE_ALL_MOB);
     merged.updateWith(&npc, ENTITY_UPDATE, UPDATE_ALL_CHAR);
-    CHECK(merged.ref<uint8>(0x0A) == 0x5F); // the spawn's bits and the update's name bit
-    CHECK(merged.getSize() == 0x48);
-    checkGear(merged, npc); // the look is written after the name, so the gear is what is left
-    CHECK(merged.ref<uint8>(0x44) == 0);
+    CHECK(bytes(merged) == bytes(spawn));
+
+    // An update queued before the spawn is covered by the spawn.
+    CEntityUpdatePacket earlier(&npc, ENTITY_UPDATE, UPDATE_ALL_CHAR);
+    earlier.updateWith(&npc, ENTITY_SPAWN, UPDATE_ALL_MOB);
+    CHECK(bytes(earlier) == bytes(spawn));
+}
+
+TEST_CASE("A renamed equipped NPC at a static index spawns with its gear and its name at 0x44", "[npc][entity_update]")
+{
+    CNpcEntity npc;
+    makeEquippedNpc(npc, true, 0x50);
+
+    CEntityUpdatePacket spawn(&npc, ENTITY_SPAWN, UPDATE_ALL_MOB);
+    CHECK(spawn.ref<uint8>(0x0A) == 0x57);
+    CHECK(spawn.ref<uint8>(0x18) == 0x01);
+    CHECK(spawn.getSize() == 0x58);
+    checkGear(spawn, npc);
+    CHECK(nameAt(spawn, 0x44) == "Rosane");
+}
+
+TEST_CASE("A renamed equipped NPC's look update sends the gear: no name at a dynamic index, the long name at a static one", "[npc][entity_update]")
+{
+    CNpcEntity dynamicNpc;
+    makeEquippedNpc(dynamicNpc, true);
+    CEntityUpdatePacket dynamicLook(&dynamicNpc, ENTITY_UPDATE, UPDATE_ALL_CHAR);
+    CHECK(dynamicLook.ref<uint8>(0x0A) == 0x17); // as retail's Fellow updates: the client keeps the name
+    checkGear(dynamicLook, dynamicNpc);
+
+    CNpcEntity staticNpc;
+    makeEquippedNpc(staticNpc, true, 0x50);
+    CEntityUpdatePacket staticLook(&staticNpc, ENTITY_UPDATE, UPDATE_ALL_CHAR);
+    CHECK(staticLook.ref<uint8>(0x0A) == 0x57); // Name2 instead of the name bit: the name is at 0x44
+    CHECK(staticLook.ref<uint8>(0x18) == 0x01);
+    checkGear(staticLook, staticNpc);
+    CHECK(nameAt(staticLook, 0x44) == "Rosane");
+}
+
+TEST_CASE("A renamed equipped NPC's update without its look still sends its name", "[npc][entity_update]")
+{
+    for (const uint16 targid : { uint16{ 0x50 }, mergeNpcTargId })
+    {
+        CNpcEntity npc;
+        makeEquippedNpc(npc, true, targid);
+        CEntityUpdatePacket moved(&npc, ENTITY_UPDATE, UPDATE_POS);
+        CHECK(moved.ref<uint8>(0x0A) == 0x09);
+        if (targid < 0x400)
+        {
+            CHECK(moved.ref<uint8>(0x34) == 0x01);
+            CHECK(nameAt(moved, 0x35) == "Rosane");
+        }
+        else
+        {
+            CHECK(nameAt(moved, 0x34) == "Rosane");
+        }
+    }
+}
+
+TEST_CASE("No packet sends an equipped look with the name bit, and every packet with the look bit carries the gear", "[npc][entity_update]")
+{
+    // Every entity kind, every packet type and update mask, alone and merged into a spawn.
+    for (const bool renamed : { false, true })
+    {
+        for (const uint16 lookSize : { uint16{ MODEL_EQUIPPED }, uint16{ MODEL_CHOCOBO } })
+        {
+            for (const uint16 targid : { uint16{ 0x50 }, mergeNpcTargId })
+            {
+                for (uint8 mask = 0; mask <= UPDATE_ALL_CHAR; ++mask)
+                {
+                    CNpcEntity npc;
+                    makeEquippedNpc(npc, renamed, targid);
+                    npc.look.size = lookSize;
+
+                    CEntityUpdatePacket alone(&npc, ENTITY_UPDATE, mask);
+                    CEntityUpdatePacket merged(&npc, ENTITY_SPAWN, UPDATE_ALL_MOB);
+                    merged.updateWith(&npc, ENTITY_UPDATE, mask);
+                    CEntityUpdatePacket despawn(&npc, ENTITY_DESPAWN, UPDATE_NONE);
+
+                    for (auto* packet : { &alone, &merged, &despawn })
+                    {
+                        const uint8 sendFlg = packet->ref<uint8>(0x0A);
+                        INFO("renamed " << renamed << " look " << lookSize << " targid " << targid << " mask " << int{ mask } << " SendFlg " << int{ sendFlg });
+                        if ((sendFlg & UPDATE_LOOK) != 0)
+                        {
+                            CHECK((sendFlg & UPDATE_NAME) == 0);
+                            const auto look = lookAt0x30(*packet);
+                            CHECK(look.size == lookSize);
+                            CHECK(look.head == mergeGear[0]);
+                            CHECK(look.ranged == mergeGear[7]);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

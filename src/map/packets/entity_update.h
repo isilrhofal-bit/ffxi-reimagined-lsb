@@ -45,15 +45,15 @@ public:
     CEntityUpdatePacket(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask);
 
     // Merges a later update for the same entity into this packet while it waits in the send
-    // queue (CCharEntity::updateEntityPacket). A spawn stays a spawn: an update merged into it,
-    // or a spawn merged into an update, rebuilds the packet as a spawn from the entity's current
-    // state with every update bit merged so far, because the spawn layout is the only one that
-    // carries a renamed entity's gear and long name together.
+    // queue (CCharEntity::updateEntityPacket). A spawn stays a spawn: an update merged into it
+    // rebuilds the packet as a spawn from the entity's current state, with the bits of every update
+    // merged since the spawn, because the spawn layout is the only one that carries a renamed
+    // entity's gear and long name together. A spawn merged into a pending update replaces it.
     void updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, uint8 updatemask);
 
 private:
     void clear(const CBaseEntity* PEntity);
 
     bool  isSpawn_{ false };      // this packet is a spawn, and no despawn has been merged into it since
-    uint8 mergedUpdateMask_{ 0 }; // the update bits merged into this packet since its spawn or despawn
+    uint8 mergedUpdateMask_{ 0 }; // the update bits merged into this packet since its last spawn or despawn
 };

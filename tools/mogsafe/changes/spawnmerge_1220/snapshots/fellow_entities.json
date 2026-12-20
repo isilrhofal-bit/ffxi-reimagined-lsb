@@ -1,0 +1,21 @@
+{
+  "format": 2,
+  "query": "fellow_entities",
+  "sql": "SELECT c.capture_id AS capture_id, c.entity_id AS entity_id, c.act_index AS act_index,\n       c.zone_id AS zone_id, count() AS looks, min(l.idx) AS first_idx\nFROM entity_changes c\nJOIN entity_looks l ON l.capture_id = c.capture_id AND l.entity_id = c.entity_id\nWHERE c.act_index >= 1792 AND c.act_index < 2304 AND l.sub_kind IN (1, 7)\n  AND c.capture_id IN ('Z5JUL053vKHN', '5LT_KECyU2I3', 'teqO_B540XR-', 'l7Ya8QiLAKcU', '3Nx-h-7Gynmb')\nGROUP BY c.capture_id, c.entity_id, c.act_index, c.zone_id\nORDER BY c.capture_id, c.entity_id",
+  "sql_sha256": "1cd568aa1b2ae1104bb24b1500f566df30735017c893b7143567b6653a2f3a71",
+  "queried_at": "2026-12-20T22:42:33Z",
+  "mogsafe_version": {"captures": 9323, "last_capture_ms": 1797806273635, "latest_release": "30261204_0"},
+  "page_size": null,
+  "pages": [{"mogsafe_version": {"captures": 9323, "last_capture_ms": 1797806273635, "latest_release": "30261204_0"}, "queried_at": "2026-12-20T22:42:33Z", "rows": 7}],
+  "complete": true,
+  "columns": ["capture_id", "entity_id", "act_index", "zone_id", "looks", "first_idx"],
+  "rows": [
+    ["3Nx-h-7Gynmb", 17582083, 1795, 196, 14, 302],
+    ["5LT_KECyU2I3", 17492316, 2140, 174, 23, 2061],
+    ["Z5JUL053vKHN", 17586675, 2291, 197, 24, 350],
+    ["l7Ya8QiLAKcU", 17287416, 2040, 124, 20, 194968],
+    ["teqO_B540XR-", 17271102, 2110, 120, 3, 31054],
+    ["teqO_B540XR-", 17598895, 2223, 200, 22, 251],
+    ["teqO_B540XR-", 17598909, 2237, 200, 12, 32939]
+  ]
+}

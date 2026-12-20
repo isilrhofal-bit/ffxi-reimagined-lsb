@@ -1,0 +1,29 @@
+# Retail evidence for how an s2c 0x00E carries an equipped look (SubKind 1, look_t at 0x30 to
+# 0x43) together with a name (src/map/packets/entity_update.cpp, CEntityUpdatePacket::updateWith).
+#
+# The entities with an equipped look at a dynamic index (0x700 to 0x8FF) in Mogsafe are
+# Adventuring Fellows. This query lists them in the five captures whose packets were read
+# byte by byte. Each capture was downloaded from https://mogsafe.sruon.dev/c/<id> and scanned
+# with scan00e.mjs (beside this file; @ffxi-dev/xicap), which prints every 0x00E with SubKind 1
+# or 7: 11,099 packets, 10,928 of them at a dynamic index. What they show, 2026-12-20:
+#
+# - A Fellow spawns as SendFlg 0x57 (Name2, Model, General, ClaimStatus, Position): look_t at
+#   0x30, its name at 0x44 (Raka, Sharlene, Yoli), the packet 0x4C or 0x50 long. 0x50, 0x51 and
+#   the despawn 0x70 carry the same long layout. 0x18 is MovTime, not a marker.
+# - Its look updates are 0x10, 0x11 and 0x17 and carry no name.
+# - SendFlg 0x08 (the name bit) never comes with an equipped look: not at a dynamic index, not
+#   at a static one (static equipped NPCs: 0x57, 0x01, 0x20 and 0x00, no name).
+#
+# Counts by SendFlg at a dynamic index: 0x11 8321, 0x17 1668, 0x10 838, 0x51 37, 0x50 35,
+# 0x57 19, 0x30 9, 0x70 1.
+[queries.fellow_entities]
+sql = """
+SELECT c.capture_id AS capture_id, c.entity_id AS entity_id, c.act_index AS act_index,
+       c.zone_id AS zone_id, count() AS looks, min(l.idx) AS first_idx
+FROM entity_changes c
+JOIN entity_looks l ON l.capture_id = c.capture_id AND l.entity_id = c.entity_id
+WHERE c.act_index >= 1792 AND c.act_index < 2304 AND l.sub_kind IN (1, 7)
+  AND c.capture_id IN ('Z5JUL053vKHN', '5LT_KECyU2I3', 'teqO_B540XR-', 'l7Ya8QiLAKcU', '3Nx-h-7Gynmb')
+GROUP BY c.capture_id, c.entity_id, c.act_index, c.zone_id
+ORDER BY c.capture_id, c.entity_id
+"""
