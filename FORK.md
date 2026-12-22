@@ -62,6 +62,15 @@ BuildKit's `/xiadmin/build` cache, and two at once break each other ("internal c
 error: Bus error"). The scripts take turns through a lock (`tools/lsb-local/lock.sh`) and
 print which build they wait for; `tools/lsb-local/test-build-lock.sh` tests that.
 
+`docker/ubuntu.Dockerfile` and `docker/alpine.Dockerfile` differ from LandSandBoat's in one
+place: their `/xiadmin/build` cache mount has `sharing=locked`, so a build started some
+other way also waits for that cache instead of rebuilding it under a running build.
+
+A test project kept with `lsb-update.sh --keep-test` stays up after the script and its lock
+have ended. A marker (`test-project.kept` in the lock directory) names the run that kept it,
+and later runs refuse to start while the project exists, printing the command that removes
+it; `--replace-test` removes it instead.
+
 ## Branches and the live server
 
 - `local`: our changes on top of LandSandBoat. The live server's checkout runs this branch.

@@ -23,7 +23,7 @@
 #      checkout runs branch `local` and is fast-forwarded to the image's commit
 #
 # Usage: tools/lsb-local/lsb-update.sh [--no-fetch] [--no-merge] [--any-branch] [--image TAG]
-#            [--keep-test] [--accept-data-changes]
+#            [--keep-test] [--replace-test] [--accept-data-changes]
 #        tools/lsb-local/lsb-update.sh --backup-only
 #        tools/lsb-local/lsb-update.sh --record-state
 #
@@ -31,7 +31,11 @@
 #   --no-merge     build the current HEAD as it is (--no-rebase is the old name, still accepted)
 #   --any-branch   build a branch that does not contain `local` (step 2 refuses otherwise)
 #   --image TAG    skip the build and test an existing image
-#   --keep-test    leave the test project running (remove it later with the printed command)
+#   --keep-test    leave the test project running (remove it later with the printed command).
+#                  Later runs refuse to start while it exists (a marker in LSB_LOCK_DIR names
+#                  the run that kept it)
+#   --replace-test remove a test project that is still there (kept with --keep-test, left by
+#                  a stopped run, or started by another script) instead of refusing
 #   --accept-data-changes  go on to step 6 although the copy lost player rows or tables
 #   --backup-only  only write a dump of the live database (step 4) and print its path
 #   --record-state only write what the rollback goes back to (the live checkout's branch and
@@ -62,13 +66,14 @@ set -euo pipefail
 die() { echo "lsb-update: $*" >&2; exit 1; }
 step() { printf '\n== %s\n' "$*"; }
 
-NO_FETCH=0 NO_MERGE=0 ANY_BRANCH=0 KEEP_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
+NO_FETCH=0 NO_MERGE=0 ANY_BRANCH=0 KEEP_TEST=0 REPLACE_TEST=0 BACKUP_ONLY=0 RECORD_STATE=0 ACCEPT_DATA=0 IMAGE=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --no-fetch) NO_FETCH=1 ;;
         --no-merge|--no-rebase) NO_MERGE=1 ;;
         --any-branch) ANY_BRANCH=1 ;;
         --keep-test) KEEP_TEST=1 ;;
+        --replace-test) REPLACE_TEST=1 ;;
         --accept-data-changes) ACCEPT_DATA=1 ;;
         --backup-only) BACKUP_ONLY=1 ;;
         --record-state) RECORD_STATE=1 ;;
@@ -86,7 +91,10 @@ HERE="$REPO/tools/lsb-local"
 LIVE_DIR=${LSB_LIVE_DIR:-$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")}
 # The compose project name is pinned in docker-compose.local.yml (`name:`), so the containers and the
 # database volume keep their names when the checkout moves; the folder name is only the fallback.
-LIVE_PROJECT=${LSB_LIVE_PROJECT:-$(sed -n 's/^name:[[:space:]]*//p' "$LIVE_DIR/docker-compose.local.yml" 2>/dev/null | head -n 1)}
+LIVE_PROJECT=${LSB_LIVE_PROJECT:-}
+if [ -z "$LIVE_PROJECT" ] && [ -f "$LIVE_DIR/docker-compose.local.yml" ]; then
+    LIVE_PROJECT=$(sed -n 's/^name:[[:space:]]*//p; T; q' "$LIVE_DIR/docker-compose.local.yml")
+fi
 LIVE_PROJECT=${LIVE_PROJECT:-$(basename "$LIVE_DIR")}
 BACKUP_DIR=${LSB_BACKUP_DIR:-$HOME/Code/ffxi-reimagined/backups/lsb-db}
 WORK=${LSB_WORK_DIR:-$HOME/Code/ffxi-reimagined/scratch/lsb-update}
@@ -261,8 +269,9 @@ echo "ahead by   $(git -C "$REPO" rev-list --count "$OLD_BASE..$NEW_BASE") commi
     "($(git -C "$REPO" rev-list --no-merges --count "$OLD_BASE..$NEW_BASE") without merges)"
 show_value() { # file, pattern: the line in the old and the new base
     local a b
-    a=$(git -C "$REPO" show "$OLD_BASE:$1" 2>/dev/null | grep -m1 -E "$2" | sed 's/^ *//')
-    b=$(git -C "$REPO" show "$NEW_BASE:$1" 2>/dev/null | grep -m1 -E "$2" | sed 's/^ *//')
+    # Empty when the file or the line is not there (renamed upstream): a report, not a stop.
+    a=$(git -C "$REPO" show "$OLD_BASE:$1" 2>/dev/null | grep -m1 -E "$2" | sed 's/^ *//' || true)
+    b=$(git -C "$REPO" show "$NEW_BASE:$1" 2>/dev/null | grep -m1 -E "$2" | sed 's/^ *//' || true)
     if [ "$a" = "$b" ]; then echo "  unchanged  $b"; else echo "  CHANGED    $a"; echo "         -> $b"; fi
 }
 echo "xiloader version (src/login/auth_session.h):"
@@ -359,17 +368,39 @@ step "5. migrations on a copy"
 export LSB_IMAGE="$IMAGE" LSB_LIVE_DIR="$LIVE_DIR"
 tc() { docker compose -f "$TEST_COMPOSE" "$@"; }
 tc_sql() { docker exec -i -e MYSQL_PWD "$(tc ps -q database)" mariadb -uxiadmin xidb "$@"; }
+# A project kept with --keep-test outlives this script and its lock; this marker says whose
+# it is, so the next run does not remove it.
+KEPT_MARK="$LSB_LOCK_DIR/test-project.kept"
 cleanup_test() {
     if [ "$KEEP_TEST" = 1 ]; then
-        echo "test project left running; remove it with:"
+        printf '%s\n' "kept by lsb-update.sh --keep-test (pid $$) at $(date '+%F %T'), testing $IMAGE from $REPO" \
+            > "$KEPT_MARK"
+        echo "test project left running; later runs refuse to start until it is removed with:"
         echo "  LSB_IMAGE=$IMAGE LSB_LIVE_DIR=$LIVE_DIR LSB_DB_PASSWORD=... docker compose -f $TEST_COMPOSE down -v"
     else
         tc down -v --remove-orphans > /dev/null 2>&1 || true
     fi
 }
+test_project_left() { # containers or volumes of the test project, one id a line
+    docker ps -aq --filter "label=com.docker.compose.project=$TEST_PROJECT"
+    docker volume ls -q --filter "label=com.docker.compose.project=$TEST_PROJECT"
+}
 # One test project for every run: hold it from its removal here until this script exits.
 lock_take test-project "test project lsb-test for $IMAGE from $REPO (lsb-update.sh pid $$, started $(date '+%F %T'))"
+if [ -z "$(test_project_left)" ]; then
+    # Its owner removed it, or nothing was kept.
+    rm -f -- "$KEPT_MARK"
+elif [ "$REPLACE_TEST" = 1 ]; then
+    echo "removing the test project that is still there (--replace-test): $(cat "$KEPT_MARK" 2> /dev/null \
+        || echo 'no marker: left by a stopped run, or started by another script')"
+else
+    die "the test project $TEST_PROJECT is still there: $(cat "$KEPT_MARK" 2> /dev/null \
+        || echo 'no marker: left by a stopped run, or started by another script'). Remove it with
+  LSB_IMAGE=<its image> LSB_LIVE_DIR=$LIVE_DIR LSB_DB_PASSWORD=... docker compose -f $TEST_COMPOSE down -v
+or run again with --replace-test to remove it here"
+fi
 tc down -v --remove-orphans > /dev/null 2>&1 || true
+rm -f -- "$KEPT_MARK"
 trap cleanup_test EXIT
 tc up -d --wait database > /dev/null
 zcat "$BACKUP" | tc_sql

@@ -3,12 +3,16 @@
 #
 # Runs the real lsb-update.sh twice at once, from two worktrees of a throwaway repository,
 # with docker, systemd-run and systemctl replaced by stubs that record what they were asked
-# to do and when. No Docker and no live service is touched; it takes about 15 s.
+# to do and when. No Docker and no live service is touched; it takes about 30 s.
 #
 #   1. two lsb-update.sh runs: their image builds do not overlap, their test-project
 #      commands do not interleave, and the second run prints which run it waits for
 #   2. build-image.sh waits while an lsb-image-build-* unit of a stopped script is active,
 #      and names that unit
+#   3. without docker-compose.local.yml the live project is the live directory's name, and
+#      with one it is that file's name: (the repository also lacks the files step 1 reads)
+#   4. a test project kept with --keep-test survives the next run, which refuses and prints
+#      the removal command; --replace-test removes it, and so does its owner
 #
 # Usage: tools/lsb-local/test-build-lock.sh
 #   LSB_TEST_SCRIPTS: a directory with other copies of the scripts to test (default: this one)
@@ -58,7 +62,16 @@ case "$1" in
         f=$(tagfile "${!#}")
         [ -f "$f" ] || exit 1
         [ "$3" != --format ] || cat "$f" ;;
-    ps) case "$*" in *service=database*) echo livedb ;; esac ;;
+    ps)
+        case "$*" in
+            *project=lsb-test*) [ ! -f "$S/test-project" ] || echo test-container ;;
+            *service=database*)
+                args="$*"
+                project=${args##*compose.project=}
+                ev "live-project ${project%% *}"
+                echo livedb ;;
+        esac ;;
+    volume) case "$*" in *project=lsb-test*) [ ! -f "$S/test-project" ] || echo lsb-test_db ;; esac ;;
     exec)
         case "$*" in
             *livedb*) echo "-- Dump completed" ;;
@@ -75,7 +88,8 @@ case "$1" in
             "ps -q database") echo testdb ;;
             "ps -q map") echo testmap ;;
             "logs map") echo "The map-server is ready" ;;
-            "up -d --wait database") sleep 3 ;;
+            "up -d --wait database") touch "$S/test-project"; sleep "${LSB_STUB_DB_WAIT:-3}" ;;
+            down*) rm -f "$S/test-project" ;;
         esac ;;
 esac
 exit 0
@@ -113,12 +127,8 @@ git init -q -b local "$L"
 mkdir -p "$L/tools/lsb-local" "$L/docker"
 cp "$SRC"/*.sh "$SRC"/*.yml "$SRC"/*.Dockerfile "$L/tools/lsb-local/"
 echo "services: {}" > "$L/docker-compose.yml"
-printf "name: lsb-live\n" > "$L/docker-compose.local.yml"
 echo "FROM scratch" > "$L/docker/ubuntu.Dockerfile"
-# Step 1 of lsb-update.sh reads these two values.
-mkdir -p "$L/src/login" "$L/settings/default"
-echo "SupportedXiloaderVersion = 1" > "$L/src/login/auth_session.h"
-echo "CLIENT_VER = 1" > "$L/settings/default/login.lua"
+# No docker-compose.local.yml and no files step 1 reads values from (case 3).
 git -C "$L" add -A
 git -C "$L" commit -q -m base
 git -C "$L" update-ref refs/remotes/origin/base HEAD
@@ -136,11 +146,12 @@ in_env() { # run name, command...
         LSB_STUB_STATE="$T/state" LSB_WORK_DIR="$T/work-$run" LSB_BACKUP_DIR="$T/backup-$run" \
         LSB_LIVE_DIR="$L" LSB_LOCK_DIR="$T/locks" LSB_LOCK_POLL=1 "$@"
 }
-update() { # worktree
-    local rc=0
-    (cd "$T/$1" && in_env "$1" tools/lsb-local/lsb-update.sh --no-fetch --no-merge) \
-        > "$T/out-$1" 2>&1 || rc=$?
-    echo "$rc" > "$T/rc-$1"
+update() { # worktree, more arguments
+    local rc=0 r=$1
+    shift
+    (cd "$T/$r" && in_env "$r" tools/lsb-local/lsb-update.sh --no-fetch --no-merge "$@") \
+        > "$T/out-$r" 2>&1 || rc=$?
+    echo "$rc" > "$T/rc-$r"
 }
 
 # --- 1. two lsb-update.sh runs at once ----------------------------------------------
@@ -196,6 +207,71 @@ if grep -q "waiting for the build unit(s) lsb-image-build-0000000000" "$T/out-c"
     ok "build-image.sh named the unit it waits for"
 else
     fail "build-image.sh did not name the unit it waits for"
+fi
+
+# --- 3. the live project's name ---------------------------------------------------------
+echo "3. the live compose project"
+backup_project() { # the project lsb-update.sh --backup-only asked docker for
+    : > "$T/state/events"
+    local rc=0
+    (cd "$T/a" && in_env a tools/lsb-local/lsb-update.sh --backup-only) > "$T/out-backup" 2>&1 || rc=$?
+    [ "$rc" = 0 ] || { echo "exit $rc: $(tail -n 1 "$T/out-backup")"; return 0; }
+    awk '$3 == "live-project" { print $4; exit }' "$T/state/events"
+}
+got=$(backup_project)
+if [ "$got" = live ]; then ok "without docker-compose.local.yml it is the directory's name (live)"
+else fail "without docker-compose.local.yml: $got"; fi
+printf 'name: lsb-live\nname: other\n' > "$L/docker-compose.local.yml"
+got=$(backup_project)
+if [ "$got" = lsb-live ]; then ok "with docker-compose.local.yml it is the file's first name: (lsb-live)"
+else fail "with docker-compose.local.yml: $got"; fi
+rm -f "$L/docker-compose.local.yml"
+if grep -q '^xiloader version' "$T/out-a" && grep -q '^== 3. image' "$T/out-a"; then
+    ok "step 1 reports, and goes on, when the files it reads values from are missing"
+else
+    fail "step 1 stopped when the files it reads values from are missing"
+fi
+
+# --- 4. a kept test project -----------------------------------------------------------
+echo "4. a test project kept with --keep-test"
+export LSB_STUB_DB_WAIT=0
+update a --keep-test
+if [ "$(cat "$T/rc-a")" = 0 ] && [ -f "$T/state/test-project" ] && grep -q "kept by lsb-update.sh --keep-test" "$T/locks/test-project.kept" 2> /dev/null; then
+    ok "run a kept its test project and left a marker naming it"
+else
+    fail "run a: exit $(cat "$T/rc-a"), project there: $([ -f "$T/state/test-project" ] && echo yes || echo no), marker: $(cat "$T/locks/test-project.kept" 2> /dev/null)"
+fi
+: > "$T/state/events"
+update b
+if [ "$(cat "$T/rc-b")" != 0 ] && [ -f "$T/state/test-project" ] \
+        && ! grep -q ' compose down' "$T/state/events" \
+        && grep -q "still there: kept by lsb-update.sh --keep-test" "$T/out-b" \
+        && grep -q "docker compose -f .* down -v" "$T/out-b"; then
+    ok "run b refused, left the kept project alone and printed who kept it and the removal command"
+else
+    fail "run b: exit $(cat "$T/rc-b"), project there: $([ -f "$T/state/test-project" ] && echo yes || echo no); its last lines:"
+    tail -n 4 "$T/out-b" | sed 's/^/       /'
+fi
+update b --replace-test
+if [ "$(cat "$T/rc-b")" = 0 ] && [ ! -f "$T/locks/test-project.kept" ] && grep -q "removing the test project .*--replace-test" "$T/out-b"; then
+    ok "run b --replace-test removed it and the marker"
+else
+    fail "run b --replace-test: exit $(cat "$T/rc-b"), marker: $(cat "$T/locks/test-project.kept" 2> /dev/null)"
+fi
+update a --keep-test
+rm -f "$T/state/test-project" # its owner ran the printed removal command
+update b
+if [ "$(cat "$T/rc-b")" = 0 ] && [ ! -f "$T/locks/test-project.kept" ]; then
+    ok "after the owner removed the kept project, the next run goes on and clears the marker"
+else
+    fail "after the owner removed it: exit $(cat "$T/rc-b"), marker: $(cat "$T/locks/test-project.kept" 2> /dev/null)"
+fi
+touch "$T/state/test-project" # a project with no marker: a stopped run's, or another script's
+update b
+if [ "$(cat "$T/rc-b")" != 0 ] && grep -q "still there: no marker" "$T/out-b"; then
+    ok "a test project without a marker is not removed either"
+else
+    fail "a test project without a marker: exit $(cat "$T/rc-b")"
 fi
 
 echo

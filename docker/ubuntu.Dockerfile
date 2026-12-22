@@ -174,7 +174,9 @@ ENV CCACHE_MAXSIZE=2G
 ENV CCACHE_COMPILERCHECK=content
 # Without this ccache reports every PCH compilation as uncacheable.
 ENV CCACHE_SLOPPINESS=pch_defines,time_macros
-RUN --mount=type=cache,target=/xiadmin/build,uid=$UID,gid=$GID,id=build-ubuntu-$BUILD_CACHE_ID \
+# sharing=locked: a second build waits for this cache. Shared, its cmake --fresh rewrote
+# cmake_pch.hxx.gch under the first build's compiler ("internal compiler error: Bus error").
+RUN --mount=type=cache,target=/xiadmin/build,uid=$UID,gid=$GID,id=build-ubuntu-$BUILD_CACHE_ID,sharing=locked \
     --mount=type=cache,target=/xiadmin/.ccache,uid=$UID,gid=$GID,id=ccache-ubuntu-$BUILD_CACHE_ID \
     --mount=type=bind,source=.git,target=/server/.git \
     --mount=type=bind,source=sql,target=/server/sql <<EOF
