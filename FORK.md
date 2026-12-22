@@ -56,6 +56,21 @@ does not already use outside that region.
 made from `local`. It does not rebase, so the commit ids of our changes do not change after
 they are published.
 
+`tools/lsb-local/build-image.sh` is its image build (step 3) on its own. Build images in the
+builder container `lsb-local-builder` only through these two scripts: builds there share
+BuildKit's `/xiadmin/build` cache, and two at once break each other ("internal compiler
+error: Bus error"). The scripts take turns through a lock (`tools/lsb-local/lock.sh`) and
+print which build they wait for; `tools/lsb-local/test-build-lock.sh` tests that.
+
+`docker/ubuntu.Dockerfile` and `docker/alpine.Dockerfile` differ from LandSandBoat's in one
+place: their `/xiadmin/build` cache mount has `sharing=locked`, so a build started some
+other way also waits for that cache instead of rebuilding it under a running build.
+
+A test project kept with `lsb-update.sh --keep-test` stays up after the script and its lock
+have ended. A marker (`test-project.kept` in the lock directory) names the run that kept it,
+and later runs refuse to start while the project exists, printing the command that removes
+it; `--replace-test` removes it instead.
+
 ## Branches and the live server
 
 - `local`: our changes on top of LandSandBoat. The live server's checkout runs this branch.
