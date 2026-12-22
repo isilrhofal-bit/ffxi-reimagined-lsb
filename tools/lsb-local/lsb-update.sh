@@ -8,9 +8,11 @@
 #      hold a branch). Our commits keep their ids, so the image label below always names a
 #      commit that exists. Then list the Mogsafe-Captures: commits not yet on fork/local
 #      (as in step 7)
-#   3. build docker/ubuntu.Dockerfile as lsb-local:<short hash>
+#   3. build docker/ubuntu.Dockerfile as lsb-local:<short hash> (build-image.sh; builds take
+#      turns, see lock.sh)
 #   4. mysqldump the live database to a dated file
-#   5. load that dump into a separate test project (tools/lsb-local/docker-compose.test.yml),
+#   5. load that dump into a separate test project (tools/lsb-local/docker-compose.test.yml;
+#      one run at a time, see lock.sh),
 #      run dbtool's update and migrations on the copy, and report what changed
 #   6. start the test server; with KULUU_BIN set, log the test character in through it
 #   7. list the commits with a Mogsafe-Captures: trailer that are not on fork/local yet, in
@@ -45,6 +47,7 @@
 #                     docker-compose.local.yml, else the live directory's name)
 #   LSB_BUILD_MEMORY  memory limit of the build container (default: 10g)
 #   LSB_BUILD_CPUS    CPUs of the build container, as a cpuset (default: 0-3; also sets -j)
+#   LSB_LOCK_DIR      where the lock files are (lock.sh)
 #   KULUU_BIN         a kuluu binary; when set, step 6 logs the test character in
 #   KULUU_ACCOUNT     prefix of the secrets keys of that character (default LSB_TEST:
 #                     LSB_TEST_USER/_PASS/_CHAR; LSB_TEST2 for the second test character)
@@ -78,6 +81,8 @@ done
 
 REPO=$(git rev-parse --show-toplevel)
 HERE="$REPO/tools/lsb-local"
+# shellcheck source=tools/lsb-local/lock.sh
+. "$HERE/lock.sh"
 LIVE_DIR=${LSB_LIVE_DIR:-$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")}
 # The compose project name is pinned in docker-compose.local.yml (`name:`), so the containers and the
 # database volume keep their names when the checkout moves; the folder name is only the fallback.
@@ -88,7 +93,6 @@ WORK=${LSB_WORK_DIR:-$HOME/Code/ffxi-reimagined/scratch/lsb-update}
 BUILD_MEMORY=${LSB_BUILD_MEMORY:-10g}
 BUILD_CPUS=${LSB_BUILD_CPUS:-0-3}
 SECRETS=$HOME/.config/secrets/environment.env
-BUILDER=lsb-local-builder
 TEST_COMPOSE="$HERE/docker-compose.test.yml"
 TEST_PROJECT=lsb-test # must match `name:` in docker-compose.test.yml
 TEST_MAP_PORT=64230
@@ -332,42 +336,10 @@ if [ -n "$IMAGE" ]; then
     docker image inspect "$IMAGE" > /dev/null || die "no image $IMAGE"
     echo "using $IMAGE (--image)"
 else
-    SHA=$(git -C "$REPO" rev-parse --short=10 HEAD)
-    IMAGE="lsb-local:$SHA"
-    # A clone, not the worktree itself: the Dockerfile bind-mounts .git, and a worktree's
-    # .git is a file pointing outside the build context (git describe then says "unknown").
-    CTX="$WORK/ctx-$SHA" GITCTX="$WORK/gitctx-$SHA"
-    rm -rf -- "$CTX" "$GITCTX"
-    git clone --quiet --depth 1 --branch "$BRANCH" "file://$REPO" "$CTX"
-    # The git layer's context: the same commit, without a working tree or a remote.
-    git clone --quiet --depth 1 --no-checkout "file://$CTX" "$GITCTX"
-    git -C "$GITCTX" remote remove origin
-    if ! docker buildx inspect "$BUILDER" > /dev/null 2>&1; then
-        # The build runs inside this container, so its limits are the build's limits.
-        docker buildx create --name "$BUILDER" --driver docker-container \
-            --driver-opt "memory=$BUILD_MEMORY" --driver-opt "memory-swap=$BUILD_MEMORY" \
-            --driver-opt "cpuset-cpus=$BUILD_CPUS" > /dev/null
-    fi
-    LOG="$WORK/build-$SHA.log"
-    echo "building $IMAGE (log: $LOG)"
-    systemd-run --user --wait --collect --quiet --unit="lsb-image-build-$SHA" \
-        --property=MemoryMax=2G --working-directory="$CTX" -- \
-        bash -c "docker buildx build --builder $BUILDER --progress=plain \
-            -f docker/ubuntu.Dockerfile --target service \
-            --label org.opencontainers.image.revision=$(git -C "$REPO" rev-parse HEAD) \
-            -t $IMAGE-nogit --load . > '$LOG' 2>&1" \
-        || die "build failed; see $LOG"
-    # A plain COPY on top of a local image, so the default builder (which sees local
-    # images) does it, not the limited one.
-    docker buildx build --builder default --quiet -f "$HERE/git-layer.Dockerfile" \
-        --label "org.opencontainers.image.revision=$(git -C "$REPO" rev-parse HEAD)" \
-        --build-arg "BASE_IMAGE=$IMAGE-nogit" -t "$IMAGE" "$GITCTX" > /dev/null \
-        || die "git layer failed"
-    docker rmi "$IMAGE-nogit" > /dev/null
-    rm -rf -- "$CTX" "$GITCTX"
-    docker run --rm --entrypoint git "$IMAGE" -C /server status > /dev/null \
-        || die "git status fails in $IMAGE; dbtool would refuse to run"
-    echo "built $IMAGE"
+    IMAGE="lsb-local:$(git -C "$REPO" rev-parse --short=10 HEAD)"
+    # Waits while another build holds the builder (lock.sh) and says which one.
+    LSB_WORK_DIR="$WORK" LSB_BUILD_MEMORY="$BUILD_MEMORY" LSB_BUILD_CPUS="$BUILD_CPUS" \
+        "$HERE/build-image.sh" "$REPO" "$BRANCH" || die "building $IMAGE failed"
 fi
 # The commit the image was built from, from its label: an --image may be older than HEAD.
 IMAGE_REV=$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$IMAGE")
@@ -395,6 +367,8 @@ cleanup_test() {
         tc down -v --remove-orphans > /dev/null 2>&1 || true
     fi
 }
+# One test project for every run: hold it from its removal here until this script exits.
+lock_take test-project "test project lsb-test for $IMAGE from $REPO (lsb-update.sh pid $$, started $(date '+%F %T'))"
 tc down -v --remove-orphans > /dev/null 2>&1 || true
 trap cleanup_test EXIT
 tc up -d --wait database > /dev/null
