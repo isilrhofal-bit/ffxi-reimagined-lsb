@@ -184,7 +184,7 @@ auto CPathFind::WarpTo(const position_t& point, float maxDistance) -> bool
     ownerPos.x      = newPoint.x;
     ownerPos.y      = newPoint.y;
     ownerPos.z      = newPoint.z;
-    ownerPos.moving = 0;
+    ownerPos.moving = pathfind::resetMovTime(ownerPos.moving);
 
     LookAt(point);
     owner_->markPositionDirty();
@@ -369,17 +369,8 @@ auto CPathFind::FollowPath(const timer::time_point tick, const float stepCap) ->
         budget -= moved;
     }
 
-    // Movement counter for the client's animation.
-    if (speedChange)
-    {
-        ownerPos.moving += 0x28;
-    }
-    else
-    {
-        ownerPos.moving += 0x35;
-    }
-
-    ownerPos.moving %= 0x2000;
+    // Movement counter for the client's animation, in MovTime's 13 bits; the flag bits above it stay.
+    ownerPos.moving = pathfind::advanceMovTime(ownerPos.moving, speedChange ? 0x28 : 0x35);
     owner_->markPositionDirty();
 
     if (path_.consumed())
@@ -425,8 +416,7 @@ auto CPathFind::StepToInternal(const position_t& pos, bool run, float stopShort)
     position_t& ownerPos = owner_->position();
     distanceMoved_ += pathfind::stepTowards(ownerPos, pos, stepDistance, stopShort);
 
-    ownerPos.moving += speedChange ? 0x28 : 0x35;
-    ownerPos.moving %= 0x2000;
+    ownerPos.moving = pathfind::advanceMovTime(ownerPos.moving, speedChange ? 0x28 : 0x35);
     owner_->markPositionDirty();
 }
 

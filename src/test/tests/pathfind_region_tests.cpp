@@ -22,6 +22,8 @@
 #include "map/ai/helpers/pathfind/path_owner.h"
 #include "map/ai/helpers/pathfind/pathfind.h"
 #include "map/ai/helpers/pathfind/pathfind_step.h"
+#include "map/entities/npc_entity.h"
+#include "map/packets/entity_update.h"
 #include "map/navmesh/navmesh.h"
 #include "map/roam_region.h"
 
@@ -250,5 +252,90 @@ TEST_CASE("pathfind: movement does not overshoot a sloped waypoint", "[pathfind]
         const float moved = pathfind::stepTowards(position, target, 0.1f, 1.25f);
         CHECK(moved == 0.1f);
         CHECK(position.x > 0.0f);
+    }
+}
+
+namespace
+{
+
+// The Mog Dinghy's render.moving in port_san_doria npcs.yaml: GroundFlag (bit 15) and MovTime 1.
+constexpr uint16 movTimeDinghyMoving = 0x8001;
+
+// The u16 at 0x18 of the s2c 0x00E an NPC at this position gets: Flags0's MovTime, RunMode,
+// TargetMode and GroundFlag (entity_update.cpp, under UPDATE_POS).
+auto movingWordSent(const position_t& position) -> uint16
+{
+    CNpcEntity npc;
+    npc.id     = 17727656;
+    npc.targid = 0x0A8;
+    npc.name   = "Mog_Dinghy";
+    npc.status = xi::Status::Normal;
+    npc.loc.p  = position;
+
+    CEntityUpdatePacket packet(&npc, ENTITY_UPDATE, UPDATE_POS);
+    return static_cast<uint16>(packet.ref<uint8>(0x18) | (packet.ref<uint8>(0x19) << 8));
+}
+
+} // namespace
+
+TEST_CASE("pathfind: a walking entity's MovTime keeps the GroundFlag of its data", "[pathfind][movtime]")
+{
+    FlatNavMesh navMesh;
+    position_t  start{ 0.0f, 0.0f, 0.0f, movTimeDinghyMoving, 0 };
+
+    SECTION("a step advances MovTime only")
+    {
+        auto      owner    = std::make_unique<StubOwner>(start, navMesh);
+        auto*     ownerPtr = owner.get();
+        CPathFind pathFind(std::move(owner));
+
+        pathFind.StepTo(position_t{ 10.0f, 0.0f, 0.0f, 0, 0 });
+        CHECK(ownerPtr->position().moving == 0x8036); // 1 + 0x35, the bit kept
+        CHECK(movingWordSent(ownerPtr->position()) == 0x8036);
+    }
+
+    SECTION("MovTime wraps inside its 13 bits")
+    {
+        start.moving       = 0x9FF0; // GroundFlag, MovTime 0x1FF0
+        auto      owner    = std::make_unique<StubOwner>(start, navMesh);
+        auto*     ownerPtr = owner.get();
+        CPathFind pathFind(std::move(owner));
+
+        pathFind.StepTo(position_t{ 10.0f, 0.0f, 0.0f, 0, 0 });
+        CHECK(ownerPtr->position().moving == 0x8025); // (0x1FF0 + 0x35) & 0x1FFF
+    }
+
+    SECTION("a path step does the same")
+    {
+        auto      owner    = std::make_unique<StubOwner>(start, navMesh);
+        auto*     ownerPtr = owner.get();
+        CPathFind pathFind(std::move(owner));
+
+        REQUIRE(pathFind.PathTo(position_t{ 20.0f, 0.0f, 0.0f, 0, 0 }));
+        pathFind.FollowPath(timer::now());
+        CHECK((ownerPtr->position().moving & 0x8000) == 0x8000);
+        CHECK((ownerPtr->position().moving & pathfind::kMovTimeMask) == 0x36);
+    }
+
+    SECTION("a warp resets MovTime only")
+    {
+        auto      owner    = std::make_unique<StubOwner>(start, navMesh);
+        auto*     ownerPtr = owner.get();
+        CPathFind pathFind(std::move(owner));
+
+        REQUIRE(pathFind.WarpTo(position_t{ 5.0f, 0.0f, 5.0f, 0, 0 }, 1.0f));
+        CHECK(ownerPtr->position().moving == 0x8000);
+    }
+
+    SECTION("an entity without the flag gets none")
+    {
+        start.moving       = 0x1FF0;
+        auto      owner    = std::make_unique<StubOwner>(start, navMesh);
+        auto*     ownerPtr = owner.get();
+        CPathFind pathFind(std::move(owner));
+
+        pathFind.StepTo(position_t{ 10.0f, 0.0f, 0.0f, 0, 0 });
+        CHECK(ownerPtr->position().moving == 0x0025);
+        CHECK((movingWordSent(ownerPtr->position()) & 0x8000) == 0);
     }
 }
